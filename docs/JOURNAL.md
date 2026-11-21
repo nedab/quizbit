@@ -18,4 +18,7 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Zwei Git-Repos: test-v1 (Code) + test-v1-figcraft (Design); Push nur bei Meilensteinen (User-Wunsch).
 - Skills-first-Regel + „vor Installation fragen"; Compose Kit (MIT) installiert.
 - Doku-Strategie: siehe AGENTS.md „Dokumentation".
-- Phasen: 0–3 erledigt (Plan, Room-Modell, Parser+Tests, Repository+ViewModels); Phase 4 läuft (Navigation3-Screens).
+- Phasen: 0–3 erledigt; Phase 4 (Navigation3-Screens) gebaut, 18/18 Tests grün.
+- Doku: Handbuch `docs/handbuch.md` (de, einfach), Wiki-Staging lokal in /tmp/opencode/wiki-staging
+  (Push erst nach Wiki-Aktivierung in den Repo-Settings + OK). LaTeX-Handbuch als docs/*.tex geplant.
+- Emulator-Lauf-Test: AVD heißt `Medium_Phone_API_35` (nicht Medium_Phone).

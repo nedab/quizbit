@@ -129,6 +129,9 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 - **Mehrsprachigkeit später:** UI-Texte nach `res/values/strings.xml` (+ `values-en/` …),
   Doku unter `docs/` mit Sprachcode (z. B. `docs/handbuch.en.md`).
 - Doku immer **mit der App im selben Repo** (GPL), nie extern ohne Versionierung.
+- **GitHub Wiki:** im Repo noch deaktiviert (`has_wiki=false` → Settings → Features → Wikis).
+  Seiten lokal vorbereitet in `/tmp/opencode/wiki-staging/` (Home, Handbuch, Architektur);
+  Push nach `nedab/test-v1.wiki.git` erst nach (a) Wiki-Aktivierung in den Settings und (b) deinem OK.
 - **Handbuch/Doku in LaTeX** (Quellen `docs/*.tex` im Repo – diff-/review-bar auf GitHub);
   PDF-Build später via LaTeX-Compiler (CI) – PdfCraft (MCP) nur für nachträgliches PDF-Rendering
   bestehender Dokumente. latex-Skill ist installiert (skills-first-Regel).
