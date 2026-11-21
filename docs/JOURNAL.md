@@ -22,3 +22,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Doku: Handbuch `docs/handbuch.md` (de, einfach), Wiki-Staging lokal in /tmp/opencode/wiki-staging
   (Push erst nach Wiki-Aktivierung in den Repo-Settings + OK). LaTeX-Handbuch als docs/*.tex geplant.
 - Emulator-Lauf-Test: AVD heißt `Medium_Phone_API_35` (nicht Medium_Phone).
+
+## Offene Bugs (2026-11-21)
+
+- **CSV-Laden über Datei-Picker** meldet im Emulator: „erste Zeile hat keine …“
+  (vermutlich: UTF-8-BOM am Dateianfang oder Spaltennamen nicht erkannt).
+  Zu prüfen in Phase 5: BOM strippen (`\uFEFF` entfernen), Delimiter robuster,
+  Fehlermeldung mit den erkannten Spaltennamen. Reproduktion: beliebige CSV per Picker laden.

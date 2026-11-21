@@ -129,7 +129,9 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 - **Mehrsprachigkeit später:** UI-Texte nach `res/values/strings.xml` (+ `values-en/` …),
   Doku unter `docs/` mit Sprachcode (z. B. `docs/handbuch.en.md`).
 - Doku immer **mit der App im selben Repo** (GPL), nie extern ohne Versionierung.
-- **GitHub Wiki:** im Repo noch deaktiviert (`has_wiki=false` → Settings → Features → Wikis).
+- **GitHub Wiki:** aktivieren unter **github.com/nedab/test-v1 → Settings (Repo-Tab!) → General → Features → ☑ Wikis**
+  (bei privatem Repo sonst nirgends sichtbar; API `has_wiki=true` greift nicht).
+  Danach Push aus `/tmp/opencode/wiki-staging/` nach `nedab/test-v1.wiki.git` – erst nach deinem OK.
   Seiten lokal vorbereitet in `/tmp/opencode/wiki-staging/` (Home, Handbuch, Architektur);
   Push nach `nedab/test-v1.wiki.git` erst nach (a) Wiki-Aktivierung in den Settings und (b) deinem OK.
 - **Handbuch/Doku in LaTeX** (Quellen `docs/*.tex` im Repo – diff-/review-bar auf GitHub);
