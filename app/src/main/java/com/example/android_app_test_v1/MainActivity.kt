@@ -17,19 +17,26 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,11 +46,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.android_app_test_v1.data.ParseResult
 import com.example.android_app_test_v1.data.QuestionParser
 import com.example.android_app_test_v1.data.sampleQuestions
@@ -146,7 +151,16 @@ fun QuizApp() {
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Lernkarten-Quiz") }) }
+        topBar = {
+            // Große Header-Leiste im V2-Look (Primary-Hintergrund, weißer Titel)
+            LargeTopAppBar(
+                title = { Text("Lernkarten-Quiz", style = MaterialTheme.typography.headlineMedium) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+            )
+        }
     ) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
             when {
@@ -204,46 +218,65 @@ private fun UploadScreen(
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            text = "🗂️ Fragen laden",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-        )
+        // Hero-Card im V2-Look (Primary-Container, großes Emoji + Titel)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+            shape = MaterialTheme.shapes.large,
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("🗂️", style = MaterialTheme.typography.displaySmall)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Fragen laden",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
+        }
         Spacer(Modifier.height(16.dp))
         Text(
-            text = "Lade eine CSV- oder JSON-Datei mit Fragen. Danach werden dir die Fragen " +
-                "eine nach der anderen gestellt und du antwortest per Knopfdruck. Richtig " +
-                "beantwortete Fragen wandern im Karteikasten nach oben und erscheinen seltener, " +
-                "falsch beantwortete landen wieder auf L0.",
+            text = "Lade eine CSV-Datei mit Fragen (z. B. aus Excel oder Google Sheets) – " +
+                "oder tippe Fragen als Markdown-Checkliste ein. Danach bekommst du die Fragen " +
+                "eine nach der anderen gestellt. Richtig beantwortete steigen im Level-System " +
+                "auf, falsch beantwortete landen wieder auf L0.",
             style = MaterialTheme.typography.bodyMedium,
         )
         Spacer(Modifier.height(12.dp))
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Text("JSON-Format:", fontWeight = FontWeight.Bold)
+        Card(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("CSV-Format (Trennzeichen ; oder ,):", fontWeight = FontWeight.Bold)
                 Text(
-                    text = """[{"question":"Hauptstadt von Frankreich?","options":["Berlin","Paris","Madrid"],"answer":1}]""",
-                    fontSize = 12.sp,
+                    text = "Set;Thema;Frage;Opt1|Opt2|Opt3;Antwort",
+                    style = MaterialTheme.typography.bodySmall,
                 )
                 Text(
-                    text = "„answer“ = 0-basierter Index oder Text der richtigen Option. Auch möglich: Objekt mit \"questions\": [...].",
-                    fontSize = 12.sp,
+                    text = "Antwort = Text der richtigen Option oder 1-basierte Nummer. Kopfzeile wird erkannt.",
+                    style = MaterialTheme.typography.bodySmall,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text("CSV-Format (Trennzeichen ; oder ,):", fontWeight = FontWeight.Bold)
-                Text(text = "Frage;Opt1|Opt2|Opt3;Richtige Antwort", fontSize = 12.sp)
+                Text("Markdown-Format (zum Eintippen):", fontWeight = FontWeight.Bold)
                 Text(
-                    text = "Antwortspalte = Text der richtigen Option oder 1-basierte Nummer. Kopfzeile wird automatisch erkannt.",
-                    fontSize = 12.sp,
+                    text = "## Hauptstad von Frankreich?\n- [ ] Berlin\n- [x] Paris\n- [ ] Madrid",
+                    style = MaterialTheme.typography.bodySmall,
                 )
             }
         }
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onPickFile, modifier = Modifier.fillMaxWidth()) {
-            Text("📄 CSV / JSON-Datei laden")
+        Button(
+            onClick = onPickFile,
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge, // Pill-Button (56 dp hoch via padding)
+        ) {
+            Text("📄 CSV-Datei laden")
         }
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onLoadSample, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(
+            onClick = onLoadSample,
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+        ) {
             Text("▶ Beispielfragen laden")
         }
         if (error != null) {
@@ -269,7 +302,11 @@ private fun StartScreen(
         Spacer(Modifier.height(12.dp))
         BoxChips(distribution)
         Spacer(Modifier.height(24.dp))
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) { Text("▶ Quiz starten") }
+        Button(
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+        ) { Text("▶ Quiz starten") }
     }
 }
 
@@ -297,12 +334,20 @@ private fun QuizScreen(
         LinearProgressIndicator(
             progress = { (index + if (selected != null) 1 else 0).toFloat() / total.coerceAtLeast(1) },
             modifier = Modifier.fillMaxWidth(),
+            color = MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+            strokeCap = StrokeCap.Round,
         )
         Spacer(Modifier.height(8.dp))
         BoxChips(distribution)
         Spacer(Modifier.height(16.dp))
 
-        Card(modifier = Modifier.fillMaxWidth()) {
+        // Fragen-Karte (V2-Look: gefüllte Card, großer Radius)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
+            shape = MaterialTheme.shapes.large,
+        ) {
             Text(
                 text = question.text,
                 modifier = Modifier.padding(16.dp),
@@ -329,8 +374,29 @@ private fun QuizScreen(
                     .padding(vertical = 4.dp),
                 colors = colors,
                 enabled = selected == null,
+                shape = MaterialTheme.shapes.large,
             ) {
-                Text(option)
+                // V2-Look: Antwort mit Buchstaben-Badge (A, B, C …)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    val answered = selected != null
+                    val badgeBg = if (answered) MaterialTheme.colorScheme.onPrimary
+                                  else MaterialTheme.colorScheme.primaryContainer
+                    val badgeFg = if (answered) colors.containerColor
+                                  else MaterialTheme.colorScheme.onPrimaryContainer
+                    Surface(
+                        shape = CircleShape,
+                        color = badgeBg,
+                        modifier = Modifier.size(28.dp),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Text(('A' + i).toString(), style = MaterialTheme.typography.labelLarge, color = badgeFg)
+                        }
+                    }
+                    Text(option)
+                }
             }
         }
 
@@ -344,7 +410,11 @@ private fun QuizScreen(
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(8.dp))
-            Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = onNext,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+            ) {
                 Text(if (index + 1 < total) "Weiter ➜" else "Zur Auswertung ➜")
             }
         }
@@ -385,11 +455,19 @@ private fun SummaryScreen(
             Text("L${box - 1}: $count Frage(n) – erscheinen seltener")
         }
         Spacer(Modifier.height(32.dp))
-        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) {
+        Button(
+            onClick = onAgain,
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+        ) {
             Text("🔁 Nochmal üben")
         }
         Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onNewFile, modifier = Modifier.fillMaxWidth()) {
+        OutlinedButton(
+            onClick = onNewFile,
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.extraLarge,
+        ) {
             Text("📄 Neue Datei laden")
         }
     }
@@ -402,7 +480,15 @@ private fun BoxChips(distribution: Map<Int, Int>) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         distribution.forEach { (box, count) ->
-            AssistChip(onClick = {}, label = { Text("L${box - 1}: $count", fontSize = 11.sp) })
+            // V2-Look: gefüllte Tonal-Chips (Primary-Container) statt Outline
+            AssistChip(
+                onClick = {},
+                label = { Text("L${box - 1}: $count", style = MaterialTheme.typography.labelLarge) },
+                colors = AssistChipDefaults.assistChipColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    labelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ),
+            )
         }
     }
 }

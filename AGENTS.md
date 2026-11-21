@@ -57,6 +57,16 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - R8/ProGuard: `@Keep` direkt an betroffenen Datenklassen.
 - Code immer vollständig & kompilierbar (keine TODO-Platzhalter); Architekturentscheidungen kurz begründen.
 
+## Arbeitsweise: Skills & Recherche IMMER zuerst (verbindlich – 2026-11-21)
+
+- Vor **jeder neuen Aufgabe** zuerst: (1) `npx skills find "<thema>"` (skills.sh durchsuchen,
+  Qualität prüfen: Installs ≥ ~100, seriöse Quelle), (2) kurz per Websuche recherchieren,
+  (3) passende Skills global installieren (`npx skills add <owner/repo@skill> -g -y`).
+- Dann sauber umsetzen – kein „Müll": saubere Architektur, Kommentare, Tests (siehe Standards).
+- Installiert (2026-11-21, global in ~/.agents/skills): `figcraft`, `design-mobile-apps`,
+  `ui-ux-pro-max`, `android-kotlin`, `kotlin-coroutines-flows`, `kotlin-testing`,
+  `mocking-with-mockk` (+ bereits vorhanden: `find-skills`, `effectcraft`, `photocraft`).
+
 ## Code-Verständlichkeit (verbindlich – 2026-11-21)
 
 - **Code muss von anderen verstanden werden können** – menschliche Entwickler UND andere KIs
