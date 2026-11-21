@@ -9,8 +9,15 @@ Stand: 2026-11-21 · Sprache der App & Kommentare: Deutsch, einfache Sprache (Zi
 1. **Fragen per CSV laden** (CSV kann fast jedes Desktop-Programm exportieren). JSON bleibt als zweites Format erhalten.
 2. **Fragen-Sets bündeln**: Jede Datei = ein Set (zusätzliches Feld im Datensatz, z. B. Set-Name + Kategorie pro Frage).
 3. **Sets bequem entfernen** – z. B. „nicht mehr benötigtes Wissen" komplett aus der App löschen.
-4. **Vor dem endgültigen Löschen fragen**: komplettes Set löschen ODER nur bestimmte Kategorien/Teilmengen des Sets behalten.
-5. **Karteikasten (Leitner)** bleibt das Lernprinzip (Kasten 1–5, richtig → höher, falsch → Kasten 1).
+4. **Vor dem endgültigen Löschen fragen**: komplettes Set löschen ODER nur bestimmte **L-Bereiche** (s. 1a) des Sets behalten. „Kategorien“ im Lösch-Dialog = die L-Bereiche L0–L4.
+5. **Karteikasten (Leitner)** bleibt das Lernprinzip – angezeigt als **L0–L4** (s. 1a).
+
+## 1a. Namensgebung: L-Bereiche (L = Leitner)
+
+- Die bisherigen „Kasten K1..K5“ heißen in der App **L0..L4**.
+- **L0 = Sammelbecken**: alle neuen Fragen starten hier; falsch beantwortet → zurück auf **L0**.
+- **L1**: nach dem ersten richtigen Lösen. Jedes weitere richtige Lösen → eine Stufe höher, maximal **L4** („sitzt“).
+- Anzeige in der App: Chips „L0: 3“, „L1: 5“, … statt bisher „K1: 3“.
 6. **Sets auswählen & in Sammlungen kategorisieren** (z. B. „Schule", „Hobbys").
 7. **Code lesbar & angemessen kommentieren** (Deutsch).
 8. **Sicherheit = Priorität**: keine falschen Dateien laden, kein Code-Injection, keine Crashes durch Benutzereingaben; app-übliche Standards, aktuelle Android-Best-Practices.
@@ -38,7 +45,7 @@ Stand: 2026-11-21 · Sprache der App & Kommentare: Deutsch, einfache Sprache (Zi
 |---|---|---|
 | `QuestionSetEntity` | `id` (UUID, PK), `name`, `sourceFileName`, `createdAt`, `collectionId` (nullable, FK) | Ein importiertes Set (eine Datei / Beispielfragen) |
 | `QuestionEntity` | `id` (UUID, PK), `setId` (FK), `text`, `options` (JSON-String in DB), `correctIndex`, `category` (String, default `"Allgemein"`) | Einzelne Frage inkl. Kategorie für Teilmengen-Löschung |
-| `BoxStateEntity` | `questionId` (PK, FK), `box` (1..5), `lastResult`, `answeredCount` | Leitner-Fortschritt pro Frage (ersetzt SharedPreferences) |
+| `BoxStateEntity` | `questionId` (PK, FK), `box` (0..4 = L0..L4), `lastResult`, `answeredCount` | Leitner-Fortschritt pro Frage (ersetzt SharedPreferences) |
 | `CollectionEntity` | `id` (UUID, PK), `name`, `createdAt` | Sammlung, der mehrere Sets zugeordnet werden können |
 
 - **Stabile IDs:** UUID statt `hashCode()` → Re-Import desselben Sets erkennt Duplikate (optional: „Set existiert schon – überschreiben/ergänzen/abbrechen?“).
@@ -102,8 +109,8 @@ Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
 1. **Startbildschirm „Meine Sets"**: Liste aller Sets mit Name, Fragenanzahl, Sammlung-Badge. Buttons: „📄 Neue Datei laden", „▶ Beispielfragen".
 2. **Set-Detail**: Fragenanzahl, Kategorien-Chips, Buttons „▶ Quiz starten“, „🗑️ Set löschen“, „📂 Sammlung zuordnen".
 3. **Löschen-Dialog ( zweistufig, wie gewünscht ):**
-   - Schritt 1: „Alles löschen oder nur bestimmte Themen?“ → Optionen: **„Ganzes Set löschen“** / **„Nur diese Themen löschen“**.
-   - Schritt 2 (bei Themen): Checkbox-Liste der Kategorien mit Anzahl Fragen → „Ausgewählte löschen“.
+   - Schritt 1: „Alles löschen oder nur bestimmte L-Bereiche?“ → Optionen: **„Ganzes Set löschen“** / **„Nur diese L-Bereiche löschen“**.
+   - Schritt 2 (bei L-Bereichen): Checkbox-Liste der Lernstände mit Fragenanzahl im Set, z. B. „L0 (neu): 12“, „L3: 2“ → „Ausgewählte löschen“. Beispiel: „Nur die neuen Fragen (L0) löschen, bereits gut gelernte (L3+) behalten“.
    - Danach Sicherheitsfrage: „Wirklich löschen? Das kann nicht rückgängig gemacht werden.“
 4. **Sammlungen:** eigene Ansicht „📂 Sammlungen“ – anlegen/benennen, Sets per Dialog zuordnen; Filter in der Setliste.
 5. **Quiz & Auswertung** wie bisher (Kasten-Chips, Fortschrittsbalken, „Weiter ➜“).
@@ -128,13 +135,19 @@ Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
 - [ ] **Phase 1 – Dependencies & Datenmodell:** Room + DataStore + Navigation Compose in `build.gradle.kts`; Entities/DAOs/Database; Migration-Strategie dokumentieren
 - [ ] **Phase 2 – Parser härten:** Limits, Formel-Injection, JSON-Tiefenlimit, `ParseResult`, Unit-Tests
 - [ ] **Phase 3 – Repository + ViewModel:** Sets/Fragen/Sammlungen laden, importieren (SAF), löschen (Set/Kategorien), Leitner-Fortschritt migrieren (SharedPreferences → Room, einmalig)
-- [ ] **Phase 4 – UI:** Setliste, Set-Detail, Lösch-Dialog (2-stufig), Sammlungen, einfache Sprache
+- [ ] **Phase 4 – UI:** Setliste, Set-Detail, Lösch-Dialog (2-stufig mit L-Bereichen), Sammlungen, einfache Sprache; **Bezeichnungen K1..K5 → L0..L4 in allen Texten/Chips** (auch im FigCraft-Mockup `test-v1-figcraft`)
 - [ ] **Phase 5 – Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche Dateien, große Dateien, kaputtes JSON)
 - [ ] **Phase 6 – Build & Verify:** `./gradlew assembleDebug` + `testDebugUnitTest`, App auf Emulator/Gerät prüfen, committen & pushen
 
 ---
 
-## 9. Offene Entscheidungen (Defaults gesetzt, easily änderbar)
+## 9. Git-Workflow (abgesprochen 2026-11-21)
+
+- **Lokale Commits jederzeit OK** (lokale Sicherung).
+- **Push nach GitHub nur in größeren Abständen / bei Meilensteinen** (z. B. abgeschlossene Phase), nicht nach jedem kleinen Commit – nicht approved: Push pro Mini-Änderung belastet die Server unnötig.
+- Vor einem Push kurz abstimmen: „Push jetzt oder lokal lassen?“
+
+## 10. Offene Entscheidungen (Defaults gesetzt, easily änderbar)
 
 1. Löschen löscht Kasten-Fortschritt mit → **Default: ja** (Cascade).
 2. Re-Import eines vorhandenen Sets → **Default: Dialog „Ersetzen / Ergänzen / Abbrechen“**.
