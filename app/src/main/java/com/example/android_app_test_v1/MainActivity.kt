@@ -45,7 +45,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -382,6 +386,20 @@ private fun QuizScreen(
     onAnswer: (Int) -> Unit,
     onNext: () -> Unit,
 ) {
+    // Feedback-Tönung: nach Antwort färbt sich der Hintergrund kurz grün/rot (Fade 300 ms).
+    // Nur Zusatz-Info – Text/Icon (✅/❌) tragen die Bedeutung für Screenreader (a11y).
+    val extColors = LocalExtendedColors.current
+    val tintTarget = when {
+        selected == null -> Color.Transparent
+        selected == question.correctIndex -> extColors.success
+        else -> extColors.error
+    }
+    val tint by animateColorAsState(
+        targetValue = tintTarget.copy(alpha = 0.12f),
+        animationSpec = tween(durationMillis = 300),
+        label = "feedback_tint",
+    )
+    Box(modifier = Modifier.fillMaxSize().background(tint)) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -425,8 +443,7 @@ private fun QuizScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Semantische Farben aus dem Theme (Erfolg/Fehler), nie hartkodiert:
-        val extColors = LocalExtendedColors.current
+        // Optionen: feste Höhe 56 dp + 6 dp Padding oben/unten = 12 dp Lücke (gezielt treffbar)
         question.options.forEachIndexed { i, option ->
             val colors = when {
                 selected != null && i == question.correctIndex ->
@@ -441,7 +458,8 @@ private fun QuizScreen(
                 // das Layout springt nicht (stabiles Layout, s. AGENTS.md)
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
+                    .height(56.dp)
+                    .padding(vertical = 6.dp),
                 colors = colors,
                 enabled = selected == null,
                 shape = MaterialTheme.shapes.large,
@@ -495,6 +513,7 @@ private fun QuizScreen(
                 Text(if (index + 1 < total) "Weiter ➜" else "Zur Auswertung ➜")
             }
         }
+    }
     }
 }
 

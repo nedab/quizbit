@@ -38,6 +38,14 @@ interface QuizDao {
     @Query("SELECT COUNT(*) FROM questions WHERE setId = :setId")
     fun observeQuestionCount(setId: String): Flow<Int>
 
+    /** Alle Sets inkl. Fragenanzahl, neueste zuerst – eine Liste für die UI. */
+    @Query(
+        "SELECT s.id, s.name, s.sourceFileName, s.createdAt, s.collectionId, " +
+            "(SELECT COUNT(*) FROM questions q WHERE q.setId = s.id) AS questionCount " +
+            "FROM sets s ORDER BY s.createdAt DESC"
+    )
+    fun observeSetsWithCounts(): Flow<List<SetWithCount>>
+
     // ------------------------------------------------------------- Fragen
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -97,4 +105,20 @@ interface QuizDao {
         insertSet(set)
         insertQuestions(questions)
     }
+
+    /** Import inkl. Level-Ständen (z. B. gemigrerte alte Fortschritte) – atomar. */
+    @Transaction
+    suspend fun importSetWithLevels(
+        set: QuestionSetEntity,
+        questions: List<QuestionEntity>,
+        levels: List<LevelStateEntity>,
+    ) {
+        insertSet(set)
+        insertQuestions(questions)
+        levels.forEach { upsertLevelState(it) }
+    }
+
+    /** Alle Fragen eines Sets als Liste (einmalig, z. B. für den Runden-Start). */
+    @Query("SELECT * FROM questions WHERE setId = :setId")
+    suspend fun getQuestionsOfSet(setId: String): List<QuestionEntity>
 }

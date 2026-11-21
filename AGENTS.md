@@ -63,6 +63,21 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - Layout ändert sich nicht bei jeder Frage: feste Höhen (Fragen-Karte 120 dp, Optionen 56 dp,
   Feedback-Bereich fix reserviert); lange Fragen/Antworten scrollen innerhalb der festen Karte
   bzw. werden mit `maxLines` + `TextOverflow.Ellipsis` gekürzt – nie sprengt langer Text das Layout.
+- **Optionen nicht zu dicht (2026-11-21):** feste Höhe 56 dp **plus vertikaler Abstand 12 dp**
+  (`Arrangement.spacedBy(12.dp)`) – so trifft man beim Navigieren/Tippen gezielt das richtige Feld.
+- **Feedback-Tönung (2026-11-21, cheap & a11y-safe):** nach einer Antwort färbt sich der
+  Screen-Hintergrund kurz grün (richtig) bzw. rot (falsch) – `animateColorAsState` mit
+  `tween(300)`, dezentes Alpha (0.12). Reine Zusatz-Info; Text/Icon tragen die Bedeutung.
+
+## EdTech-Bewertungsrahmen (bei Design-/Feature-Beratung anwenden, Alternativen nennen!)
+
+Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Apps"):
+1. **Motivation & Gamification:** Punkte, Badges, Streaks, Level-Freischaltungen, sanfte Erinnerungen.
+2. **Personalisierung & Lerneffizienz:** adaptives Niveau, Spaced Repetition, klare Lernpfade + Fortschrittsanzeige.
+3. **Flexibilität & Alltag:** Microlearning (3–10 min), offline, Sync über Geräte.
+4. **UX & Design:** aufgeräumt, niedrige Einstiegshürde, multimedial, faire Monetarisierung.
+
+**Stand unserer App dazu:** Spaced Repetition = Level-System L0–L4 ✓; offline & ohne Konto/Werbung ✓ (bewusst: Datenschutz bei Minderjährigen – statt Cloud-Sync später manueller Export/Import); Microlearning: Runden aktuell 10 Fragen (Alternative: 5); Streaks/Erinnerung/Badges geplant; Multimedia (Audio) später via SoundCraft. Soziale Features (Bestenlisten/Duelle) nur lokal oder gar nicht – Alternative: Share-Card statt Leaderboard (Privacy!). Bei jeder Empfehlung ≥1 Alternative vorschlagen.
 
 ## Menü (Feature – 2026-11-21)
 
@@ -96,6 +111,12 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - Content-Rating: Educational, keine UGC, keine Werbung/In-App-Käufe
 - Vor Publish: Release-Build auf Emulator + Gerät testen, crashfrei, Phase 5/6 abhaken
 
+## Installationen: IMMER zuerst fragen (verbindlich – 2026-11-21)
+
+- Vor **jeder** Installation (npx skills add, apt/pip/npm-Pakete, neue Gradle-Dependencies mit
+  neuem Ursprung, Browser-Erweiterungen …) zuerst beim Nutzer nachfragen – auch wenn's praktisch wäre.
+- Ausnahme: reine Recherche (websearch/webfetch/npx skills find) ist ohne Nachfrage ok.
+
 ## Arbeitsweise: Skills & Recherche IMMER zuerst (verbindlich – 2026-11-21)
 
 - Vor **jeder neuen Aufgabe** zuerst: (1) `npx skills find "<thema>"` (skills.sh durchsuchen,
@@ -105,6 +126,11 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - Installiert (2026-11-21, global in ~/.agents/skills): `figcraft`, `design-mobile-apps`,
   `ui-ux-pro-max`, `android-kotlin`, `kotlin-coroutines-flows`, `kotlin-testing`,
   `mocking-with-mockk` (+ bereits vorhanden: `find-skills`, `effectcraft`, `photocraft`).
+- **`compose` / `compose-*` (Compose Kit, 7 Skills)** – MIT, 307 ⭐, Quelle: LinkedIn-Post
+  coding-meet → github.com/Meet-Miyani/compose-skill (v6.3, getestet in 120+ agentic Runs,
+  **funktioniert auch mit OpenCode**). Deckt genau unseren Stack ab: Navigation 3, Room,
+  DataStore, DI, a11y, adaptive Layouts, Testing. Respektiert unser bestehendes Hilt/MVVM.
+  Bei Compose-Arbeit zuerst `compose`-Skill laden (picked Pfad + Dateien).
 
 ## Code-Verständlichkeit (verbindlich – 2026-11-21)
 

@@ -82,3 +82,13 @@ data class LevelCount(
     val level: Int,
     val count: Int,
 )
+
+/** Set inkl. Fragenanzahl – für die Setliste (ein einziges Flow-Query, siehe [QuizDao]). */
+data class SetWithCount(
+    val id: String,
+    val name: String,
+    val sourceFileName: String,
+    val createdAt: Long,
+    val collectionId: String?,
+    val questionCount: Int,
+)

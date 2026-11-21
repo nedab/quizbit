@@ -1,0 +1,65 @@
+package com.example.android_app_test_v1.data
+
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.mockk
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Tests für den Datei-Import im Repository: Erfolg, Duplikat (Conflict),
+ * ungültige Datei (Invalid) und Legacy-Migration (Kasten 3 -> L2).
+ */
+class QuizRepositoryImportTest {
+
+    private val dao = mockk<QuizDao>(relaxed = true)
+    private val repo = QuizRepository(dao)
+
+    @Test
+    fun `import legt Set Fragen und Level L0 an`() = runTest {
+        coEvery { dao.findSetByName(any()) } returns null
+        val csv = "Set;Thema;Frage;Optionen;Antwort\n\"Test\";\"Allgemein\";\"2+2?\";\"3|4\";4"
+
+        val outcome = repo.importText(csv, "test.csv")
+
+        assertTrue(outcome is ImportOutcome.Imported)
+        assertEquals(1, (outcome as ImportOutcome.Imported).questionCount)
+        coVerify {
+            dao.importSetWithLevels(any(), any(), match { levels -> levels.all { it.level == NEW_LEVEL } })
+        }
+    }
+
+    @Test
+    fun `duplikat wird als Conflict gemeldet ohne DB Schreibzugriff`() = runTest {
+        coEvery { dao.findSetByName("Test") } returns QuestionSetEntity("id1", "Test", "alt.csv", 0L)
+        val csv = "Set;Thema;Frage;Optionen;Antwort\n\"Test\";-;\"2+2?\";\"3|4\";4"
+
+        val outcome = repo.importText(csv, "neu.csv")
+
+        assertTrue(outcome is ImportOutcome.Conflict)
+        assertEquals("id1", (outcome as ImportOutcome.Conflict).existingSetId)
+        coVerify(exactly = 0) { dao.importSetWithLevels(any(), any(), any()) }
+    }
+
+    @Test
+    fun `ungueltige Datei wird zu Invalid ohne DB Zugriff`() = runTest {
+        val outcome = repo.importText("   ", "leer.csv")
+        assertTrue(outcome is ImportOutcome.Invalid)
+        coVerify(exactly = 0) { dao.importSetWithLevels(any(), any(), any()) }
+    }
+
+    @Test
+    fun `legacy kasten 3 wird zu L2 migriert`() = runTest {
+        coEvery { dao.findSetByName(any()) } returns null
+        val text = "2+2?"
+        val legacyBoxes = mapOf("q${text.hashCode()}" to 3) // alter Kasten 3 -> L2
+
+        repo.importText("Frage;Optionen;Antwort\n$text;3|4;4", "t.csv", legacyBoxes)
+
+        coVerify {
+            dao.importSetWithLevels(any(), any(), match { levels -> levels.single().level == 2 })
+        }
+    }
+}

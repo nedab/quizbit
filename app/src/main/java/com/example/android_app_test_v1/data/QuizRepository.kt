@@ -1,6 +1,10 @@
 package com.example.android_app_test_v1.data
 
+import com.example.android_app_test_v1.Question
+import com.example.android_app_test_v1.ROUND_SIZE
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,6 +25,75 @@ class QuizRepository @Inject constructor(
     // ------------------------------------------------------------- Sets
 
     fun observeSets(): Flow<List<QuestionSetEntity>> = dao.observeSets()
+
+    /** Sets inkl. Fragenanzahl als Stream (eine Liste für die Setliste). */
+    fun observeSetsWithCounts(): Flow<List<SetWithCount>> = dao.observeSetsWithCounts()
+
+    /**
+     * Importiert eine geparste Datei als neues Set.
+     * [legacyBoxes] ist die alte SharedPreferences-Box-Verteilung (siehe [LegacyMigration]),
+     * damit re-importierte Fragen ihren alten Lernstand behalten.
+     * Duplikat (gleicher Set-Name) → [ImportOutcome.Conflict], ohne etwas zu schreiben.
+     */
+    suspend fun importText(
+        content: String,
+        fileName: String,
+        legacyBoxes: Map<String, Int> = emptyMap(),
+    ): ImportOutcome {
+        return when (val parsed = QuestionParser.parse(content, fileName)) {
+        is ParseResult.Error -> ImportOutcome.Invalid(parsed.message)
+        is ParseResult.Success -> {
+            val existing = findSetByName(parsed.setName)
+            if (existing != null) return ImportOutcome.Conflict(existing.id, existing.name)
+
+            val setId = UUID.randomUUID().toString()
+            val set = QuestionSetEntity(
+                id = setId,
+                name = parsed.setName,
+                sourceFileName = fileName,
+                createdAt = System.currentTimeMillis(),
+            )
+            val questions = parsed.questions.map { q ->
+                QuestionEntity(
+                    id = UUID.randomUUID().toString(),
+                    setId = setId,
+                    text = q.text,
+                    options = q.options,
+                    correctIndex = q.correctIndex,
+                    thema = q.thema,
+                )
+            }
+            // Level-Stände anlegen: gemigrerte alte Werte übernehmen, sonst L0
+            val levels = parsed.questions.zip(questions).map { (pq, qe) ->
+                LevelStateEntity(
+                    questionId = qe.id,
+                    level = LegacyMigration.levelFor(pq.text, legacyBoxes),
+                )
+            }
+            dao.importSetWithLevels(set, questions, levels)
+            ImportOutcome.Imported(setId, parsed.setName, questions.size, parsed.warnings)
+        }
+        }
+    }
+
+    /**
+     * Baut die nächste Runde für ein Set: Fragen aus niedrigen Leveln zuerst
+     * (innerhalb eines Levels zufällig), max. [ROUND_SIZE] Fragen.
+     */
+    suspend fun startRound(setId: String): List<Question> {
+        val entities = dao.getQuestionsOfSet(setId)
+        return entities
+            .map { it to (dao.getLevelState(it.id)?.level?.coerceIn(0, MAX_LEVEL) ?: NEW_LEVEL) }
+            .groupBy { it.second }
+            .toSortedMap()
+            .flatMap { (_, pairs) -> pairs.shuffled().map { it.first } }
+            .take(ROUND_SIZE)
+            .map { it.toDomain() }
+    }
+
+    private fun QuestionEntity.toDomain() = Question(
+        id = id, text = text, options = options, correctIndex = correctIndex,
+    )
 
     suspend fun findSetByName(name: String): QuestionSetEntity? = dao.findSetByName(name)
 
