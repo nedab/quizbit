@@ -57,6 +57,16 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - R8/ProGuard: `@Keep` direkt an betroffenen Datenklassen.
 - Code immer vollständig & kompilierbar (keine TODO-Platzhalter); Architekturentscheidungen kurz begründen.
 
+## Code-Verständlichkeit (verbindlich – 2026-11-21)
+
+- **Code muss von anderen verstanden werden können** – menschliche Entwickler UND andere KIs
+  sollen später leicht einsteigen und das Projekt vorwärts bringen können.
+- Klares, sprechendes Naming (deutschsprachige Domänenbegriffe: Set, Frage, Level, Sammlung …).
+- Kommentare auf Deutsch, dort wo sie WARUM erklären (nicht was offensichtlich ist);
+  öffentliche Klassen/Funktionen kurz dokumentieren (KDoc).
+- Keine kryptischen Abkürzungen; lieber aussagekräftig und etwas länger.
+- Kleine, fokussierte Dateien/Funktionen; Logik nicht in UI-Composables verstecken.
+
 ## UI/Design-Best-Practices (verbindlich – Figma-to-Compose & Barrierefreiheit)
 
 Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barrierefreiheit

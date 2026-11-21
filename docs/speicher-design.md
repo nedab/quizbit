@@ -133,9 +133,9 @@ Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
 
 - [x] **Phase 0 – Plan** (dieses Dokument) commiten & pushen
 - [x] **Phase 1 – Dependencies & Datenmodell:** Room 2.8.5 + DataStore 1.3.0 + **Navigation3 1.2.2 (type-safe)** + **Hilt 2.60.1** + KSP in `build.gradle.kts`; Entities (`QuestionSetEntity`, `QuestionEntity`, `LevelStateEntity`, `CollectionEntity`)/DAO/`QuizDatabase`/`QuizRepository`/`QuizModule`/`QuizApplication` in `data/`; Lizenz: GPL-3.0 (`LICENSE`) + `CREDITS.md`; Tests: JUnit+MockK+Turbine
-- [ ] **Phase 2 – Parser härten:** Limits, Formel-Injection, JSON-Tiefenlimit, `ParseResult`, Unit-Tests
+- [x] **Phase 2 – Parser härten:** `data/QuestionParser.kt` (Limits, Formel-Injection-Schutz, `ParseResult`), eigener `SimpleJson` mit Tiefenlimit, 12 Unit-Tests grün
 - [ ] **Phase 3 – Repository + ViewModel:** Sets/Fragen/Sammlungen laden, importieren (SAF), löschen (Set/L-Bereiche), Level-Fortschritt migrieren (SharedPreferences → Room, einmalig)
-- [ ] **Phase 4 – UI:** Setliste, Set-Detail, Lösch-Dialog (2-stufig mit L-Bereichen), Sammlungen, einfache Sprache; **Bezeichnungen K1..K5 → L0..L4 in allen Texten/Chips** (auch im FigCraft-Mockup `test-v1-figcraft`)
+- [~] **Phase 4 – UI (begonnen):** Theme/Palette (Light+Dark, ExtendedColors, keine hartkodierten Werte), FigCraft-Mockup umgefärbt + Labels L0..L4; Rest (Navigation3-Screens, Lösch-Dialog) folgt Setliste, Set-Detail, Lösch-Dialog (2-stufig mit L-Bereichen), Sammlungen, einfache Sprache; **Bezeichnungen K1..K5 → L0..L4 in allen Texten/Chips** (auch im FigCraft-Mockup `test-v1-figcraft`)
 - [ ] **Phase 5 – Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche Dateien, große Dateien, kaputtes JSON)
 - [ ] **Phase 6 – Build & Verify:** `./gradlew assembleDebug` + `testDebugUnitTest`, App auf Emulator/Gerät prüfen, committen & pushen
 

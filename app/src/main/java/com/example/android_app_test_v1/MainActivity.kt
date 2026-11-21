@@ -48,6 +48,7 @@ import com.example.android_app_test_v1.data.ParseResult
 import com.example.android_app_test_v1.data.QuestionParser
 import com.example.android_app_test_v1.data.sampleQuestions
 import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
+import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,10 +65,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val Green = Color(0xFF4CAF50)
-private val Red = Color(0xFFE53935)
-private val DarkGreen = Color(0xFF2E7D32)
-private val DarkRed = Color(0xFFC62828)
+// Hinweis: Farben kommen NICHT mehr hartkodiert vor – siehe ui/theme (Color.kt,
+// ExtendedColors.kt) und Zugriff über LocalExtendedColors.current.
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,7 +82,7 @@ fun QuizApp() {
     var selected by remember { mutableStateOf<Int?>(null) }
     var correctCount by remember { mutableIntStateOf(0) }
     var roundActive by remember { mutableStateOf(false) }
-    // Wird bei jeder Antwort erhoeht, damit die Kasten-Anzeige neu berechnet wird.
+    // Wird bei jeder Antwort erhöht, damit die Level-Anzeige (L0..L4) neu berechnet wird.
     var boxesVersion by remember { mutableIntStateOf(0) }
 
     fun startRound() {
@@ -215,7 +214,7 @@ private fun UploadScreen(
             text = "Lade eine CSV- oder JSON-Datei mit Fragen. Danach werden dir die Fragen " +
                 "eine nach der anderen gestellt und du antwortest per Knopfdruck. Richtig " +
                 "beantwortete Fragen wandern im Karteikasten nach oben und erscheinen seltener, " +
-                "falsch beantwortete landen wieder in Kasten 1.",
+                "falsch beantwortete landen wieder auf L0.",
             style = MaterialTheme.typography.bodyMedium,
         )
         Spacer(Modifier.height(12.dp))
@@ -313,12 +312,14 @@ private fun QuizScreen(
         }
         Spacer(Modifier.height(16.dp))
 
+        // Semantische Farben aus dem Theme (Erfolg/Fehler), nie hartkodiert:
+        val extColors = LocalExtendedColors.current
         question.options.forEachIndexed { i, option ->
             val colors = when {
                 selected != null && i == question.correctIndex ->
-                    ButtonDefaults.buttonColors(containerColor = Green)
+                    ButtonDefaults.buttonColors(containerColor = extColors.success)
                 selected != null && i == selected ->
-                    ButtonDefaults.buttonColors(containerColor = Red)
+                    ButtonDefaults.buttonColors(containerColor = extColors.error)
                 else -> ButtonDefaults.buttonColors()
             }
             Button(
@@ -337,9 +338,9 @@ private fun QuizScreen(
             Spacer(Modifier.height(12.dp))
             val correct = selected == question.correctIndex
             Text(
-                text = if (correct) "✅ Richtig! (Kasten +1)"
-                else "❌ Falsch – richtig wäre: ${question.correctAnswer} (zurück in Kasten 1)",
-                color = if (correct) DarkGreen else DarkRed,
+                text = if (correct) "✅ Richtig! (Level +1)"
+                else "❌ Falsch – richtig wäre: ${question.correctAnswer} (zurück auf L0)",
+                color = if (correct) extColors.success else extColors.error,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(8.dp))
@@ -376,12 +377,12 @@ private fun SummaryScreen(
             style = MaterialTheme.typography.titleLarge,
         )
         Spacer(Modifier.height(24.dp))
-        Text("Karteikasten-Verteilung:", fontWeight = FontWeight.Bold)
+        Text("Level-Verteilung:", fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
         BoxChips(distribution)
         Spacer(Modifier.height(8.dp))
         distribution.forEach { (box, count) ->
-            Text("Kasten $box: $count Frage(n) – erscheinen seltener")
+            Text("L${box - 1}: $count Frage(n) – erscheinen seltener")
         }
         Spacer(Modifier.height(32.dp))
         Button(onClick = onAgain, modifier = Modifier.fillMaxWidth()) {
@@ -401,7 +402,7 @@ private fun BoxChips(distribution: Map<Int, Int>) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         distribution.forEach { (box, count) ->
-            AssistChip(onClick = {}, label = { Text("K$box: $count", fontSize = 11.sp) })
+            AssistChip(onClick = {}, label = { Text("L${box - 1}: $count", fontSize = 11.sp) })
         }
     }
 }
