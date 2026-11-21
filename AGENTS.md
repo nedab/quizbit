@@ -67,6 +67,15 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - Keine kryptischen Abkürzungen; lieber aussagekräftig und etwas länger.
 - Kleine, fokussierte Dateien/Funktionen; Logik nicht in UI-Composables verstecken.
 
+## Import-Formate (Entscheidung 2026-11-21)
+
+- **CSV = Hauptformat** ( jede Tabellenkalkulation exportiert CSV mit einem Klick ).
+  UI-Text: „CSV-Datei laden“. XLSX: Nutzer kurz anleiten „Speichern unter → CSV" (POI wäre zu schwer).
+- **Markdown-Checkboxen = zweites Format** (von Hand tippbar, auch per „Text einfügen" ohne Datei):
+  `## Frage?` als Überschrift, Optionen als `- [ ] falsch` / `- [x] richtig` (GFM-Tasklist-Konvention).
+- **JSON = unsichtbarer Fallback** (Auto-Erkennung, nicht in der UI bewerben).
+- Anki (.apkg/.txt) später optional.
+
 ## UI/Design-Best-Practices (verbindlich – Figma-to-Compose & Barrierefreiheit)
 
 Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barrierefreiheit
@@ -87,6 +96,41 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
   sinnvoller String bei interaktiv (TalkBack).
 - **Previews:** pro Screen/Komponente `@Preview` in Light **und** Dark
   (`uiMode = UI_MODE_NIGHT_YES`) **und** großer Schrift (`fontScale = 1.5f`).
+
+## Design-Inspiration (lizenzrechtlich sauber, 2026-11-21)
+
+- **Material 3 Expressive** (m3.material.io – Googles quelloffenes Design-System, Apache-2.0):
+  kräftige Farben, kontrastreiche Shapes, große Typo-Skala, Motion.
+- Open-Source-Apps nur als **Screenshots/Ideen** ansehen, nie Code kopieren:
+  AnkiDroid (GPL-3.0 – sogar lizenzkompatibel), FlashCardPro (MIT), loopky (MIT), newquiz (Apache-2.0).
+- Unser Look: eigene Umsetzung im M3-Expressive-Geist – Indigo-Primary #4361EE,
+  Amber-Akzent #F5A623, Teal #00897B, große pill-förmige Buttons (56 dp, Radius 28),
+  Header-Bereiche, Karten mit 16 dp Radius, Level-Chips als gefüllte Tonal-Chips.
+- **Antwort-Animation (Feature-Idee 2026-11-21):** Nach dem Beantworten fliegt die
+  Fragenkarte animiert in den passenden Level-Chip (L0..L4) – im FigCraft-Mockup als
+  eigener Frame „03b" gezeigt; in Compose später z. B. per shared-element/animateBounds.
+- **Ergebnis teilen (Feature-Idee 2026-11-21):** Nach beendeter Lernrunde „Ergebnis teilen"
+  → Share-Card als Bild (Score, Streak, App-Icon/Branding) erzeugen und über den Android-
+  ShareSheet (`ACTION_SEND`, Bild) teilen – die üblichen Kanal-Icons (WhatsApp, Instagram …)
+  kommen automatisch aus dem System-Share-Sheet als Wiedererkennungsfaktor.
+
+## Feature-Ideen für beide Seiten (Creator & Lernende)
+
+**Ersteller:innen von Fragen-Sets:**
+- Vorlagen (CSV + Markdown-Checkboxen) in der App anzeigen/kopierbar + „Beispiel-Set"
+- Import-Vorschau vor dem Speichern (geparste Fragen, Warnungen mit Zeilennummer, Set-Name editierbar)
+- Duplikat-Erkennung beim Re-Import (Dialog: ersetzen / ergänzen / abbrechen)
+- Set exportieren/teilen (CSV oder Markdown per ShareSheet)
+- „Text einfügen" statt Datei (Markdown direkt aus WhatsApp/Notizen einfügen)
+
+**Lernende (Anwender:innen):**
+- Tägliche Erinnerung (lokale Notification, kein Konto nötig)
+- Streak & einfache Statistik („heute gelernt“, Serie) – motivierend
+- Fortschritt pro Set sichtbar (Level-Verteilung als Balken)
+- „Nur fällige Fragen" vs. „alles üben"
+- Antwort-Animation + optionale Sounds
+- Offline, keine Werbung, kein Konto, keine Cloud (Datenschutz bei Minderjährigen!)
+- Dunkelmodus + große Schrift (Systemeinstellungen respektieren) – bereits umgesetzt
 
 ## GUI-Abbild-Regel (abgesprochen 2026-11-21)
 
