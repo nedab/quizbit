@@ -9,9 +9,9 @@ const val MAX_BOX = 5
 const val ROUND_SIZE = 10
 
 /**
- * Karteikasten-Speicher (Leitner-System): Jede Frage liegt in einem Kasten 1..[MAX_BOX].
- * Richtig beantwortet -> ein Kasten hoeher (max. [MAX_BOX]); falsch -> zurueck in Kasten 1.
- * Der Fortschritt wird in SharedPreferences dauerhaft gespeichert (Format: "id:kasten;id:kasten").
+ * Alter Level-Speicher auf SharedPreferences-Basis (Kasten 1..[MAX_BOX]).
+ * Wird in Phase 3 durch die Room-Tabelle `level_states` (Level 0..4 = L0..L4) ersetzt.
+ * Der Fortschritt wird dauerhaft gespeichert (Format: "id:kasten;id:kasten").
  */
 class QuizStore(context: Context) {
     private val prefs = context.getSharedPreferences("quiz_prefs", Context.MODE_PRIVATE)

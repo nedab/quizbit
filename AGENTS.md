@@ -8,7 +8,8 @@ in diesem Verzeichnis lädt es automatisch (und auch ACP-Sessions aus Android St
 
 Android-App **„Lernkarten-Quiz"** (Jetpack Compose, Material 3), Paket
 `com.example.android_app_test_v1`. Nutzer laden Fragen per CSV/JSON (SAF-Dateipicker)
-und lernen sie im Karteikasten-System (Leitner).
+und lernen sie im Level-System (Karteikasten-Prinzip). **„Leitner" wird nirgends
+verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 
 - **Master-Plan:** `docs/speicher-design.md` (Phasen 0–6 mit Checkboxes, Sicherheitskonzept,
   Dateiformat-Spezifikation). Vor Arbeiten Plan lesen, danach Checkboxen aktualisieren.
@@ -18,7 +19,7 @@ und lernen sie im Karteikasten-System (Leitner).
 
 ## Getroffene Entscheidungen (verbindlich, nur mit Absprache ändern)
 
-1. **L-Bereiche** statt „Kasten K1..K5": **L0 = Sammelbecken** für alle neuen Fragen,
+1. **L-Bereiche = Level-Bereiche** (L = **Level**, nicht Leitner!) statt „Kasten K1..K5": **L0 = Sammelbecken** für alle neuen Fragen,
    falsch beantwortet → zurück auf **L0**, erstes richtiges Lösen → **L1**, … max. **L4**.
    UI-Labels: „L0: n“ … „L4: n“ (Umstellung in Phase 4, auch im FigCraft-Mockup).
 2. **Sets** = importierte Dateien (eine Datei = ein Set). „Kategorien" im Lösch-Dialog
@@ -30,13 +31,49 @@ und lernen sie im Karteikasten-System (Leitner).
    vor dem Parsen, CSV-Formel-Injection neutralisieren (`'` vor `= + - @`), JSON-Parser
    mit Tiefenlimit (aktuell rekursiv → StackOverflow-Risiko), Parsing auf `Dispatchers.IO`,
    Fehler als `ParseResult` in einfacher Sprache, Release mit R8/minify, keine Nutzdaten in Logs.
-6. **Persistenz:** Room-DB mit `QuestionSetEntity`, `QuestionEntity` (mit `category`),
-   `BoxStateEntity` (box 0..4 = L0..L4), `CollectionEntity`; IDs als UUID (nicht hashCode).
-   DataStore (Preferences) für Settings. Löschen kaskadiert (Set → Fragen → Kastenstände).
+6. **Persistenz:** SQLite via **Room** (gewählt statt Flat-File: relationale Daten, Kaskaden,
+   Abfragen wie „alle Fragen eines Sets in L0"). DB mit `QuestionSetEntity`, `QuestionEntity`
+   (mit `thema`), `LevelStateEntity` (level 0..4 = L0..L4), `CollectionEntity`; IDs als UUID
+   (nicht hashCode). DataStore (Preferences) für Settings. Löschen kaskadiert (Set → Fragen → Levelstände).
 7. **Architektur:** MVVM + Repository + Room + Flow + Navigation Compose;
    Pakete `data/`, `ui/`, `model/`. Parser-Unit-Tests (Limits, Injection, bösartiges JSON).
 8. **Sprache:** App-Texte und Code-Kommentare auf **Deutsch**, einfache Sätze,
    Zielgruppe zuerst **Jugendliche** (kurz, aktiv, Emojis).
+
+## Coding-Standards (verbindlich – aktuelle Google/Android-Best-Practices)
+
+- Nur modernes **Kotlin** mit **Coroutines & Flow**.
+- **Jetpack Compose + Material 3**, keine XML-Layouts.
+- **Type-Safe Navigation 3** (`androidx.navigation3` 1.2.2, `@Serializable`-NavKeys via kotlinx-serialization) – nicht Navigation 2.
+- **Hilt** (2.60.1, via KSP) für Dependency Injection.
+- **Clean Architecture**: `ui/` (Composables + ViewModels), `data/` (Repository, DataSources, Entities/DTOs), `domain/` optional.
+- **UDF:** pro ViewModel genau ein `StateFlow<UiState>`; Events über Methoden/sealed interface.
+- Composables zustandslos (State Hoisting); Recomposition minimieren (`@Immutable`/`@Stable`, `remember`, `derivedStateOf`, `key` in Lazy-Listen).
+- Flows in der UI nur mit `collectAsStateWithLifecycle()`.
+- Nichts Blockierendes auf Main; DB/Datei/IO auf `Dispatchers.IO`.
+- Vektorgrafiken/WebP statt schwerer PNGs.
+- Fehlerbehandlung: `Result<T>` oder sealed UiState (Loading/Success/Error) – keine un behandelten Exceptions.
+- Tests: JUnit + MockK + Turbine + kotlinx-coroutines-test; ViewModels/Repositories testbar halten.
+- R8/ProGuard: `@Keep` direkt an betroffenen Datenklassen.
+- Code immer vollständig & kompilierbar (keine TODO-Platzhalter); Architekturentscheidungen kurz begründen.
+
+## GUI-Abbild-Regel (abgesprochen 2026-11-21)
+
+- Nach **erfolgreichen Änderungen an der GUI** der App kommt ein **Abbild** (Screenshot /
+  Render der Screens) in den FigCraft-Ordner `../test-v1-figcraft/` (z. B. `screenshots/`)
+  und/oder als Bild-Layer im FigCraft-Dokument – dort wird die UI weiterbearbeitet.
+- Umgekehrt: Exporte aus FigCraft laufen über `../sync-figcraft-to-android.sh` zurück ins `res/`.
+
+## Rechtliches / Lizenzen (abgesprochen 2026-11-21 – sehr wichtig)
+
+- **App-Code = GNU GPL-3.0** (`LICENSE`, offizieller Text; GitHub-Lizenz: gpl-3.0).
+  Copyleft: Weitergaben nur unter GPL. Kompatibel mit Apache-2.0-Bibliotheken (einseitig).
+- **Nur legal nutzbarer Code**: Bibliotheken nur mit offenen Lizenzen (Apache-2.0, MIT, BSD …).
+  Verwendete Libs hier: Jetpack/Compose/Room/DataStore/Navigation/Lifecycle = Apache-2.0.
+- **Kein fremder Code kopieren**, außer die Lizenz erlaubt es ausdrücklich.
+- Keine proprietären APIs/Snippets übernehmen. Eigener Code oder Open Source (mit Lizenzhinweis).
+- **CREDITS.md pflegen**: Jede neue Bibliothek mit Name, Version, Lizenz, Link eintragen
+  (Namensnennung/Pflichtangaben der Lizenz, z. B. Apache-2.0-Copyright-Hinweise).
 
 ## Git-Workflow (abgesprochen)
 

@@ -10,9 +10,9 @@ Stand: 2026-11-21 · Sprache der App & Kommentare: Deutsch, einfache Sprache (Zi
 2. **Fragen-Sets bündeln**: Jede Datei = ein Set (zusätzliches Feld im Datensatz, z. B. Set-Name + Kategorie pro Frage).
 3. **Sets bequem entfernen** – z. B. „nicht mehr benötigtes Wissen" komplett aus der App löschen.
 4. **Vor dem endgültigen Löschen fragen**: komplettes Set löschen ODER nur bestimmte **L-Bereiche** (s. 1a) des Sets behalten. „Kategorien“ im Lösch-Dialog = die L-Bereiche L0–L4.
-5. **Karteikasten (Leitner)** bleibt das Lernprinzip – angezeigt als **L0–L4** (s. 1a).
+5. **Karteikasten-Prinzip** bleibt das Lernprinzip – angezeigt als **L0–L4** (s. 1a).
 
-## 1a. Namensgebung: L-Bereiche (L = Leitner)
+## 1a. Namensgebung: L-Bereiche (L = **Level** – „Leitner" wird nirgends verwendet)
 
 - Die bisherigen „Kasten K1..K5“ heißen in der App **L0..L4**.
 - **L0 = Sammelbecken**: alle neuen Fragen starten hier; falsch beantwortet → zurück auf **L0**.
@@ -30,7 +30,7 @@ Stand: 2026-11-21 · Sprache der App & Kommentare: Deutsch, einfache Sprache (Zi
 |---|---|---|
 | `Question.kt` | reines Datenmodell, `id = "q" + text.hashCode()` | IDs kollisionsanfällig; Hash ist nicht stabil über Re-Import → Kasten-Fortschritt verloren. |
 | `QuestionParser.kt` | JSON (rekursiv via `JsonReader`) + CSV (eigener Parser) | **Rekursion ohne Tiefenlimit → StackOverflow bei bösartigem JSON**; keine Dateigrößen-/Zeilenlimits; CSV-Formel-Injection (`=`, `+`, `-`, `@`) nicht neutralisiert; falsche Antworten defaulten heimlich auf Index 0. |
-| `QuizStore.kt` | Leitner-Fortschritt in SharedPreferences (`"id:kasten;…"`) | OK als Prinzip, aber String-Format unsauber; Fortschritt nicht mit Sets verknüpft; Fragen selbst werden **nicht** persistent gespeichert (bei App-Neustart alles weg). |
+| `QuizStore.kt` | Level-Fortschritt in SharedPreferences (`"id:kasten;…"`) | OK als Prinzip, aber String-Format unsauber; Fortschritt nicht mit Sets verknüpft; Fragen selbst werden **nicht** persistent gespeichert (bei App-Neustart alles weg). |
 | `MainActivity.kt` | Alles in einer Datei, Zustand in `remember` | Fragen/Sets leben nur im Speicher; kein ViewModel/Repository; UI nicht testbar. |
 
 **Fazit:** Fragen-Sets müssen erstmals **dauerhaft** gespeichert werden – dafür ist Room (Jetpack) der aktuelle Standard.
@@ -44,8 +44,8 @@ Stand: 2026-11-21 · Sprache der App & Kommentare: Deutsch, einfache Sprache (Zi
 | Entity | Felder | Zweck |
 |---|---|---|
 | `QuestionSetEntity` | `id` (UUID, PK), `name`, `sourceFileName`, `createdAt`, `collectionId` (nullable, FK) | Ein importiertes Set (eine Datei / Beispielfragen) |
-| `QuestionEntity` | `id` (UUID, PK), `setId` (FK), `text`, `options` (JSON-String in DB), `correctIndex`, `category` (String, default `"Allgemein"`) | Einzelne Frage inkl. Kategorie für Teilmengen-Löschung |
-| `BoxStateEntity` | `questionId` (PK, FK), `box` (0..4 = L0..L4), `lastResult`, `answeredCount` | Leitner-Fortschritt pro Frage (ersetzt SharedPreferences) |
+| `QuestionEntity` | `id` (UUID, PK), `setId` (FK), `text`, `options` (JSON-String in DB), `correctIndex`, `thema` (String, default `"Allgemein"`) | Einzelne Frage inkl. optionalem Thema |
+| `LevelStateEntity` | `questionId` (PK, FK), `level` (0..4 = L0..L4), `answeredCount`, `lastCorrect` | Lernstand pro Frage (ersetzt SharedPreferences) |
 | `CollectionEntity` | `id` (UUID, PK), `name`, `createdAt` | Sammlung, der mehrere Sets zugeordnet werden können |
 
 - **Stabile IDs:** UUID statt `hashCode()` → Re-Import desselben Sets erkennt Duplikate (optional: „Set existiert schon – überschreiben/ergänzen/abbrechen?“).
@@ -131,10 +131,10 @@ Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
 
 ## 8. Phasenplan (zum Wiederaufnehmen, falls heute nicht fertig)
 
-- [ ] **Phase 0 – Plan** (dieses Dokument) commiten & pushen
-- [ ] **Phase 1 – Dependencies & Datenmodell:** Room + DataStore + Navigation Compose in `build.gradle.kts`; Entities/DAOs/Database; Migration-Strategie dokumentieren
+- [x] **Phase 0 – Plan** (dieses Dokument) commiten & pushen
+- [x] **Phase 1 – Dependencies & Datenmodell:** Room 2.8.5 + DataStore 1.3.0 + **Navigation3 1.2.2 (type-safe)** + **Hilt 2.60.1** + KSP in `build.gradle.kts`; Entities (`QuestionSetEntity`, `QuestionEntity`, `LevelStateEntity`, `CollectionEntity`)/DAO/`QuizDatabase`/`QuizRepository`/`QuizModule`/`QuizApplication` in `data/`; Lizenz: GPL-3.0 (`LICENSE`) + `CREDITS.md`; Tests: JUnit+MockK+Turbine
 - [ ] **Phase 2 – Parser härten:** Limits, Formel-Injection, JSON-Tiefenlimit, `ParseResult`, Unit-Tests
-- [ ] **Phase 3 – Repository + ViewModel:** Sets/Fragen/Sammlungen laden, importieren (SAF), löschen (Set/Kategorien), Leitner-Fortschritt migrieren (SharedPreferences → Room, einmalig)
+- [ ] **Phase 3 – Repository + ViewModel:** Sets/Fragen/Sammlungen laden, importieren (SAF), löschen (Set/L-Bereiche), Level-Fortschritt migrieren (SharedPreferences → Room, einmalig)
 - [ ] **Phase 4 – UI:** Setliste, Set-Detail, Lösch-Dialog (2-stufig mit L-Bereichen), Sammlungen, einfache Sprache; **Bezeichnungen K1..K5 → L0..L4 in allen Texten/Chips** (auch im FigCraft-Mockup `test-v1-figcraft`)
 - [ ] **Phase 5 – Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche Dateien, große Dateien, kaputtes JSON)
 - [ ] **Phase 6 – Build & Verify:** `./gradlew assembleDebug` + `testDebugUnitTest`, App auf Emulator/Gerät prüfen, committen & pushen
@@ -151,5 +151,5 @@ Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
 
 1. Löschen löscht Kasten-Fortschritt mit → **Default: ja** (Cascade).
 2. Re-Import eines vorhandenen Sets → **Default: Dialog „Ersetzen / Ergänzen / Abbrechen“**.
-3. Hilt erst später → **Default: nein, manuelles Providing**.
+3. Hilt → **Default: ja, Hilt 2.60.1 via KSP** (Best-Practice-Vorgabe).
 4. Sprache: Deutsch, Du-Form, einfache Sätze.
