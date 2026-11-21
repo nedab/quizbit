@@ -23,6 +23,14 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   (Push erst nach Wiki-Aktivierung in den Repo-Settings + OK). LaTeX-Handbuch als docs/*.tex geplant.
 - Emulator-Lauf-Test: AVD heißt `Medium_Phone_API_35` (nicht Medium_Phone).
 
+## Session-Ende 2026-11-21 (Wiederaufnahme morgen)
+
+- Alles gepusht: `nedab/test-v1` main = aktuell (0 unpushed). Design-Repo `test-v1-figcraft` lokal committet (kein Remote – bei Bedarf morgen `gh repo create` + push mit OK).
+- Läuft gerade: FigCraft-App (Port 9886), Emulator `Medium_Phone_API_35` mit installierter App (läuft, crashfrei), Android Studio mit test-v1, Craft-Apps idle auf 9877/9880/9883/9885/9887. Vor `exit` alles schließen/stoppen (`./stop-figcraft.sh`, `/stuff/opencode/stop-all.sh`, adb emu kill).
+- Wiki: Staging in /tmp/opencode/wiki-staging, Push erst nach Wiki-Aktivierung + OK.
+- Nächste Schritte (Phase 5/6): CSV-BOM-Bug fixen (siehe Offene Bugs), KaTeX-Assets fürs LaTeX-Rendering,
+  R8/Release + Play-Checkliste, Dokka/LaTeX-Handbuch, evtl. Design-Repo auf GitHub.
+
 ## Offene Bugs (2026-11-21)
 
 - **CSV-Laden über Datei-Picker** meldet im Emulator: „erste Zeile hat keine …“
