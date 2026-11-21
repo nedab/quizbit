@@ -1,0 +1,26 @@
+package com.example.android_app_test_v1.ui.navigation
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+/**
+ * Type-Safe Navigation 3: Jede Destination ist ein eigener, serialisierbarer Key
+ * (Argumente liegen direkt auf dem Key – kein String-Routing, kein "type-unsafe" Bundle).
+ */
+sealed interface AppNavKey : NavKey
+
+/** Setliste (Start). */
+@Serializable
+data object SetsList : AppNavKey
+
+/** Detail eines Sets (Import-Info, Level-Verteilung, Löschen). */
+@Serializable
+data class SetDetail(val setId: String) : AppNavKey
+
+/** Quiz-Runde für ein Set. */
+@Serializable
+data class Quiz(val setId: String) : AppNavKey
+
+/** Auswertung nach einer Runde (Ergebnis direkt im Key). */
+@Serializable
+data class Summary(val setId: String, val correct: Int, val total: Int) : AppNavKey

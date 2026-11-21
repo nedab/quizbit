@@ -10,6 +10,9 @@ package com.example.android_app_test_v1.data
 /** Anzahl der Level-Bereiche: L0, L1, L2, L3, L4. */
 const val LEVEL_COUNT = 5
 
+/** Wie viele Fragen eine Runde (Session) umfasst (Microlearning: kurz). */
+const val ROUND_SIZE = 10
+
 /** Höchstes Level (L4). */
 const val MAX_LEVEL = LEVEL_COUNT - 1
 

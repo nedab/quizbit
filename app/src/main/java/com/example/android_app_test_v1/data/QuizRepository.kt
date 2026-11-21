@@ -1,7 +1,6 @@
 package com.example.android_app_test_v1.data
 
 import com.example.android_app_test_v1.Question
-import com.example.android_app_test_v1.ROUND_SIZE
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import java.util.UUID

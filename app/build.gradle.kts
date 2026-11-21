@@ -71,6 +71,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.core)
     // Hilt (Dependency Injection, Apache-2.0)
     implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose) // hiltViewModel()
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.mockk)

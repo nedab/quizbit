@@ -79,6 +79,14 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 
 **Stand unserer App dazu:** Spaced Repetition = Level-System L0–L4 ✓; offline & ohne Konto/Werbung ✓ (bewusst: Datenschutz bei Minderjährigen – statt Cloud-Sync später manueller Export/Import); Microlearning: Runden aktuell 10 Fragen (Alternative: 5); Streaks/Erinnerung/Badges geplant; Multimedia (Audio) später via SoundCraft. Soziale Features (Bestenlisten/Duelle) nur lokal oder gar nicht – Alternative: Share-Card statt Leaderboard (Privacy!). Bei jeder Empfehlung ≥1 Alternative vorschlagen.
 
+## LaTeX-Mathe rendern (Feature-Idee 2026-11-21, „wenn nicht zu aufwändig")
+
+- Entscheidung: **KaTeX (MIT)** gebündelt in `assets/katex/` (npm-TAR, offline, keine Netzwerk-Calls),
+  gerendert in einer **sandboxed WebView** (nur JS-Render, kein Netzwerk/Dateizugriff).
+- Nur wenn Text `$…$` enthält; sonst normaler Text (Fallback immer Klartext).
+- Alternative (teurer): eigener Compose-Math-Renderer für Teilmenge – nicht empfohlen.
+- Umsetzung: `ui/components/MathText.kt` + KaTeX-Dist via npm-Tarball (assets), Phase 5.
+
 ## Menü (Feature – 2026-11-21)
 
 - Moderne Variante: **Overflow-Menü (⋮) in der Top-App-Bar** (M3 `DropdownMenu`) + eigener
@@ -110,6 +118,31 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
   Play-Data-Safety "no data collected"; trotzdem Privacy-Policy-URL in der Console nötig
 - Content-Rating: Educational, keine UGC, keine Werbung/In-App-Käufe
 - Vor Publish: Release-Build auf Emulator + Gerät testen, crashfrei, Phase 5/6 abhaken
+
+## Dokumentation (von Anfang an mitdenken – 2026-11-21)
+
+- **Code + Commits** reichen für die technische Doku (Was/Wie) – KDoc an öffentlichen Klassen.
+- **„Warum"-Entscheidungen** stehen in `docs/JOURNAL.md` (Tagebuch, pro Session ein Eintrag).
+- **Handbuch für Nutzer:innen** = `README.md` (kurz) + später `docs/handbuch.md`;
+  auf GitHub zusätzlich als **Wiki** (aktivieren + `gh repo wiki clone`).
+- **API-Doku** später via **Dokka** (generiert aus KDoc) – Phase 6.
+- **Mehrsprachigkeit später:** UI-Texte nach `res/values/strings.xml` (+ `values-en/` …),
+  Doku unter `docs/` mit Sprachcode (z. B. `docs/handbuch.en.md`).
+- Doku immer **mit der App im selben Repo** (GPL), nie extern ohne Versionierung.
+- **Handbuch/Doku in LaTeX** (Quellen `docs/*.tex` im Repo – diff-/review-bar auf GitHub);
+  PDF-Build später via LaTeX-Compiler (CI) – PdfCraft (MCP) nur für nachträgliches PDF-Rendering
+  bestehender Dokumente. latex-Skill ist installiert (skills-first-Regel).
+- LaTeX in der **App** (Fragen mit $…$): KaTeX gebündelt, siehe „LaTeX-Mathe rendern".
+
+## Meine Performance in dieser Umgebung (Optimierungen, ab 2026-11-21 anwenden)
+
+1. Eine `execute`-Call statt vieler MCP-Roundtrips (FigCraft-Massenänderungen in einem Lauf).
+2. Dateien einmal groß lesen (`read` mit `limit`), vorher mit `grep` zielgenau suchen.
+3. Unabhängige Tool-Calls parallel bündeln; Background-Shells nie pollen (`background: true`, auf Notification warten).
+4. `opencode.json`-Änderungen bündeln (jede Änderung triggert Session-Reload).
+5. `AGENTS.md` nicht erneut lesen (wird automatisch als Instructions geladen).
+6. Gradle: Configuration Cache an, `assembleDebug` + `testDebugUnitTest` in einem Lauf, kein `--rerun-tasks`.
+7. Commits lokal sammeln, Push nur am Meilenstein. Bei Erkundung `subagent` (explore) nutzen.
 
 ## Installationen: IMMER zuerst fragen (verbindlich – 2026-11-21)
 

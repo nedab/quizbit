@@ -18,6 +18,13 @@ Verwendete Bibliotheken und deren Lizenzen: siehe `CREDITS.md`.
 - `docs/speicher-design.md` – Master-Plan (Phasen, Sicherheitskonzept, Dateiformate)
 - `AGENTS.md` – Projekt-Gedächtnis (Entscheidungen, Regeln)
 
+## Doku
+
+- **Handbuch (Nutzer:innen):** `docs/handbuch.md` (LaTeX-Quelle folgt als `docs/handbuch.tex`)
+- **Speicher-Design & Architektur:** `docs/speicher-design.md`
+- **Entwicklungs-Tagebuch:** `docs/JOURNAL.md`
+- **Lizenzen:** `LICENSE` (GPL-3.0), `CREDITS.md`
+
 ## Build & Test
 
 ```bash

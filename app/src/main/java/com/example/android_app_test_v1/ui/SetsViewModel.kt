@@ -2,16 +2,18 @@ package com.example.android_app_test_v1.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.android_app_test_v1.data.ImportOutcome
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.QuizRepository
 import com.example.android_app_test_v1.data.SetWithCount
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -30,9 +32,18 @@ data class SetItem(
     val collectionName: String?,
 )
 
+/** Einmalige Events (Import-Ergebnis, Löschen) – die UI zeigt Dialoge/Snackbars. */
+sealed interface SetsEvent {
+    data class Imported(val setName: String, val count: Int, val warnings: List<String>) : SetsEvent
+    data class Conflict(val setName: String) : SetsEvent
+    data class Invalid(val message: String) : SetsEvent
+    data class Deleted(val setName: String) : SetsEvent
+    data class Error(val message: String) : SetsEvent
+}
+
 /**
- * ViewModel für die Setliste: beobachtet die Room-DB als Flow (reaktiv),
- * alle DB-Zugriffe laufen auf dem injizierten [IoDispatcher].
+ * ViewModel für die Setliste: beobachtet die Room-DB als Flow (reaktiv) und
+ * führt Import/Löschen aus – alles auf dem injizierten [IoDispatcher].
  */
 @HiltViewModel
 class SetsViewModel @Inject constructor(
@@ -42,6 +53,9 @@ class SetsViewModel @Inject constructor(
 
     private val _uiState = MutableStateFlow<SetsUiState>(SetsUiState.Loading)
     val uiState: StateFlow<SetsUiState> = _uiState.asStateFlow()
+
+    private val _events = MutableSharedFlow<SetsEvent>()
+    val events: SharedFlow<SetsEvent> = _events.asSharedFlow()
 
     init {
         load()
@@ -59,6 +73,39 @@ class SetsViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 _uiState.value = SetsUiState.Error(e.message ?: "Unbekannter Fehler")
+            }
+        }
+    }
+
+    /**
+     * Importiert eine Datei (Inhalt wurde bereits vom Screen gelesen – inkl. Größencheck).
+     * [legacyBoxes] = alte SharedPreferences-Fortschritte (Migration auf L0..L4).
+     */
+    fun importText(content: String, fileName: String, legacyBoxes: Map<String, Int>) {
+        viewModelScope.launch(ioDispatcher) {
+            try {
+                when (val result = repository.importText(content, fileName, legacyBoxes)) {
+                    is ImportOutcome.Imported ->
+                        _events.emit(SetsEvent.Imported(result.setName, result.questionCount, result.warnings))
+                    is ImportOutcome.Conflict ->
+                        _events.emit(SetsEvent.Conflict(result.setName))
+                    is ImportOutcome.Invalid ->
+                        _events.emit(SetsEvent.Invalid(result.message))
+                }
+            } catch (e: Exception) {
+                _events.emit(SetsEvent.Error(e.message ?: "Import fehlgeschlagen"))
+            }
+        }
+    }
+
+    /** Löscht ein komplettes Set (kaskadiert Fragen + Level-Stände). */
+    fun deleteSet(setId: String, setName: String) {
+        viewModelScope.launch(ioDispatcher) {
+            try {
+                repository.deleteSet(setId)
+                _events.emit(SetsEvent.Deleted(setName))
+            } catch (e: Exception) {
+                _events.emit(SetsEvent.Error(e.message ?: "Löschen fehlgeschlagen"))
             }
         }
     }

@@ -1,0 +1,70 @@
+package com.example.android_app_test_v1.ui
+
+import androidx.compose.runtime.Composable
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.ui.NavDisplay
+import com.example.android_app_test_v1.ui.navigation.AppNavKey
+import com.example.android_app_test_v1.ui.navigation.Quiz
+import com.example.android_app_test_v1.ui.navigation.SetDetail
+import com.example.android_app_test_v1.ui.navigation.SetsList
+import com.example.android_app_test_v1.ui.navigation.Summary
+import com.example.android_app_test_v1.ui.screens.QuizScreen
+import com.example.android_app_test_v1.ui.screens.SetDetailScreen
+import com.example.android_app_test_v1.ui.screens.SetsScreen
+import com.example.android_app_test_v1.ui.screens.SummaryScreen
+
+/**
+ * Navigation 3 (type-safe): Der Backstack ist eine eigene Liste von [AppNavKey]s –
+ * Hinzufügen = Key anhängen, Zurück = letztes entfernen. Argumente liegen direkt am Key.
+ */
+@Composable
+fun QuizNavHost() {
+    val backStack = rememberNavBackStack(SetsList)
+
+    NavDisplay(
+        backStack = backStack,
+        onBack = { backStack.removeLastOrNull() },
+        entryProvider = entryProvider {
+            entry<SetsList> {
+                SetsScreen(
+                    onSetClick = { setId -> backStack.add(SetDetail(setId)) },
+                )
+            }
+            entry<SetDetail> { key ->
+                SetDetailScreen(
+                    setId = key.setId,
+                    onBack = { backStack.removeLastOrNull() },
+                    onStartQuiz = { backStack.add(Quiz(key.setId)) },
+                )
+            }
+            entry<Quiz> { key ->
+                QuizScreen(
+                    setId = key.setId,
+                    onFinished = { correct, total ->
+                        backStack.removeLastOrNull()
+                        backStack.add(Summary(key.setId, correct, total))
+                    },
+                    onQuit = { backStack.removeLastOrNull() },
+                )
+            }
+            entry<Summary> { key ->
+                SummaryScreen(
+                    setId = key.setId,
+                    correct = key.correct,
+                    total = key.total,
+                    onAgain = {
+                        backStack.removeLastOrNull()
+                        backStack.add(Quiz(key.setId))
+                    },
+                    onBackToSets = {
+                        // Summary und evtl. Detail aus dem Stack nehmen, zur Liste
+                        while (backStack.isNotEmpty() && backStack.last() !is SetsList) {
+                            backStack.removeLastOrNull()
+                        }
+                    },
+                )
+            }
+        },
+    )
+}

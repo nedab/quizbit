@@ -1,0 +1,21 @@
+# JOURNAL – Entwicklungstagebuch Lernkarten-Quiz
+
+Kurze Einträge pro Arbeitssession: Was wurde entschieden & warum (nicht nur was).
+Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Warum".
+
+## 2026-11-21 (Session 1)
+
+- Projekt per ACP aus Android Studio gestartet (OpenCode als ACP-Agent), dann hier weiter.
+- Speicher: **SQLite via Room** gewählt (nicht Flat-File) – relationale Daten, Kaskaden, Abfragen.
+- Namen: **L-Bereiche = Level (L0..L4)**, L0 = Sammelbecken; „Leitner" wird nirgends verwendet (User-Wunsch).
+- Lizenz: **GPL-3.0** für App-Code (Copyleft); Bibliotheken Apache-2.0/MIT in CREDITS.md.
+- Formate: CSV Hauptformat, Markdown-Checkboxen zweites, JSON unsichtbarer Fallback.
+- Sicherheit Prio 1: SAF only, Limits, Formel-Injection, JSON-Tiefenlimit, Dispatchers.IO.
+- UI: M3-Expressive-Look (Indigo/Amber), MDI-Icons (Apache-2.0) als Vector-Drawables, FigCraft-Mockup V3.
+- Zweistufiger Lösch-Dialog (ganzes Set vs. L-Bereiche); max. 3 Optionen; stabiles Layout (feste Höhen, 12 dp Abstand).
+- Feedback-Tönung grün/rot mit Fade 300 ms (a11y-safe, Text/Icon tragen Bedeutung).
+- LaTeX-Mathe: KaTeX (MIT) gebündelt, sandboxed WebView, nur bei `$…$` (geplant Phase 5).
+- Zwei Git-Repos: test-v1 (Code) + test-v1-figcraft (Design); Push nur bei Meilensteinen (User-Wunsch).
+- Skills-first-Regel + „vor Installation fragen"; Compose Kit (MIT) installiert.
+- Doku-Strategie: siehe AGENTS.md „Dokumentation".
+- Phasen: 0–3 erledigt (Plan, Room-Modell, Parser+Tests, Repository+ViewModels); Phase 4 läuft (Navigation3-Screens).

@@ -226,15 +226,3 @@ object QuestionParser {
     private fun firstOpt(map: Map<String, Any?>, vararg keys: String): Any? =
         keys.firstNotNullOfOrNull { map[it] }
 }
-
-/** Kleine Beispielfragen, damit die App auch ohne Datei sofort ausprobiert werden kann. */
-fun sampleQuestions(): List<Question> = listOf(
-    Question("s1", "Hauptstadt von Frankreich?", listOf("Berlin", "Paris", "Madrid", "Rom"), 1),
-    Question("s2", "Wie viele Kontinente gibt es?", listOf("5", "6", "7", "8"), 2),
-    Question("s3", "Welche Sprache läuft primär auf der JVM?", listOf("Python", "Kotlin", "PHP", "Ruby"), 1),
-    Question("s4", "Was ist 2 + 2?", listOf("3", "4", "5", "6"), 1),
-    Question("s5", "Größter Planet unseres Sonnensystems?", listOf("Mars", "Jupiter", "Erde", "Venus"), 1),
-    Question("s6", "Wie nennt man H2O?", listOf("Sauerstoff", "Wasser", "Kohlendioxid", "Kochsalz"), 1),
-    Question("s7", "Größtes Landsäugetier der Welt?", listOf("Afrikanischer Elefant", "Nashorn", "Nilpferd", "Giraffe"), 0),
-    Question("s8", "Welche Farbe entsteht aus Blau + Gelb?", listOf("Grün", "Orange", "Lila", "Braun"), 0),
-)
