@@ -57,6 +57,27 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - R8/ProGuard: `@Keep` direkt an betroffenen Datenklassen.
 - Code immer vollständig & kompilierbar (keine TODO-Platzhalter); Architekturentscheidungen kurz begründen.
 
+## UI/Design-Best-Practices (verbindlich – Figma-to-Compose & Barrierefreiheit)
+
+Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barrierefreiheit
+(große Schrift skalierbar, hoher Kontrast, TalkBack, Touch-Ziele ≥ 48 dp).
+
+- **Keine hartkodierten Werte in Composables:** Farben nur über `MaterialTheme.colorScheme`
+  (bzw. zentrales `ExtendedColors` via `CompositionLocalProvider`), Typo nur über
+  `MaterialTheme.typography`, Radien über `MaterialTheme.shapes`.
+- **Zentrales Spacing-System** (8-dp-Grid: 4/8/16/24 dp), keine einzelnen `Spacer` für Abstände
+  → `Arrangement.spacedBy(X.dp)` in `Row`/`Column`.
+- **Layout:** Figma-Auto-Layout → `Column`/`Row`/`Box`. Keine festen Breiten;
+  `fillMaxWidth()`, `weight(1f)`, `BoxWithConstraints`/`WindowSizeClass` (Smartphone + Tablet).
+- **Edge-to-Edge:** immer System-Insets beachten (`Scaffold`-`innerPadding`,
+  `statusBarsPadding()`, `navigationBarsPadding()`).
+- **Komponenten:** Atomic Design in `ui/components/`; Slot-API (`content: @Composable () -> Unit`);
+  jedes öffentliche Composable: erster Parameter `modifier: Modifier = Modifier`, ans Root weitergeben.
+- **Icons:** Vektoren (`Icon(imageVector = …)`); `contentDescription = null` bei dekorativ,
+  sinnvoller String bei interaktiv (TalkBack).
+- **Previews:** pro Screen/Komponente `@Preview` in Light **und** Dark
+  (`uiMode = UI_MODE_NIGHT_YES`) **und** großer Schrift (`fontScale = 1.5f`).
+
 ## GUI-Abbild-Regel (abgesprochen 2026-11-21)
 
 - Nach **erfolgreichen Änderungen an der GUI** der App kommt ein **Abbild** (Screenshot /
