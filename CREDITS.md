@@ -24,6 +24,7 @@ dass Copyright- und Lizenzhinweise erhalten bleiben (verlinkt hier je Projekt):
 | androidx.navigation:navigation-compose | 2.10.2 | Apache-2.0 | https://developer.android.com/jetpack/compose/navigation |
 | Gradle Wrapper | (Projekt-Setup) | Apache-2.0 | https://gradle.org |
 | JUnit 4 (nur Unit-Tests) | 4.13.2 | EPL-1.0 | https://junit.org |
+| Material Design Icons (MDI) – App-Icons als Vector-Drawables (`res/drawable/ic_*.xml`, konvertiert via FigCraft) | via Iconify/mdi | Apache-2.0 | https://materialdesignicons.com |
 | Android SDK / AGP (nur Build-Werkzeug) | 9.5.1 | Apache-2.0 | https://developer.android.com/studio |
 
 **Hinweis zur Kompatibilität:** Apache-2.0-Code darf in ein GPL-3.0-Projekt übernommen
