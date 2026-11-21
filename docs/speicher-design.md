@@ -1,0 +1,142 @@
+# Speicher-Design & Weiterentwicklung – Lernkarten-Quiz (`test-v1`)
+
+Stand: 2026-11-21 · Sprache der App & Kommentare: Deutsch, einfache Sprache (Zielgruppe zuerst Jugendliche)
+
+---
+
+## 1. Ziele / Anforderungen (vom Nutzer)
+
+1. **Fragen per CSV laden** (CSV kann fast jedes Desktop-Programm exportieren). JSON bleibt als zweites Format erhalten.
+2. **Fragen-Sets bündeln**: Jede Datei = ein Set (zusätzliches Feld im Datensatz, z. B. Set-Name + Kategorie pro Frage).
+3. **Sets bequem entfernen** – z. B. „nicht mehr benötigtes Wissen" komplett aus der App löschen.
+4. **Vor dem endgültigen Löschen fragen**: komplettes Set löschen ODER nur bestimmte Kategorien/Teilmengen des Sets behalten.
+5. **Karteikasten (Leitner)** bleibt das Lernprinzip (Kasten 1–5, richtig → höher, falsch → Kasten 1).
+6. **Sets auswählen & in Sammlungen kategorisieren** (z. B. „Schule", „Hobbys").
+7. **Code lesbar & angemessen kommentieren** (Deutsch).
+8. **Sicherheit = Priorität**: keine falschen Dateien laden, kein Code-Injection, keine Crashes durch Benutzereingaben; app-übliche Standards, aktuelle Android-Best-Practices.
+
+---
+
+## 2. Ist-Zustand (Analyse des vorhandenen Codes)
+
+| Datei | Stand | Risiko / To-do |
+|---|---|---|
+| `Question.kt` | reines Datenmodell, `id = "q" + text.hashCode()` | IDs kollisionsanfällig; Hash ist nicht stabil über Re-Import → Kasten-Fortschritt verloren. |
+| `QuestionParser.kt` | JSON (rekursiv via `JsonReader`) + CSV (eigener Parser) | **Rekursion ohne Tiefenlimit → StackOverflow bei bösartigem JSON**; keine Dateigrößen-/Zeilenlimits; CSV-Formel-Injection (`=`, `+`, `-`, `@`) nicht neutralisiert; falsche Antworten defaulten heimlich auf Index 0. |
+| `QuizStore.kt` | Leitner-Fortschritt in SharedPreferences (`"id:kasten;…"`) | OK als Prinzip, aber String-Format unsauber; Fortschritt nicht mit Sets verknüpft; Fragen selbst werden **nicht** persistent gespeichert (bei App-Neustart alles weg). |
+| `MainActivity.kt` | Alles in einer Datei, Zustand in `remember` | Fragen/Sets leben nur im Speicher; kein ViewModel/Repository; UI nicht testbar. |
+
+**Fazit:** Fragen-Sets müssen erstmals **dauerhaft** gespeichert werden – dafür ist Room (Jetpack) der aktuelle Standard.
+
+---
+
+## 3. Soll-Design: Persistenz
+
+### 3.1 Room-Datenbank (`quiz.db`), Version 1
+
+| Entity | Felder | Zweck |
+|---|---|---|
+| `QuestionSetEntity` | `id` (UUID, PK), `name`, `sourceFileName`, `createdAt`, `collectionId` (nullable, FK) | Ein importiertes Set (eine Datei / Beispielfragen) |
+| `QuestionEntity` | `id` (UUID, PK), `setId` (FK), `text`, `options` (JSON-String in DB), `correctIndex`, `category` (String, default `"Allgemein"`) | Einzelne Frage inkl. Kategorie für Teilmengen-Löschung |
+| `BoxStateEntity` | `questionId` (PK, FK), `box` (1..5), `lastResult`, `answeredCount` | Leitner-Fortschritt pro Frage (ersetzt SharedPreferences) |
+| `CollectionEntity` | `id` (UUID, PK), `name`, `createdAt` | Sammlung, der mehrere Sets zugeordnet werden können |
+
+- **Stabile IDs:** UUID statt `hashCode()` → Re-Import desselben Sets erkennt Duplikate (optional: „Set existiert schon – überschreiben/ergänzen/abbrechen?“).
+- Relationen: `QuestionEntity.setId → QuestionSetEntity.id` (ON DELETE CASCADE), `BoxStateEntity.questionId → QuestionEntity.id` (ON DELETE CASCADE).
+  → **Entscheidung (Default):** Beim Löschen eines Sets/einer Kategorie werden die zugehörigen Kasten-Stände mitgelöscht. Re-Import startet dann bei Kasten 1.
+- Room + Kotlin Coroutines + `Flow` für reaktive UI (Setliste aktualisiert sich automatisch).
+
+### 3.2 App-Einstellungen
+- Jetpack **DataStore (Preferences)** statt SharedPreferences für neue Settings (z. B. Rundengöße, „vor Löschen immer fragen“ an/aus).
+
+### 3.3 Datei-Zugriff
+- Weiterhin **SAF (Storage Access Framework)** – `ActivityResultContracts.OpenDocument` – kein Storage-Permission nötig. Das ist der sicherste Weg: die App sieht nur die vom Nutzer ausgewählte Datei.
+
+---
+
+## 4. Dateiformat-Spezifikation (neu)
+
+### CSV (empfohlen für Desktop-Export)
+```
+Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
+"Mathe 7a";"Grundrechenarten";"Was ist 7 x 8?";"54|56|63";56
+```
+- Trennzeichen `;` oder `,` (Auto-Erkennung), Kopfzeile wird erkannt.
+- Spalten: optional `Set`, optional `Kategorie`, dann `Frage`, `Optionen` (getrennt durch `|`), `Antwort` (Text der richtigen Option oder 1-basierte Nummer).
+- Set-Name: aus Spalte 1 oder aus dem Dateinamen (ohne Endung).
+- Kategorie: Default `"Allgemein"`.
+
+### JSON
+```json
+{
+  "set": "Mathe 7a",
+  "collection": "Schule",
+  "questions": [
+    { "question": "Was ist 7 x 8?", "options": ["54","56","63"], "answer": "56", "category": "Grundrechenarten" }
+  ]
+}
+```
+- Vorwärtskompatibel: alle neuen Felder optional.
+
+---
+
+## 5. Sicherheitskonzept (Priorität 1)
+
+1. **Nur SAF-Dateipicker** – kein direkter Dateisystem-Zugriff, keine Permissions.
+2. **Limits vor dem Parsen:** max. Dateigröße (z. B. 5 MB), max. Zeilen (z. B. 20 000), max. Fragen pro Datei (z. B. 5 000), max. Zeichen pro Feld (z. B. 2 000), max. Optionen pro Frage (z. B. 8), Optionen müssen ≥ 2 sein.
+3. **CSV-Formel-Injection neutralisieren:** Zellen, die mit `=`, `+`, `-`, `@` beginnen, wird ein `'` vorangestellt (damit Excel/LibreOffice sie nicht als Formel ausführt, falls die Datei weitergereicht wird).
+4. **Parser härten:**
+   - JSON: **iterativ oder mit Tiefenlimit** (aktuell rekursiv ohne Limit → StackOverflow-Crash möglich). Exceptions immer abfangen.
+   - CSV: eigener Parser bleibt, aber mit Feld-/Zeilen-Limits.
+   - Immer `Dispatchers.IO`, nie Main-Thread → App friert nicht ein.
+5. **Validierung mit klaren Fehlern:** Ergebnis als `sealed class ParseResult { Success(set, questions) / Error(message) }` – Meldungen in einfacher Sprache („Die Datei hat zu viele Zeilen“, „In Zeile 12 fehlt die Antwort“), nie Roh-Exceptions anzeigen.
+6. **Keine dynamische Code-Ausführung** – es wird ausschließlich reiner Text/JSON gelesen; Compose-`Text` rendert sicher (kein HTML/WebView).
+7. **Release-Build:** `minifyEnabled true` + R8, `buildConfigField` für nichts Sensibles, keine Nutzdaten in `Log` (nur Debug, ohne Inhalte).
+8. **Backup:** `android:allowBackup="true"` mit `fullBackupContent`, DB wird gesichert (oder bewusst ausgeschlossen – Entscheidung dokumentieren).
+9. **Falsche Dateiendungen tolerant behandeln:** Inhalt entscheidet (JSON beginnt mit `[`/`{`), nicht der Name – aber Größe wird **vor** dem Lesen geprüft (`OpenableColumns.SIZE`).
+
+---
+
+## 6. UI/UX-Flow (einfache Sprache, Zielgruppe Jugendliche)
+
+1. **Startbildschirm „Meine Sets"**: Liste aller Sets mit Name, Fragenanzahl, Sammlung-Badge. Buttons: „📄 Neue Datei laden", „▶ Beispielfragen".
+2. **Set-Detail**: Fragenanzahl, Kategorien-Chips, Buttons „▶ Quiz starten“, „🗑️ Set löschen“, „📂 Sammlung zuordnen".
+3. **Löschen-Dialog ( zweistufig, wie gewünscht ):**
+   - Schritt 1: „Alles löschen oder nur bestimmte Themen?“ → Optionen: **„Ganzes Set löschen“** / **„Nur diese Themen löschen“**.
+   - Schritt 2 (bei Themen): Checkbox-Liste der Kategorien mit Anzahl Fragen → „Ausgewählte löschen“.
+   - Danach Sicherheitsfrage: „Wirklich löschen? Das kann nicht rückgängig gemacht werden.“
+4. **Sammlungen:** eigene Ansicht „📂 Sammlungen“ – anlegen/benennen, Sets per Dialog zuordnen; Filter in der Setliste.
+5. **Quiz & Auswertung** wie bisher (Kasten-Chips, Fortschrittsbalken, „Weiter ➜“).
+6. Texte kurz, aktiv, mit Emojis („Cool, 6 von 8 richtig!“).
+
+---
+
+## 7. Architektur (aktuelle Best Practices)
+
+- **MVVM**: `ViewModel` (StateFlow) + **Repository** + Room-DAOs; UI = reine Compose-Funktionen.
+- **Navigation Compose** für Screens: Sets → SetDetail → Quiz → Summary.
+- **Coroutines + Flow** (suspend-Funktionen im DAO, `flow` für Listen).
+- **Hilt** optional – bei wachsender App; für den Anfang manuelles Dependency-Providing in `QuizApplication` reicht und bleibt lesbar.
+- Paketstruktur: `data/` (Room, Repository, Parser), `ui/` (Screens, Theme, Components), `model/` (Question etc.).
+- **Tests:** Parser-Unit-Tests (gültige/falsche CSV, Injection-Zeichen, Limits, bösartiges JSON mit 10 000 verschachtelten Klammern).
+
+---
+
+## 8. Phasenplan (zum Wiederaufnehmen, falls heute nicht fertig)
+
+- [ ] **Phase 0 – Plan** (dieses Dokument) commiten & pushen
+- [ ] **Phase 1 – Dependencies & Datenmodell:** Room + DataStore + Navigation Compose in `build.gradle.kts`; Entities/DAOs/Database; Migration-Strategie dokumentieren
+- [ ] **Phase 2 – Parser härten:** Limits, Formel-Injection, JSON-Tiefenlimit, `ParseResult`, Unit-Tests
+- [ ] **Phase 3 – Repository + ViewModel:** Sets/Fragen/Sammlungen laden, importieren (SAF), löschen (Set/Kategorien), Leitner-Fortschritt migrieren (SharedPreferences → Room, einmalig)
+- [ ] **Phase 4 – UI:** Setliste, Set-Detail, Lösch-Dialog (2-stufig), Sammlungen, einfache Sprache
+- [ ] **Phase 5 – Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche Dateien, große Dateien, kaputtes JSON)
+- [ ] **Phase 6 – Build & Verify:** `./gradlew assembleDebug` + `testDebugUnitTest`, App auf Emulator/Gerät prüfen, committen & pushen
+
+---
+
+## 9. Offene Entscheidungen (Defaults gesetzt, easily änderbar)
+
+1. Löschen löscht Kasten-Fortschritt mit → **Default: ja** (Cascade).
+2. Re-Import eines vorhandenen Sets → **Default: Dialog „Ersetzen / Ergänzen / Abbrechen“**.
+3. Hilt erst später → **Default: nein, manuelles Providing**.
+4. Sprache: Deutsch, Du-Form, einfache Sätze.
