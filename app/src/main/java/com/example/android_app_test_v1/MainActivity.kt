@@ -44,6 +44,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.android_app_test_v1.data.ParseResult
+import com.example.android_app_test_v1.data.QuestionParser
+import com.example.android_app_test_v1.data.sampleQuestions
 import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -114,8 +117,23 @@ fun QuizApp() {
                         u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null
                     )?.use { c -> if (c.moveToFirst()) c.getString(0) else "" } ?: ""
                 }
-                val parsed = QuestionParser.parse(content, name)
-                withContext(Dispatchers.Main) { loadQuestions(parsed) }
+                // Gehärteter Parser: liefert ParseResult (nie eine Exception an die UI)
+                val result = QuestionParser.parse(content, name)
+                withContext(Dispatchers.Main) {
+                    when (result) {
+                        is ParseResult.Error -> parseError = result.message
+                        is ParseResult.Success -> loadQuestions(
+                            result.questions.mapIndexed { i, q ->
+                                Question(
+                                    id = "tmp_${name.hashCode()}_$i", // echte UUIDs ab Phase 3 beim DB-Import
+                                    text = q.text,
+                                    options = q.options,
+                                    correctIndex = q.correctIndex,
+                                )
+                            }
+                        )
+                    }
+                }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     parseError = "Fehler beim Laden: ${e.message}"
