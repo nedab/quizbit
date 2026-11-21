@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -24,9 +25,17 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -34,9 +43,17 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import com.example.android_app_test_v1.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -150,15 +167,39 @@ fun QuizApp() {
         store.distribution(questions ?: emptyList())
     }
 
+    // Menü-Zustand: Overflow-Menü (⋮) in der App-Bar + Info-Dialog
+    var menuOpen by remember { mutableStateOf(false) }
+    var infoOpen by remember { mutableStateOf(false) }
+
     Scaffold(
         topBar = {
-            // Große Header-Leiste im V2-Look (Primary-Hintergrund, weißer Titel)
+            // Große Header-Leiste im V3-Look (Primary-Hintergrund, weißer Titel, Menü rechts)
             LargeTopAppBar(
                 title = { Text("Lernkarten-Quiz", style = MaterialTheme.typography.headlineMedium) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     titleContentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
+                actions = {
+                    IconButton(
+                        onClick = { menuOpen = true },
+                        modifier = Modifier.heightIn(min = 48.dp), // Touch-Ziel ≥ 48 dp (a11y)
+                    ) {
+                        Icon(Icons.Default.MoreVert, contentDescription = "Menü öffnen")
+                    }
+                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                        DropdownMenuItem(
+                            text = { Text("▶ Beispielfragen laden") },
+                            leadingIcon = { Icon(painterResource(R.drawable.ic_play), contentDescription = null) },
+                            onClick = { menuOpen = false; loadQuestions(sampleQuestions()) },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("ℹ️ Über diese App & Lizenz") },
+                            leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
+                            onClick = { menuOpen = false; infoOpen = true },
+                        )
+                    }
+                },
             )
         }
     ) { innerPadding ->
@@ -202,6 +243,27 @@ fun QuizApp() {
                 )
             }
         }
+    }
+
+    // Info-Dialog (Menü → „Über diese App & Lizenz“)
+    if (infoOpen) {
+        AlertDialog(
+            onDismissRequest = { infoOpen = false },
+            confirmButton = {
+                TextButton(onClick = { infoOpen = false }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text("OK")
+                }
+            },
+            icon = { Icon(painterResource(R.drawable.ic_quiz), contentDescription = null) },
+            title = { Text("Lernkarten-Quiz") },
+            text = {
+                Text(
+                    "Freie Software (GNU GPL-3.0). Offline, ohne Werbung, ohne Konto – " +
+                        "deine Fragen bleiben auf deinem Gerät. Quellcode, Lizenz und " +
+                        "Bibliotheks-Nachweise: LICENSE & CREDITS.md im Projekt."
+                )
+            },
+        )
     }
 }
 
@@ -333,7 +395,10 @@ private fun QuizScreen(
         Spacer(Modifier.height(8.dp))
         LinearProgressIndicator(
             progress = { (index + if (selected != null) 1 else 0).toFloat() / total.coerceAtLeast(1) },
-            modifier = Modifier.fillMaxWidth(),
+            // Feste Breite + Semantik für TalkBack: "Frage x von y"
+            modifier = Modifier
+                .fillMaxWidth()
+                .semantics { contentDescription = "Frage ${index + 1} von $total" },
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             strokeCap = StrokeCap.Round,
@@ -342,15 +407,18 @@ private fun QuizScreen(
         BoxChips(distribution)
         Spacer(Modifier.height(16.dp))
 
-        // Fragen-Karte (V2-Look: gefüllte Card, großer Radius)
+        // Fragen-Karte mit FESTER Höhe (120 dp): lange Fragen scrollen in der Karte,
+        // das Layout drumherum ändert sich dadurch nicht (stabiles Layout, s. AGENTS.md)
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().height(120.dp),
             colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
             shape = MaterialTheme.shapes.large,
         ) {
             Text(
                 text = question.text,
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState()),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
             )
@@ -369,9 +437,11 @@ private fun QuizScreen(
             }
             Button(
                 onClick = { if (selected == null) onAnswer(i) },
+                // Feste Höhe 56 dp: lange Antworten werden gekürzt (maxLines=2 + Ellipsis),
+                // das Layout springt nicht (stabiles Layout, s. AGENTS.md)
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp),
+                    .height(56.dp),
                 colors = colors,
                 enabled = selected == null,
                 shape = MaterialTheme.shapes.large,
@@ -395,24 +465,31 @@ private fun QuizScreen(
                             Text(('A' + i).toString(), style = MaterialTheme.typography.labelLarge, color = badgeFg)
                         }
                     }
-                    Text(option)
+                    Text(option, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
 
+        // Fester Feedback-Bereich (48 dp reserviert): kein Springen bei jeder Frage.
+        // liveRegion = Polite → TalkBack liest das Ergebnis vor (barrierefrei).
+        Box(modifier = Modifier.fillMaxWidth().height(48.dp)) {
+            if (selected != null) {
+                val correct = selected == question.correctIndex
+                Text(
+                    text = if (correct) "✅ Richtig! (Level +1)"
+                    else "❌ Falsch – richtig wäre: ${question.correctAnswer} (zurück auf L0)",
+                    color = if (correct) extColors.success else extColors.error,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            }
+        }
         if (selected != null) {
-            Spacer(Modifier.height(12.dp))
-            val correct = selected == question.correctIndex
-            Text(
-                text = if (correct) "✅ Richtig! (Level +1)"
-                else "❌ Falsch – richtig wäre: ${question.correctAnswer} (zurück auf L0)",
-                color = if (correct) extColors.success else extColors.error,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(8.dp))
             Button(
                 onClick = onNext,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 shape = MaterialTheme.shapes.extraLarge,
             ) {
                 Text(if (index + 1 < total) "Weiter ➜" else "Zur Auswertung ➜")

@@ -45,8 +45,8 @@ object QuestionParser {
     const val MAX_QUESTIONS = 5_000
     /** Max. Zeichen pro Feld (Frage/Option/Antwort/Thema). */
     const val MAX_FIELD_CHARS = 2_000
-    /** Max. Antwortoptionen pro Frage. */
-    const val MAX_OPTIONS = 8
+    /** Max. Antwortoptionen pro Frage – 3 sind genug (Design-Entscheidung 2026-11-21). */
+    const val MAX_OPTIONS = 3
     /** Min. Antwortoptionen pro Frage. */
     const val MIN_OPTIONS = 2
 

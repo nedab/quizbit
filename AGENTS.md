@@ -57,6 +57,45 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 - R8/ProGuard: `@Keep` direkt an betroffenen Datenklassen.
 - Code immer vollständig & kompilierbar (keine TODO-Platzhalter); Architekturentscheidungen kurz begründen.
 
+## Quiz-Ansicht: stabiles Layout (verbindlich – 2026-11-21)
+
+- **Max. 3 Antwortoptionen** (`QuestionParser.MAX_OPTIONS = 3`).
+- Layout ändert sich nicht bei jeder Frage: feste Höhen (Fragen-Karte 120 dp, Optionen 56 dp,
+  Feedback-Bereich fix reserviert); lange Fragen/Antworten scrollen innerhalb der festen Karte
+  bzw. werden mit `maxLines` + `TextOverflow.Ellipsis` gekürzt – nie sprengt langer Text das Layout.
+
+## Menü (Feature – 2026-11-21)
+
+- Moderne Variante: **Overflow-Menü (⋮) in der Top-App-Bar** (M3 `DropdownMenu`) + eigener
+  **Settings-/Menü-Screen** im FigCraft (Frame „05 Menü/Settings"): Import, Beispielfragen,
+  Sammlungen, Erinnerung, Dark Mode, Set löschen, Ergebnis teilen, Über & Lizenz (GPL-3.0).
+
+## Barrierefreiheit – App für ALLE Menschen (verbindlich – 2026-11-21)
+
+- Touch-Ziele ≥ **48 dp** (Buttons `heightIn(min = 48.dp)`).
+- TalkBack: dekorative Emojis `clearAndSetSemantics`, interaktive Elemente mit
+  `contentDescription`; Quiz-Feedback als `liveRegion = Polite` (wird angesagt).
+- Kontrast: nur Theme-Farben (M3-Schemes sind kontrastgeprüft), nie eigene Hex-Werte in UI.
+- Schrift skaliert mit Systemeinstellung (keine festen `sp` in UI-Texten).
+- Fortschrittsbalken mit Semantik ("Frage x von y").
+
+## Tablet & adaptive Layouts (verbindlich – 2026-11-21)
+
+- `WindowSizeClass` (material3-window-size-class) nutzen: auf Expanded Width zweispaltig
+  (Liste links, Detail rechts) bzw. NavigationRail; auf Compact normales Phone-Layout.
+- Content auf breiten Screens zentrieren mit `widthIn(max = 600.dp)` – nie gestreckt.
+
+## Google-Play-Readiness (Checkliste vor Release – 2026-11-21)
+
+- targetSdk 37 ✓, minSdk 24 ✓, 64-bit ✓, keine Permissions nötig (nur SAF) ✓
+- Launcher-Icon: `ic_quiz` (Vector) als adaptives Icon (mipmap-anydpi-v26) verdrahten
+- Release-Build: `minifyEnabled` + `shrinkResources` (R8), Signing-Config mit Keystore
+  (Keystore **nie** committen – in .gitignore!), `bundleRelease` → AAB für Play
+- Datenschutz: App ist offline, sammelt keine Daten, keine Werbung, kein Konto →
+  Play-Data-Safety "no data collected"; trotzdem Privacy-Policy-URL in der Console nötig
+- Content-Rating: Educational, keine UGC, keine Werbung/In-App-Käufe
+- Vor Publish: Release-Build auf Emulator + Gerät testen, crashfrei, Phase 5/6 abhaken
+
 ## Arbeitsweise: Skills & Recherche IMMER zuerst (verbindlich – 2026-11-21)
 
 - Vor **jeder neuen Aufgabe** zuerst: (1) `npx skills find "<thema>"` (skills.sh durchsuchen,
