@@ -62,4 +62,48 @@ class QuizRepositoryImportTest {
             dao.importSetWithLevels(any(), any(), match { levels -> levels.single().level == 2 })
         }
     }
+
+    @Test
+    fun `appendToSet hängt nur neue Fragen an und überspringt Duplikate per Text`() = runTest {
+        val existing = QuestionEntity("q1", "set1", "2+2?", listOf("3", "4"), 1)
+        coEvery { dao.getQuestionsOfSet("set1") } returns listOf(existing)
+        val csv = "Frage;Optionen;Antwort\n2+2?;3|4;4\n3+3?;5|6;6"
+
+        val outcome = repo.appendToSet("set1", csv, "neu.csv")
+
+        assertTrue(outcome is ImportOutcome.Imported)
+        val imported = outcome as ImportOutcome.Imported
+        assertEquals(1, imported.questionCount) // nur „3+3?“ ist neu
+        assertTrue(imported.warnings.any { it.contains("übersprungen") })
+        coVerify {
+            dao.appendQuestionsToSet(
+                match { fragen -> fragen.size == 1 && fragen.single().setId == "set1" && fragen.single().text == "3+3?" },
+                any(),
+            )
+        }
+    }
+
+    @Test
+    fun `appendToSet mit nur Duplikaten hängt nichts an`() = runTest {
+        val existing = QuestionEntity("q1", "set1", "2+2?", listOf("3", "4"), 1)
+        coEvery { dao.getQuestionsOfSet("set1") } returns listOf(existing)
+
+        val outcome = repo.appendToSet("set1", "Frage;Optionen;Antwort\n2+2?;3|4;4", "neu.csv")
+
+        assertTrue(outcome is ImportOutcome.Imported)
+        assertEquals(0, (outcome as ImportOutcome.Imported).questionCount)
+        coVerify(exactly = 0) { dao.appendQuestionsToSet(any(), any()) }
+    }
+
+    @Test
+    fun `replaceSet löscht das alte Set und importiert die Datei neu`() = runTest {
+        coEvery { dao.findSetByName(any()) } returns null
+        val csv = "Frage;Optionen;Antwort\n2+2?;3|4;4"
+
+        val outcome = repo.replaceSet("altes-set", csv, "neu.csv")
+
+        assertTrue(outcome is ImportOutcome.Imported)
+        coVerify { dao.deleteSet("altes-set") }
+        coVerify { dao.importSetWithLevels(any(), any(), any()) }
+    }
 }

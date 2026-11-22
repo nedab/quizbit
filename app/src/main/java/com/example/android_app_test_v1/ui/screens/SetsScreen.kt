@@ -21,7 +21,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -45,6 +47,7 @@ import com.example.android_app_test_v1.R
 import com.example.android_app_test_v1.data.LegacyMigration
 import com.example.android_app_test_v1.data.QuestionParser
 import com.example.android_app_test_v1.data.SampleSets
+import com.example.android_app_test_v1.ui.CollectionItem
 import com.example.android_app_test_v1.ui.SetItem
 import com.example.android_app_test_v1.ui.SetsEvent
 import com.example.android_app_test_v1.ui.SetsUiState
@@ -60,17 +63,29 @@ import kotlinx.coroutines.withContext
  * Start-Screen „Meine Sets": Liste aller importierten Sets + Import (CSV/Markdown/JSON)
  * + Beispielfragen. SAF-Dateipicker, Größencheck vor dem Lesen, Datei-IO auf Dispatchers.IO.
  */
+/** Was der Konflikt-Dialog braucht, um „Ersetzen"/„Ergänzen" auszuführen. */
+private data class ImportRequest(val content: String, val fileName: String, val legacyBoxes: Map<String, Int>)
+
+/** Konflikt-Dialog: alter Set-Name + ID. */
+private data class ConflictPending(val existingSetId: String, val setName: String)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SetsScreen(
+    collectionId: String? = null,
     onSetClick: (String) -> Unit,
+    onCollectionsClick: () -> Unit,
     viewModel: SetsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
-    var conflictName by remember { mutableStateOf<String?>(null) }
+    var conflict by remember { mutableStateOf<ConflictPending?>(null) }
     var pendingUri by remember { mutableStateOf<Uri?>(null) } // nur merken – Lesen läuft auf Dispatchers.IO
+    var lastImport by remember { mutableStateOf<ImportRequest?>(null) }
+
+    // Sammlungs-Filter aus dem NavKey übernehmen
+    LaunchedEffect(collectionId) { viewModel.setCollectionFilter(collectionId) }
 
     // Datei wählen (SAF) – der Callback merkt sich nur die Uri
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -94,6 +109,7 @@ fun SetsScreen(
             return@LaunchedEffect
         }
         val legacyBoxes = withContext(Dispatchers.IO) { LegacyMigration.readLegacyBoxes(context) }
+        lastImport = ImportRequest(content, name, legacyBoxes)
         viewModel.importText(content, name, legacyBoxes)
     }
 
@@ -105,7 +121,7 @@ fun SetsScreen(
                     "✅ „${event.setName}“ geladen – ${event.count} Fragen" +
                         (if (event.warnings.isNotEmpty()) " (${event.warnings.size} Hinweis(e))" else "")
                 )
-                is SetsEvent.Conflict -> conflictName = event.setName
+                is SetsEvent.Conflict -> conflict = ConflictPending(event.existingSetId, event.setName)
                 is SetsEvent.Invalid -> snackbar.showSnackbar("❌ ${event.message}")
                 is SetsEvent.Deleted -> snackbar.showSnackbar("🗑️ „${event.setName}“ gelöscht")
                 is SetsEvent.Error -> snackbar.showSnackbar("❌ ${event.message}")
@@ -114,7 +130,24 @@ fun SetsScreen(
     }
 
     Scaffold(
-        topBar = { QuizTopAppBar(title = "Lernkarten-Quiz", large = true) },
+        topBar = {
+            QuizTopAppBar(
+                title = "Lernkarten-Quiz",
+                large = true,
+                actions = {
+                    IconButton(
+                        onClick = onCollectionsClick,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.ic_folder_open),
+                            contentDescription = "Sammlungen öffnen",
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                        )
+                    }
+                },
+            )
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { innerPadding ->
         Column(
@@ -129,9 +162,27 @@ fun SetsScreen(
                 is SetsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
                 is SetsUiState.Error -> Text("❌ ${s.message}", color = LocalExtendedColors.current.error)
                 is SetsUiState.Success -> {
+                    // Filter-Chips: „Alle“ + jede Sammlung
+                    if (s.collections.isNotEmpty()) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(
+                                selected = s.activeFilter == null,
+                                onClick = { viewModel.setCollectionFilter(null) },
+                                label = { Text("Alle") },
+                            )
+                            s.collections.forEach { c: CollectionItem ->
+                                FilterChip(
+                                    selected = s.activeFilter == c.id,
+                                    onClick = { viewModel.setCollectionFilter(c.id) },
+                                    label = { Text(c.name) },
+                                )
+                            }
+                        }
+                    }
                     if (s.sets.isEmpty()) {
                         Text(
-                            "Noch keine Sets. Lade eine CSV-Datei oder nimm die Beispielfragen.",
+                            if (s.activeFilter != null) "In dieser Sammlung sind noch keine Sets."
+                            else "Noch keine Sets. Lade eine CSV-Datei oder nimm die Beispielfragen.",
                             style = MaterialTheme.typography.bodyLarge,
                         )
                     } else {
@@ -165,14 +216,33 @@ fun SetsScreen(
         }
     }
 
-    // Duplikat-Hinweis: Das Set bleibt bestehen (Ersetzen/Ergänzen folgt in Phase 4)
-    conflictName?.let { name ->
+    // Konflikt-Dialog beim Re-Import: Ersetzen / Ergänzen / Abbrechen
+    conflict?.let { pending ->
+        val import = lastImport
         AlertDialog(
-            onDismissRequest = { conflictName = null },
+            onDismissRequest = { conflict = null },
             title = { Text("Set existiert schon") },
-            text = { Text("„$name“ gibt es bereits. Das alte Set bleibt bestehen – bitte anderen Namen wählen oder das alte Set zuerst löschen.") },
+            text = { Text("„${pending.setName}“ gibt es bereits. Was soll mit der neuen Datei passieren?") },
             confirmButton = {
-                TextButton(onClick = { conflictName = null }) { Text("OK") }
+                TextButton(
+                    enabled = import != null,
+                    onClick = {
+                        conflict = null
+                        import?.let { viewModel.replaceExisting(pending.existingSetId, it.content, it.fileName, it.legacyBoxes) }
+                    },
+                ) { Text("Ersetzen") }
+            },
+            dismissButton = {
+                Column {
+                    TextButton(
+                        enabled = import != null,
+                        onClick = {
+                            conflict = null
+                            import?.let { viewModel.appendToExisting(pending.existingSetId, it.content, it.fileName, it.legacyBoxes) }
+                        },
+                    ) { Text("Ergänzen (nur neue Fragen)") }
+                    TextButton(onClick = { conflict = null }) { Text("Abbrechen") }
+                }
             },
         )
     }
@@ -212,6 +282,9 @@ private fun SetCard(set: SetItem, onClick: () -> Unit) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(set.name, style = MaterialTheme.typography.titleMedium)
                 Text("${set.questionCount} Fragen", style = MaterialTheme.typography.bodyMedium)
+                set.collectionName?.let {
+                    Text("📂 $it", style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
     }

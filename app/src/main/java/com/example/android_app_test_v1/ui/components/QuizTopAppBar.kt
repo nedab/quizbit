@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
 import com.example.android_app_test_v1.R
 
@@ -23,6 +24,7 @@ import com.example.android_app_test_v1.R
  * @param title angezeigter Titel
  * @param onBack wenn gesetzt, erscheint links ein Zurück-Button (sonst keiner, z. B. Start-Screen)
  * @param large true für den Start-Screen (LargeTopAppBar mit großer Überschrift)
+ * @param actions rechts in der Bar (z. B. ⋮-Menü oder Ordner-Icon für Sammlungen)
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,6 +32,7 @@ fun QuizTopAppBar(
     title: String,
     onBack: (() -> Unit)? = null,
     large: Boolean = false,
+    actions: @Composable RowScope.() -> Unit = {},
 ) {
     // Gleiche Farb-Konfiguration überall – zentral statt in jedem Screen kopiert
     val colors = TopAppBarDefaults.topAppBarColors(
@@ -49,12 +52,14 @@ fun QuizTopAppBar(
             title = { Text(title, style = MaterialTheme.typography.headlineMedium) },
             navigationIcon = { navigationIcon?.invoke() },
             colors = colors,
+            actions = actions,
         )
     } else {
         TopAppBar(
             title = { Text(title, style = MaterialTheme.typography.titleLarge) },
             navigationIcon = { navigationIcon?.invoke() },
             colors = colors,
+            actions = actions,
         )
     }
 }

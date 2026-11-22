@@ -15,6 +15,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -58,6 +59,8 @@ fun SetDetailScreen(
     var showDeleteChoice by remember { mutableStateOf(false) }
     var showLevelPicker by remember { mutableStateOf(false) }
     var selectedLevels by remember { mutableStateOf(setOf<Int>()) }
+    var showCollectionPicker by remember { mutableStateOf(false) }
+    var selectedCollectionId by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(setId) { viewModel.load(setId) }
 
@@ -85,6 +88,14 @@ fun SetDetailScreen(
                 enabled = state.questionCount > 0,
             )
             AppOutlinedButton(
+                text = "📂 Sammlung zuordnen …",
+                onClick = {
+                    selectedCollectionId = state.currentCollectionId
+                    showCollectionPicker = true
+                },
+                icon = painterResource(R.drawable.ic_folder_open),
+            )
+            AppOutlinedButton(
                 text = "🗑️ Set löschen …",
                 onClick = { showDeleteChoice = true },
                 icon = painterResource(R.drawable.ic_delete),
@@ -93,6 +104,46 @@ fun SetDetailScreen(
                 ),
             )
         }
+    }
+
+    // Dialog: Sammlung zuordnen (Radio-Auswahl, „Keine Sammlung“ = null)
+    if (showCollectionPicker) {
+        AlertDialog(
+            onDismissRequest = { showCollectionPicker = false },
+            title = { Text("Sammlung wählen") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = selectedCollectionId == null,
+                            onClick = { selectedCollectionId = null },
+                        )
+                        Text("Keine Sammlung")
+                    }
+                    state.collections.forEach { c ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(
+                                selected = selectedCollectionId == c.id,
+                                onClick = { selectedCollectionId = c.id },
+                            )
+                            Text(c.name)
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showCollectionPicker = false
+                        val id = selectedCollectionId
+                        scope.launch { viewModel.assignCollection(id) }
+                    },
+                ) { Text("Zuordnen") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCollectionPicker = false }) { Text("Abbrechen") }
+            },
+        )
     }
 
     // Schritt 1: ganzes Set oder nur bestimmte L-Bereiche?

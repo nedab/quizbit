@@ -2,6 +2,7 @@ package com.example.android_app_test_v1.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.LevelCount
 import com.example.android_app_test_v1.data.QuizRepository
@@ -18,13 +19,15 @@ import javax.inject.Inject
 data class SetDetailUiState(
     val setName: String = "",
     val questionCount: Int = 0,
-    val levelCounts: Map<Int, Int> = emptyMap(), // L0..L4 -> Anzahl (nur vorhandene)
+    val levelCounts: Map<Int, Int> = emptyMap(),  // L0..L4 -> Anzahl (nur vorhandene)
+    val collections: List<CollectionItem> = emptyList(), // für den Zuordnen-Dialog
+    val currentCollectionId: String? = null,      // aktuell zugeordnete Sammlung
     val error: String? = null,
 )
 
 /**
- * ViewModel für die Set-Detailseite: Set-Infos + Level-Verteilung (reaktiv aus Room)
- * und die Lösch-Aktionen (ganzes Set oder nur bestimmte L-Bereiche).
+ * ViewModel für die Set-Detailseite: Set-Infos + Level-Verteilung + Sammlungen (reaktiv aus Room)
+ * und die Aktionen Löschen (ganzes Set oder nur bestimmte L-Bereiche) + Sammlung zuordnen.
  */
 @HiltViewModel
 class SetDetailViewModel @Inject constructor(
@@ -37,7 +40,7 @@ class SetDetailViewModel @Inject constructor(
 
     private var currentSetId: String? = null
 
-    /** Beobachtet Set + Level-Verteilung. */
+    /** Beobachtet Set + Level-Verteilung + Sammlungen (ein Collector, combine). */
     fun load(setId: String) {
         currentSetId = setId
         viewModelScope.launch(ioDispatcher) {
@@ -45,19 +48,32 @@ class SetDetailViewModel @Inject constructor(
                 combine(
                     repository.observeSetsWithCounts(),
                     repository.observeLevelDistribution(setId),
-                ) { sets, counts: List<LevelCount> ->
+                    repository.observeCollectionsWithCounts(),
+                ) { sets, counts: List<LevelCount>, collections: List<CollectionWithCount> ->
                     val set = sets.firstOrNull { it.id == setId }
-                    set to counts.associate { it.level to it.count }
-                }.collect { (set, dist) ->
-                    _uiState.value = SetDetailUiState(
+                    SetDetailUiState(
                         setName = set?.name ?: "",
                         questionCount = set?.questionCount ?: 0,
-                        levelCounts = dist,
+                        levelCounts = counts.associate { it.level to it.count },
+                        collections = collections.map { CollectionItem(it.id, it.name) },
+                        currentCollectionId = set?.collectionId,
                     )
-                }
+                }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {
                 _uiState.value = SetDetailUiState(error = e.message ?: "Fehler beim Laden")
             }
+        }
+    }
+
+    /** Ordnet das Set einer Sammlung zu (null = keine Sammlung). */
+    suspend fun assignCollection(collectionId: String?): Boolean {
+        val id = currentSetId ?: return false
+        return try {
+            repository.assignToCollection(id, collectionId)
+            true
+        } catch (e: Exception) {
+            _uiState.value = _uiState.value.copy(error = e.message ?: "Zuordnen fehlgeschlagen")
+            false
         }
     }
 

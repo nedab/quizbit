@@ -123,11 +123,76 @@ class QuizRepository @Inject constructor(
     fun observeLevelDistribution(setId: String): Flow<List<LevelCount>> =
         dao.observeLevelDistribution(setId)
 
+    /**
+     * Ersetzt ein vorhandenes Set durch den neuen Import („Ersetzen" im Konflikt-Dialog):
+     * altes Set wird gelöscht (Fragen + Level-Stände kaskadieren), dann [content] neu importiert.
+     */
+    suspend fun replaceSet(
+        existingSetId: String,
+        content: String,
+        fileName: String,
+        legacyBoxes: Map<String, Int> = emptyMap(),
+    ): ImportOutcome {
+        dao.deleteSet(existingSetId)
+        return importText(content, fileName, legacyBoxes)
+    }
+
+    /**
+     * Ergänzt ein vorhandenes Set um die Fragen aus [content] („Ergänzen" im Konflikt-Dialog).
+     * Duplikat-Erkennung per Fragetext: Fragen, die es im Set schon gibt, werden übersprungen
+     * und als Warnung gemeldet. [ImportOutcome.Imported.questionCount] = Anzahl neuer Fragen.
+     */
+    suspend fun appendToSet(
+        existingSetId: String,
+        content: String,
+        fileName: String,
+        legacyBoxes: Map<String, Int> = emptyMap(),
+    ): ImportOutcome {
+        return when (val parsed = QuestionParser.parse(content, fileName)) {
+            is ParseResult.Error -> ImportOutcome.Invalid(parsed.message)
+            is ParseResult.Success -> {
+                val existingTexts = dao.getQuestionsOfSet(existingSetId).map { it.text }.toHashSet()
+                val warnings = parsed.warnings.toMutableList()
+                val fresh = parsed.questions.filter { q ->
+                    if (q.text in existingTexts) {
+                        warnings.add("„${q.text.take(50)}“ gibt es schon im Set – übersprungen.")
+                        false
+                    } else true
+                }
+                if (fresh.isEmpty()) {
+                    return ImportOutcome.Imported(existingSetId, parsed.setName, 0, warnings)
+                }
+                val questions = fresh.map { q ->
+                    QuestionEntity(
+                        id = UUID.randomUUID().toString(),
+                        setId = existingSetId,
+                        text = q.text,
+                        options = q.options,
+                        correctIndex = q.correctIndex,
+                        thema = q.thema,
+                    )
+                }
+                val levels = fresh.zip(questions).map { (pq, qe) ->
+                    LevelStateEntity(
+                        questionId = qe.id,
+                        level = LegacyMigration.levelFor(pq.text, legacyBoxes),
+                    )
+                }
+                dao.appendQuestionsToSet(questions, levels)
+                ImportOutcome.Imported(existingSetId, parsed.setName, fresh.size, warnings)
+            }
+        }
+    }
+
     // ------------------------------------------------------------- Sammlungen
 
-    fun observeCollections(): Flow<List<CollectionEntity>> = dao.observeCollections()
+    /** Alle Sammlungen inkl. Set-Anzahl als Stream (Sammlungsliste + Filter-Chips). */
+    fun observeCollectionsWithCounts(): Flow<List<CollectionWithCount>> = dao.observeCollectionsWithCounts()
+
+    suspend fun findCollectionByName(name: String): CollectionEntity? = dao.findCollectionByName(name)
 
     suspend fun insertCollection(collection: CollectionEntity) = dao.insertCollection(collection)
 
-    suspend fun deleteCollection(collectionId: String) = dao.deleteCollection(collectionId)
+    /** Löscht eine Sammlung; zugeordnete Sets bleiben erhalten (ihre collectionId wird null). */
+    suspend fun deleteCollectionCascade(collectionId: String) = dao.deleteCollectionCascade(collectionId)
 }

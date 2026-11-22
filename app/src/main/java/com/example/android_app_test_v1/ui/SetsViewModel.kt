@@ -2,6 +2,7 @@ package com.example.android_app_test_v1.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.ImportOutcome
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.QuizRepository
@@ -14,13 +15,18 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** UiState der Setliste (UDF: genau ein StateFlow, sealed). */
 sealed interface SetsUiState {
     data object Loading : SetsUiState
-    data class Success(val sets: List<SetItem>) : SetsUiState
+    data class Success(
+        val sets: List<SetItem>,
+        val collections: List<CollectionItem> = emptyList(), // für die Filter-Chips
+        val activeFilter: String? = null,                     // null = alle Sets
+    ) : SetsUiState
     data class Error(val message: String) : SetsUiState
 }
 
@@ -32,18 +38,24 @@ data class SetItem(
     val collectionName: String?,
 )
 
+/** Eine Sammlung als Filter-Chip. */
+data class CollectionItem(
+    val id: String,
+    val name: String,
+)
+
 /** Einmalige Events (Import-Ergebnis, Löschen) – die UI zeigt Dialoge/Snackbars. */
 sealed interface SetsEvent {
     data class Imported(val setName: String, val count: Int, val warnings: List<String>) : SetsEvent
-    data class Conflict(val setName: String) : SetsEvent
+    data class Conflict(val existingSetId: String, val setName: String) : SetsEvent
     data class Invalid(val message: String) : SetsEvent
     data class Deleted(val setName: String) : SetsEvent
     data class Error(val message: String) : SetsEvent
 }
 
 /**
- * ViewModel für die Setliste: beobachtet die Room-DB als Flow (reaktiv) und
- * führt Import/Löschen aus – alles auf dem injizierten [IoDispatcher].
+ * ViewModel für die Setliste: beobachtet die Room-DB als Flow (reaktiv, genau ein Collector
+ * in init) und führt Import/Löschen/Filter aus – alles auf dem injizierten [IoDispatcher].
  */
 @HiltViewModel
 class SetsViewModel @Inject constructor(
@@ -57,20 +69,44 @@ class SetsViewModel @Inject constructor(
     private val _events = MutableSharedFlow<SetsEvent>()
     val events: SharedFlow<SetsEvent> = _events.asSharedFlow()
 
+    /** Aktiver Sammlungs-Filter (null = alle Sets). */
+    private val collectionFilter = MutableStateFlow<String?>(null)
+
     init {
-        // Einmalig sammeln: Room liefert Änderungen (Import/Löschen) automatisch als
-        // neuen Flow-Wert. Ein erneutes load() würde einen zweiten Collector starten.
+        // Einmalig sammeln: Room liefert Änderungen (Import/Löschen/Zuordnen) automatisch
+        // als neuen Flow-Wert. Sets, Sammlungen und Filter werden zusammengeführt.
         viewModelScope.launch(ioDispatcher) {
             try {
-                repository.observeSetsWithCounts().collect { sets: List<SetWithCount> ->
-                    _uiState.value = SetsUiState.Success(
-                        sets.map { SetItem(it.id, it.name, it.questionCount, it.collectionId) }
+                combine(
+                    repository.observeSetsWithCounts(),
+                    repository.observeCollectionsWithCounts(),
+                    collectionFilter,
+                ) { sets: List<SetWithCount>, collections: List<CollectionWithCount>, filter: String? ->
+                    val collectionNames = collections.associate { it.id to it.name }
+                    SetsUiState.Success(
+                        sets = sets
+                            .filter { filter == null || it.collectionId == filter }
+                            .map {
+                                SetItem(
+                                    id = it.id,
+                                    name = it.name,
+                                    questionCount = it.questionCount,
+                                    collectionName = it.collectionId?.let { id -> collectionNames[id] },
+                                )
+                            },
+                        collections = collections.map { CollectionItem(it.id, it.name) },
+                        activeFilter = filter,
                     )
-                }
+                }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {
                 _uiState.value = SetsUiState.Error(e.message ?: "Unbekannter Fehler")
             }
         }
+    }
+
+    /** Setzt den Sammlungs-Filter der Liste (null = alle Sets anzeigen). */
+    fun setCollectionFilter(collectionId: String?) {
+        collectionFilter.value = collectionId
     }
 
     /**
@@ -78,13 +114,28 @@ class SetsViewModel @Inject constructor(
      * [legacyBoxes] = alte SharedPreferences-Fortschritte (Migration auf L0..L4).
      */
     fun importText(content: String, fileName: String, legacyBoxes: Map<String, Int>) {
+        launchImport { repository.importText(content, fileName, legacyBoxes) }
+    }
+
+    /** „Ersetzen" im Konflikt-Dialog: altes Set löschen, Datei als neues Set importieren. */
+    fun replaceExisting(existingSetId: String, content: String, fileName: String, legacyBoxes: Map<String, Int>) {
+        launchImport { repository.replaceSet(existingSetId, content, fileName, legacyBoxes) }
+    }
+
+    /** „Ergänzen" im Konflikt-Dialog: neue Fragen an das vorhandene Set anhängen. */
+    fun appendToExisting(existingSetId: String, content: String, fileName: String, legacyBoxes: Map<String, Int>) {
+        launchImport { repository.appendToSet(existingSetId, content, fileName, legacyBoxes) }
+    }
+
+    /** Gemeinsamer Pfad für alle Import-Ergebnisse → ein Event pro Ergebnis (kein Duplikat). */
+    private fun launchImport(block: suspend () -> ImportOutcome) {
         viewModelScope.launch(ioDispatcher) {
             try {
-                when (val result = repository.importText(content, fileName, legacyBoxes)) {
+                when (val result = block()) {
                     is ImportOutcome.Imported ->
                         _events.emit(SetsEvent.Imported(result.setName, result.questionCount, result.warnings))
                     is ImportOutcome.Conflict ->
-                        _events.emit(SetsEvent.Conflict(result.setName))
+                        _events.emit(SetsEvent.Conflict(result.existingSetId, result.setName))
                     is ImportOutcome.Invalid ->
                         _events.emit(SetsEvent.Invalid(result.message))
                 }

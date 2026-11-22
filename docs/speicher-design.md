@@ -129,15 +129,34 @@ Set;Kategorie;Frage;Opt1|Opt2|Opt3;Richtige Antwort
 
 ---
 
-## 8. Phasenplan (zum Wiederaufnehmen, falls heute nicht fertig)
+## 8. Phasenplan – lebendig, wächst mit der App (überarbeitet 2026-11-22)
 
-- [x] **Phase 0 – Plan** (dieses Dokument) commiten & pushen
-- [x] **Phase 1 – Dependencies & Datenmodell:** Room 2.8.5 + DataStore 1.3.0 + **Navigation3 1.2.2 (type-safe)** + **Hilt 2.60.1** + KSP in `build.gradle.kts`; Entities (`QuestionSetEntity`, `QuestionEntity`, `LevelStateEntity`, `CollectionEntity`)/DAO/`QuizDatabase`/`QuizRepository`/`QuizModule`/`QuizApplication` in `data/`; Lizenz: GPL-3.0 (`LICENSE`) + `CREDITS.md`; Tests: JUnit+MockK+Turbine
-- [x] **Phase 2 – Parser härten:** `data/QuestionParser.kt` (Limits, Formel-Injection-Schutz, `ParseResult`), eigener `SimpleJson` mit Tiefenlimit, 12 Unit-Tests grün
-- [x] **Phase 3 – Repository + ViewModels:** `QuizRepository.importText` (CSV/Markdown/JSON via Parser, UUIDs, Duplikat→Conflict), `LegacyMigration` (alte Kasten 1–5 → L0–L4 beim Re-Import), `observeSetsWithCounts`, `startRound` (Level-sortiert), `SetsViewModel`/`QuizViewModel` (StateFlow, @IoDispatcher), 6 neue Tests (MockK+Turbine) – 18/18 grün
-- [~] **Phase 4 – UI (begonnen):** Theme/Palette (Light+Dark, ExtendedColors, keine hartkodierten Werte), FigCraft-Mockup umgefärbt + Labels L0..L4; Navigation3-Screens (Setliste, Set-Detail, Quiz, Summary) + Lösch-Dialog (2-stufig mit L-Bereichen) gebaut; **Bezeichnungen K1..K5 → L0..L4 in allen Texten/Chips** (auch im FigCraft-Mockup `test-v1-figcraft`). Cleanup-Pass 2026-11-22: UI-Komponenten nach `ui/components/` ausgelagert, Datei-IO auf `Dispatchers.IO`, Doppel-Collector und toter Code entfernt (Details `docs/JOURNAL.md`). Offen: Sammlungen-UI, Konflikt-Dialog (Ersetzen/Ergänzen/Abbrechen)
-- [ ] **Phase 5 – Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche Dateien, große Dateien, kaputtes JSON)
-- [ ] **Phase 6 – Build & Verify:** `./gradlew assembleDebug` + `testDebugUnitTest`, App auf Emulator/Gerät prüfen, committen & pushen
+Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln fürs Mitwachsen:
+
+- Jede Phase trägt ihren Status in der Überschrift: ✅ fertig · 🔄 läuft · ⬜ offen.
+- Neues Feature / neue Idee → als Unterpunkt in die passende Phase aufnehmen (oder neue Phase anhängen) –
+  nie stillschweigend weglassen. Ideen-Vorrat: Feature-Ideen in `AGENTS.md` + Nutzerwünsche.
+- `[x]` nur für klar abgeschlossene, geprüfte Einheiten (Build + Tests grün, Doku aktualisiert).
+- Vor Arbeiten Plan lesen, danach aktualisieren (bestehende Regel).
+
+- [x] **Phase 0 – ✅ Plan** (dieses Dokument)
+- [x] **Phase 1 – ✅ Dependencies & Datenmodell:** Room 2.8.5 + DataStore 1.3.0 + **Navigation3 1.2.2 (type-safe)** + **Hilt 2.60.1** + KSP; Entities (`QuestionSetEntity`, `QuestionEntity`, `LevelStateEntity`, `CollectionEntity`)/DAO/`QuizDatabase`/`QuizRepository`/`QuizModule`/`QuizApplication` in `data/`; GPL-3.0 (`LICENSE`) + `CREDITS.md`
+- [x] **Phase 2 – ✅ Parser härten:** `data/QuestionParser.kt` (Limits, Formel-Injection-Schutz, `ParseResult`), eigener `SimpleJson` mit Tiefenlimit, Parser-Tests grün
+- [x] **Phase 3 – ✅ Repository + ViewModels:** `QuizRepository.importText` (CSV/Markdown/JSON, UUIDs, Duplikat→Conflict), `LegacyMigration`, `observeSetsWithCounts`, `startRound`, `SetsViewModel`/`QuizViewModel` (StateFlow, `@IoDispatcher`), Tests grün
+- [🔄] **Phase 4 – UI & Interaktion (läuft – wächst mit jedem Screen):**
+  - [x] Theme/Palette (Light+Dark, ExtendedColors), FigCraft-Mockup umgefärbt, Navigation3-Screens (Setliste, Set-Detail, Quiz, Summary) + 2-stufiger Lösch-Dialog; **Labels L0..L4** überall (auch FigCraft-Mockup)
+  - [x] Cleanup-Pass 2026-11-22: Komponenten in `ui/components/`, Datei-IO auf `Dispatchers.IO`, Doppel-Collector + toter Code entfernt (Details `docs/JOURNAL.md`)
+  - [x] Navigation3-Härtung: ViewModel + SaveableState pro NavEntry (`rememberViewModelStoreNavEntryDecorator` / `rememberSaveableStateHolderNavEntryDecorator`)
+  - [x] Sammlungen-UI: eigener Screen (anlegen/löschen), Zuordnen-Dialog im Set-Detail, Filter-Chips in der Setliste
+  - [x] Konflikt-Dialog beim Re-Import: Ersetzen / Ergänzen / Abbrechen (Duplikate per Fragetext überspringen)
+  - [ ] Menü/Settings-Screen (Overflow ⋮ in der TopBar: Dark Mode, Sammlungen, Über & Lizenz GPL-3.0)
+  - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
+  - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)
+  - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)
+  - [ ] „Text einfügen" (Markdown direkt, ohne Datei)
+  - [ ] Set exportieren/teilen (CSV/Markdown per ShareSheet)
+- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche/große Dateien, kaputtes JSON), CSV-BOM-Fix (bekannter Bug)
+- [ ] **Phase 6 – ⬜ Build, Verify & Doku:** `assembleDebug` + `testDebugUnitTest` auf Emulator/Gerät, Dokka, GitHub-Wiki, LaTeX-Handbuch, Push-Meilenstein
 
 ---
 

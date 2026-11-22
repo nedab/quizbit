@@ -83,6 +83,14 @@ data class LevelCount(
     val count: Int,
 )
 
+/** Sammlung inkl. Anzahl zugeordneter Sets – für die Sammlungsliste (ein Flow-Query, siehe [QuizDao]). */
+data class CollectionWithCount(
+    val id: String,
+    val name: String,
+    val createdAt: Long,
+    val setCount: Int,
+)
+
 /** Set inkl. Fragenanzahl – für die Setliste (ein einziges Flow-Query, siehe [QuizDao]). */
 data class SetWithCount(
     val id: String,

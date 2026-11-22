@@ -76,11 +76,32 @@ interface QuizDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCollection(collection: CollectionEntity)
 
-    @Query("SELECT * FROM collections ORDER BY name")
-    fun observeCollections(): Flow<List<CollectionEntity>>
+    @Query("SELECT * FROM collections WHERE name = :name LIMIT 1")
+    suspend fun findCollectionByName(name: String): CollectionEntity?
+
+    /** Alle Sammlungen inkl. Anzahl zugeordneter Sets – für die Sammlungsliste. */
+    @Query(
+        "SELECT c.id, c.name, c.createdAt, " +
+            "(SELECT COUNT(*) FROM sets s WHERE s.collectionId = c.id) AS setCount " +
+            "FROM collections c ORDER BY c.name"
+    )
+    fun observeCollectionsWithCounts(): Flow<List<CollectionWithCount>>
+
+    @Query("UPDATE sets SET collectionId = NULL WHERE collectionId = :collectionId")
+    suspend fun clearCollectionAssignments(collectionId: String)
 
     @Query("DELETE FROM collections WHERE id = :collectionId")
     suspend fun deleteCollection(collectionId: String)
+
+    /**
+     * Löscht eine Sammlung – atomar. Zugeordnete Sets bleiben erhalten,
+     * ihre `collectionId` wird auf null gesetzt (kein Dangling-Verweis).
+     */
+    @Transaction
+    suspend fun deleteCollectionCascade(collectionId: String) {
+        clearCollectionAssignments(collectionId)
+        deleteCollection(collectionId)
+    }
 
     // ------------------------------------------------------------- Import (atomar)
 
@@ -92,6 +113,16 @@ interface QuizDao {
         levels: List<LevelStateEntity>,
     ) {
         insertSet(set)
+        insertQuestions(questions)
+        levels.forEach { upsertLevelState(it) }
+    }
+
+    /** Hängt neue Fragen (+ Level-Stände) an ein bestehendes Set an – atomar. */
+    @Transaction
+    suspend fun appendQuestionsToSet(
+        questions: List<QuestionEntity>,
+        levels: List<LevelStateEntity>,
+    ) {
         insertQuestions(questions)
         levels.forEach { upsertLevelState(it) }
     }

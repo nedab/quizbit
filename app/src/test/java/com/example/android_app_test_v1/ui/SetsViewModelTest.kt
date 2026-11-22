@@ -1,6 +1,7 @@
 package com.example.android_app_test_v1.ui
 
 import app.cash.turbine.test
+import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.QuizRepository
 import com.example.android_app_test_v1.data.SetWithCount
 import io.mockk.coEvery
@@ -44,6 +45,9 @@ class SetsViewModelTest {
             SetWithCount(id = "2", name = "Bio", sourceFileName = "bio.csv", createdAt = 1L, collectionId = "c1", questionCount = 5),
         )
         coEvery { repo.observeSetsWithCounts() } returns flowOf(sets)
+        coEvery { repo.observeCollectionsWithCounts() } returns flowOf(
+            listOf(CollectionWithCount("c1", "Schule", 0L, 1))
+        )
 
         val vm = SetsViewModel(repo, testDispatcher)
 
@@ -55,6 +59,34 @@ class SetsViewModelTest {
             assertEquals(2, success.sets.size)
             assertEquals("Mathe 7a", success.sets[0].name)
             assertEquals(8, success.sets[0].questionCount)
+            assertEquals("Schule", success.sets[1].collectionName) // Name wird aus der Sammlung aufgelöst
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `setCollectionFilter blendet Sets anderer Sammlungen aus`() = runTest(testDispatcher) {
+        val repo = mockk<QuizRepository>()
+        val sets = listOf(
+            SetWithCount(id = "1", name = "Mathe 7a", sourceFileName = "mathe.csv", createdAt = 0L, collectionId = null, questionCount = 8),
+            SetWithCount(id = "2", name = "Bio", sourceFileName = "bio.csv", createdAt = 1L, collectionId = "c1", questionCount = 5),
+        )
+        coEvery { repo.observeSetsWithCounts() } returns flowOf(sets)
+        coEvery { repo.observeCollectionsWithCounts() } returns flowOf(
+            listOf(CollectionWithCount("c1", "Schule", 0L, 1))
+        )
+
+        val vm = SetsViewModel(repo, testDispatcher)
+
+        vm.uiState.test {
+            assertEquals(SetsUiState.Loading, awaitItem())
+            awaitItem() // Success mit allen Sets
+            vm.setCollectionFilter("c1")
+            val state = awaitItem()
+            assertTrue(state is SetsUiState.Success)
+            val success = state as SetsUiState.Success
+            assertEquals(listOf("Bio"), success.sets.map { it.name })
+            assertEquals("c1", success.activeFilter)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -63,6 +95,7 @@ class SetsViewModelTest {
     fun `fehler aus dem Flow wird als Error-State gemeldet`() = runTest(testDispatcher) {
         val repo = mockk<QuizRepository>()
         coEvery { repo.observeSetsWithCounts() } returns kotlinx.coroutines.flow.flow { throw RuntimeException("DB kaputt") }
+        coEvery { repo.observeCollectionsWithCounts() } returns flowOf(emptyList())
 
         val vm = SetsViewModel(repo, testDispatcher)
 

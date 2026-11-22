@@ -54,6 +54,25 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   der volle Dialog (Ersetzen/Ergänzen/Abbrechen) folgt in Phase 4 wie geplant.
 - **Offen:** CSV-BOM-Bug (siehe unten) weiterhin zu fixen in Phase 5.
 
+## 2026-11-22 (Session 2, später – Phase 4 gestartet)
+
+- **Phasenplan „mitwachsend" umgeschrieben** (speicher-design.md §8): Phasen sind wachsende Abschnitte mit
+  Status (✅/🔄/⬜) und Unterpunkt-Liste; neue Ideen landen in der passenden Phase – nie stillschweigend weg.
+- **Phase 4 begonnen:**
+  - Navigation3 gehärtet: `rememberViewModelStoreNavEntryDecorator` + `rememberSaveableStateHolderNavEntryDecorator`
+    (offizieller Nav3-Standard, developer.android.com) – jeder Screen bekommt eigenen ViewModel + SaveableState;
+    „Nochmal üben" startet jetzt eine frische Runde statt den alten ViewModel zu teilen.
+  - **Sammlungen-UI komplett:** `CollectionsScreen` (anlegen/löschen mit Sicherheitsabfrage), Zuordnen-Dialog
+    im Set-Detail (Radio: keine/eine Sammlung), Filter-Chips in der Setliste (NavKey `SetsList(collectionId)`),
+    📂-Action in der TopBar. DB: `CollectionWithCount`, `deleteCollectionCascade` (Sets bleiben erhalten,
+    collectionId → null – kein Dangling-Verweis).
+  - **Konflikt-Dialog funktionsfähig:** Ersetzen (altes Set löschen + neu importieren), Ergänzen (nur neue
+    Fragen anhängen; Duplikate per Fragetext werden übersprungen + als Warnung gemeldet), Abbrechen.
+    Repo: `replaceSet`/`appendToSet`; DAO: `appendQuestionsToSet` (atomar).
+  - Tests: +3 Repository (append/replace), +1 CollectionsViewModel, +1 Sammlungs-Filter-Test.
+- Nächste Phase-4-Punkte (wachsen mit): Menü/Settings-Screen (⋮), adaptive Layouts (WindowSizeClass),
+  Previews (Light/Dark/1.5x), Import-Vorschau, „Text einfügen".
+
 ## Offene Bugs (2026-11-21)
 
 - **CSV-Laden über Datei-Picker** meldet im Emulator: „erste Zeile hat keine …“
