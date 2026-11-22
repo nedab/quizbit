@@ -6,30 +6,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
+/**
+ * Typo-Skala der App: Nur `bodyLarge` wird überschrieben (17 sp statt M3-Standard 16 sp –
+ * besser lesbar für ältere Nutzer:innen und bei großer System-Schrift; skaliert weiterhin
+ * mit der Systemeinstellung). Alle anderen Stile kommen direkt von Material 3 (kontrastgeprüft).
+ */
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
-        // 17.sp: gut lesbar, auch für ältere Nutzer:innen und große System-Schrift
         fontSize = 17.sp,
         lineHeight = 26.sp,
         letterSpacing = 0.3.sp
     )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
 )

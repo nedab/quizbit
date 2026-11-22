@@ -1,7 +1,5 @@
 package com.example.android_app_test_v1.data
 
-import com.example.android_app_test_v1.Question
-
 /**
  * Ergebnis des Datei-Parsens – nie eine ungefangene Exception an die UI weitergeben.
  */

@@ -19,12 +19,6 @@ interface QuizDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSet(set: QuestionSetEntity)
 
-    @Query("SELECT * FROM sets ORDER BY createdAt DESC")
-    fun observeSets(): Flow<List<QuestionSetEntity>>
-
-    @Query("SELECT * FROM sets WHERE id = :setId")
-    suspend fun getSet(setId: String): QuestionSetEntity?
-
     @Query("SELECT * FROM sets WHERE name = :name LIMIT 1")
     suspend fun findSetByName(name: String): QuestionSetEntity?
 
@@ -34,9 +28,6 @@ interface QuizDao {
 
     @Query("UPDATE sets SET collectionId = :collectionId WHERE id = :setId")
     suspend fun assignToCollection(setId: String, collectionId: String?)
-
-    @Query("SELECT COUNT(*) FROM questions WHERE setId = :setId")
-    fun observeQuestionCount(setId: String): Flow<Int>
 
     /** Alle Sets inkl. Fragenanzahl, neueste zuerst – eine Liste für die UI. */
     @Query(
@@ -50,12 +41,6 @@ interface QuizDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertQuestions(questions: List<QuestionEntity>)
-
-    @Query("SELECT * FROM questions WHERE setId = :setId ORDER BY text")
-    fun observeQuestionsOfSet(setId: String): Flow<List<QuestionEntity>>
-
-    @Query("SELECT * FROM questions WHERE setId = :setId AND id IN (SELECT questionId FROM level_states WHERE level IN (:levels))")
-    suspend fun getQuestionsInLevels(setId: String, levels: List<Int>): List<QuestionEntity>
 
     /**
      * Teillöschung: löscht nur die Fragen eines Sets, deren Level in [levels] liegt.
@@ -99,14 +84,7 @@ interface QuizDao {
 
     // ------------------------------------------------------------- Import (atomar)
 
-    /** Importiert Set + Fragen in einer Transaktion – bei Fehler bleibt die DB unverändert. */
-    @Transaction
-    suspend fun importSet(set: QuestionSetEntity, questions: List<QuestionEntity>) {
-        insertSet(set)
-        insertQuestions(questions)
-    }
-
-    /** Import inkl. Level-Ständen (z. B. gemigrerte alte Fortschritte) – atomar. */
+    /** Import inkl. Level-Ständen (z. B. gemigrerte alte Fortschritte) – atomar, bei Fehler bleibt die DB unverändert. */
     @Transaction
     suspend fun importSetWithLevels(
         set: QuestionSetEntity,

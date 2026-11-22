@@ -1,0 +1,76 @@
+package com.example.android_app_test_v1.ui.components
+
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.unit.dp
+
+/**
+ * Primärer App-Button: volle Breite, Touch-Ziel mind. 48 dp (Barrierefreiheit),
+ * pill-förmig (extraLarge-Radius), optional mit Icon links vom Text.
+ * Ersetzt das sechsfach kopierte Button-Muster in den Screens.
+ */
+@Composable
+fun AppButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: Painter? = null,
+    enabled: Boolean = true,
+    colors: ButtonColors = ButtonDefaults.buttonColors(),
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        enabled = enabled,
+        colors = colors,
+    ) {
+        ButtonContent(text = text, icon = icon)
+    }
+}
+
+/**
+ * Sekundärer App-Button (Outline-Variante) – gleiche Maße wie [AppButton],
+ * z. B. für „Set löschen …“ mit Fehlerfarbe.
+ */
+@Composable
+fun AppOutlinedButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: Painter? = null,
+    enabled: Boolean = true,
+    colors: ButtonColors = ButtonDefaults.outlinedButtonColors(),
+) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        enabled = enabled,
+        colors = colors,
+    ) {
+        ButtonContent(text = text, icon = icon)
+    }
+}
+
+/** Gemeinsamer Inhalt: Icon (dekorativ, TalkBack ignoriert es) + Text. */
+@Composable
+private fun ButtonContent(text: String, icon: Painter?) {
+    if (icon != null) {
+        Icon(icon, contentDescription = null)
+        Spacer(Modifier.padding(horizontal = 4.dp))
+    }
+    Text(text)
+}

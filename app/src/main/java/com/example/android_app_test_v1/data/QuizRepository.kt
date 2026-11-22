@@ -1,6 +1,6 @@
 package com.example.android_app_test_v1.data
 
-import com.example.android_app_test_v1.Question
+import com.example.android_app_test_v1.model.Question
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import java.util.UUID
@@ -22,8 +22,6 @@ class QuizRepository @Inject constructor(
 ) {
 
     // ------------------------------------------------------------- Sets
-
-    fun observeSets(): Flow<List<QuestionSetEntity>> = dao.observeSets()
 
     /** Sets inkl. Fragenanzahl als Stream (eine Liste für die Setliste). */
     fun observeSetsWithCounts(): Flow<List<SetWithCount>> = dao.observeSetsWithCounts()
@@ -96,12 +94,6 @@ class QuizRepository @Inject constructor(
 
     suspend fun findSetByName(name: String): QuestionSetEntity? = dao.findSetByName(name)
 
-    fun observeQuestionCount(setId: String): Flow<Int> = dao.observeQuestionCount(setId)
-
-    /** Atomarer Import: Set + alle Fragen in einer Transaktion. */
-    suspend fun importSet(set: QuestionSetEntity, questions: List<QuestionEntity>) =
-        dao.importSet(set, questions)
-
     /** Löscht ein komplettes Set (Fragen + Level-Stände kaskadieren). */
     suspend fun deleteSet(setId: String) = dao.deleteSet(setId)
 
@@ -114,14 +106,6 @@ class QuizRepository @Inject constructor(
 
     suspend fun assignToCollection(setId: String, collectionId: String?) =
         dao.assignToCollection(setId, collectionId)
-
-    // ------------------------------------------------------------- Fragen
-
-    fun observeQuestionsOfSet(setId: String): Flow<List<QuestionEntity>> =
-        dao.observeQuestionsOfSet(setId)
-
-    suspend fun getQuestionsInLevels(setId: String, levels: List<Int>): List<QuestionEntity> =
-        dao.getQuestionsInLevels(setId, levels)
 
     // ------------------------------------------------------------- Level-System
 

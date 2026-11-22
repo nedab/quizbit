@@ -7,24 +7,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,12 +29,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.android_app_test_v1.R
 import com.example.android_app_test_v1.data.LEVEL_COUNT
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 import com.example.android_app_test_v1.ui.SetDetailViewModel
+import com.example.android_app_test_v1.ui.components.AppButton
+import com.example.android_app_test_v1.ui.components.AppOutlinedButton
+import com.example.android_app_test_v1.ui.components.LevelChips
+import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
 
 /**
@@ -65,21 +62,7 @@ fun SetDetailScreen(
     LaunchedEffect(setId) { viewModel.load(setId) }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(state.setName.ifBlank { "Set" }) },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Icon(painterResource(R.drawable.ic_close), contentDescription = "Zurück")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            )
-        },
+        topBar = { QuizTopAppBar(title = state.setName.ifBlank { "Set" }, onBack = onBack) },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -95,28 +78,20 @@ fun SetDetailScreen(
             LevelChips(state.levelCounts)
 
             Spacer(Modifier.height(8.dp))
-            Button(
+            AppButton(
+                text = "▶ Quiz starten",
                 onClick = onStartQuiz,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                shape = MaterialTheme.shapes.extraLarge,
+                icon = painterResource(R.drawable.ic_play),
                 enabled = state.questionCount > 0,
-            ) {
-                Icon(painterResource(R.drawable.ic_play), contentDescription = null)
-                Spacer(Modifier.padding(horizontal = 4.dp))
-                Text("▶ Quiz starten")
-            }
-            OutlinedButton(
+            )
+            AppOutlinedButton(
+                text = "🗑️ Set löschen …",
                 onClick = { showDeleteChoice = true },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                shape = MaterialTheme.shapes.extraLarge,
+                icon = painterResource(R.drawable.ic_delete),
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor = LocalExtendedColors.current.error,
                 ),
-            ) {
-                Icon(painterResource(R.drawable.ic_delete), contentDescription = null)
-                Spacer(Modifier.padding(horizontal = 4.dp))
-                Text("🗑️ Set löschen …")
-            }
+            )
         }
     }
 
@@ -174,30 +149,12 @@ fun SetDetailScreen(
                         scope.launch {
                             val n = viewModel.deleteLevels(selectedLevels.toList())
                             selectedLevels = emptySet()
-                            if (n >= (state.questionCount)) onBack() // Set ist leer -> zurück
+                            if (n >= state.questionCount) onBack() // Set ist leer -> zurück
                         }
                     },
                 ) { Text("Ausgewählte löschen", color = LocalExtendedColors.current.error) }
             },
             dismissButton = { TextButton(onClick = { showLevelPicker = false }) { Text("Abbrechen") } },
         )
-    }
-}
-
-/** Level-Chips (L0..L4) als gefüllte Tonal-Chips. */
-@Composable
-fun LevelChips(levelCounts: Map<Int, Int>) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (level in 0 until LEVEL_COUNT) {
-            val count = levelCounts[level] ?: 0
-            androidx.compose.material3.AssistChip(
-                onClick = {},
-                label = { Text("L$level: $count", style = MaterialTheme.typography.labelLarge) },
-                colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    labelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-            )
-        }
     }
 }

@@ -13,7 +13,9 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 
 - **Master-Plan:** `docs/speicher-design.md` (Phasen 0–6 mit Checkboxes, Sicherheitskonzept,
   Dateiformat-Spezifikation). Vor Arbeiten Plan lesen, danach Checkboxen aktualisieren.
-- **Aktueller Stand:** Phase 0 (Plan) erledigt. Phase 1 (Room-Datenmodell) als Nächstes.
+- **Aktueller Stand:** Phasen 0–3 erledigt, Phase 4 (UI) begonnen; Cleanup-Pass 2026-11-22
+  (lesbarer Code: Komponenten in `ui/components/`, IO auf Dispatchers.IO, Doppel-Collector/toter
+  Code entfernt – Details in `docs/JOURNAL.md`). Nächstes: Phase 4 fertigstellen, dann Phase 5/6.
 - **GitHub:** `nedab/test-v1` (privat, Branch `main`). `gh auth setup-git` ist eingerichtet.
 - **Build/Test:** `./gradlew assembleDebug`, `./gradlew testDebugUnitTest`.
 
@@ -169,15 +171,23 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
   DataStore, DI, a11y, adaptive Layouts, Testing. Respektiert unser bestehendes Hilt/MVVM.
   Bei Compose-Arbeit zuerst `compose`-Skill laden (picked Pfad + Dateien).
 
-## Code-Verständlichkeit (verbindlich – 2026-11-21)
+## Code-Verständlichkeit (verbindlich – 2026-11-21, verschärft 2026-11-22)
 
 - **Code muss von anderen verstanden werden können** – menschliche Entwickler UND andere KIs
-  sollen später leicht einsteigen und das Projekt vorwärts bringen können.
+  sollen später leicht einsteigen und das Projekt vorwärts bringen können. **Kein „KI-Slob“;
+  im Zweifel Lesbarkeit vor Funktionalität (User-Entscheidung 2026-11-22).**
 - Klares, sprechendes Naming (deutschsprachige Domänenbegriffe: Set, Frage, Level, Sammlung …).
-- Kommentare auf Deutsch, dort wo sie WARUM erklären (nicht was offensichtlich ist);
-  öffentliche Klassen/Funktionen kurz dokumentieren (KDoc).
+- Kommentare auf Deutsch, dort wo sie WARUM erklären (nicht was offensichtlich ist).
+- **KDoc nach dem offiziellen Android Kotlin Style Guide:** jede public/protected Klasse, Funktion
+  und Property ist dokumentiert (Ausnahme: wirklich selbst-erklärende wie `getFoo`);
+  `@param`/`@return` nur bei längeren Erklärungen, sonst Fließtext.
 - Keine kryptischen Abkürzungen; lieber aussagekräftig und etwas länger.
 - Kleine, fokussierte Dateien/Funktionen; Logik nicht in UI-Composables verstecken.
+- **Wiederverwendete UI-Muster liegen als eigene Komponenten in `ui/components/`**
+  (erstes Parameter `modifier: Modifier = Modifier`); in Composables keine vollqualifizierten
+  Paketnamen inline, sondern Imports.
+- **Toter Code wird entfernt statt aufgehoben** (Template-Reste, ungenutzte Methoden, doppelte
+  Singleton-Pfade). Datei-/DB-IO läuft nie auf dem Main-Thread (`Dispatchers.IO`).
 
 ## Import-Formate (Entscheidung 2026-11-21)
 

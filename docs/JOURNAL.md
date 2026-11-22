@@ -31,6 +31,29 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Nächste Schritte (Phase 5/6): CSV-BOM-Bug fixen (siehe Offene Bugs), KaTeX-Assets fürs LaTeX-Rendering,
   R8/Release + Play-Checkliste, Dokka/LaTeX-Handbuch, evtl. Design-Repo auf GitHub.
 
+## 2026-11-22 (Session 2 – Code-Review & Cleanup, Auftrag des Nutzers)
+
+- **Auftrag (verbindlich, in AGENTS.md verankert):** Code bleibt lesbar für Menschen UND andere KIs –
+  kein „KI-Slob“; dokumentiert (KDoc), keine störenden Code-Doppelungen, im Zweifel Lesbarkeit vor Funktionalität.
+- **Recherche:** skills.sh findet nichts Besseres für KDoc/Refactoring (gefunden: `mattpocock/skills@code-review`,
+  920K Installs – Installation erst nach Rückfrage wg. Regel „vor Installation fragen“).
+  Leitlinie = offizieller **Android Kotlin Style Guide**: KDoc für alle public/protected Member
+  (außer wirklich selbst-erklärende), `@param`/`@return` nur bei längeren Erklärungen, Kommentare erklären das Warum.
+- **Umgesetzt (Cleanup-Pass):**
+  - UI-Duplikate ausgelagert nach `ui/components/`: `QuizTopAppBar`, `AppButton`/`AppOutlinedButton`, `LevelChips`.
+  - Datei-IO im SAF-Callback lief auf dem Main-Thread (ANR-Risiko) → jetzt `Dispatchers.IO`; Größenfehler meldet
+    jetzt „zu groß“ statt fälschlich „Datei ist leer“ (vorher toter „besser direkt:"-Kommentar).
+  - Doppel-Collector beseitigt: `SetsViewModel` sammelt den Room-Flow einmalig in `init` (Room liefert Updates
+    von allein); `QuizViewModel` beobachtet die Level-Verteilung über `activeSetId`-StateFlow mit `collectLatest`.
+  - Doppelter DB-Pfad entfernt: `QuizDatabase.get()`-Singleton war ungenutzt – nur noch Hilt (`QuizModule`).
+  - Toter Code entfernt: ungenutzter `Question`-Import im Parser, ungenutzte DAO-/Repository-Methoden
+    (Sammlungs-API bleibt für Phase 4), Android-Studio-Template-Tests (`ExampleUnitTest`/`ExampleInstrumentedTest`).
+  - `Question` vom Root-Paket nach `model/` verschoben (Pakete data/ui/model laut Architektur).
+  - Vollqualifizierte Namen inline (`androidx.compose.material3.Button`) durch Imports ersetzt; Type.kt-Template-Rest aufgeräumt.
+- **Befund für Phase 4:** Konflikt-Dialog „Ersetzen“ war funktionslos (Button tat nichts) → jetzt ehrlicher Hinweis;
+  der volle Dialog (Ersetzen/Ergänzen/Abbrechen) folgt in Phase 4 wie geplant.
+- **Offen:** CSV-BOM-Bug (siehe unten) weiterhin zu fixen in Phase 5.
+
 ## Offene Bugs (2026-11-21)
 
 - **CSV-Laden über Datei-Picker** meldet im Emulator: „erste Zeile hat keine …“

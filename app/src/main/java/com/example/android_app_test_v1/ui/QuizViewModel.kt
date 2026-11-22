@@ -2,9 +2,8 @@ package com.example.android_app_test_v1.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.android_app_test_v1.Question
+import com.example.android_app_test_v1.model.Question
 import com.example.android_app_test_v1.data.IoDispatcher
-import com.example.android_app_test_v1.data.LevelCount
 import com.example.android_app_test_v1.data.MAX_LEVEL
 import com.example.android_app_test_v1.data.QuizRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -12,6 +11,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -37,29 +39,38 @@ data class QuizUiState(
 @HiltViewModel
 class QuizViewModel @Inject constructor(
     private val repository: QuizRepository,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
     private var queue: List<Question> = emptyList()
-    private var setId: String? = null
+
+    /** Aktives Set als StateFlow: darüber läuft genau ein Collector für die Level-Verteilung. */
+    private val activeSetId = MutableStateFlow<String?>(null)
+
+    init {
+        // Level-Verteilung (L-Chips) reaktiv verfolgen. collectLatest beendet den alten
+        // Collector, sobald ein neues Set aktiv wird – so gibt es nie zwei parallele Collector.
+        viewModelScope.launch(ioDispatcher) {
+            activeSetId.filterNotNull().collectLatest { id ->
+                repository.observeLevelDistribution(id).collect { counts ->
+                    _uiState.update { state ->
+                        state.copy(levelDistribution = counts.associate { it.level to it.count })
+                    }
+                }
+            }
+        }
+    }
 
     /** Startet eine neue Runde für das Set [setId]. */
     fun startRound(setId: String) {
-        this.setId = setId
+        activeSetId.value = setId
         viewModelScope.launch(ioDispatcher) {
             try {
                 queue = repository.startRound(setId)
-                val dist = repository.observeLevelDistribution(setId)
-                // erste Verteilung einmalig laden:
-                val first = mutableMapOf<Int, Int>()
-                dist.collect { counts ->
-                    first.clear()
-                    counts.forEach { first[it.level] = it.count }
-                    _uiState.value = _uiState.value.copy(levelDistribution = first.toMap())
-                }
+                // levelDistribution behalten wir aus dem laufenden Collector (Chips sollen nicht flackern)
                 _uiState.value = QuizUiState(
                     question = queue.firstOrNull(),
                     index = 0,
@@ -67,6 +78,7 @@ class QuizViewModel @Inject constructor(
                     selected = null,
                     correctCount = 0,
                     finished = queue.isEmpty(),
+                    levelDistribution = _uiState.value.levelDistribution,
                 )
             } catch (e: Exception) {
                 _uiState.value = QuizUiState(error = e.message ?: "Fehler beim Laden der Fragen")

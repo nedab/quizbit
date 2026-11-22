@@ -48,7 +48,7 @@ sealed interface SetsEvent {
 @HiltViewModel
 class SetsViewModel @Inject constructor(
     private val repository: QuizRepository,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<SetsUiState>(SetsUiState.Loading)
@@ -58,13 +58,9 @@ class SetsViewModel @Inject constructor(
     val events: SharedFlow<SetsEvent> = _events.asSharedFlow()
 
     init {
-        load()
-    }
-
-    /** Lädt/aktualisiert die Setliste (z. B. nach Import oder Löschen). */
-    fun load() {
+        // Einmalig sammeln: Room liefert Änderungen (Import/Löschen) automatisch als
+        // neuen Flow-Wert. Ein erneutes load() würde einen zweiten Collector starten.
         viewModelScope.launch(ioDispatcher) {
-            _uiState.value = SetsUiState.Loading
             try {
                 repository.observeSetsWithCounts().collect { sets: List<SetWithCount> ->
                     _uiState.value = SetsUiState.Success(

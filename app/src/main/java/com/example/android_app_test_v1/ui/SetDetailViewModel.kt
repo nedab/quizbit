@@ -29,7 +29,7 @@ data class SetDetailUiState(
 @HiltViewModel
 class SetDetailViewModel @Inject constructor(
     private val repository: QuizRepository,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SetDetailUiState())
