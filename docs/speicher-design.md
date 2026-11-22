@@ -149,6 +149,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] Navigation3-Härtung: ViewModel + SaveableState pro NavEntry (`rememberViewModelStoreNavEntryDecorator` / `rememberSaveableStateHolderNavEntryDecorator`)
   - [x] Sammlungen-UI: eigener Screen (anlegen/löschen), Zuordnen-Dialog im Set-Detail, Filter-Chips in der Setliste
   - [x] Konflikt-Dialog beim Re-Import: Ersetzen / Ergänzen / Abbrechen (Duplikate per Fragetext überspringen)
+  - [ ] **Statistik messen & visualisieren (Nutzer-Idee 2026-11-22):** Antwortzeit pro Antwort + Richtigkeitsquote.
+    Daten: `level_states` um `correctCount` + `totalAnswerTimeMs` erweitern (Room v2 + Migration `ALTER TABLE`),
+    messen im QuizViewModel (Zeitstempel beim Anzeigen der Frage → Antwort). UI: Statistik-Card im Set-Detail
+    (Quote als Balken + Ø Antwortzeit, Theme-Farben, TalkBack-Semantik), Summary zeigt Runden-Quote + Ø Zeit.
   - [ ] Menü/Settings-Screen (Overflow ⋮ in der TopBar: Dark Mode, Sammlungen, Über & Lizenz GPL-3.0)
   - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
   - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)

@@ -13,9 +13,10 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 
 - **Master-Plan:** `docs/speicher-design.md` (Phasen 0–6 mit Checkboxes, Sicherheitskonzept,
   Dateiformat-Spezifikation). Vor Arbeiten Plan lesen, danach Checkboxen aktualisieren.
-- **Aktueller Stand:** Phasen 0–3 ✅, Phase 4 🔄 läuft (2026-11-22: Cleanup-Pass, Navigation3-Decorators,
-  Sammlungen-UI, Konflikt-Dialog Ersetzen/Ergänzen/Abbrechen – Details `docs/JOURNAL.md`, offene Punkte
-  als wachsende Liste in `docs/speicher-design.md` §8: Menü/Settings, adaptive Layouts, Previews, Import-Vorschau).
+- **Aktueller Stand:** Phasen 0–3 ✅, Phase 4 🔄 läuft – **gepusht auf main** (2026-11-22: Cleanup-Pass,
+  Navigation3-Decorators, Sammlungen-UI, Konflikt-Dialog Ersetzen/Ergänzen/Abbrechen; 22/22 Tests grün).
+  Offene Phase-4-Punkte als wachsende Liste in `docs/speicher-design.md` §8 (u. a. Menü/Settings, Statistik
+  Antwortzeit/Quote, adaptive Layouts, Previews, Import-Vorschau). Session-Ende-Details: `docs/JOURNAL.md`.
 - **GitHub:** `nedab/test-v1` (privat, Branch `main`). `gh auth setup-git` ist eingerichtet.
 - **Build/Test:** `./gradlew assembleDebug`, `./gradlew testDebugUnitTest`.
 
@@ -248,6 +249,8 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
 **Lernende (Anwender:innen):**
 - Tägliche Erinnerung (lokale Notification, kein Konto nötig)
 - Streak & einfache Statistik („heute gelernt“, Serie) – motivierend
+- **Richtigkeitsquote + Ø Antwortzeit pro Set messen & anzeigen** (Nutzer-Idee 2026-11-22, Phase 4,
+  Details `docs/speicher-design.md` §8)
 - Fortschritt pro Set sichtbar (Level-Verteilung als Balken)
 - „Nur fällige Fragen" vs. „alles üben"
 - Antwort-Animation + optionale Sounds

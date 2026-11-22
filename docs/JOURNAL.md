@@ -73,6 +73,22 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Nächste Phase-4-Punkte (wachsen mit): Menü/Settings-Screen (⋮), adaptive Layouts (WindowSizeClass),
   Previews (Light/Dark/1.5x), Import-Vorschau, „Text einfügen".
 
+## Session-Ende 2026-11-22 (Wiederaufnahme später – „keine Zeit mehr", User)
+
+- **Gepusht:** `nedab/test-v1` main = Phase-4-Start. Commits: `a168256` (Cleanup-Pass: lesbarer Code),
+  `3bb56af` (Sammlungen-UI, Konflikt-Dialog Ersetzen/Ergänzen/Abbrechen, Nav3-Decorators), + Doku-Commit.
+- Build grün (`assembleDebug` + `testDebugUnitTest`), **22/22 Unit-Tests grün**, keine Compiler-Warnungen.
+- Phasenplan ist „mitwachsend" (speicher-design.md §8): Phase 4 🔄 läuft mit offener Unterpunkt-Liste.
+- **Phase 4 offen (nächste Punkte, Reihenfolge offen):**
+  1. Menü/Settings-Screen (Overflow ⋮ in TopBar: Dark Mode via DataStore, Sammlungen, Über & Lizenz GPL-3.0)
+  2. Emulator-Test der neuen Screens (AVD `Medium_Phone_API_35`, run-and-see, danach GUI-Abbild nach `../test-v1-figcraft/`)
+  3. Statistik (Nutzer-Idee 2026-11-22, nur notiert): Antwortzeit + Richtigkeitsquote messen & visualisieren – Plan in speicher-design.md §8
+  4. Adaptive Layouts (`WindowSizeClass`, `widthIn(max = 600.dp)`), Previews (light/dark/1.5x), Import-Vorschau, „Text einfügen"
+- **Offener Bug:** CSV-BOM beim Datei-Picker (Phase 5, siehe unten).
+- **Laufende Dienste bei Session-Ende:** FigCraft Control-Server (Port 9886) = AUS, kein Emulator/adb aktiv.
+  Start bei Bedarf: `../figcraft.sh` (Design), Emulator `Medium_Phone_API_35`.
+- Nächste Session: `AGENTS.md` + `docs/speicher-design.md` §8 lesen, dann nächsten Phase-4-Punkt bauen.
+
 ## Offene Bugs (2026-11-21)
 
 - **CSV-Laden über Datei-Picker** meldet im Emulator: „erste Zeile hat keine …“
