@@ -176,8 +176,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)
   - [ ] „Text einfügen" (Markdown direkt, ohne Datei)
   - [ ] Set exportieren/teilen (CSV/Markdown per ShareSheet)
-- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln (Manifest schon ok: allowBackup + backup_rules), manuelle Tests (falsche/große Dateien, kaputtes JSON); CSV-BOM + `Opt1|Opt2|Opt3`-Kopfzeile ✅ gefixt 2026-11-27. **Gates:** `./gradlew :app:lintDebug` (2026-11-27: 0 Errors) + `:app:testDebugUnitTest` + Dependency Verification aktiv (`gradle/verification-metadata.xml`, sha256); optional OWASP dependency-check/detekt nach Absprache
-- [ ] **Phase 6 – ⬜ Build, Verify & Doku:** `assembleDebug` + `testDebugUnitTest` auf Emulator/Gerät, Dokka, GitHub-Wiki, LaTeX-Handbuch, Push-Meilenstein
+- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln (Manifest schon ok: allowBackup + backup_rules), manuelle Tests (falsche/große Dateien, kaputtes JSON); CSV-BOM + `Opt1|Opt2|Opt3`-Kopfzeile ✅ gefixt 2026-11-27. **Gates (eingerichtet 2026-11-27):** CI `.github/workflows/ci.yml` (Push/PR: assembleDebug + testDebugUnitTest + lintDebug [failt bei Errors, aktuell 0] + detekt report-only) + `.github/workflows/security.yml` (OSV-CVE-Scan `scripts/osv-scan.py` → **0 CVEs in 164 Deps**; OWASP dependency-check nur mit NVD_API_KEY) + Dependency Verification (`gradle/verification-metadata.xml`, sha256 bei jedem Build)
+- [ ] **Phase 6 – ⬜ Build, Verify & Doku:** Release-Build auf Emulator/Gerät, Dokka, GitHub-Wiki, LaTeX-Handbuch, Push-Meilenstein
 
 ---
 

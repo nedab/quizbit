@@ -115,6 +115,15 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   über dem NavDisplay zeigt den Backstack-Pfad, Einträge klickbar (Zurücksprung), letzte Ebene fett.
   SetDetail/SetsList tragen Namen für die Anzeige. Emulator: „Meine Sets › Mathe LaTeX › Quiz“ ✓.
   Menü/Settings zeigt jetzt **Version + Build-Nr.** direkt („Version 1.0 · Build 1“). 38/38 Tests grün.
+- **CVE-Scan-Ergebnis (2026-11-27):** OSV (`api.osv.dev/v1/querybatch`, ohne Key) über alle 164 resolved
+  Dependencies der `releaseRuntimeClasspath`: **0 bekannte CVEs** (`scripts/osv-scan.py`, exit 1 bei Findings).
+  OWASP Dependency-Check lokal ohne NVD-API-Key nicht praktikabel (Dauertunden) → läuft nur in CI mit
+  `NVD_API_KEY`-Secret (`.github/workflows/security.yml`, wöchentlich + manuell).
+- **CI-Gates eingerichtet (2026-11-27):** `.github/workflows/ci.yml` (Push/PR auf main:
+  `assembleDebug + testDebugUnitTest + lintDebug + detekt`; Lint failt bei Errors, detekt report-only).
+  `security.yml`: OSV-Scan immer, Dependency-Check mit Key. Dependency Verification prüft zusätzlich
+  sha256-Checksums bei jedem Build.
+- detekt-Stand nach Config: 33 Findings (v. a. Komplexität im gehärteten Parser – bewusst so, Triage folgt).
 - **Sicherheitstools eingerichtet (User-Anfrage 2026-11-27, „Token sparen"):**
   - **Android Lint** `./gradlew :app:lintDebug` → **0 Errors** (nur Versions-Hinweise + RedundantLabel; Manifest sauber).
   - **Gradle Dependency Verification** aktiv: `gradle/verification-metadata.xml` (sha256, ~1200 Komponenten) –

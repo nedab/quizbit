@@ -1,0 +1,22 @@
+# CI-Gate: auf jedem Push/PR gegen main – Build + Unit-Tests + Android Lint (failt bei Errors)
+# + detekt (report-only). Dependency Verification (verification-metadata.xml) prueft Checksums automatisch.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: assembleDebug + testDebugUnitTest + lintDebug + detekt
+        run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:detekt
