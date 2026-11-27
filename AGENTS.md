@@ -15,9 +15,10 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
   Dateiformat-Spezifikation). Vor Arbeiten Plan lesen, danach Checkboxen aktualisieren.
 - **Aktueller Stand:** Phasen 0–3 ✅, Phase 4 🔄 läuft – **gepusht auf main** (2026-11-27: Cleanup-Pass,
   Navigation3-Decorators, Sammlungen-UI, Konflikt-Dialog, Statistik Antwortzeit/Quote, Menü/Settings mit
-  Dark Mode via DataStore; 28/28 Tests grün). Offene Phase-4-Punkte als wachsende Liste in
-  `docs/speicher-design.md` §8 (u. a. Emulator-Test, adaptive Layouts, Previews, Import-Vorschau).
-  Session-Ende-Details: `docs/JOURNAL.md`.
+  Dark Mode via DataStore, CSV-BOM/Opt-Zeilen-Fix; **29/29 Tests grün**). Pause 2026-11-27: Emulator
+  `Medium_Phone_API_35` läuft noch (run-and-see debuggt Taps, `/tmp/opencode/emulator-test3.sh`),
+  FigCraft aus. Offene Phase-4-Punkte als wachsende Liste in `docs/speicher-design.md` §8.
+  Session-Details: `docs/JOURNAL.md`.
 - **GitHub:** `nedab/test-v1` (privat, Branch `main`). `gh auth setup-git` ist eingerichtet.
 - **Build/Test:** `./gradlew assembleDebug`, `./gradlew testDebugUnitTest`.
 

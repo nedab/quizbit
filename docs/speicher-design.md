@@ -157,12 +157,15 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] Menü/Settings-Screen (2026-11-27): ⋮-Overflow in der TopBar der Setliste → `SettingsScreen`
     mit Dark Mode (System/Hell/Dunkel, persistiert im DataStore via `SettingsRepository`, Theme reagiert
     sofort – MainActivity liest den Flow) + Sammlungen + Über & Lizenz (GPL-3.0, Offline-Hinweis)
+  - [🔄] Emulator-Test (run-and-see, begonnen 2026-11-27): AVD `Medium_Phone_API_35` läuft, Start-Screen ok,
+    Taps via uiautomator debuggen (`/tmp/opencode/emulator-test3.sh`), dann kompletter Durchlauf +
+    GUI-Abbild nach `../test-v1-figcraft/screenshots/`
   - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
   - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)
   - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)
   - [ ] „Text einfügen" (Markdown direkt, ohne Datei)
   - [ ] Set exportieren/teilen (CSV/Markdown per ShareSheet)
-- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche/große Dateien, kaputtes JSON), CSV-BOM-Fix (bekannter Bug)
+- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche/große Dateien, kaputtes JSON); CSV-BOM + `Opt1|Opt2|Opt3`-Kopfzeile ✅ gefixt 2026-11-27 (Parser: BOM-Strip + „opt“, Test in QuestionParserTest)
 - [ ] **Phase 6 – ⬜ Build, Verify & Doku:** `assembleDebug` + `testDebugUnitTest` auf Emulator/Gerät, Dokka, GitHub-Wiki, LaTeX-Handbuch, Push-Meilenstein
 
 ---

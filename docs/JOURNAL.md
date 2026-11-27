@@ -89,8 +89,16 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Dark Mode (System/Hell/Dunkel) liegt im **DataStore** (`SettingsRepository`, Flow) – MainActivity
   liest ihn und setzt das Theme sofort um. Dazu: Sammlungen-Verwaltung + Über & Lizenz (GPL-3.0).
   Neu: `SettingsRepository`/`SettingsViewModel`/`SettingsScreen`, NavKey `Settings`, Test 28/28 grün.
-- Nächste Phase-4-Punkte (Reihenfolge offen): Emulator-Test der Screens (run-and-see + GUI-Abbild nach
-  `../test-v1-figcraft/`), adaptive Layouts, Previews, Import-Vorschau, „Text einfügen".
+- **CSV-BOM/Opt-Bug gefixt (2026-11-27, vorgezogen aus Phase 5):** Beim Beispiel „Mathe LaTeX“ kam
+  „keine Kopfzeile“ – Ursache: Kopfzeile `Opt1|Opt2|Opt3` (Parser suchte nur „option“) + UTF-8-BOM
+  (U+FEFF wird von `trim()` nicht entfernt). Fix im Parser: BOM strippen + Spaltenerkennung „opt“.
+  Test: BOM + `Opt1|Opt2|Opt3` → 29/29 grün.
+- **Emulator-Test (run-and-see) begonnen 2026-11-27:** AVD `Medium_Phone_API_35` bootet, APK installiert,
+  Start-Screen sieht gut aus (TopBar mit 📂 + ⋮, 3 Buttons). Screenshots: `../test-v1-figcraft/screenshots/2026-11-27-emulator/`.
+  Offen: uiautomator-Taps treffen noch nicht zuverlässig (Skript in `/tmp/opencode/emulator-test3.sh` debuggen,
+  dann kompletter Durchlauf: Import → Quiz → Summary → Statistik-Card → Dark Mode).
+- Nächste Phase-4-Punkte (Reihenfolge offen): Emulator-Test fertig debuggen, adaptive Layouts, Previews,
+  Import-Vorschau, „Text einfügen".
 
 ## Session-Ende 2026-11-22 (Wiederaufnahme später – „keine Zeit mehr", User)
 
@@ -108,9 +116,7 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Start bei Bedarf: `../figcraft.sh` (Design), Emulator `Medium_Phone_API_35`.
 - Nächste Session: `AGENTS.md` + `docs/speicher-design.md` §8 lesen, dann nächsten Phase-4-Punkt bauen.
 
-## Offene Bugs (2026-11-21)
+## Offene Bugs
 
-- **CSV-Laden über Datei-Picker** meldet im Emulator: „erste Zeile hat keine …“
-  (vermutlich: UTF-8-BOM am Dateianfang oder Spaltennamen nicht erkannt).
-  Zu prüfen in Phase 5: BOM strippen (`\uFEFF` entfernen), Delimiter robuster,
-  Fehlermeldung mit den erkannten Spaltennamen. Reproduktion: beliebige CSV per Picker laden.
+- ~~CSV-Laden: „keine Kopfzeile“~~ → **✅ gefixt 2026-11-27** (BOM-Strip + Spaltenerkennung „opt“; siehe Session 3).
+  Verbleibend zu prüfen in Phase 5: Datei-Picker mit BOM-CSV von extern + Fehlermeldung mit erkannten Spaltennamen.

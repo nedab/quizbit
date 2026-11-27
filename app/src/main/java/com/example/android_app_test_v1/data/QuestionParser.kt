@@ -52,7 +52,9 @@ object QuestionParser {
     fun parse(content: String, fileName: String = ""): ParseResult {
         if (content.length > MAX_CONTENT_CHARS)
             return ParseResult.Error("Die Datei ist zu groß (max. ${MAX_CONTENT_CHARS / 1_000_000} MB). Bitte kleinere Datei wählen.")
-        val c = content.trim()
+        // UTF-8-BOM am Dateianfang strippen – trim() entfernt ihn nicht (U+FEFF > U+0020),
+        // sonst wird die erste Kopfzeile nicht erkannt (bekannter Bug 2026-11-21).
+        val c = content.removePrefix("\uFEFF").trim()
         if (c.isEmpty()) return ParseResult.Error("Die Datei ist leer.")
         return when {
             fileName.endsWith(".json", ignoreCase = true) || c.startsWith("[") || c.startsWith("{") ->
@@ -122,7 +124,8 @@ object QuestionParser {
         val colSet = header.indexOfFirst { it == "set" || it.startsWith("set ") }.takeIf { it >= 0 && hasHeader }
         val colThema = header.indexOfFirst { it.contains("thema") || it.contains("kategorie") || it == "category" }.takeIf { it >= 0 && hasHeader }
         val colFrage = if (hasHeader) header.indexOfFirst { it.contains("frage") || it.contains("question") || it == "q" || it == "text" } else 0
-        val colOpt = if (hasHeader) header.indexOfFirst { it.contains("option") || it.contains("antworten") || it.contains("choices") || it.contains("answers") } else 1
+        // „opt“ deckt „Optionen“ UND „Opt1|Opt2|Opt3“ ab (Beispiel-CSV)
+        val colOpt = if (hasHeader) header.indexOfFirst { it.contains("opt") || it.contains("antworten") || it.contains("choices") || it.contains("answers") } else 1
         val colAntwort = if (hasHeader) header.indexOfFirst { it.contains("antwort") || it == "answer" || it == "richtig" || it == "correct" || it.contains("loesung") || it == "solution" } else 2
         if (colFrage < 0 || colOpt < 0 || colAntwort < 0)
             return ParseResult.Error("Die Kopfzeile enthält keine Spalten für Frage, Optionen und Antwort.")

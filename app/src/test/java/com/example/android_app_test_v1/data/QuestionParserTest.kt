@@ -103,6 +103,19 @@ class QuestionParserTest {
     }
 
     @Test
+    fun `CSV mit UTF-8-BOM und Kopfzeile Opt1|Opt2|Opt3 wird korrekt geparst`() {
+        // BOM + "Opt1|Opt2|Opt3" waren der Bug beim Beispiel-Set „Mathe LaTeX" (2026-11-27)
+        val csv = "\uFEFF" + "Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort\n" +
+            "\"Mathe LaTeX\";\"Grundrechenarten\";\"Was ist \$7 x 8\$?\";\"\$54\$|\$56\$|\$63\$\";\"\$56\$\""
+        val r = success(QuestionParser.parse(csv, "mathe.csv"))
+        assertEquals("Mathe LaTeX", r.setName)
+        assertEquals("Was ist \$7 x 8\$?", r.questions[0].text)
+        assertEquals(listOf("\$54\$", "\$56\$", "\$63\$"), r.questions[0].options)
+        assertEquals(1, r.questions[0].correctIndex) // "$56$" per Text-Match
+        assertEquals("Grundrechenarten", r.questions[0].thema)
+    }
+
+    @Test
     fun `SimpleJson listToJson und jsonToList sind rundreise-sicher`() {
         val liste = listOf("a\"b", "zeile\numbruch", "\\slash")
         assertEquals(liste, SimpleJson.jsonToList(SimpleJson.listToJson(liste)))
