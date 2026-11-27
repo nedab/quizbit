@@ -19,6 +19,7 @@ import javax.inject.Singleton
 @Singleton
 class QuizRepository @Inject constructor(
     private val dao: QuizDao,
+    private val settingsRepository: SettingsRepository,
 ) {
 
     // ------------------------------------------------------------- Sets
@@ -130,6 +131,8 @@ class QuizRepository @Inject constructor(
     suspend fun recordAnswer(questionId: String, correct: Boolean, durationMs: Long) {
         val current = levelOf(questionId)
         dao.recordAnswer(questionId, nextLevel(current, correct), correct, if (correct) 1 else 0, durationMs)
+        // Streak zählt nur, wenn wirklich etwas zu lernen war (Frage noch nicht auf L4 „sitzt“)
+        settingsRepository.markStudied(learnedSomething = current < MAX_LEVEL)
     }
 
     /** Statistik eines Sets (Antworten, Richtig-Quote, Ø Antwortzeit) – reaktiv. */

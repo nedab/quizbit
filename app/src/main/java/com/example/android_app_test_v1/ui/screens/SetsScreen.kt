@@ -94,6 +94,7 @@ fun SetsScreen(
     onCollectionsClick: () -> Unit,
     onOpenSettings: () -> Unit,
     onScanQr: () -> Unit,
+    onQuickStart: (setId: String) -> Unit,
     viewModel: SetsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -214,6 +215,22 @@ fun SetsScreen(
                 is SetsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
                 is SetsUiState.Error -> Text("❌ ${s.message}", color = LocalExtendedColors.current.error)
                 is SetsUiState.Success -> {
+                    // Flow: Direkteinstieg „Heute lernen" (1 Klick ins Quiz) + Streak-Anzeige
+                    if (s.sets.isNotEmpty()) {
+                        val first = s.sets.first()
+                        AppButton(
+                            text = "▶ Heute lernen: ${first.name} (${first.questionCount} Fragen)",
+                            onClick = { onQuickStart(first.id) },
+                            icon = painterResource(R.drawable.ic_play),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (s.streak > 0) Text("🔥 ${s.streak} Tage in Folge", style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                if (s.studiedToday) "Heute schon gelernt ✅" else "Heute noch nicht gelernt",
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
                     // Filter-Chips: „Alle“ + jede Sammlung
                     if (s.collections.isNotEmpty()) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

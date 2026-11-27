@@ -118,6 +118,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
+- **Flow-Verbesserungen + Streak mit Anti-Farming (User 2026-11-27):** Start-Screen hat „▶ Heute lernen:
+  {Set}“ (1 Klick ins Quiz) + Streak-Anzeige („🔥 n Tage in Folge“ / „heute schon gelernt ✅“), Buttons drücken
+  sich sanft ein (Scale 0.97). Streak zählt nur, wenn die Frage **nicht schon L4** war (`markStudied(learnedSomething)`)
+  – sonst könnte man ein fertiges Set täglich farmen. Sichtbar im Set-Detail: „✅ Alle Fragen sitzen (L4) –
+  zählt nicht mehr zum Streak“. Tests: nextStreak-Logik 4× + markStudied-Flag – 54/54 grün.
 - **Stufe 1 QR-Transfer gebaut (User 2026-11-27):** `data/QrTransfer.kt` (deflate+hex, LZQ1/LZQ2-Protokoll,
   ~550 Bytes komprimiert pro QR → 1 Code ≈ 15–60 Fragen je nach Textlänge; Chunking bis ~40 Codes).
   UI: Set-Detail zeigt „Als QR teilbar: N Code(s)“, QrShowScreen (auto-advance), QrScanScreen (CameraX+zxing,

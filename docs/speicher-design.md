@@ -180,6 +180,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] Import-Vorschau vor dem Speichern (2026-11-27): Dialog mit editierbarem Set-Namen, Fragenliste,
     Warnungen – Speichern erst nach „Importieren“. „Text einfügen" (Markdown-Tasklist/CSV, 2026-11-27):
     eigener Parserzweig `## Frage` + `- [x]`/`- [ ]`, Vorschau greift auch hier. Emulator verifiziert.
+  - [x] **Flow/Streak (2026-11-27):** „Heute lernen"-Direkteinstieg + 🔥 Streak auf Start-Screen +
+    Button-Press-Animation. Anti-Farming: Streak zählt nur bei Fragen unter L4; Set-Detail zeigt
+    „alle L4 → zählt nicht mehr zum Streak“. Tests: 54/54 grün.
   - [ ] **Feature: Transfer auf anderes Gerät (AirDrop-ähnlich) – Stufenplan (User-Idee 2026-11-27, Recherche siehe JOURNAL):**
     - [x] **Stufe 0 – fertig:** Export als CSV/MD-Datei via ShareSheet → Quick Share (Nearby Share), WhatsApp,
       E-Mail … erscheint automatisch im System-ShareSheet, **keine Permissions nötig**; Empfänger lädt per SAF

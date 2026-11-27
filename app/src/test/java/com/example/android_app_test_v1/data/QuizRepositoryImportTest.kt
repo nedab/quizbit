@@ -15,7 +15,7 @@ import org.junit.Test
 class QuizRepositoryImportTest {
 
     private val dao = mockk<QuizDao>(relaxed = true)
-    private val repo = QuizRepository(dao)
+    private val repo = QuizRepository(dao, mockk<SettingsRepository>(relaxed = true))
 
     @Test
     fun `import legt Set Fragen und Level L0 an`() = runTest {

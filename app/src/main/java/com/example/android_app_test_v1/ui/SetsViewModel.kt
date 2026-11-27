@@ -7,6 +7,7 @@ import com.example.android_app_test_v1.data.ImportOutcome
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.QuizRepository
 import com.example.android_app_test_v1.data.SetWithCount
+import com.example.android_app_test_v1.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -26,6 +27,8 @@ sealed interface SetsUiState {
         val sets: List<SetItem>,
         val collections: List<CollectionItem> = emptyList(), // für die Filter-Chips
         val activeFilter: String? = null,                     // null = alle Sets
+        val streak: Int = 0,                                  // Lern-Serie (🔥 Tage in Folge)
+        val studiedToday: Boolean = false,                    // heute schon gelernt?
     ) : SetsUiState
     data class Error(val message: String) : SetsUiState
 }
@@ -60,6 +63,7 @@ sealed interface SetsEvent {
 @HiltViewModel
 class SetsViewModel @Inject constructor(
     private val repository: QuizRepository,
+    private val settingsRepository: SettingsRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
@@ -74,14 +78,16 @@ class SetsViewModel @Inject constructor(
 
     init {
         // Einmalig sammeln: Room liefert Änderungen (Import/Löschen/Zuordnen) automatisch
-        // als neuen Flow-Wert. Sets, Sammlungen und Filter werden zusammengeführt.
+        // als neuen Flow-Wert. Sets, Sammlungen, Filter + Streak werden zusammengeführt.
         viewModelScope.launch(ioDispatcher) {
             try {
                 combine(
                     repository.observeSetsWithCounts(),
                     repository.observeCollectionsWithCounts(),
                     collectionFilter,
-                ) { sets: List<SetWithCount>, collections: List<CollectionWithCount>, filter: String? ->
+                    settingsRepository.streak,
+                    settingsRepository.studiedToday,
+                ) { sets: List<SetWithCount>, collections: List<CollectionWithCount>, filter: String?, streak: Int, studiedToday: Boolean ->
                     val collectionNames = collections.associate { it.id to it.name }
                     SetsUiState.Success(
                         sets = sets
@@ -96,6 +102,8 @@ class SetsViewModel @Inject constructor(
                             },
                         collections = collections.map { CollectionItem(it.id, it.name) },
                         activeFilter = filter,
+                        streak = streak,
+                        studiedToday = studiedToday,
                     )
                 }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {

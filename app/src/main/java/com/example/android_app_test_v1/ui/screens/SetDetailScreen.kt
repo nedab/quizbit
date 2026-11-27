@@ -100,6 +100,14 @@ fun SetDetailScreen(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+            // Sichtbar machen: fertiges Set (alles L4) zählt nicht mehr zum Streak (Anti-Farming)
+            if (state.allMastered) {
+                Text(
+                    "✅ Alle Fragen sitzen (L4) – dieses Set zählt nicht mehr zum Streak 🔥",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = LocalExtendedColors.current.success,
+                )
+            }
 
             Spacer(Modifier.height(8.dp))
             AppButton(

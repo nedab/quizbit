@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.LevelCount
+import com.example.android_app_test_v1.data.MAX_LEVEL
 import com.example.android_app_test_v1.data.QrTransfer
 import com.example.android_app_test_v1.data.QuizRepository
 import com.example.android_app_test_v1.data.SetExporter
@@ -30,6 +31,7 @@ data class SetDetailUiState(
     val currentCollectionId: String? = null,      // aktuell zugeordnete Sammlung
     val stats: SetStats? = null,                  // Statistik-Card (Quote + Ø Antwortzeit)
     val qrCodeCount: Int = 0,                     // „als QR teilbar: N Code(s)“
+    val allMastered: Boolean = false,             // alle Fragen auf L4 -> Set zählt nicht mehr zum Streak
     val error: String? = null,
 )
 
@@ -69,13 +71,17 @@ class SetDetailViewModel @Inject constructor(
                     repository.observeSetStats(setId),
                 ) { sets, counts: List<LevelCount>, collections: List<CollectionWithCount>, stats: SetStats ->
                     val set = sets.firstOrNull { it.id == setId }
+                    val questionCount = set?.questionCount ?: 0
+                    val dist = counts.associate { it.level to it.count }
                     SetDetailUiState(
                         setName = set?.name ?: "",
-                        questionCount = set?.questionCount ?: 0,
-                        levelCounts = counts.associate { it.level to it.count },
+                        questionCount = questionCount,
+                        levelCounts = dist,
                         collections = collections.map { CollectionItem(it.id, it.name) },
                         currentCollectionId = set?.collectionId,
                         stats = stats,
+                        // alle Fragen auf L4 -> Set ist „fertig" und farmt keinen Streak mehr
+                        allMastered = questionCount > 0 && (dist[MAX_LEVEL] ?: 0) >= questionCount,
                     )
                 }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {

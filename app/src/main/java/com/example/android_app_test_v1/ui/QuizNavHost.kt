@@ -76,6 +76,7 @@ fun QuizNavHost() {
                     onCollectionsClick = { backStack.add(Collections) },
                     onOpenSettings = { backStack.add(Settings) },
                     onScanQr = { backStack.add(QrScan) },
+                    onQuickStart = { setId -> backStack.add(Quiz(setId)) },
                 )
             }
             entry<QrScan> {

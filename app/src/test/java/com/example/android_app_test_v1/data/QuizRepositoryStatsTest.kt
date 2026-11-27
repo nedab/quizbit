@@ -5,6 +5,7 @@ import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
+// MAX_LEVEL kommt aus dem data-Paket (gleicher Package)
 
 /**
  * Tests für die Statistik: recordAnswer muss Antwortzeit (ms) und
@@ -13,7 +14,8 @@ import org.junit.Test
 class QuizRepositoryStatsTest {
 
     private val dao = mockk<QuizDao>(relaxed = true)
-    private val repo = QuizRepository(dao)
+    private val settings = mockk<SettingsRepository>(relaxed = true)
+    private val repo = QuizRepository(dao, settings)
 
     @Test
     fun `recordAnswer richtig erhoeht Level und Boost und uebernimmt die Dauer`() = runTest {
@@ -31,5 +33,17 @@ class QuizRepositoryStatsTest {
         repo.recordAnswer("q1", correct = false, durationMs = 900L)
 
         coVerify { dao.recordAnswer("q1", newLevel = 0, correct = false, correctBoost = 0, durationMs = 900L) }
+    }
+
+    @Test
+    fun `streak zaehlt nur wenn frage noch nicht auf L4 sitzt`() = runTest {
+        coEvery { dao.getLevelState("qLern") } returns LevelStateEntity(questionId = "qLern", level = 2)
+        coEvery { dao.getLevelState("qFertig") } returns LevelStateEntity(questionId = "qFertig", level = MAX_LEVEL)
+
+        repo.recordAnswer("qLern", correct = true, durationMs = 1_000L)
+        repo.recordAnswer("qFertig", correct = true, durationMs = 500L)
+
+        coVerify { settings.markStudied(learnedSomething = true) }  // L2 -> zaehlt
+        coVerify { settings.markStudied(learnedSomething = false) } // L4 -> farm-Schutz
     }
 }

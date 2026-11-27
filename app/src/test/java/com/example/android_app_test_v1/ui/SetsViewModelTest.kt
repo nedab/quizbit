@@ -5,6 +5,7 @@ import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.QuizRepository
 import com.example.android_app_test_v1.data.SetWithCount
 import io.mockk.coEvery
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -49,7 +50,10 @@ class SetsViewModelTest {
             listOf(CollectionWithCount("c1", "Schule", 0L, 1))
         )
 
-        val vm = SetsViewModel(repo, testDispatcher)
+        val settings = mockk<com.example.android_app_test_v1.data.SettingsRepository>()
+        every { settings.streak } returns flowOf(0)
+        every { settings.studiedToday } returns flowOf(false)
+        val vm = SetsViewModel(repo, settings, testDispatcher)
 
         vm.uiState.test {
             assertEquals(SetsUiState.Loading, awaitItem())
@@ -76,7 +80,10 @@ class SetsViewModelTest {
             listOf(CollectionWithCount("c1", "Schule", 0L, 1))
         )
 
-        val vm = SetsViewModel(repo, testDispatcher)
+        val settings = mockk<com.example.android_app_test_v1.data.SettingsRepository>()
+        every { settings.streak } returns flowOf(0)
+        every { settings.studiedToday } returns flowOf(false)
+        val vm = SetsViewModel(repo, settings, testDispatcher)
 
         vm.uiState.test {
             assertEquals(SetsUiState.Loading, awaitItem())
@@ -97,7 +104,10 @@ class SetsViewModelTest {
         coEvery { repo.observeSetsWithCounts() } returns kotlinx.coroutines.flow.flow { throw RuntimeException("DB kaputt") }
         coEvery { repo.observeCollectionsWithCounts() } returns flowOf(emptyList())
 
-        val vm = SetsViewModel(repo, testDispatcher)
+        val settings = mockk<com.example.android_app_test_v1.data.SettingsRepository>()
+        every { settings.streak } returns flowOf(0)
+        every { settings.studiedToday } returns flowOf(false)
+        val vm = SetsViewModel(repo, settings, testDispatcher)
 
         vm.uiState.test {
             assertEquals(SetsUiState.Loading, awaitItem())
