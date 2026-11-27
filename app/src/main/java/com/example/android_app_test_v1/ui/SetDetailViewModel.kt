@@ -1,19 +1,23 @@
 package com.example.android_app_test_v1.ui
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.LevelCount
 import com.example.android_app_test_v1.data.QuizRepository
+import com.example.android_app_test_v1.data.SetExporter
 import com.example.android_app_test_v1.data.SetStats
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 /** UiState der Set-Detailseite. */
@@ -35,6 +39,7 @@ data class SetDetailUiState(
 class SetDetailViewModel @Inject constructor(
     private val repository: QuizRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @ApplicationContext private val appContext: Context,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SetDetailUiState())
@@ -91,6 +96,21 @@ class SetDetailViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(error = e.message ?: "Löschen fehlgeschlagen")
             false
         }
+    }
+
+    /**
+     * Exportiert das aktuelle Set als Datei unter `cacheDir/export/` (für den ShareSheet/FileProvider).
+     * Format siehe [SetExporter.Format]. Liefert null, wenn kein Set geladen ist.
+     */
+    suspend fun exportSet(format: SetExporter.Format): File? {
+        val id = currentSetId ?: return null
+        val loaded = repository.loadSetWithQuestions(id) ?: return null
+        val (set, questions) = loaded
+        val text = SetExporter.export(set.name, questions, format)
+        val dir = File(appContext.cacheDir, "export").apply { mkdirs() }
+        val safeName = set.name.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "set" }
+        val ext = if (format == SetExporter.Format.CSV) "csv" else "md"
+        return File(dir, "$safeName.$ext").apply { writeText(text) }
     }
 
     /** Löscht nur Fragen in den gewählten Leveln (L0..L4). @return Anzahl gelöschter Fragen. */

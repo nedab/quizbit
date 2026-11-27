@@ -94,6 +94,12 @@ class QuizRepository @Inject constructor(
 
     suspend fun findSetByName(name: String): QuestionSetEntity? = dao.findSetByName(name)
 
+    /** Lädt Set + alle Fragen (z. B. für den Export) – null, wenn das Set nicht mehr existiert. */
+    suspend fun loadSetWithQuestions(setId: String): Pair<QuestionSetEntity, List<QuestionEntity>>? {
+        val set = dao.getSet(setId) ?: return null
+        return set to dao.getQuestionsOfSet(setId)
+    }
+
     /** Löscht ein komplettes Set (Fragen + Level-Stände kaskadieren). */
     suspend fun deleteSet(setId: String) = dao.deleteSet(setId)
 

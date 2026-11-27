@@ -1,5 +1,8 @@
 package com.example.android_app_test_v1.ui.screens
 
+import android.content.Context
+import android.content.Intent
+import androidx.core.content.FileProvider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,13 +31,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.android_app_test_v1.R
 import com.example.android_app_test_v1.data.LEVEL_COUNT
+import com.example.android_app_test_v1.data.SetExporter
 import com.example.android_app_test_v1.ui.SetDetailViewModel
+import java.io.File
 import com.example.android_app_test_v1.ui.components.AppButton
 import com.example.android_app_test_v1.ui.components.AppOutlinedButton
 import com.example.android_app_test_v1.ui.components.LevelChips
@@ -57,11 +63,13 @@ fun SetDetailScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var showDeleteChoice by remember { mutableStateOf(false) }
     var showLevelPicker by remember { mutableStateOf(false) }
     var selectedLevels by remember { mutableStateOf(setOf<Int>()) }
     var showCollectionPicker by remember { mutableStateOf(false) }
     var selectedCollectionId by remember { mutableStateOf<String?>(null) }
+    var showExportDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(setId) { viewModel.load(setId) }
 
@@ -100,6 +108,11 @@ fun SetDetailScreen(
                 icon = painterResource(R.drawable.ic_folder_open),
             )
             AppOutlinedButton(
+                text = "📤 Set exportieren/teilen …",
+                onClick = { showExportDialog = true },
+                icon = painterResource(R.drawable.ic_share_variant),
+            )
+            AppOutlinedButton(
                 text = "🗑️ Set löschen …",
                 onClick = { showDeleteChoice = true },
                 icon = painterResource(R.drawable.ic_delete),
@@ -108,6 +121,34 @@ fun SetDetailScreen(
                 ),
             )
         }
+    }
+
+    // Dialog: Export-Format wählen (CSV = Hauptformat, Markdown = Checkboxen) -> ShareSheet
+    if (showExportDialog) {
+        AlertDialog(
+            onDismissRequest = { showExportDialog = false },
+            title = { Text("Set exportieren") },
+            text = { Text("„${state.setName}“ als Datei teilen – CSV (zum Wieder-Import) oder Markdown:") },
+            confirmButton = {
+                Column {
+                    TextButton(onClick = {
+                        showExportDialog = false
+                        scope.launch {
+                            viewModel.exportSet(SetExporter.Format.CSV)?.let { context.shareExportFile(it) }
+                        }
+                    }) { Text("Als CSV-Datei") }
+                    TextButton(onClick = {
+                        showExportDialog = false
+                        scope.launch {
+                            viewModel.exportSet(SetExporter.Format.MARKDOWN)?.let { context.shareExportFile(it) }
+                        }
+                    }) { Text("Als Markdown") }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExportDialog = false }) { Text("Abbrechen") }
+            },
+        )
     }
 
     // Dialog: Sammlung zuordnen (Radio-Auswahl, „Keine Sammlung“ = null)
@@ -212,4 +253,15 @@ fun SetDetailScreen(
             dismissButton = { TextButton(onClick = { showLevelPicker = false }) { Text("Abbrechen") } },
         )
     }
+}
+
+/** Teilt eine exportierte Datei über den System-ShareSheet (FileProvider-Uri, read-only). */
+private fun Context.shareExportFile(file: File) {
+    val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = if (file.extension == "csv") "text/csv" else "text/markdown"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    startActivity(Intent.createChooser(intent, "Set teilen"))
 }

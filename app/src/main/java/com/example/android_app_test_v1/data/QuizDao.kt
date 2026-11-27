@@ -19,6 +19,9 @@ interface QuizDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSet(set: QuestionSetEntity)
 
+    @Query("SELECT * FROM sets WHERE id = :setId")
+    suspend fun getSet(setId: String): QuestionSetEntity?
+
     @Query("SELECT * FROM sets WHERE name = :name LIMIT 1")
     suspend fun findSetByName(name: String): QuestionSetEntity?
 

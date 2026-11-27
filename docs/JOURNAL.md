@@ -111,6 +111,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   abgeschnitten) → jetzt **einzeilig als Zähler/Nenner** (`\frac{1}{2}` → `1/2`); **Mal-Zeichen als Punkt `·`**
   statt `×` (deutsch üblich, `\times` → `·`). Beispiel-Set um 2 Bruch-Fragen ergänzt (22 Fragen).
   Emulator-Screenshot: „Was ist 1/2 · 10?“ (`../test-v1-figcraft/screenshots/2026-11-27-emulator/15_quiz_bruch.png`).
+- **Set exportieren/teilen (2026-11-27):** `SetExporter` (CSV = eigenes Importformat, roundtrip-getestet;
+  Markdown = `- [x]`/`- [ ]` Tasklist). Datei landet in `cacheDir/export/`, Teilen über FileProvider+ShareSheet
+  (Provider nur für `cache-path export/` freigegeben, `exported=false`). Dialog im Set-Detail (CSV/Markdown).
+  Tests: 41/41 grün (CSV-Roundtrip durch QuestionParser, Escaping, Markdown-Format).
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
