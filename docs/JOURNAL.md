@@ -122,6 +122,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   – ab 840 dp Breite Liste+Detail nebeneinander (40/60), sonst wie gehabt zentriert. ANR durch Doppel-Entry
   in Scene gefixt (kein Detail → Single-Pane). Emulator wm-Override zeigt die Breite nicht zuverlässig –
   visueller Check auf echtem Gerät steht aus. Dokka in CI als eigener Job (dokkaGenerateModuleHtml).
+- **Stufe 2 (Mini-LAN-Transfer) verworfen (User-Entscheidung 2026-11-27):** WLAN/Hotspot-Permissions
+  (NEARBY_WIFI_DEVICES etc.) sind Play-policy-kritisch bei Minderjährigen + experimentell → nicht bauen.
+  Große Sets: Stufe 0 (Datei per ShareSheet/Quick Share) oder extern **LocalSend** (Apache-2.0, im Handbuch
+  empfohlen). QR (Stufe 1) bleibt für typische Sets.
 - **Neue Beispiel-Sets (User 2026-11-27):** `erdkunde-nordsee.csv` + `chemie-erdoel.csv` (Hauptschule
   Niedersachsen, je 7 kurze Fragen), beide garantiert ≤ 1 QR-Code (`AssetQrSizeTest`). SetsScreen hat
   jetzt einen Beispielfragen-Dialog mit 4 Sets (alle über Import-Vorschau). 56/56 Tests grün.

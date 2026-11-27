@@ -196,10 +196,11 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
       Set-Detail zeigt **„Als QR teilbar: N Code(s)“** (User-Wunsch). QrShowScreen (auto-advance 2 s),
       QrScanScreen (CameraX + CAMERA-Runtime-Permission) mit Assembler („3/12 gescannt“) → Import-Vorschau.
       4 Protokoll-Tests (Roundtrip single/multi, Reihenfolge, Duplikate) – 50/50 Tests grün.
-    - [ ] **Stufe 2 – Mini-LAN-Transfer (experimentell):** Hotspot/WLAN + Mini-HTTP-Server (NanoHTTPD BSD-3/Ktor),
-      QR mit URL `http://192.168.x.x:port/set.csv`. Permissions (NEARBY_WIFI_DEVICES/ACCESS_FINE_LOCATION ab
-      Android 13) sind Play-policy-kritisch bei Minderjährigen → optional mit Settings-Toggle. Aufwand: groß.
-    - [ ] Extern empfehlen (im Handbuch): LocalSend (Apache-2.0, offline LAN-Transfer-App).
+    - [❌] **Stufe 2 – Mini-LAN-Transfer: verworfen (User-Entscheidung 2026-11-27).** Hotspot/WLAN braucht
+      NEARBY_WIFI_DEVICES/ACCESS_FINE_LOCATION (dangerous permissions) – Play-policy-kritisch bei Minderjährigen
+      und sowieso experimentell → nicht bauen. Große Sets laufen über Stufe 0 (Datei) oder extern LocalSend.
+    - [x] Extern empfehlen (im Handbuch, 2026-11-27): **LocalSend** (Apache-2.0, offline LAN-Transfer-App) für
+      große Dateien – statt eigenem LAN-Server.
   - [x] Set exportieren/teilen (2026-11-27): `data/SetExporter.kt` (CSV roundtrip-sicher zum Parser + Markdown-Tasklist),
     `SetDetailViewModel.exportSet` schreibt nach `cacheDir/export/`, Teilen als Datei via FileProvider + ShareSheet
     (Manifest-Provider + `res/xml/file_paths.xml`). 3 Exporter-Tests (CSV-Roundtrip, Escaping, Markdown) – 41/41 Tests grün.

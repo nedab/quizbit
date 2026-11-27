@@ -70,9 +70,11 @@ Formeln in `$…$` werden als Mathe angezeigt, z. B. `Was ist $\frac{3}{4} + \fr
 
 - **Datei teilen**: Set-Detail → Exportieren → CSV/Markdown → Share-Sheet wählt z. B.
   **Quick Share** (Android), WhatsApp, E-Mail. Auf dem anderen Gerät: Datei laden (SAF) oder Text einfügen.
-- **QR-Code**: Set-Detail → Exportieren → „Als QR-Code(s)“ zeigt die Codes (bei großen Sets mehrere,
-  automatisch weiter). Anderes Gerät: Start-Screen → **„📷 QR-Code scannen“** (Kamera-Berechtigung nötig)
-  → alle Codes scannen → Vorschau → Importieren.
+- **QR-Code**: Set-Detail → Exportieren → „Als QR-Code(s)“ zeigt die Codes (bei größeren Sets mehrere,
+  automatisch weiter; im Set-Detail steht „Als QR teilbar: N Code(s)“). Anderes Gerät: Start-Screen →
+  **„📷 QR-Code scannen“** (Kamera-Berechtigung nötig) → alle Codes scannen → Vorschau → Importieren.
+- **Sehr große Sets**: Datei-Transfer per Share-Sheet reicht. Wer öfter große Dateien lokal tauscht:
+  die kostenlose Open-Source-App **LocalSend** (Apache-2.0, localsend.org) – offline im selben WLAN.
 
 ## Sammlungen
 
