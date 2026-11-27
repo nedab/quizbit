@@ -202,6 +202,17 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Start bei Bedarf: `../figcraft.sh` (Design), Emulator `Medium_Phone_API_35`.
 - Nächste Session: `AGENTS.md` + `docs/speicher-design.md` §8 lesen, dann nächsten Phase-4-Punkt bauen.
 
+## Session-Ende 2026-11-27 (Pause, User)
+
+- **Stand:** main aktuell gepusht (`23ea0b0`). 57/57 Unit-Tests grün, lint 0 Errors, signiertes Release-AAB gebaut.
+  Alles Wichtige steht in `AGENTS.md` + `docs/speicher-design.md` §8 (wachsender Phasenplan).
+- Transfer-Feature fertig: Stufe 0 (Datei/ShareSheet) + Stufe 1 (QR, 1..n Codes mit Anzeige) + LocalSend-Empfehlung;
+  Stufe 2 (Mini-LAN) verworfen (Permissions kritisch bei Minderjährigen).
+- **Emulator `Medium_Phone_API_35` läuft noch** (adb: emulator-5554); FigCraft aus. Stoppen: `adb emu kill`.
+- **Nächste Punkte (offen in §8):** Master-Detail zweispaltig auf echtem Tablet visuell checken; Wiki-Push nach
+  Aktivierung+OK (`../tmp/wiki-staging/`); Play-Console (Data-Safety CAMERA, Content-Rating Educational,
+  Privacy-Policy-URL); Dokka-Artefakt; optional: tägliche Erinnerung (lokale Notification).
+
 ## Offene Bugs
 
 - ~~CSV-Laden: „keine Kopfzeile“~~ → **✅ gefixt 2026-11-27** (BOM-Strip + Spaltenerkennung „opt“; siehe Session 3).
