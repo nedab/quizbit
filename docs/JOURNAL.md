@@ -107,6 +107,22 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   **Gradle Dependency Verification** aktiviert: `gradle/verification-metadata.xml` (sha256, 575 Komponenten)
   – kommende Builds prüfen Checksums automatisch. Optional später (nach Absprache): OWASP Dependency-Check
   (CVE-Scan) + detekt als Gradle-Plugins.
+- **Mathe-Darstellung verbessert (User 2026-11-27):** Brüche sahen schlecht aus (gestapelt in 56-dp-Buttons
+  abgeschnitten) → jetzt **einzeilig als Zähler/Nenner** (`\frac{1}{2}` → `1/2`); **Mal-Zeichen als Punkt `·`**
+  statt `×` (deutsch üblich, `\times` → `·`). Beispiel-Set um 2 Bruch-Fragen ergänzt (22 Fragen).
+  Emulator-Screenshot: „Was ist 1/2 · 10?“ (`../test-v1-figcraft/screenshots/2026-11-27-emulator/15_quiz_bruch.png`).
+- **Sicherheitstools eingerichtet (User-Anfrage 2026-11-27, „Token sparen"):**
+  - **Android Lint** `./gradlew :app:lintDebug` → **0 Errors** (nur Versions-Hinweise + RedundantLabel; Manifest sauber).
+  - **Gradle Dependency Verification** aktiv: `gradle/verification-metadata.xml` (sha256, ~1200 Komponenten) –
+    jeder Build prüft Checksums. Neue Plugins/Deps: erst `GRADLE_OPTS="-Dorg.gradle.dependency.verification=off"
+    ./gradlew --write-verification-metadata sha256 <task>` laufen lassen, dann normal.
+  - **detekt 2.0.0-alpha.6** (`dev.detekt`, 1.x crasht auf JDK 25) als Gradle-Plugin: `./gradlew :app:detekt`,
+    report-only (`ignoreFailures = true`), eigene Config `app/config/detekt/detekt.yml` mit begründeten
+    Ausnahmen (PackageNaming wegen android_app_test_v1, Composables/Test-Namen, MaxLineLength 160,
+    TooGenericExceptionCaught/MagicNumber aus). Stand: 148 → 57 Findings (v. a. Komplexität im Parser –
+    Triage folgt).
+  - **OWASP Dependency-Check 12.1.8** am Root: `./gradlew dependencyCheckAnalyze` (report-only,
+    failBuildOnCVSS=11), Report `build/reports/dependency-check-report.html`. Erster NVD-Download dauert.
 - Nächste Phase-4-Punkte (Reihenfolge offen): Emulator-Test weiter (Dark-Mode-Screenshot), adaptive
   Layouts, Previews, Import-Vorschau, „Text einfügen".
 

@@ -4,6 +4,19 @@ plugins {
     alias(libs.plugins.ksp) // KSP für Room- und Hilt-Compiler
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.serialization) // @Serializable für type-safe NavKeys
+    alias(libs.plugins.detekt) // Static Analysis (Kotlin), Build-Tool – Task: :app:detekt
+}
+
+// detekt 2.0-alpha (dev.detekt): läuft auf JDK 25+. Eigene Config mit begründeten Ausnahmen.
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom(files("config/detekt/detekt.yml"))
+}
+
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+    jvmTarget = "11" // passend zu compileOptions
+    // erst report-only: Findings nicht failen, wir triagieren (Reports: app/build/reports/detekt/)
+    ignoreFailures = true
 }
 
 // Room exportiert das DB-Schema nach app/schemas (für Migrationstests).

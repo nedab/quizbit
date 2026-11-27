@@ -3,7 +3,6 @@ package com.example.android_app_test_v1.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -70,11 +69,12 @@ private fun MathNodeView(node: MathNode, style: TextStyle, color: Color) {
         is MathNode.Text -> Text(node.s, style = style, color = color)
         is MathNode.Symbol -> Text(MathLatex.symbolChar(node.name), style = style, color = color)
         is MathNode.Frac -> {
-            val small = style.copy(fontSize = style.fontSize * 0.8f)
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                MathNodeView(node.num, small, color)
-                HorizontalDivider(thickness = 1.dp, color = color)
-                MathNodeView(node.den, small, color)
+            // Bruch EINZEILIG als Zähler/Nenner – in engen Zeilen (Optionen-Buttons 56 dp)
+            // ist ein gestapelter Bruch abgeschnitten/quetscht (User-Feedback 2026-11-27)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                MathNodeView(node.num, style, color)
+                Text("/", style = style, color = color)
+                MathNodeView(node.den, style, color)
             }
         }
         is MathNode.Script -> {

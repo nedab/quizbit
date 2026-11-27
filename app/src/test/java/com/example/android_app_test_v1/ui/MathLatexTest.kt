@@ -54,7 +54,7 @@ class MathLatexTest {
     @Test
     fun `griechische Buchstaben und Operatoren werden auf Unicode gemappt`() {
         assertEquals("α", MathLatex.symbolChar("alpha"))
-        assertEquals("×", MathLatex.symbolChar("times"))
+        assertEquals("·", MathLatex.symbolChar("times")) // Punkt statt ×, wie in DE üblich (User 2026-11-27)
         assertEquals("÷", MathLatex.symbolChar("div"))
         assertEquals("≤", MathLatex.symbolChar("leq"))
         assertEquals("∞", MathLatex.symbolChar("infty"))

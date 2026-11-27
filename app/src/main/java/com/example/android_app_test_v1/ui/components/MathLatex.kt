@@ -78,7 +78,8 @@ object MathLatex {
         "sigma" to "σ", "tau" to "τ", "phi" to "φ", "chi" to "χ", "psi" to "ψ", "omega" to "ω",
         "Gamma" to "Γ", "Delta" to "Δ", "Theta" to "Θ", "Lambda" to "Λ", "Xi" to "Ξ",
         "Pi" to "Π", "Sigma" to "Σ", "Phi" to "Φ", "Psi" to "Ψ", "Omega" to "Ω",
-        "times" to "×", "div" to "÷", "cdot" to "·", "pm" to "±", "mp" to "∓",
+        // Mal-Zeichen als Punkt (·), wie in Deutschland üblich – nicht × (User-Wunsch 2026-11-27)
+        "times" to "·", "div" to "÷", "cdot" to "·", "pm" to "±", "mp" to "∓",
         "neq" to "≠", "leq" to "≤", "le" to "≤", "geq" to "≥", "ge" to "≥", "approx" to "≈",
         "equiv" to "≡", "infty" to "∞", "partial" to "∂", "nabla" to "∇", "in" to "∈",
         "notin" to "∉", "subset" to "⊂", "subseteq" to "⊆", "cup" to "∪", "cap" to "∩",

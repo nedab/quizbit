@@ -18,6 +18,8 @@ serializationCore = "1.9.0"    # kotlinx-serialization (Apache-2.0) für @Serial
 mockk = "1.14.12"              # Test: MockK (Apache-2.0)
 turbine = "1.2.1"              # Test: Turbine (Apache-2.0)
 coroutinesTest = "1.10.2"      # Test: kotlinx-coroutines-test (Apache-2.0)
+detekt = "2.0.0-alpha.6"       # Build-Tool: Static Analysis Kotlin (Apache-2.0); 1.x crasht auf JDK 25+, 2.0-alpha.6 läuft auf JDK 25 (letztes verfügbares Alpha)
+dependencycheck = "12.1.8"     # Build-Tool: OWASP Dependency-Check, CVE-Scan der Dependencies (Apache-2.0)
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -60,4 +62,6 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" } # 2.0: neuer Plugin-ID dev.detekt
+owasp-dependencycheck = { id = "org.owasp.dependencycheck", version.ref = "dependencycheck" }
 

@@ -1,0 +1,18 @@
+# detekt-Config (detekt 2.0: Regeln liegen unter Rule-Sets; buildUponDefaultConfig = true,
+# hier nur unsere Abweichungen – jeweils begründet)
+naming:
+  PackageNaming:
+    active: false # Paketname android_app_test_v1 ist Android-Studio-/applicationId-Vorgabe, bleibt so
+  FunctionNaming:
+    # Backtick-Testnamen + PascalCase-Composables sind Konvention in Compose/JUnit
+    ignoreAnnotated: ['Test', 'Composable']
+
+style:
+  MaxLineLength:
+    maxLineLength: 160 # SQL-Queries (DAO) und UI-Texte dürfen etwas länger sein
+  MagicNumber:
+    active: false # dp-Werte/Limits sind dokumentierte Design-Entscheidungen (siehe AGENTS.md)
+
+exceptions:
+  TooGenericExceptionCaught:
+    active: false # Sicherheit: wir fangen bewusst Exception, um nie zu crashen (ParseResult/UiState statt Crash)

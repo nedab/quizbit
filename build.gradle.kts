@@ -5,4 +5,14 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.kotlin.serialization) apply false
+    // OWASP Dependency-Check am Root: scannt die Dependencies aller Module (dependencyCheckAnalyze)
+    alias(libs.plugins.owasp.dependencycheck)
+    alias(libs.plugins.detekt) apply false
+}
+
+// CVE-Scan der Dependencies. Erst report-only (failBuildOnCVSS = 11 -> failt nie),
+// Findings werden gesichtet (build/reports/dependency-check-report.html), dann strenger.
+dependencyCheck {
+    formats.set(listOf("HTML", "JSON"))
+    failBuildOnCVSS.set(11.0f)
 }
