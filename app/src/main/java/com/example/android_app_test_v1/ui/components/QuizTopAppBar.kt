@@ -11,10 +11,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
+import android.content.res.Configuration
 import com.example.android_app_test_v1.R
+import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 
 /**
  * Einheitliche Top-App-Bar für alle Screens: Primärfarbe als Hintergrund,
@@ -61,5 +65,19 @@ fun QuizTopAppBar(
             colors = colors,
             actions = actions,
         )
+    }
+}
+
+// ---- Previews: hell, dunkel, große Systemschrift ----
+
+@Preview(name = "QuizTopAppBar hell")
+@Preview(name = "QuizTopAppBar dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "QuizTopAppBar große Schrift", fontScale = 1.5f)
+@Composable
+private fun QuizTopAppBarPreview() {
+    Androidapptestv1Theme {
+        Box {
+            QuizTopAppBar(title = "Mathe LaTeX", onBack = {})
+        }
     }
 }

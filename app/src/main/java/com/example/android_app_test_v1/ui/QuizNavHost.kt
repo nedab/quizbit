@@ -1,9 +1,15 @@
 package com.example.android_app_test_v1.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -44,9 +50,15 @@ fun QuizNavHost() {
                 while (backStack.size > index + 1) backStack.removeLastOrNull()
             },
         )
-        NavDisplay(
-            modifier = Modifier.weight(1f),
-            backStack = backStack,
+        // Adaptiv: Content nie gestreckt – auf breiten Screens (Tablet) zentriert mit max 600 dp
+        // (zweispaltiges Master-Detail als eigenes Feature geplant, siehe speicher-design §8)
+        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            NavDisplay(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .widthIn(max = 600.dp)
+                    .fillMaxHeight(),
+                backStack = backStack,
             onBack = { backStack.removeLastOrNull() },
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
@@ -113,6 +125,7 @@ fun QuizNavHost() {
                 )
             }
             },
-        )
+            )
+        }
     }
 }

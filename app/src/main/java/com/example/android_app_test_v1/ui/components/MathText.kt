@@ -3,6 +3,7 @@ package com.example.android_app_test_v1.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+// (Column in Previews genutzt)
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,7 +14,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import android.content.res.Configuration
+import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 
 /**
  * Text-Composable mit Mathe-Rendering: Segmente zwischen `$…$` werden vom eigenen
@@ -98,6 +102,22 @@ private fun MathNodeView(node: MathNode, style: TextStyle, color: Color) {
                 Text("√", style = style, color = color)
                 MathNodeView(node.radicand, style, color)
             }
+        }
+    }
+}
+
+// ---- Previews: hell, dunkel, große Systemschrift (mit Formel) ----
+
+@Preview(name = "MathText hell")
+@Preview(name = "MathText dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "MathText große Schrift", fontScale = 1.5f)
+@Composable
+private fun MathTextPreview() {
+    Androidapptestv1Theme {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MathText("Was ist \$\\frac{1}{2} \\cdot 10\$?", style = MaterialTheme.typography.headlineSmall)
+            MathText("Wurzel: \$\\sqrt[3]{27}\$ und \$x^{2} + \\alpha \\leq 5\$", style = MaterialTheme.typography.bodyLarge)
+            MathText("Normaler Text ohne Mathe", style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

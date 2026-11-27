@@ -13,8 +13,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import android.content.res.Configuration
 import com.example.android_app_test_v1.data.SetStats
+import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 
 /**
@@ -59,5 +62,24 @@ fun StatistikCard(stats: SetStats?, modifier: Modifier = Modifier) {
                 )
             }
         }
+    }
+}
+
+// ---- Previews: hell, dunkel, große Systemschrift ----
+
+@Preview(name = "StatistikCard hell (gefüllt)")
+@Preview(name = "StatistikCard dunkel (gefüllt)", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun StatistikCardGefuelltPreview() {
+    Androidapptestv1Theme {
+        StatistikCard(stats = SetStats(questionCount = 22, answeredCount = 17, correctCount = 12, totalAnswerTimeMs = 45_000))
+    }
+}
+
+@Preview(name = "StatistikCard große Schrift (leer)", fontScale = 1.5f)
+@Composable
+private fun StatistikCardLeerPreview() {
+    Androidapptestv1Theme {
+        StatistikCard(stats = null)
     }
 }

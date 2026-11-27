@@ -171,8 +171,12 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     („Was ist 45 ÷ 9 + 2?“). **Darstellung 2026-11-27 (User):** Brüche einzeilig `Zähler/Nenner`
     (gestapelt war in 56-dp-Buttons abgeschnitten), `\times` → `·` (Punkt, deutsch). Verifiziert:
     „Was ist 1/2 · 10?“ – 37/37 Tests grün.
-  - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
-  - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)
+  - [x] Adaptive Layouts (2026-11-27): zentral in `QuizNavHost` – Content `widthIn(max = 600.dp)`, zentriert
+    (nie gestreckt); Emulator-verifiziert bei 1600 dp Breite (Screenshot `31_tablet_zentriert.png`).
+    Offen (eigenes Feature): zweispaltiges Master-Detail/NavigationRail auf Expanded via WindowSizeClass.
+  - [x] Previews (2026-11-27): alle Komponenten in `ui/components/` mit @Preview hell/dunkel/`fontScale=1.5f`
+    (AppButtons, LevelChips, StatistikCard, MathText, QuizTopAppBar, BreadcrumbBar). Screens brauchen Hilt-VM
+    → bewusst nur Komponenten-Previews.
   - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)
   - [ ] „Text einfügen" (Markdown direkt, ohne Datei)
   - [ ] Set exportieren/teilen (CSV/Markdown per ShareSheet)

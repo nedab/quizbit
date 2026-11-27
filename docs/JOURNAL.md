@@ -111,6 +111,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   abgeschnitten) → jetzt **einzeilig als Zähler/Nenner** (`\frac{1}{2}` → `1/2`); **Mal-Zeichen als Punkt `·`**
   statt `×` (deutsch üblich, `\times` → `·`). Beispiel-Set um 2 Bruch-Fragen ergänzt (22 Fragen).
   Emulator-Screenshot: „Was ist 1/2 · 10?“ (`../test-v1-figcraft/screenshots/2026-11-27-emulator/15_quiz_bruch.png`).
+- **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
+  zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
+  @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
 - **Breadcrumbs eingebaut (User 2026-11-27: „unklar, auf welcher Ebene man ist"):** `BreadcrumbBar` oben
   über dem NavDisplay zeigt den Backstack-Pfad, Einträge klickbar (Zurücksprung), letzte Ebene fett.
   SetDetail/SetsList tragen Namen für die Anzeige. Emulator: „Meine Sets › Mathe LaTeX › Quiz“ ✓.

@@ -1,5 +1,7 @@
 package com.example.android_app_test_v1.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -14,7 +16,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import android.content.res.Configuration
+import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 
 /**
  * Primärer App-Button: volle Breite, Touch-Ziel mind. 48 dp (Barrierefreiheit),
@@ -73,4 +78,19 @@ private fun ButtonContent(text: String, icon: Painter?) {
         Spacer(Modifier.padding(horizontal = 4.dp))
     }
     Text(text)
+}
+
+// ---- Previews: hell, dunkel, große Systemschrift (Barrierefreiheit) ----
+
+@Preview(name = "AppButtons hell")
+@Preview(name = "AppButtons dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "AppButtons große Schrift", fontScale = 1.5f)
+@Composable
+private fun AppButtonsPreview() {
+    Androidapptestv1Theme {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            AppButton(text = "▶ Quiz starten", onClick = {})
+            AppOutlinedButton(text = "🗑️ Set löschen …", onClick = {})
+        }
+    }
 }

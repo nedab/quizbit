@@ -17,8 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import android.content.res.Configuration
 import androidx.navigation3.runtime.NavKey
+import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 import com.example.android_app_test_v1.ui.navigation.Collections
 import com.example.android_app_test_v1.ui.navigation.Quiz
 import com.example.android_app_test_v1.ui.navigation.SetDetail
@@ -86,4 +89,19 @@ fun breadcrumbLabel(key: NavKey): String = when (key) {
     is Summary -> "Auswertung"
     is Settings -> "Einstellungen"
     else -> key.toString()
+}
+
+// ---- Previews: hell, dunkel, große Systemschrift ----
+
+@Preview(name = "BreadcrumbBar hell")
+@Preview(name = "BreadcrumbBar dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "BreadcrumbBar große Schrift", fontScale = 1.5f)
+@Composable
+private fun BreadcrumbBarPreview() {
+    Androidapptestv1Theme {
+        BreadcrumbBar(
+            backStack = listOf(SetsList(), SetDetail("1", "Mathe LaTeX"), Quiz("1")),
+            onNavigateTo = {},
+        )
+    }
 }
