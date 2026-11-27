@@ -73,6 +73,21 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Nächste Phase-4-Punkte (wachsen mit): Menü/Settings-Screen (⋮), adaptive Layouts (WindowSizeClass),
   Previews (Light/Dark/1.5x), Import-Vorschau, „Text einfügen".
 
+## 2026-11-27 (Session 3 – Phase 4: Statistik Antwortzeit + Richtigkeitsquote)
+
+- **Nutzer-Idee umgesetzt:** Antwortzeit pro Antwort + Richtigkeitsquote werden gemessen und angezeigt.
+- Daten: `level_states` um `correctCount` + `totalAnswerTimeMs` erweitert → **Room v2** mit `MIGRATION_1_2`
+  (ALTER TABLE; Schema exportiert nach `app/schemas/com.example.android_app_test_v1.data.QuizDatabase/2.json`),
+  Hilt baut DB mit `.addMigrations(...)`.
+- Messung: Uhr per DI injizierbar (`QuizModule.provideClock` = `SystemClock::elapsedRealtime`) – in Tests
+  feste Uhr, dadurch deterministische Antwortzeit-Tests. QuizViewModel misst „Frage angezeigt → getippt".
+- Anzeige: `StatistikCard` im Set-Detail (Antworten, Richtig-Quote als Balken mit TalkBack-Semantik, Ø Zeit);
+  Summary zeigt Runden-Quote + Ø Antwortzeit (NavKey `Summary.avgAnswerMs`).
+- DAO: `recordAnswer` pflegt Level + Statistik-Zähler in einem UPDATE; `observeSetStats` (SUM über das Set).
+- Tests: 26/26 grün (neu: `QuizRepositoryStatsTest` 2×, `QuizViewModelTest` 2× mit fester Uhr).
+- Nächste Phase-4-Punkte (Reihenfolge offen): Menü/Settings-Screen (⋮), Emulator-Test der Screens,
+  adaptive Layouts, Previews, Import-Vorschau, „Text einfügen".
+
 ## Session-Ende 2026-11-22 (Wiederaufnahme später – „keine Zeit mehr", User)
 
 - **Gepusht:** `nedab/test-v1` main = Phase-4-Start. Commits: `a168256` (Cleanup-Pass: lesbarer Code),

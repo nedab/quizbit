@@ -6,6 +6,7 @@ import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.LevelCount
 import com.example.android_app_test_v1.data.QuizRepository
+import com.example.android_app_test_v1.data.SetStats
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,6 +23,7 @@ data class SetDetailUiState(
     val levelCounts: Map<Int, Int> = emptyMap(),  // L0..L4 -> Anzahl (nur vorhandene)
     val collections: List<CollectionItem> = emptyList(), // für den Zuordnen-Dialog
     val currentCollectionId: String? = null,      // aktuell zugeordnete Sammlung
+    val stats: SetStats? = null,                  // Statistik-Card (Quote + Ø Antwortzeit)
     val error: String? = null,
 )
 
@@ -49,7 +51,8 @@ class SetDetailViewModel @Inject constructor(
                     repository.observeSetsWithCounts(),
                     repository.observeLevelDistribution(setId),
                     repository.observeCollectionsWithCounts(),
-                ) { sets, counts: List<LevelCount>, collections: List<CollectionWithCount> ->
+                    repository.observeSetStats(setId),
+                ) { sets, counts: List<LevelCount>, collections: List<CollectionWithCount>, stats: SetStats ->
                     val set = sets.firstOrNull { it.id == setId }
                     SetDetailUiState(
                         setName = set?.name ?: "",
@@ -57,6 +60,7 @@ class SetDetailViewModel @Inject constructor(
                         levelCounts = counts.associate { it.level to it.count },
                         collections = collections.map { CollectionItem(it.id, it.name) },
                         currentCollectionId = set?.collectionId,
+                        stats = stats,
                     )
                 }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {

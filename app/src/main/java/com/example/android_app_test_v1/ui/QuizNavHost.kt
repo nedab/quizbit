@@ -65,9 +65,9 @@ fun QuizNavHost() {
             entry<Quiz> { key ->
                 QuizScreen(
                     setId = key.setId,
-                    onFinished = { correct, total ->
+                    onFinished = { correct, total, avgAnswerMs ->
                         backStack.removeLastOrNull()
-                        backStack.add(Summary(key.setId, correct, total))
+                        backStack.add(Summary(key.setId, correct, total, avgAnswerMs))
                     },
                     onQuit = { backStack.removeLastOrNull() },
                 )
@@ -77,6 +77,7 @@ fun QuizNavHost() {
                     setId = key.setId,
                     correct = key.correct,
                     total = key.total,
+                    avgAnswerMs = key.avgAnswerMs,
                     onAgain = {
                         backStack.removeLastOrNull()
                         backStack.add(Quiz(key.setId))

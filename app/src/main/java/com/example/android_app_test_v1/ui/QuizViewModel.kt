@@ -20,6 +20,8 @@ import javax.inject.Inject
 /**
  * UiState einer Quiz-Runde (UDF: genau ein StateFlow).
  * [selected] = null, solange noch nicht geantwortet wurde.
+ * [answeredCount]/[answeredTotalMs] sammeln die Statistik der laufenden Runde
+ * (Richtigkeit ist [correctCount]/[answeredCount], Ø Zeit = answeredTotalMs/answeredCount).
  */
 data class QuizUiState(
     val question: Question? = null,
@@ -27,25 +29,35 @@ data class QuizUiState(
     val total: Int = 0,
     val selected: Int? = null,
     val correctCount: Int = 0,
+    val answeredCount: Int = 0,
+    val answeredTotalMs: Long = 0,
     val finished: Boolean = false,
     val levelDistribution: Map<Int, Int> = emptyMap(), // L0..L4 -> Anzahl
     val error: String? = null,
-)
+) {
+    /** Ø Antwortzeit der bisherigen Runde in ms (0 wenn noch keine Antwort). */
+    val avgAnswerMs: Long get() = if (answeredCount == 0) 0L else answeredTotalMs / answeredCount
+}
 
 /**
  * ViewModel für die Quiz-Runde: baut die Runde aus dem Level-System,
- * zeichnet Antworten auf (Level +1 bis L4 bzw. zurück auf L0).
+ * zeichnet Antworten auf (Level +1 bis L4 bzw. zurück auf L0) und misst die
+ * Antwortzeit (Uhr kommt per DI – in Tests eine feste Uhr, siehe [QuizModule.provideClock]).
  */
 @HiltViewModel
 class QuizViewModel @Inject constructor(
     private val repository: QuizRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    private val clock: () -> Long,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
     private var queue: List<Question> = emptyList()
+
+    /** Zeitstempel (ms, monotonic), wann die aktuelle Frage angezeigt wurde – für die Antwortzeit. */
+    private var questionShownAtMs = 0L
 
     /** Aktives Set als StateFlow: darüber läuft genau ein Collector für die Level-Verteilung. */
     private val activeSetId = MutableStateFlow<String?>(null)
@@ -70,6 +82,7 @@ class QuizViewModel @Inject constructor(
         viewModelScope.launch(ioDispatcher) {
             try {
                 queue = repository.startRound(setId)
+                questionShownAtMs = clock()
                 // levelDistribution behalten wir aus dem laufenden Collector (Chips sollen nicht flackern)
                 _uiState.value = QuizUiState(
                     question = queue.firstOrNull(),
@@ -77,6 +90,8 @@ class QuizViewModel @Inject constructor(
                     total = queue.size,
                     selected = null,
                     correctCount = 0,
+                    answeredCount = 0,
+                    answeredTotalMs = 0,
                     finished = queue.isEmpty(),
                     levelDistribution = _uiState.value.levelDistribution,
                 )
@@ -86,17 +101,20 @@ class QuizViewModel @Inject constructor(
         }
     }
 
-    /** Antwort [index] auf die aktuelle Frage aufzeichnen. */
+    /** Antwort [index] auf die aktuelle Frage aufzeichnen – inkl. Antwortzeit in ms. */
     fun answer(index: Int) {
         val state = _uiState.value
         if (state.selected != null || state.question == null) return
         val correct = index == state.question.correctIndex
+        val durationMs = (clock() - questionShownAtMs).coerceAtLeast(0L)
         viewModelScope.launch(ioDispatcher) {
-            repository.recordAnswer(state.question.id, correct)
+            repository.recordAnswer(state.question.id, correct, durationMs)
         }
         _uiState.value = state.copy(
             selected = index,
             correctCount = state.correctCount + if (correct) 1 else 0,
+            answeredCount = state.answeredCount + 1,
+            answeredTotalMs = state.answeredTotalMs + durationMs,
         )
     }
 
@@ -105,6 +123,7 @@ class QuizViewModel @Inject constructor(
         val state = _uiState.value
         if (state.selected == null) return
         val nextIndex = state.index + 1
+        questionShownAtMs = clock() // nächste Frage wird jetzt angezeigt
         _uiState.value = if (nextIndex < queue.size) {
             state.copy(question = queue[nextIndex], index = nextIndex, selected = null)
         } else {

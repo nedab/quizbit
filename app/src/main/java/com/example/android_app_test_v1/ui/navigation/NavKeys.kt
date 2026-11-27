@@ -25,6 +25,6 @@ data class SetDetail(val setId: String) : AppNavKey
 @Serializable
 data class Quiz(val setId: String) : AppNavKey
 
-/** Auswertung nach einer Runde (Ergebnis direkt im Key). */
+/** Auswertung nach einer Runde (Ergebnis direkt im Key, inkl. Ø Antwortzeit der Runde in ms). */
 @Serializable
-data class Summary(val setId: String, val correct: Int, val total: Int) : AppNavKey
+data class Summary(val setId: String, val correct: Int, val total: Int, val avgAnswerMs: Long = 0) : AppNavKey

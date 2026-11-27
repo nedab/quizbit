@@ -57,12 +57,33 @@ interface QuizDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertLevelState(state: LevelStateEntity)
 
-    /** Trägt eine Antwort ein: [newLevel] wurde zuvor mit [nextLevel] berechnet. */
+    /**
+     * Trägt eine Antwort ein: [newLevel] wurde zuvor mit [nextLevel] berechnet.
+     * Zusätzlich werden die Statistik-Zähler gepflegt: [correctBoost] (1/0) für die
+     * Richtigkeitsquote und [durationMs] für die Ø Antwortzeit.
+     */
     @Query(
-        "UPDATE level_states SET level = :newLevel, answeredCount = answeredCount + 1, lastCorrect = :correct " +
+        "UPDATE level_states SET level = :newLevel, answeredCount = answeredCount + 1, lastCorrect = :correct, " +
+            "correctCount = correctCount + :correctBoost, totalAnswerTimeMs = totalAnswerTimeMs + :durationMs " +
             "WHERE questionId = :questionId"
     )
-    suspend fun recordAnswer(questionId: String, newLevel: Int, correct: Boolean)
+    suspend fun recordAnswer(
+        questionId: String,
+        newLevel: Int,
+        correct: Boolean,
+        correctBoost: Int,
+        durationMs: Long,
+    )
+
+    /** Aggregierte Statistik eines Sets (für die Statistik-Card im Set-Detail). */
+    @Query(
+        "SELECT (SELECT COUNT(*) FROM questions q WHERE q.setId = :setId) AS questionCount, " +
+            "COALESCE(SUM(ls.answeredCount), 0) AS answeredCount, " +
+            "COALESCE(SUM(ls.correctCount), 0) AS correctCount, " +
+            "COALESCE(SUM(ls.totalAnswerTimeMs), 0) AS totalAnswerTimeMs " +
+            "FROM level_states ls WHERE ls.questionId IN (SELECT id FROM questions WHERE setId = :setId)"
+    )
+    fun observeSetStats(setId: String): Flow<SetStats>
 
     /** Level-Verteilung eines Sets (für die L-Chips). */
     @Query(

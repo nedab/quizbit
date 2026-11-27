@@ -39,6 +39,7 @@ import com.example.android_app_test_v1.ui.components.AppButton
 import com.example.android_app_test_v1.ui.components.AppOutlinedButton
 import com.example.android_app_test_v1.ui.components.LevelChips
 import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.example.android_app_test_v1.ui.components.StatistikCard
 import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
 
@@ -79,6 +80,9 @@ fun SetDetailScreen(
 
             Text("Level-Verteilung:", style = MaterialTheme.typography.titleMedium)
             LevelChips(state.levelCounts)
+
+            // Statistik: Richtigkeitsquote + Ø Antwortzeit (gemessen im Quiz)
+            StatistikCard(stats = state.stats)
 
             Spacer(Modifier.height(8.dp))
             AppButton(

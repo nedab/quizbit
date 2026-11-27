@@ -57,6 +57,9 @@ data class QuestionEntity(
 /**
  * Lernstand einer Frage im Level-System: [level] 0..4 entspricht L0..L4.
  * Wird zusammen mit der Frage kaskadiert gelöscht.
+ *
+ * Zusätzlich werden Statistik-Zähler mitgeführt (ab DB v2): [correctCount] und
+ * [totalAnswerTimeMs] – Basis für Richtigkeitsquote und Ø Antwortzeit pro Set.
  */
 @Entity(
     tableName = "level_states",
@@ -75,7 +78,25 @@ data class LevelStateEntity(
     val level: Int = NEW_LEVEL,          // 0..4 = L0..L4
     val answeredCount: Int = 0,
     val lastCorrect: Boolean? = null,
+    val correctCount: Int = 0,          // richtig beantwortete Versuche (Statistik)
+    val totalAnswerTimeMs: Long = 0,     // Summe der Antwortzeiten in ms (Statistik)
 )
+
+/**
+ * Aggregierte Statistik eines Sets (SQL: SUM über die Level-Stände seiner Fragen).
+ * [correctQuote] und [avgAnswerMs] sind abgeleitete Werte für die Anzeige.
+ */
+data class SetStats(
+    val questionCount: Int,
+    val answeredCount: Int,   // beantwortete Versuche gesamt
+    val correctCount: Int,    // davon richtig
+    val totalAnswerTimeMs: Long,
+) {
+    /** Anteil richtiger Antworten (0..1); 0 wenn noch keine Antwort gegeben wurde. */
+    val correctQuote: Float get() = if (answeredCount == 0) 0f else correctCount.toFloat() / answeredCount
+    /** Durchschnittliche Antwortzeit in ms; 0 wenn noch keine Antwort gegeben wurde. */
+    val avgAnswerMs: Long get() = if (answeredCount == 0) 0L else totalAnswerTimeMs / answeredCount
+}
 
 /** Eine Zeile der Level-Verteilung eines Sets (SQL: GROUP BY level). */
 data class LevelCount(

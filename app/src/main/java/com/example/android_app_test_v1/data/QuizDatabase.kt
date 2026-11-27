@@ -5,10 +5,11 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 /**
- * Zentrale Datenbank (SQLite via Room), Version 1.
+ * Zentrale Datenbank (SQLite via Room), aktuell Version 2.
  *
- * Es gibt nur **einen** Weg, die DB zu bekommen: Hilt (siehe [QuizModule.provideDatabase]).
- * Ein zweites manuelles Singleton wäre ein doppelter Pfad – gewollt vermieden.
+ * Es gibt nur **einen** Weg, die DB zu bekommen: Hilt (siehe [QuizModule.provideDatabase],
+ * dort hängen auch die Migrationen aus [MigrationsKt]). Ein zweites manuelles Singleton
+ * wäre ein doppelter Pfad – gewollt vermieden.
  *
  * Das Schema wird nach `app/schemas/` exportiert (KSP-Argument `room.schemaLocation`),
  * damit künftige Migrationen getestet werden können.
@@ -20,7 +21,7 @@ import androidx.room.TypeConverters
         LevelStateEntity::class,
         CollectionEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)

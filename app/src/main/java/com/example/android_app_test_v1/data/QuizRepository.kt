@@ -113,11 +113,18 @@ class QuizRepository @Inject constructor(
     suspend fun levelOf(questionId: String): Int =
         dao.getLevelState(questionId)?.level?.coerceIn(0, MAX_LEVEL) ?: NEW_LEVEL
 
-    /** Antwort eintragen und neues Level berechnen (richtig -> +1 bis L4, falsch -> L0). */
-    suspend fun recordAnswer(questionId: String, correct: Boolean) {
+    /**
+     * Antwort eintragen und neues Level berechnen (richtig -> +1 bis L4, falsch -> L0).
+     * [durationMs] ist die Antwortzeit (gemessen vom Anzeigen der Frage bis zum Tippen)
+     * und fließt in die Statistik (Ø Antwortzeit) ein.
+     */
+    suspend fun recordAnswer(questionId: String, correct: Boolean, durationMs: Long) {
         val current = levelOf(questionId)
-        dao.recordAnswer(questionId, nextLevel(current, correct), correct)
+        dao.recordAnswer(questionId, nextLevel(current, correct), correct, if (correct) 1 else 0, durationMs)
     }
+
+    /** Statistik eines Sets (Antworten, Richtig-Quote, Ø Antwortzeit) – reaktiv. */
+    fun observeSetStats(setId: String): Flow<SetStats> = dao.observeSetStats(setId)
 
     /** Level-Verteilung eines Sets für die L-Chips (L0..L4 mit Anzahl). */
     fun observeLevelDistribution(setId: String): Flow<List<LevelCount>> =

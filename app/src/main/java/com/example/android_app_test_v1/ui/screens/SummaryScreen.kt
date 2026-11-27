@@ -36,6 +36,7 @@ fun SummaryScreen(
     setId: String,
     correct: Int,
     total: Int,
+    avgAnswerMs: Long = 0,
     onAgain: () -> Unit,
     onBackToSets: () -> Unit,
 ) {
@@ -57,6 +58,12 @@ fun SummaryScreen(
                 modifier = Modifier.height(64.dp))
             Text("Runde beendet! 🎉", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text("Richtig: $correct von $total", style = MaterialTheme.typography.titleLarge)
+            if (avgAnswerMs > 0) {
+                Text(
+                    "Ø Antwortzeit: ${avgAnswerMs / 1000.0} s",
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
 
             Spacer(Modifier.height(8.dp))
             AppButton(

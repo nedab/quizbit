@@ -57,14 +57,14 @@ import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 @Composable
 fun QuizScreen(
     setId: String,
-    onFinished: (correct: Int, total: Int) -> Unit,
+    onFinished: (correct: Int, total: Int, avgAnswerMs: Long) -> Unit,
     onQuit: () -> Unit,
     viewModel: QuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(setId) { viewModel.startRound(setId) }
     LaunchedEffect(state.finished) {
-        if (state.finished && state.total > 0) onFinished(state.correctCount, state.total)
+        if (state.finished && state.total > 0) onFinished(state.correctCount, state.total, state.avgAnswerMs)
     }
 
     val extColors = LocalExtendedColors.current

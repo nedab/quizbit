@@ -7,6 +7,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import android.os.SystemClock
 import javax.inject.Qualifier
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
@@ -18,8 +19,8 @@ import kotlinx.coroutines.Dispatchers
 annotation class IoDispatcher
 
 /**
- * Hilt-Modul: stellt die Room-Datenbank und das DAO als Singletons bereit.
- * Das Repository hängt per `@Inject constructor` automatisch daran.
+ * Hilt-Modul: stellt die Room-Datenbank (inkl. Migrationen), das DAO, den IO-Dispatcher
+ * und die Uhr als Singletons bereit. Das Repository hängt per `@Inject constructor` daran.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -28,7 +29,9 @@ object QuizModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): QuizDatabase =
-        Room.databaseBuilder(context, QuizDatabase::class.java, "quiz.db").build()
+        Room.databaseBuilder(context, QuizDatabase::class.java, "quiz.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
 
     @Provides
     fun provideQuizDao(database: QuizDatabase): QuizDao = database.quizDao()
@@ -36,4 +39,11 @@ object QuizModule {
     @IoDispatcher
     @Provides
     fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
+
+    /**
+     * Uhr als injizierbare Funktion (ms seit Gerätestart, monotonic) – in Tests durch
+     * eine feste Uhr ersetzbar, damit Antwortzeiten deterministisch prüfbar sind.
+     */
+    @Provides
+    fun provideClock(): () -> Long = SystemClock::elapsedRealtime
 }

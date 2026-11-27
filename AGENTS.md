@@ -249,8 +249,9 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
 **Lernende (Anwender:innen):**
 - Tägliche Erinnerung (lokale Notification, kein Konto nötig)
 - Streak & einfache Statistik („heute gelernt“, Serie) – motivierend
-- **Richtigkeitsquote + Ø Antwortzeit pro Set messen & anzeigen** (Nutzer-Idee 2026-11-22, Phase 4,
-  Details `docs/speicher-design.md` §8)
+- **Richtigkeitsquote + Ø Antwortzeit pro Set** ✅ umgesetzt 2026-11-27 (Nutzer-Idee 2026-11-22):
+  gemessen im Quiz (Uhr per DI), gespeichert in `level_states` (Room v2), angezeigt als Statistik-Card
+  im Set-Detail + Ø Zeit auf der Summary – Details `docs/speicher-design.md` §8
 - Fortschritt pro Set sichtbar (Level-Verteilung als Balken)
 - „Nur fällige Fragen" vs. „alles üben"
 - Antwort-Animation + optionale Sounds
