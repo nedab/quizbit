@@ -184,10 +184,11 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     - [x] **Stufe 0 – fertig:** Export als CSV/MD-Datei via ShareSheet → Quick Share (Nearby Share), WhatsApp,
       E-Mail … erscheint automatisch im System-ShareSheet, **keine Permissions nötig**; Empfänger lädt per SAF
       oder „Text einfügen“. Nearby Connections API (play-services-nearby) ist proprietär → gegen GPL-Regel, nein.
-    - [ ] **Stufe 1 – QR-Code-Transfer (empfohlen als Nächstes):** lokal, offline, offene Lizenzen.
-      Senden: Export-Dialog um „Als QR-Code“ (zxing-core, Apache-2.0; große Sets → mehrere QR mit Sequenz).
-      Empfangen: neuer Screen „QR scannen“ (CameraX + zxing decode, beide Apache-2.0) + CAMERA-Runtime-Permission
-      mit Erklärung im Play-Data-Safety; danach Import-Vorschau wie gehabt. Aufwand: mittel.
+    - [x] **Stufe 1 – QR-Code-Transfer (2026-11-27, fertig):** lokal, offline, zxing-core + CameraX (Apache-2.0).
+      Protokoll `data/QrTransfer.kt`: deflate + hex, `LZQ1:` (1 Code) oder `LZQ2:i/n:` (Sequenz, ~550 B/Code).
+      Set-Detail zeigt **„Als QR teilbar: N Code(s)“** (User-Wunsch). QrShowScreen (auto-advance 2 s),
+      QrScanScreen (CameraX + CAMERA-Runtime-Permission) mit Assembler („3/12 gescannt“) → Import-Vorschau.
+      4 Protokoll-Tests (Roundtrip single/multi, Reihenfolge, Duplikate) – 50/50 Tests grün.
     - [ ] **Stufe 2 – Mini-LAN-Transfer (experimentell):** Hotspot/WLAN + Mini-HTTP-Server (NanoHTTPD BSD-3/Ktor),
       QR mit URL `http://192.168.x.x:port/set.csv`. Permissions (NEARBY_WIFI_DEVICES/ACCESS_FINE_LOCATION ab
       Android 13) sind Play-policy-kritisch bei Minderjährigen → optional mit Settings-Toggle. Aufwand: groß.

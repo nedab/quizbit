@@ -118,7 +118,13 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
-- **Recherche Geräte-Transfer (User-Idee 2026-11-27, „AirDrop-ähnlich"):** Quick Share (Nearby Share, Android 6+)
+- **Stufe 1 QR-Transfer gebaut (User 2026-11-27):** `data/QrTransfer.kt` (deflate+hex, LZQ1/LZQ2-Protokoll,
+  ~550 Bytes komprimiert pro QR → 1 Code ≈ 15–60 Fragen je nach Textlänge; Chunking bis ~40 Codes).
+  UI: Set-Detail zeigt „Als QR teilbar: N Code(s)“, QrShowScreen (auto-advance), QrScanScreen (CameraX+zxing,
+  CAMERA-Permission runtime, Assembler mit Fortschritt „x/n“ + Duplikat-Toleranz) → Import-Vorschau.
+  zxing-core 3.5.3 + CameraX 1.5.1 (Apache-2.0, CREDITS gepflegt). Emulator: Mathe-Set = „Code 1 von 2“ ✓.
+  Base64Mini war buggy → durch simples Hex ersetzt (robust, testbar). 50/50 Tests grün, lint 0 Errors.
+- **Recherche Geräte-Transfer (User-Idee 2026-11-27, „AirDrop-ähnlich“):** Quick Share (Nearby Share, Android 6+)
   ist systemseitig – Senden über unseren ShareSheet (ACTION_SEND + Datei) reicht, Quick Share erscheint als Ziel,
   **keine Permissions**, Empfänger nimmt systemseitig an und lädt per SAF. Nearby Connections API
   (play-services-nearby) ist proprietär → gegen unsere GPL-/Nur-offene-Lizenzen-Regel → nicht nutzen.

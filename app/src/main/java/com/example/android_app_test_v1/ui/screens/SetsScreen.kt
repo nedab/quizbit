@@ -93,6 +93,7 @@ fun SetsScreen(
     onSetClick: (SetItem) -> Unit,
     onCollectionsClick: () -> Unit,
     onOpenSettings: () -> Unit,
+    onScanQr: () -> Unit,
     viewModel: SetsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -282,6 +283,11 @@ fun SetsScreen(
                 text = "📋 Text einfügen (Markdown/CSV)",
                 onClick = { showPasteDialog = true },
                 icon = painterResource(R.drawable.ic_plus),
+            )
+            AppOutlinedButton(
+                text = "📷 QR-Code scannen (von anderem Gerät)",
+                onClick = onScanQr,
+                icon = painterResource(R.drawable.ic_quiz),
             )
         }
     }

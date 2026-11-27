@@ -23,6 +23,8 @@ import android.content.res.Configuration
 import androidx.navigation3.runtime.NavKey
 import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
 import com.example.android_app_test_v1.ui.navigation.Collections
+import com.example.android_app_test_v1.ui.navigation.QrScan
+import com.example.android_app_test_v1.ui.navigation.QrShow
 import com.example.android_app_test_v1.ui.navigation.Quiz
 import com.example.android_app_test_v1.ui.navigation.SetDetail
 import com.example.android_app_test_v1.ui.navigation.SetsList
@@ -88,6 +90,8 @@ fun breadcrumbLabel(key: NavKey): String = when (key) {
     is Quiz -> "Quiz"
     is Summary -> "Auswertung"
     is Settings -> "Einstellungen"
+    is QrShow -> "QR teilen"
+    is QrScan -> "QR scannen"
     else -> key.toString()
 }
 

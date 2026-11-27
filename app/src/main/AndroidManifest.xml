@@ -2,6 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- QR-Scan (Stufe 1 Transfer): Kamera nur fürs Scannen, runtime-Permission mit Erklärung -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Kamera nur für QR-Scan (Stufe 1 Transfer); zur Laufzeit abgefragt -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <application
         android:name=".QuizApplication"
         android:allowBackup="true"

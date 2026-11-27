@@ -65,6 +65,11 @@ dependencies {
     implementation(libs.androidx.compose.material3.windowsizeclass)
     implementation(libs.androidx.compose.material.icons.core) // Icons.Default.* (Apache-2.0)
     implementation(libs.androidx.compose.animation) // animateColorAsState fürs Feedback-Faden
+    // QR-Transfer (Stufe 1): zxing für QR encode/decode, CameraX fürs Scannen (beide Apache-2.0)
+    implementation(libs.zxing.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.view)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)

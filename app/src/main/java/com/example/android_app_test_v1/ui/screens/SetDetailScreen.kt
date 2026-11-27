@@ -59,6 +59,7 @@ fun SetDetailScreen(
     setId: String,
     onBack: () -> Unit,
     onStartQuiz: () -> Unit,
+    onShowQr: () -> Unit,
     viewModel: SetDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -91,6 +92,14 @@ fun SetDetailScreen(
 
             // Statistik: Richtigkeitsquote + Ø Antwortzeit (gemessen im Quiz)
             StatistikCard(stats = state.stats)
+
+            // QR-Teilbarkeit: reelle Anzahl Codes, die das Set bräuchte (User-Wunsch 2026-11-27)
+            if (state.qrCodeCount > 0) {
+                Text(
+                    "Als QR teilbar: ${state.qrCodeCount} Code(s)",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
 
             Spacer(Modifier.height(8.dp))
             AppButton(
@@ -143,6 +152,10 @@ fun SetDetailScreen(
                             viewModel.exportSet(SetExporter.Format.MARKDOWN)?.let { context.shareExportFile(it) }
                         }
                     }) { Text("Als Markdown") }
+                    TextButton(onClick = {
+                        showExportDialog = false
+                        onShowQr() // QR-Codes anzeigen (Lokal-Transfer auf anderes Gerät)
+                    }) { Text("Als QR-Code(s) – ${state.qrCodeCount}×") }
                 }
             },
             dismissButton = {

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.android_app_test_v1.data.CollectionWithCount
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.LevelCount
+import com.example.android_app_test_v1.data.QrTransfer
 import com.example.android_app_test_v1.data.QuizRepository
 import com.example.android_app_test_v1.data.SetExporter
 import com.example.android_app_test_v1.data.SetStats
@@ -28,6 +29,7 @@ data class SetDetailUiState(
     val collections: List<CollectionItem> = emptyList(), // für den Zuordnen-Dialog
     val currentCollectionId: String? = null,      // aktuell zugeordnete Sammlung
     val stats: SetStats? = null,                  // Statistik-Card (Quote + Ø Antwortzeit)
+    val qrCodeCount: Int = 0,                     // „als QR teilbar: N Code(s)“
     val error: String? = null,
 )
 
@@ -50,6 +52,14 @@ class SetDetailViewModel @Inject constructor(
     /** Beobachtet Set + Level-Verteilung + Sammlungen (ein Collector, combine). */
     fun load(setId: String) {
         currentSetId = setId
+        // zusätzlich: QR-Code-Anzahl fürs Teilen berechnen (CSV-Export → QrTransfer.encode)
+        viewModelScope.launch(ioDispatcher) {
+            val loaded = repository.loadSetWithQuestions(setId)
+            val count = loaded?.let { (set, qs) ->
+                QrTransfer.encode(SetExporter.exportCsv(set.name, qs)).size
+            } ?: 0
+            _uiState.value = _uiState.value.copy(qrCodeCount = count)
+        }
         viewModelScope.launch(ioDispatcher) {
             try {
                 combine(

@@ -26,6 +26,8 @@ dass Copyright- und Lizenzhinweise erhalten bleiben (verlinkt hier je Projekt):
 | Hilt (DI, via KSP) + hilt-navigation-compose | 2.60.1 / 1.3.0 | Apache-2.0 | https://dagger.dev/hilt |
 | kotlinx-serialization-core (@Serializable NavKeys) | 1.9.0 | Apache-2.0 | https://github.com/Kotlin/kotlinx.serialization |
 | Compose Material Icons Core (Icons.Default.*) + animation + window-size-class | via BOM | Apache-2.0 | https://developer.android.com/jetpack/androidx |
+| zxing-core (QR-Code encode/decode für Geräte-Transfer) | 3.5.3 | Apache-2.0 | https://github.com/zxing/zxing |
+| CameraX (camera-camera2/lifecycle/view – QR-Scan) | 1.5.1 | Apache-2.0 | https://developer.android.com/training/camerax |
 | Gradle Wrapper | (Projekt-Setup) | Apache-2.0 | https://gradle.org |
 | JUnit 4 (nur Unit-Tests) | 4.13.2 | EPL-1.0 | https://junit.org |
 | MockK / Turbine / kotlinx-coroutines-test (nur Tests) | 1.14.12 / 1.2.1 / 1.10.2 | Apache-2.0 | https://mockk.io · https://app.cash/turbine |

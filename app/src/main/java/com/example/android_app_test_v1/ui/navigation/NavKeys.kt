@@ -21,6 +21,14 @@ data object Collections : AppNavKey
 @Serializable
 data object Settings : AppNavKey
 
+/** QR-Codes eines Sets anzeigen (Teilen auf anderes Gerät). */
+@Serializable
+data class QrShow(val setId: String) : AppNavKey
+
+/** QR-Codes scannen (Import von anderem Gerät). */
+@Serializable
+data object QrScan : AppNavKey
+
 /** Detail eines Sets; [setName] nur für die Breadcrumb-Anzeige. */
 @Serializable
 data class SetDetail(val setId: String, val setName: String = "") : AppNavKey

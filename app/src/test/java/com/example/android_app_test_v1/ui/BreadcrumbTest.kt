@@ -2,6 +2,8 @@ package com.example.android_app_test_v1.ui
 
 import com.example.android_app_test_v1.ui.components.breadcrumbLabel
 import com.example.android_app_test_v1.ui.navigation.Collections
+import com.example.android_app_test_v1.ui.navigation.QrScan
+import com.example.android_app_test_v1.ui.navigation.QrShow
 import com.example.android_app_test_v1.ui.navigation.Quiz
 import com.example.android_app_test_v1.ui.navigation.SetDetail
 import com.example.android_app_test_v1.ui.navigation.SetsList
@@ -23,5 +25,7 @@ class BreadcrumbTest {
         assertEquals("Quiz", breadcrumbLabel(Quiz("s1")))
         assertEquals("Auswertung", breadcrumbLabel(Summary("s1", 3, 10)))
         assertEquals("Einstellungen", breadcrumbLabel(Settings))
+        assertEquals("QR teilen", breadcrumbLabel(QrShow("s1")))
+        assertEquals("QR scannen", breadcrumbLabel(QrScan))
     }
 }

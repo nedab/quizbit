@@ -17,6 +17,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.android_app_test_v1.ui.navigation.AppNavKey
 import com.example.android_app_test_v1.ui.navigation.Collections
+import com.example.android_app_test_v1.ui.navigation.QrScan
+import com.example.android_app_test_v1.ui.navigation.QrShow
 import com.example.android_app_test_v1.ui.navigation.Quiz
 import com.example.android_app_test_v1.ui.navigation.SetDetail
 import com.example.android_app_test_v1.ui.navigation.SetsList
@@ -24,6 +26,8 @@ import com.example.android_app_test_v1.ui.navigation.Settings
 import com.example.android_app_test_v1.ui.navigation.Summary
 import com.example.android_app_test_v1.ui.components.BreadcrumbBar
 import com.example.android_app_test_v1.ui.screens.CollectionsScreen
+import com.example.android_app_test_v1.ui.screens.QrScanScreen
+import com.example.android_app_test_v1.ui.screens.QrShowScreen
 import com.example.android_app_test_v1.ui.screens.QuizScreen
 import com.example.android_app_test_v1.ui.screens.SetDetailScreen
 import com.example.android_app_test_v1.ui.screens.SetsScreen
@@ -71,7 +75,14 @@ fun QuizNavHost() {
                     onSetClick = { set -> backStack.add(SetDetail(set.id, set.name)) },
                     onCollectionsClick = { backStack.add(Collections) },
                     onOpenSettings = { backStack.add(Settings) },
+                    onScanQr = { backStack.add(QrScan) },
                 )
+            }
+            entry<QrScan> {
+                QrScanScreen(onBack = { backStack.removeLastOrNull() })
+            }
+            entry<QrShow> { key ->
+                QrShowScreen(setId = key.setId, onBack = { backStack.removeLastOrNull() })
             }
             entry<Settings> {
                 SettingsScreen(
@@ -94,6 +105,7 @@ fun QuizNavHost() {
                     setId = key.setId,
                     onBack = { backStack.removeLastOrNull() },
                     onStartQuiz = { backStack.add(Quiz(key.setId)) },
+                    onShowQr = { backStack.add(QrShow(key.setId)) },
                 )
             }
             entry<Quiz> { key ->
