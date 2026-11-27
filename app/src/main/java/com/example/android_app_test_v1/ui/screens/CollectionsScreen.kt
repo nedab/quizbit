@@ -54,7 +54,7 @@ import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 @Composable
 fun CollectionsScreen(
     onBack: () -> Unit,
-    onOpenCollection: (collectionId: String) -> Unit,
+    onOpenCollection: (CollectionItemWithCount) -> Unit,
     viewModel: CollectionsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -103,7 +103,7 @@ fun CollectionsScreen(
                             items(s.collections, key = { it.id }) { collection ->
                                 CollectionCard(
                                     collection = collection,
-                                    onClick = { onOpenCollection(collection.id) },
+                                    onClick = { onOpenCollection(collection) },
                                     onDelete = { deleteTarget = collection },
                                 )
                             }

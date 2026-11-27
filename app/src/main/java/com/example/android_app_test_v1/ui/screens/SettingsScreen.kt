@@ -1,5 +1,6 @@
 package com.example.android_app_test_v1.ui.screens
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
@@ -49,6 +50,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     var showAbout by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -86,6 +88,14 @@ fun SettingsScreen(
                 onClick = { showAbout = true },
                 icon = painterResource(R.drawable.ic_quiz),
             )
+
+            // Version + Build-Nr. direkt sichtbar (User-Wunsch 2026-11-27: Menü soll Version/Build zeigen)
+            val (versionName, buildNr) = remember { packageVersion(context) }
+            Text(
+                text = "Version $versionName · Build $buildNr",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 
@@ -101,30 +111,33 @@ private fun DarkMode.label(): String = when (this) {
     DarkMode.DARK -> "Dunkel"
 }
 
-/** Dialog „Über & Lizenz“: App-Name, Version, Offline-Hinweis, GPL-3.0. */
+/** Liest VersionName + Build-Nr. (versionCode) aus dem PackageManager. */
+private fun packageVersion(context: Context): Pair<String, Long> {
+    return try {
+        val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
+        } else {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageInfo(context.packageName, 0)
+        }
+        val build = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else info.versionCode.toLong()
+        (info.versionName ?: "1.0") to build
+    } catch (e: Exception) {
+        "1.0" to 1L
+    }
+}
+
+/** Dialog „Über & Lizenz“: App-Name, Version + Build, Offline-Hinweis, GPL-3.0. */
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
-    val versionName = remember {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                context.packageManager
-                    .getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
-                    .versionName
-            } else {
-                @Suppress("DEPRECATION")
-                context.packageManager.getPackageInfo(context.packageName, 0).versionName
-            }
-        } catch (e: Exception) {
-            "1.0"
-        } ?: "1.0"
-    }
+    val (versionName, buildNr) = remember { packageVersion(context) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Lernkarten-Quiz") },
         text = {
             Text(
-                "Version $versionName\n\n" +
+                "Version $versionName · Build $buildNr\n\n" +
                     "Offline-App: kein Konto, keine Werbung, keine Datenübertragung.\n\n" +
                     "Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.",
             )

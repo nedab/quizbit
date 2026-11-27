@@ -1,6 +1,9 @@
 package com.example.android_app_test_v1.ui
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -13,6 +16,7 @@ import com.example.android_app_test_v1.ui.navigation.SetDetail
 import com.example.android_app_test_v1.ui.navigation.SetsList
 import com.example.android_app_test_v1.ui.navigation.Settings
 import com.example.android_app_test_v1.ui.navigation.Summary
+import com.example.android_app_test_v1.ui.components.BreadcrumbBar
 import com.example.android_app_test_v1.ui.screens.CollectionsScreen
 import com.example.android_app_test_v1.ui.screens.QuizScreen
 import com.example.android_app_test_v1.ui.screens.SetDetailScreen
@@ -32,18 +36,27 @@ import com.example.android_app_test_v1.ui.screens.SummaryScreen
 fun QuizNavHost() {
     val backStack = rememberNavBackStack(SetsList())
 
-    NavDisplay(
-        backStack = backStack,
-        onBack = { backStack.removeLastOrNull() },
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
-        entryProvider = entryProvider {
+    Column(modifier = Modifier.fillMaxSize()) {
+        // Breadcrumb oben (wie Browser-Adressleiste): zeigt die aktuelle Ebene, Klick springt zurück
+        BreadcrumbBar(
+            backStack = backStack,
+            onNavigateTo = { index ->
+                while (backStack.size > index + 1) backStack.removeLastOrNull()
+            },
+        )
+        NavDisplay(
+            modifier = Modifier.weight(1f),
+            backStack = backStack,
+            onBack = { backStack.removeLastOrNull() },
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
+            entryProvider = entryProvider {
             entry<SetsList> { key ->
                 SetsScreen(
                     collectionId = key.collectionId,
-                    onSetClick = { setId -> backStack.add(SetDetail(setId)) },
+                    onSetClick = { set -> backStack.add(SetDetail(set.id, set.name)) },
                     onCollectionsClick = { backStack.add(Collections) },
                     onOpenSettings = { backStack.add(Settings) },
                 )
@@ -57,10 +70,10 @@ fun QuizNavHost() {
             entry<Collections> {
                 CollectionsScreen(
                     onBack = { backStack.removeLastOrNull() },
-                    onOpenCollection = { collectionId ->
-                        // zur gefilterten Setliste: Sammlungen-Screen raus, SetsList mit Filter drauf
+                    onOpenCollection = { collection ->
+                        // zur gefilterten Setliste: Sammlungen-Screen raus, SetsList mit Filter + Name drauf
                         backStack.removeLastOrNull()
-                        backStack.add(SetsList(collectionId))
+                        backStack.add(SetsList(collection.id, collection.name))
                     },
                 )
             }
@@ -99,6 +112,7 @@ fun QuizNavHost() {
                     },
                 )
             }
-        },
-    )
+            },
+        )
+    }
 }

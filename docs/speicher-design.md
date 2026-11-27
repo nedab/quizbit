@@ -157,9 +157,12 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] Menü/Settings-Screen (2026-11-27): ⋮-Overflow in der TopBar der Setliste → `SettingsScreen`
     mit Dark Mode (System/Hell/Dunkel, persistiert im DataStore via `SettingsRepository`, Theme reagiert
     sofort – MainActivity liest den Flow) + Sammlungen + Über & Lizenz (GPL-3.0, Offline-Hinweis)
-  - [🔄] Emulator-Test (run-and-see, begonnen 2026-11-27): AVD `Medium_Phone_API_35` läuft, Start-Screen ok,
-    Taps via uiautomator debuggen (`/tmp/opencode/emulator-test3.sh`), dann kompletter Durchlauf +
-    GUI-Abbild nach `../test-v1-figcraft/screenshots/`
+  - [x] **Breadcrumbs (User-Wunsch 2026-11-27):** Leiste oben (wie Browser-Adressleiste) zeigt den Pfad
+    aus dem Nav3-Backstack („Meine Sets › Mathe LaTeX › Quiz“), Einträge klickbar → springt zurück;
+    Set-/Sammlungsname wandern in die NavKeys. `ui/components/BreadcrumbBar.kt` + Test. Emulator-verifiziert.
+  - [x] Menü/Settings zeigt **Version + Build-Nr.** direkt sichtbar („Version 1.0 · Build 1“, aus PackageInfo)
+  - [🔄] Emulator-Test (run-and-see, 2026-11-27): AVD `Medium_Phone_API_35` läuft; Screens verifiziert
+    (Breadcrumb, Mathe-Formeln, Statistik, Konflikt-Dialog); Screenshots in `../test-v1-figcraft/screenshots/2026-11-27-emulator/`
   - [x] **LaTeX-Formeln anzeigen – REPARATUR (Nutzer-Meldung 2026-11-27, gefixt):** KaTeX/WebView funktionierte
     nicht → eigener **Compose-Math-Renderer** in `ui/components/MathLatex.kt` (Parser, Teilmenge: `\frac`,
     `\sqrt[n]`, `^`/`_`, griechische Buchstaben/Operatoren → Unicode, Depth-Limit gegen bösartige `$…$`,

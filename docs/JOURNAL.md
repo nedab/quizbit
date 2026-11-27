@@ -111,6 +111,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   abgeschnitten) → jetzt **einzeilig als Zähler/Nenner** (`\frac{1}{2}` → `1/2`); **Mal-Zeichen als Punkt `·`**
   statt `×` (deutsch üblich, `\times` → `·`). Beispiel-Set um 2 Bruch-Fragen ergänzt (22 Fragen).
   Emulator-Screenshot: „Was ist 1/2 · 10?“ (`../test-v1-figcraft/screenshots/2026-11-27-emulator/15_quiz_bruch.png`).
+- **Breadcrumbs eingebaut (User 2026-11-27: „unklar, auf welcher Ebene man ist"):** `BreadcrumbBar` oben
+  über dem NavDisplay zeigt den Backstack-Pfad, Einträge klickbar (Zurücksprung), letzte Ebene fett.
+  SetDetail/SetsList tragen Namen für die Anzeige. Emulator: „Meine Sets › Mathe LaTeX › Quiz“ ✓.
+  Menü/Settings zeigt jetzt **Version + Build-Nr.** direkt („Version 1.0 · Build 1“). 38/38 Tests grün.
 - **Sicherheitstools eingerichtet (User-Anfrage 2026-11-27, „Token sparen"):**
   - **Android Lint** `./gradlew :app:lintDebug` → **0 Errors** (nur Versions-Hinweise + RedundantLabel; Manifest sauber).
   - **Gradle Dependency Verification** aktiv: `gradle/verification-metadata.xml` (sha256, ~1200 Komponenten) –

@@ -78,7 +78,7 @@ private data class ConflictPending(val existingSetId: String, val setName: Strin
 @Composable
 fun SetsScreen(
     collectionId: String? = null,
-    onSetClick: (String) -> Unit,
+    onSetClick: (SetItem) -> Unit,
     onCollectionsClick: () -> Unit,
     onOpenSettings: () -> Unit,
     viewModel: SetsViewModel = hiltViewModel(),
@@ -223,7 +223,7 @@ fun SetsScreen(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             items(s.sets, key = { it.id }) { set ->
-                                SetCard(set = set, onClick = { onSetClick(set.id) })
+                                SetCard(set = set, onClick = { onSetClick(set) })
                             }
                         }
                     }

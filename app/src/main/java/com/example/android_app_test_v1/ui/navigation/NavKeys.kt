@@ -9,9 +9,9 @@ import kotlinx.serialization.Serializable
  */
 sealed interface AppNavKey : NavKey
 
-/** Setliste (Start); [collectionId] filtert auf eine Sammlung (null = alle Sets). */
+/** Setliste (Start); [collectionId]/[collectionName] = aktiver Sammlungs-Filter (für Breadcrumb). */
 @Serializable
-data class SetsList(val collectionId: String? = null) : AppNavKey
+data class SetsList(val collectionId: String? = null, val collectionName: String? = null) : AppNavKey
 
 /** Sammlungen-Verwaltung (anlegen, löschen, Sets zuordnen). */
 @Serializable
@@ -21,9 +21,9 @@ data object Collections : AppNavKey
 @Serializable
 data object Settings : AppNavKey
 
-/** Detail eines Sets (Import-Info, Level-Verteilung, Löschen). */
+/** Detail eines Sets; [setName] nur für die Breadcrumb-Anzeige. */
 @Serializable
-data class SetDetail(val setId: String) : AppNavKey
+data class SetDetail(val setId: String, val setName: String = "") : AppNavKey
 
 /** Quiz-Runde für ein Set. */
 @Serializable
