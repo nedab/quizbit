@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -40,11 +42,33 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Keystore liegt AUSSERHALB des Repos; Zugangsdaten in keystore.properties (gitignored, nie committen!).
+        // Ohne keystore.properties baut der Release unsigned (ok für lokale Tests/CI-Gate).
+        val keystoreProps = File(rootProject.projectDir, "keystore.properties")
+        if (keystoreProps.exists()) {
+            val props = Properties().apply { load(keystoreProps.inputStream()) }
+            create("release") {
+                storeFile = File(rootProject.projectDir, props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+            // R8/minify + shrinkResources (Phase 5); Keep-Regeln in proguard-rules.pro
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            val keystoreProps = File(rootProject.projectDir, "keystore.properties")
+            if (keystoreProps.exists()) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }

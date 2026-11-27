@@ -20,3 +20,6 @@ jobs:
           cache: gradle
       - name: assembleDebug + testDebugUnitTest + lintDebug + detekt
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:detekt
+      # Release-Gate: R8/minify + AAB bauen (unsigned ohne keystore.properties – Signing nur lokal/Play)
+      - name: bundleRelease (R8/minify, unsigned ohne Keystore)
+        run: ./gradlew :app:bundleRelease

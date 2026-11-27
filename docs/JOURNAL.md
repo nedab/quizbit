@@ -118,6 +118,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
+- **Phase 5 (Sicherheit & Release) erledigt 2026-11-27:** R8/minify+shrinkResources + proguard-rules (Keep
+  Entities/NavKeys/Serializer); Signing via keystore.properties (gitignored; Keystore unter
+  `/stuff/opencode/android/quiz-release.jks`, außerhalb des Repos). Signierte Release-APK 2,5 MB + AAB 5,4 MB
+  gebaut und auf Emulator crashfrei getestet (Vorschau→Import→Quiz→Feedback; kein FATAL in logcat).
+  App-Name jetzt „Lernkarten-Quiz". CI baut zusätzlich unsigned AAB (bundleRelease) als Gate.
+  Play-Checkliste in AGENTS.md aktualisiert (CAMERA-Permission für QR-Scan deklariert).
 - **Flow-Verbesserungen + Streak mit Anti-Farming (User 2026-11-27):** Start-Screen hat „▶ Heute lernen:
   {Set}“ (1 Klick ins Quiz) + Streak-Anzeige („🔥 n Tage in Folge“ / „heute schon gelernt ✅“), Buttons drücken
   sich sanft ein (Scale 0.97). Streak zählt nur, wenn die Frage **nicht schon L4** war (`markStudied(learnedSomething)`)

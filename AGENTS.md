@@ -118,16 +118,18 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
   (Liste links, Detail rechts) bzw. NavigationRail; auf Compact normales Phone-Layout.
 - Content auf breiten Screens zentrieren mit `widthIn(max = 600.dp)` – nie gestreckt.
 
-## Google-Play-Readiness (Checkliste vor Release – 2026-11-21)
+## Google-Play-Readiness (Checkliste – aktualisiert 2026-11-27, Phase 5)
 
-- targetSdk 37 ✓, minSdk 24 ✓, 64-bit ✓, keine Permissions nötig (nur SAF) ✓
-- Launcher-Icon: `ic_quiz` (Vector) als adaptives Icon (mipmap-anydpi-v26) verdrahten
-- Release-Build: `minifyEnabled` + `shrinkResources` (R8), Signing-Config mit Keystore
-  (Keystore **nie** committen – in .gitignore!), `bundleRelease` → AAB für Play
-- Datenschutz: App ist offline, sammelt keine Daten, keine Werbung, kein Konto →
-  Play-Data-Safety "no data collected"; trotzdem Privacy-Policy-URL in der Console nötig
+- targetSdk 37 ✓, minSdk 24 ✓, 64-bit ✓; Permissions: nur **CAMERA** (QR-Scan, runtime, mit Erklärung in Play-Data-Safety)
+- App-Name „Lernkarten-Quiz" (strings.xml) ✓; Launcher-Icon adaptiv (mipmap-anydpi-v26 + webp) ✓
+- Release: `minifyEnabled` + `shrinkResources` (R8) + `proguard-rules.pro` (Keep: Entities, NavKeys, Serializer) ✓
+  Signing: `keystore.properties` (gitignored, Keystore außerhalb Repo) → signiertes AAB via `bundleRelease`;
+  ohne properties unsigned (CI-Gate baut unsigned AAB)
+- Backup: `allowBackup=true` + `backup_rules.xml`/`data_extraction_rules.xml` ✓
+- Datenschutz: offline, kein Konto/Werbung; Data-Safety: CAMERA (QR-Scan) + sonst „no data collected";
+  Privacy-Policy-URL in Play-Console trotzdem nötig
 - Content-Rating: Educational, keine UGC, keine Werbung/In-App-Käufe
-- Vor Publish: Release-Build auf Emulator + Gerät testen, crashfrei, Phase 5/6 abhaken
+- Vor Publish: Release-APK auf Emulator/Gerät crashfrei testen (Phase 5/6)
 
 ## Dokumentation (von Anfang an mitdenken – 2026-11-21)
 

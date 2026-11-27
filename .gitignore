@@ -20,3 +20,5 @@ local.properties
 /.tmp/
 *.keystore
 keystore.jks
+# Signing: Keystore + Passwörter NIEMALS committen (Play-Upload braucht sie nur lokal/CI-Secrets)
+keystore.properties
