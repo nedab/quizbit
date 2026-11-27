@@ -84,16 +84,14 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 
 **Stand unserer App dazu:** Spaced Repetition = Level-System L0–L4 ✓; offline & ohne Konto/Werbung ✓ (bewusst: Datenschutz bei Minderjährigen – statt Cloud-Sync später manueller Export/Import); Microlearning: Runden aktuell 10 Fragen (Alternative: 5); Streaks/Erinnerung/Badges geplant; Multimedia (Audio) später via SoundCraft. Soziale Features (Bestenlisten/Duelle) nur lokal oder gar nicht – Alternative: Share-Card statt Leaderboard (Privacy!). Bei jeder Empfehlung ≥1 Alternative vorschlagen.
 
-## LaTeX-Mathe rendern (REPARATUR offen – Nutzer-Meldung 2026-11-27)
+## LaTeX-Mathe rendern ✅ repariert 2026-11-27 (Nutzer-Meldung: wurde nicht angezeigt)
 
-- **Bekannter Defekt:** Formeln (`$…$` in Fragen/Optionen, z. B. Beispiel-Set „Mathe LaTeX“) werden
-  **nicht angezeigt**. Der geplante Ansatz **KaTeX (MIT) in sandboxed WebView funktioniert nicht** –
-  nicht weiter verfolgen.
-- **Neue Richtung (zu entscheiden):** eigener kleiner **Compose-Math-Renderer** für eine Teilmenge
-  (Brüche, Hoch-/Tiefstellung, Wurzel, griechische Buchstaben, Grundrechenarten) in `ui/components/MathText.kt`;
-  nur rendern wenn Text `$…$` enthält, sonst Klartext-Fallback. Alternative: Formeln als vorgefertigte
-  Bilder/Bilder pro Set – aufwendiger für Ersteller:innen.
-- Umsetzung: Phase 4/5, siehe `docs/speicher-design.md` §8.
+- Der geplante **KaTeX-in-sandboxed-WebView-Ansatz funktionierte nicht** – nicht weiter verfolgt.
+- Stattdessen: eigener **Compose-Math-Renderer** (kein WebView/JS, offline, theme-konform):
+  `ui/components/MathLatex.kt` (Parser: `\frac`, `\sqrt[n]`, `^`/`_`, griechische Buchstaben/Operatoren →
+  Unicode, Depth-Limit 32 gegen bösartige `$…$`, bei Fehler Klartext-Fallback) + `ui/components/MathText.kt`
+  (`$…$`-Segmente inline rendern, sonst normales Text). Eingebunden in QuizScreen (Frage + Optionen).
+- Verifiziert: 8 Parser-Tests + Emulator-Screenshot („Was ist 45 ÷ 9 + 2?“ gerendert). Details `docs/speicher-design.md` §8.
 
 ## Menü (Feature – 2026-11-21)
 

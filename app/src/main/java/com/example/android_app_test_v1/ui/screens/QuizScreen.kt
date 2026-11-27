@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.android_app_test_v1.ui.QuizViewModel
 import com.example.android_app_test_v1.ui.components.AppButton
 import com.example.android_app_test_v1.ui.components.LevelChips
+import com.example.android_app_test_v1.ui.components.MathText
 import com.example.android_app_test_v1.ui.components.QuizTopAppBar
 import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 
@@ -129,11 +130,11 @@ fun QuizScreen(
                     colors = CardDefaults.cardColors(containerColor = extColors.card),
                     shape = MaterialTheme.shapes.large,
                 ) {
-                    Text(
+                    // MathText: $…$-Formeln werden nativ gerendert (eigener Renderer, kein WebView)
+                    MathText(
                         text = question.text,
                         modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                     )
                 }
 
@@ -176,7 +177,7 @@ fun QuizScreen(
                                     )
                                 }
                             }
-                            Text(option, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            MathText(option, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

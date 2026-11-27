@@ -160,16 +160,18 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [🔄] Emulator-Test (run-and-see, begonnen 2026-11-27): AVD `Medium_Phone_API_35` läuft, Start-Screen ok,
     Taps via uiautomator debuggen (`/tmp/opencode/emulator-test3.sh`), dann kompletter Durchlauf +
     GUI-Abbild nach `../test-v1-figcraft/screenshots/`
-  - [ ] **LaTeX-Formeln anzeigen – REPARATUR (Nutzer-Meldung 2026-11-27):** `$…$` in Fragen/Optionen wird
-    nicht gerendert; KaTeX-in-WebView funktioniert nicht (nicht weiter verfolgen). Stattdessen eigener
-    Compose-Math-Renderer für Teilmenge (Bruch, Hoch/Tief, Wurzel, griechische Buchstaben) in
-    `ui/components/MathText.kt`; rendern nur bei `$…$`, sonst Klartext. Test mit mathe-latex.csv.
+  - [x] **LaTeX-Formeln anzeigen – REPARATUR (Nutzer-Meldung 2026-11-27, gefixt):** KaTeX/WebView funktionierte
+    nicht → eigener **Compose-Math-Renderer** in `ui/components/MathLatex.kt` (Parser, Teilmenge: `\frac`,
+    `\sqrt[n]`, `^`/`_`, griechische Buchstaben/Operatoren → Unicode, Depth-Limit gegen bösartige `$…$`,
+    Fallback Klartext) + `MathText.kt` (rendert `$…$`-Segmente inline, sonst normales Text).
+    Eingebunden in QuizScreen (Frage + Optionen). 8 Parser-Tests + Emulator-Verifikation
+    (Screenshot: „Was ist 45 ÷ 9 + 2?“) – 37/37 Tests grün.
   - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
   - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)
   - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)
   - [ ] „Text einfügen" (Markdown direkt, ohne Datei)
   - [ ] Set exportieren/teilen (CSV/Markdown per ShareSheet)
-- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln, manuelle Tests (falsche/große Dateien, kaputtes JSON); CSV-BOM + `Opt1|Opt2|Opt3`-Kopfzeile ✅ gefixt 2026-11-27 (Parser: BOM-Strip + „opt“, Test in QuestionParserTest)
+- [ ] **Phase 5 – ⬜ Sicherheit & Release:** R8/minify, Backup-Regeln (Manifest schon ok: allowBackup + backup_rules), manuelle Tests (falsche/große Dateien, kaputtes JSON); CSV-BOM + `Opt1|Opt2|Opt3`-Kopfzeile ✅ gefixt 2026-11-27. **Gates:** `./gradlew :app:lintDebug` (2026-11-27: 0 Errors) + `:app:testDebugUnitTest` + Dependency Verification aktiv (`gradle/verification-metadata.xml`, sha256); optional OWASP dependency-check/detekt nach Absprache
 - [ ] **Phase 6 – ⬜ Build, Verify & Doku:** `assembleDebug` + `testDebugUnitTest` auf Emulator/Gerät, Dokka, GitHub-Wiki, LaTeX-Handbuch, Push-Meilenstein
 
 ---
