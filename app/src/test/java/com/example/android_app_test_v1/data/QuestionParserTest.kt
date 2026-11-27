@@ -116,6 +116,40 @@ class QuestionParserTest {
     }
 
     @Test
+    fun `Markdown-Tasklist wird geparst (Text einfügen)`() {
+        val md = """
+            ## Was ist 2+2?
+            - [ ] 3
+            - [x] 4
+            - [ ] 5
+
+            ## Hauptstadt von Frankreich?
+            - [x] Paris
+            - [ ] Berlin
+        """.trimIndent()
+        val r = success(QuestionParser.parse(md, "paste.md"))
+        assertEquals(2, r.questions.size)
+        assertEquals("Was ist 2+2?", r.questions[0].text)
+        assertEquals(listOf("3", "4", "5"), r.questions[0].options)
+        assertEquals(1, r.questions[0].correctIndex)
+        assertEquals(0, r.questions[1].correctIndex)
+    }
+
+    @Test
+    fun `Markdown ohne Tasklist-Fragen liefert Fehler statt Absturz`() {
+        assertTrue(QuestionParser.parse("nur normaler text", "x.md") is ParseResult.Error)
+    }
+
+    @Test
+    fun `Markdown-Frage mit zu wenig Optionen wird mit Warnung uebersprungen`() {
+        val md = "## Allein?\n- [x] nur eine\n\n## Ok?\n- [ ] a\n- [x] b"
+        val r = success(QuestionParser.parse(md, "x.md"))
+        assertEquals(1, r.questions.size)
+        assertEquals("Ok?", r.questions[0].text)
+        assertTrue(r.warnings.any { it.contains("weniger als") })
+    }
+
+    @Test
     fun `SimpleJson listToJson und jsonToList sind rundreise-sicher`() {
         val liste = listOf("a\"b", "zeile\numbruch", "\\slash")
         assertEquals(liste, SimpleJson.jsonToList(SimpleJson.listToJson(liste)))

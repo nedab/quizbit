@@ -38,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
@@ -48,8 +49,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.material3.OutlinedTextField
 import com.example.android_app_test_v1.R
 import com.example.android_app_test_v1.data.LegacyMigration
+import com.example.android_app_test_v1.data.ParseResult
 import com.example.android_app_test_v1.data.QuestionParser
 import com.example.android_app_test_v1.data.SampleSets
 import com.example.android_app_test_v1.ui.CollectionItem
@@ -62,6 +65,7 @@ import com.example.android_app_test_v1.ui.components.AppOutlinedButton
 import com.example.android_app_test_v1.ui.components.QuizTopAppBar
 import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -70,6 +74,14 @@ import kotlinx.coroutines.withContext
  */
 /** Was der Konflikt-Dialog braucht, um „Ersetzen"/„Ergänzen" auszuführen. */
 private data class ImportRequest(val content: String, val fileName: String, val legacyBoxes: Map<String, Int>)
+
+/** Import-Vorschau: geparster Inhalt + (editierbarer) Set-Name – Speichern erst nach „Importieren“. */
+private data class PreviewData(
+    val content: String,
+    val fileName: String,
+    val parsed: ParseResult.Success,
+    val legacyBoxes: Map<String, Int>,
+)
 
 /** Konflikt-Dialog: alter Set-Name + ID. */
 private data class ConflictPending(val existingSetId: String, val setName: String)
@@ -85,11 +97,14 @@ fun SetsScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var menuOpen by remember { mutableStateOf(false) }
     var conflict by remember { mutableStateOf<ConflictPending?>(null) }
     var pendingUri by remember { mutableStateOf<Uri?>(null) } // nur merken – Lesen läuft auf Dispatchers.IO
     var lastImport by remember { mutableStateOf<ImportRequest?>(null) }
+    var preview by remember { mutableStateOf<PreviewData?>(null) } // Import-Vorschau vor dem Speichern
+    var showPasteDialog by remember { mutableStateOf(false) }    // „Text einfügen" (Markdown/CSV)
 
     // Sammlungs-Filter aus dem NavKey übernehmen
     LaunchedEffect(collectionId) { viewModel.setCollectionFilter(collectionId) }
@@ -117,7 +132,11 @@ fun SetsScreen(
         }
         val legacyBoxes = withContext(Dispatchers.IO) { LegacyMigration.readLegacyBoxes(context) }
         lastImport = ImportRequest(content, name, legacyBoxes)
-        viewModel.importText(content, name, legacyBoxes)
+        // erst Vorschau zeigen – speichern passiert nach „Importieren" im Dialog
+        when (val parsed = QuestionParser.parse(content, name)) {
+            is ParseResult.Success -> preview = PreviewData(content, name, parsed, legacyBoxes)
+            is ParseResult.Error -> snackbar.showSnackbar("❌ ${parsed.message}")
+        }
     }
 
     // Events (Import-Ergebnis etc.) als Snackbar / Konflikt-Dialog
@@ -237,15 +256,113 @@ fun SetsScreen(
             )
             AppOutlinedButton(
                 text = "▶ Beispielfragen laden",
-                onClick = { viewModel.importText(SampleSets.load(context, SampleSets.ALLGEMEINWISSEN), "beispiel-allgemeinwissen.csv", emptyMap()) },
+                onClick = {
+                    val content = SampleSets.load(context, SampleSets.ALLGEMEINWISSEN)
+                    lastImport = ImportRequest(content, "beispiel-allgemeinwissen.csv", emptyMap())
+                    when (val parsed = QuestionParser.parse(content, "beispiel-allgemeinwissen.csv")) {
+                        is ParseResult.Success -> preview = PreviewData(content, "beispiel-allgemeinwissen.csv", parsed, emptyMap())
+                        is ParseResult.Error -> scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
+                    }
+                },
                 icon = painterResource(R.drawable.ic_play),
             )
             AppOutlinedButton(
                 text = "🧮 Beispiel: Mathe mit LaTeX",
-                onClick = { viewModel.importText(SampleSets.load(context, SampleSets.MATHE_LATEX), "beispiel-mathe-latex.csv", emptyMap()) },
+                onClick = {
+                    val content = SampleSets.load(context, SampleSets.MATHE_LATEX)
+                    lastImport = ImportRequest(content, "beispiel-mathe-latex.csv", emptyMap())
+                    when (val parsed = QuestionParser.parse(content, "beispiel-mathe-latex.csv")) {
+                        is ParseResult.Success -> preview = PreviewData(content, "beispiel-mathe-latex.csv", parsed, emptyMap())
+                        is ParseResult.Error -> scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
+                    }
+                },
                 icon = painterResource(R.drawable.ic_school),
             )
+            AppOutlinedButton(
+                text = "📋 Text einfügen (Markdown/CSV)",
+                onClick = { showPasteDialog = true },
+                icon = painterResource(R.drawable.ic_plus),
+            )
         }
+    }
+
+    // Dialog: Text einfügen (Markdown-Tasklist oder CSV) – danach kommt die Vorschau
+    if (showPasteDialog) {
+        var text by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { showPasteDialog = false },
+            title = { Text("Text einfügen") },
+            text = {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    label = { Text("Markdown (`## Frage`, `- [x]`) oder CSV") },
+                    modifier = Modifier.fillMaxWidth().height(200.dp),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = text.isNotBlank(),
+                    onClick = {
+                        showPasteDialog = false
+                        when (val parsed = QuestionParser.parse(text, "eingefuegter-text.md")) {
+                            is ParseResult.Success ->
+                                preview = PreviewData(text, "eingefuegter-text.md", parsed, emptyMap())
+                            is ParseResult.Error ->
+                                scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
+                        }
+                    },
+                ) { Text("Vorschau") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showPasteDialog = false }) { Text("Abbrechen") }
+            },
+        )
+    }
+
+    // Import-Vorschau vor dem Speichern: Set-Name editierbar, Fragen + Warnungen sichtbar
+    preview?.let { p ->
+        var name by remember(p) { mutableStateOf(p.parsed.setName) }
+        AlertDialog(
+            onDismissRequest = { preview = null },
+            title = { Text("Import-Vorschau") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text("Set-Name") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text("${p.parsed.questions.size} Fragen erkannt", style = MaterialTheme.typography.bodyLarge)
+                    p.parsed.questions.take(3).forEach { q ->
+                        Text("• ${q.text} (${q.options.size} Optionen)", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (p.parsed.questions.size > 3) {
+                        Text("… und ${p.parsed.questions.size - 3} weitere", style = MaterialTheme.typography.bodySmall)
+                    }
+                    p.parsed.warnings.take(5).forEach { w ->
+                        Text("⚠ $w", style = MaterialTheme.typography.bodySmall, color = LocalExtendedColors.current.error)
+                    }
+                    if (p.parsed.warnings.size > 5) {
+                        Text("… und ${p.parsed.warnings.size - 5} weitere Hinweise", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = name.isNotBlank(),
+                    onClick = {
+                        preview = null
+                        viewModel.importPreview(p.content, p.fileName, name, p.legacyBoxes)
+                    },
+                ) { Text("Importieren") }
+            },
+            dismissButton = {
+                TextButton(onClick = { preview = null }) { Text("Abbrechen") }
+            },
+        )
     }
 
     // Konflikt-Dialog beim Re-Import: Ersetzen / Ergänzen / Abbrechen

@@ -30,23 +30,26 @@ class QuizRepository @Inject constructor(
      * Importiert eine geparste Datei als neues Set.
      * [legacyBoxes] ist die alte SharedPreferences-Box-Verteilung (siehe [LegacyMigration]),
      * damit re-importierte Fragen ihren alten Lernstand behalten.
+     * [setNameOverride] überschreibt den Set-Namen aus der Datei (Import-Vorschau: Nutzer hat ihn editiert).
      * Duplikat (gleicher Set-Name) → [ImportOutcome.Conflict], ohne etwas zu schreiben.
      */
     suspend fun importText(
         content: String,
         fileName: String,
         legacyBoxes: Map<String, Int> = emptyMap(),
+        setNameOverride: String? = null,
     ): ImportOutcome {
         return when (val parsed = QuestionParser.parse(content, fileName)) {
         is ParseResult.Error -> ImportOutcome.Invalid(parsed.message)
         is ParseResult.Success -> {
-            val existing = findSetByName(parsed.setName)
+            val setName = setNameOverride?.trim()?.ifBlank { null } ?: parsed.setName
+            val existing = findSetByName(setName)
             if (existing != null) return ImportOutcome.Conflict(existing.id, existing.name)
 
             val setId = UUID.randomUUID().toString()
             val set = QuestionSetEntity(
                 id = setId,
-                name = parsed.setName,
+                name = setName,
                 sourceFileName = fileName,
                 createdAt = System.currentTimeMillis(),
             )
@@ -68,7 +71,7 @@ class QuizRepository @Inject constructor(
                 )
             }
             dao.importSetWithLevels(set, questions, levels)
-            ImportOutcome.Imported(setId, parsed.setName, questions.size, parsed.warnings)
+            ImportOutcome.Imported(setId, setName, questions.size, parsed.warnings)
         }
         }
     }

@@ -117,6 +117,14 @@ class SetsViewModel @Inject constructor(
         launchImport { repository.importText(content, fileName, legacyBoxes) }
     }
 
+    /**
+     * Import nach der Vorschau: [setName] wurde vom Nutzer im Vorschau-Dialog editiert
+     * und überschreibt den Namen aus der Datei.
+     */
+    fun importPreview(content: String, fileName: String, setName: String, legacyBoxes: Map<String, Int>) {
+        launchImport { repository.importText(content, fileName, legacyBoxes, setNameOverride = setName) }
+    }
+
     /** „Ersetzen" im Konflikt-Dialog: altes Set löschen, Datei als neues Set importieren. */
     fun replaceExisting(existingSetId: String, content: String, fileName: String, legacyBoxes: Map<String, Int>) {
         launchImport { repository.replaceSet(existingSetId, content, fileName, legacyBoxes) }

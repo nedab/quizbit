@@ -96,6 +96,18 @@ class QuizRepositoryImportTest {
     }
 
     @Test
+    fun `importText mit setNameOverride ueberschreibt den Set-Namen (Import-Vorschau)`() = runTest {
+        coEvery { dao.findSetByName("Mein Name") } returns null
+        val csv = "Frage;Optionen;Antwort\n2+2?;3|4;4"
+
+        val outcome = repo.importText(csv, "egal.csv", emptyMap(), setNameOverride = "  Mein Name  ")
+
+        assertTrue(outcome is ImportOutcome.Imported)
+        assertEquals("Mein Name", (outcome as ImportOutcome.Imported).setName)
+        coVerify { dao.importSetWithLevels(match { it.name == "Mein Name" }, any(), any()) }
+    }
+
+    @Test
     fun `replaceSet löscht das alte Set und importiert die Datei neu`() = runTest {
         coEvery { dao.findSetByName(any()) } returns null
         val csv = "Frage;Optionen;Antwort\n2+2?;3|4;4"

@@ -59,7 +59,60 @@ object QuestionParser {
         return when {
             fileName.endsWith(".json", ignoreCase = true) || c.startsWith("[") || c.startsWith("{") ->
                 parseJson(c, fileName)
+            c.startsWith("## ") -> parseMarkdown(c, fileName) // Markdown-Tasklist (Text einfügen)
             else -> parseCsv(c, fileName)
+        }
+    }
+
+    // ------------------------------------------------------------------ Markdown (Tasklist)
+
+    /**
+     * Markdown-Checkboxen (GFM-Tasklist): `## Frage?` als Überschrift, Optionen als
+     * `- [ ] falsch` / `- [x] richtig`. Erlaubt „Text einfügen" ohne Datei (z. B. aus WhatsApp/Notizen).
+     */
+    private fun parseMarkdown(content: String, fileName: String): ParseResult {
+        val questions = mutableListOf<ParsedQuestion>()
+        val warnings = mutableListOf<String>()
+        var currentText: String? = null
+        var currentLine = 0
+        val options = mutableListOf<Pair<String, Boolean>>() // (Text, istRichtig)
+
+        fun flush() {
+            val text = currentText ?: return
+            if (options.size < MIN_OPTIONS) {
+                warnings.add("Frage ab Zeile $currentLine („${text.take(40)}“) hat weniger als $MIN_OPTIONS Optionen – übersprungen.")
+            } else {
+                val correct = options.indexOfFirst { it.second }.takeIf { it >= 0 }
+                if (correct == null) {
+                    warnings.add("Frage ab Zeile $currentLine („${text.take(40)}“): keine `- [x]`-Option – erste gilt als richtig.")
+                }
+                questions.add(ParsedQuestion(text, options.map { it.first }.take(MAX_OPTIONS), correct ?: 0, "Allgemein"))
+            }
+            currentText = null
+            options.clear()
+        }
+
+        content.lines().forEachIndexed { i, raw ->
+            val line = raw.trim()
+            when {
+                line.startsWith("## ") -> {
+                    flush()
+                    currentText = line.removePrefix("## ").trim().ifBlank { null }
+                    currentLine = i + 1
+                }
+                line.startsWith("- [ ]") || line.startsWith("- [x]") -> {
+                    val opt = line.substringAfter(']').trim()
+                    if (opt.isNotBlank()) options.add(opt to line.startsWith("- [x]"))
+                }
+                // Leerzeilen und anderer Text werden ignoriert
+            }
+        }
+        flush()
+
+        return if (questions.isEmpty()) {
+            ParseResult.Error("Keine Fragen im Markdown gefunden – erwartet: `## Frage` und Optionen als `- [ ]` / `- [x]`.")
+        } else {
+            ParseResult.Success(defaultSetName(fileName), null, questions, warnings)
         }
     }
 

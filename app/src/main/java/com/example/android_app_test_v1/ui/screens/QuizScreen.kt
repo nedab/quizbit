@@ -182,15 +182,16 @@ fun QuizScreen(
                     }
                 }
 
-                // Fester Feedback-Bereich (48 dp): kein Springen; TalkBack liest Ergebnis vor
+                // Fester Feedback-Bereich (48 dp): kein Springen; TalkBack liest Ergebnis vor.
+                // MathText: $…$ in der richtigen Antwort wird als Formel gerendert (nicht roh mit $)
                 Box(modifier = Modifier.fillMaxWidth().height(48.dp)) {
                     if (state.selected != null) {
                         val correct = state.selected == question.correctIndex
-                        Text(
+                        MathText(
                             text = if (correct) "✅ Richtig! (Level +1)"
                             else "❌ Falsch – richtig wäre: ${question.correctAnswer} (zurück auf L0)",
                             color = if (correct) extColors.success else extColors.error,
-                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
