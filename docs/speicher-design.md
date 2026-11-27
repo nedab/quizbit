@@ -173,7 +173,11 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     „Was ist 1/2 · 10?“ – 37/37 Tests grün.
   - [x] Adaptive Layouts (2026-11-27): zentral in `QuizNavHost` – Content `widthIn(max = 600.dp)`, zentriert
     (nie gestreckt); Emulator-verifiziert bei 1600 dp Breite (Screenshot `31_tablet_zentriert.png`).
-    Offen (eigenes Feature): zweispaltiges Master-Detail/NavigationRail auf Expanded via WindowSizeClass.
+  - [x] Master-Detail zweispaltig ab 840 dp (2026-11-27): eigene `ListDetailScene`/`ListDetailSceneStrategy`
+    (adaptiert aus nav3-recipes, Apache-2.0, CREDITS) – SetsList links (40 %), SetDetail rechts (60 %),
+    Detail-Placeholder „Set links wählen“, Zurück-Button im Detail-Pane ausgeblendet. Darunter zentriert
+    max 600 dp wie gehabt. ANR-Bug gefixt (Scene ohne Detail → Single-Pane). Emulator-Override (wm size)
+    unzuverlässig → finales visuelles Check auf echtem Tablet/Gerät offen.
   - [x] Previews (2026-11-27): alle Komponenten in `ui/components/` mit @Preview hell/dunkel/`fontScale=1.5f`
     (AppButtons, LevelChips, StatistikCard, MathText, QuizTopAppBar, BreadcrumbBar). Screens brauchen Hilt-VM
     → bewusst nur Komponenten-Previews.

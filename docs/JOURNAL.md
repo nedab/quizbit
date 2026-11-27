@@ -118,6 +118,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
+- **Master-Detail zweispaltig (2026-11-27):** `ui/navigation/ListDetailScene.kt` (nav3-recipes, Apache-2.0)
+  – ab 840 dp Breite Liste+Detail nebeneinander (40/60), sonst wie gehabt zentriert. ANR durch Doppel-Entry
+  in Scene gefixt (kein Detail → Single-Pane). Emulator wm-Override zeigt die Breite nicht zuverlässig –
+  visueller Check auf echtem Gerät steht aus. Dokka in CI als eigener Job (dokkaGenerateModuleHtml).
 - **Neue Beispiel-Sets (User 2026-11-27):** `erdkunde-nordsee.csv` + `chemie-erdoel.csv` (Hauptschule
   Niedersachsen, je 7 kurze Fragen), beide garantiert ≤ 1 QR-Code (`AssetQrSizeTest`). SetsScreen hat
   jetzt einen Beispielfragen-Dialog mit 4 Sets (alle über Import-Vorschau). 56/56 Tests grün.
