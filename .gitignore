@@ -22,3 +22,8 @@ local.properties
 keystore.jks
 # Signing: Keystore + Passwörter NIEMALS committen (Play-Upload braucht sie nur lokal/CI-Secrets)
 keystore.properties
+# LaTeX-Build-Artefakte (PDF baut die CI aus docs/*.tex)
+docs/*.pdf
+*.aux
+*.log
+*.out

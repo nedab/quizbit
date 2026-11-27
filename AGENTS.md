@@ -143,8 +143,8 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 - Doku immer **mit der App im selben Repo** (GPL), nie extern ohne Versionierung.
 - **GitHub Wiki:** später (Repo muss ggf. public oder Wiki in den Settings aktiviert werden:
   github.com/nedab/test-v1 → Settings → General → Features → ☑ Wikis).
-  Seiten lokal vorbereitet in `/tmp/opencode/wiki-staging/` (Home, Handbuch, Architektur);
-  Push nach `nedab/test-v1.wiki.git` erst nach deinem OK.
+  Seiten vorbereitet in `../tmp/wiki-staging/` (Home, Handbuch, Architektur – Agent-Temp-Ordner);
+  Push nach `nedab/test-v1.wiki.git` erst nach Wiki-Aktivierung + deinem OK.
 - **Handbuch/Doku in LaTeX** (Quellen `docs/*.tex` im Repo – diff-/review-bar auf GitHub);
   PDF-Build später via LaTeX-Compiler (CI) – PdfCraft (MCP) nur für nachträgliches PDF-Rendering
   bestehender Dokumente. latex-Skill ist installiert (skills-first-Regel).

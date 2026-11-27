@@ -118,6 +118,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
+- **Phase 6 (Doku) begonnen 2026-11-27:** README + `docs/handbuch.md` komplett aktualisiert (alle
+  Features: Vorschau, Text einfügen, Sammlungen, QR-Transfer, Statistik/Streak, Breadcrumbs, Menü);
+  LaTeX-Handbuch `docs/handbuch.tex` (lualatex kompiliert fehlerfrei → handbuch.pdf, PDF gitignored,
+  CI baut später); Dokka 2.1.0 eingerichtet (`:app:dokkaGenerateModuleHtml` → app/build/dokka-module/html);
+  Wiki-Staging `../tmp/wiki-staging/` (Home/Handbuch/Architektur). 54/54 Tests, lint 0 Errors.
 - **Phase 5 (Sicherheit & Release) erledigt 2026-11-27:** R8/minify+shrinkResources + proguard-rules (Keep
   Entities/NavKeys/Serializer); Signing via keystore.properties (gitignored; Keystore unter
   `/stuff/opencode/android/quiz-release.jks`, außerhalb des Repos). Signierte Release-APK 2,5 MB + AAB 5,4 MB

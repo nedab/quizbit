@@ -8,6 +8,7 @@ plugins {
     // OWASP Dependency-Check am Root: scannt die Dependencies aller Module (dependencyCheckAnalyze)
     alias(libs.plugins.owasp.dependencycheck)
     alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.dokka) apply false // Doku (Phase 6): :app:dokkaHtml
 }
 
 // CVE-Scan der Dependencies. Erst report-only (failBuildOnCVSS = 11 -> failt nie),

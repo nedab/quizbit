@@ -22,6 +22,7 @@ detekt = "2.0.0-alpha.6"       # Build-Tool: Static Analysis Kotlin (Apache-2.0)
 dependencycheck = "12.1.8"     # Build-Tool: OWASP Dependency-Check, CVE-Scan der Dependencies (Apache-2.0)
 zxing = "3.5.3"                # QR-Code encode/decode (Apache-2.0)
 camerax = "1.5.1"              # Kamera-Preview + Analyse für QR-Scan (Apache-2.0)
+dokka = "2.1.0"                # API-Doku aus KDoc (Apache-2.0), Build-Tool: ./gradlew :app:dokkaHtml
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -70,4 +71,5 @@ hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 detekt = { id = "dev.detekt", version.ref = "detekt" } # 2.0: neuer Plugin-ID dev.detekt
 owasp-dependencycheck = { id = "org.owasp.dependencycheck", version.ref = "dependencycheck" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 

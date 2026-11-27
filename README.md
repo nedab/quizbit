@@ -7,22 +7,37 @@ kein Konto, keine Werbung, keine Cloud.
 
 ## ✨ Features
 
-- Fragen-Sets per **CSV** (aus Excel/Google Sheets) oder **Markdown-Checkboxen** importieren
-  (JSON als stiller Fallback); eingebaute Beispiel-Sets (Allgemeinwissen, Mathe mit LaTeX `$…$`)
-- **Zweistufiges Löschen**: ganzes Set oder nur bestimmte Level (z. B. nur L0 „neu“)
-- Quiz-Runden (max. 10 Fragen, niedrige Level zuerst) mit Fortschrittsbalken, L-Chips,
-  A/B/C-Antworten, Feedback-Tönung (grün/rot mit Fade)
-- Ergebnis per **Share-Sheet teilen** (WhatsApp/Instagram-Icons kommen vom System)
-- Menü (⋮) mit Beispielfragen + Über/Lizenz; Dark Mode; barrierefrei (TalkBack, ≥48 dp Touch-Ziele,
-  dynamische Schriftgrößen); Tablet-adaptiv (WindowSizeClass)
-- Persistenz: **SQLite via Room** (Sets, Fragen, Level-Stände, Sammlungen), Hilt, Navigation 3 (type-safe)
-- Tests: 18 Unit-Tests (Parser-Sicherheit, Import, ViewModels – MockK + Turbine)
+- Fragen-Sets importieren: **CSV** (aus Excel/Google Sheets), **Markdown-Checkboxen** („Text einfügen“
+  oder Datei), JSON als stiller Fallback – mit **Import-Vorschau** (Set-Name editierbar, Fragen, Warnungen)
+  und Duplikat-Dialog (Ersetzen/Ergänzen/Abbrechen); eingebaute Beispiel-Sets (Allgemeinwissen, Mathe mit `$…$`)
+- **LaTeX-Formeln** in Fragen/Optionen werden nativ gerendert (eigener Compose-Renderer, kein WebView):
+  Brüche als `1/2`, Mal-Punkt `·`, `	imes`→`·`, Wurzeln, Hoch-/Tiefstellung, griechische Buchstaben
+- **Level-System L0–L4** im Quiz (max. 10 Fragen/Runde, niedrige Level zuerst, Fortschrittsbalken,
+  A/B/C-Optionen, Feedback-Tönung grün/rot); **Statistik** pro Set (Richtigkeitsquote + Ø Antwortzeit)
+  und **🔥 Streak** (zählt nur, wenn nicht alles schon L4 ist – Anti-Farming, im Set-Detail sichtbar)
+- **Sammlungen** (z. B. „Schule“) mit Filter-Chips in der Setliste
+- **Teilen & Transfer**: Set als CSV/Markdown-Datei per Share-Sheet (Quick Share/WhatsApp/…),
+  **QR-Code-Transfer** lokal auf anderes Gerät (Set-Detail zeigt „Als QR teilbar: N Code(s)“, Scan per Kamera)
+- **Breadcrumbs** oben zeigen die aktuelle Ebene („Meine Sets › Mathe › Quiz“) und springen per Klick zurück
+- Menü (⋮): Dark Mode (System/Hell/Dunkel), Sammlungen, **Version + Build** sichtbar, Über & Lizenz
+- Zweistufiges Löschen (ganzes Set oder nur bestimmte Level), barrierefrei (TalkBack, ≥48 dp,
+  dynamische Schrift), Tablet-adaptiv (Content zentriert, max 600 dp)
+- Persistenz: **SQLite via Room** (v2, Migrationen, Schema-Export), DataStore (Settings/Streak),
+  Hilt, Navigation 3 (type-safe, ViewModel pro Screen)
+- Sicherheit: SAF-Import mit Limits, CSV-Injection-Schutz, JSON-Tiefenlimit, CAMERA nur für QR-Scan;
+  CI-Gates: Unit-Tests + Android Lint + detekt + OSV-CVE-Scan (0 CVEs) + Dependency Verification (sha256)
+- Tests: **54 Unit-Tests** (Parser incl. BOM/Markdown/Injection, QR-Protokoll, Exporter-Roundtrip,
+  Streak-Logik, ViewModels – MockK + Turbine)
 
 ## 📱 Build & Run
 
 ```bash
 ./gradlew assembleDebug        # Debug-APK
-./gradlew testDebugUnitTest    # Unit-Tests
+./gradlew testDebugUnitTest    # Unit-Tests (54)
+./gradlew :app:lintDebug :app:detekt   # Lint + detekt (report-only)
+./gradlew :app:assembleRelease :app:bundleRelease  # signiertes Release (keystore.properties, gitignored)
+python3 scripts/osv-scan.py    # CVE-Scan der Dependencies (OSV, ohne Key)
+./gradlew :app:dokkaGenerateModuleHtml   # API-Doku aus KDoc (Dokka 2) → app/build/dokka-module/html/
 ```
 
 In Android Studio öffnen (Projektwurzel = dieses Verzeichnis), Emulator/Gerät wählen, ▶ Run.
@@ -39,12 +54,14 @@ Beispiele liegen in `app/src/main/assets/beispiele/`.
 
 ## 📚 Doku
 
-- [Handbuch für Nutzer:innen](docs/handbuch.md)
-- [Architektur & Speicher-Design](docs/speicher-design.md)
+- [Handbuch für Nutzer:innen](docs/handbuch.md) (+ LaTeX-Quelle `docs/handbuch.tex`)
+- [Architektur & Speicher-Design](docs/speicher-design.md) – Phasenplan wächst mit
 - [Entwicklungs-Tagebuch](docs/JOURNAL.md)
+- API-Doku: `./gradlew :app:dokkaHtml` (Dokka aus KDoc)
+- GitHub-Wiki (Staging): `../tmp/wiki-staging/` (Home, Handbuch, Architektur) – Push nach Wiki-Aktivierung + OK
 - [Lizenz GPL-3.0](LICENSE) · [Bibliotheks-Lizenzen](CREDITS.md)
 
-Design-Mockups liegen im Geschwister-Repo `test-v1-figcraft` (FigCraft).
+Design-Mockups + Emulator-Screenshots liegen im Geschwister-Repo `test-v1-figcraft` (FigCraft).
 
 ## ⚖️ Lizenz
 
@@ -53,4 +70,5 @@ Verwendete Open-Source-Bibliotheken (Apache-2.0/MIT/EPL): siehe [CREDITS.md](CRE
 
 ## 🔒 Datenschutz
 
-Offline, keine Datenerhebung, keine Werbung, kein Konto → Play-Data-Safety: „no data collected".
+Offline, keine Datenerhebung, keine Werbung, kein Konto → Play-Data-Safety: „no data collected"
+(einzige Permission: **CAMERA** nur für den QR-Scan, runtime mit Erklärung).

@@ -1,0 +1,90 @@
+% Handbuch – Lernkarten-Quiz (LaTeX-Quelle, PDF-Build später via CI)
+% Kompilieren: latexmk -lualatex handbuch.tex   (falls lualatex fehlt: pdflatex reicht auch)
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec}
+% Lora/Lato falls installiert, sonst Latin Modern (Default) – siehe latex-Skill
+\IfFontExistsTF{Lora}{\setmainfont{Lora}}{}
+\IfFontExistsTF{Lato}{\setsansfont{Lato}}{}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref} % MUSS zuletzt stehen
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\lstset{basicstyle=\ttfamily\small, frame=single, breaklines=true}
+
+\title{\textbf{Lernkarten-Quiz}\\[4pt] \large Handbuch für Nutzer:innen}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Was ist das?}
+Eine kostenlose App zum Lernen mit Fragen-Sets. Fragen werden eine nach der anderen gestellt.
+\textbf{Richtig beantwortete Fragen steigen ein Level auf (L1--L4), falsch beantwortete fallen
+zurück auf L0.} Alles läuft offline auf dem Gerät – kein Konto, keine Werbung, keine Cloud.
+
+Oben in der App siehst du immer, wo du gerade bist (Breadcrumb, z.\,B. \enquote{Meine Sets $\triangleright$ Mathe $\triangleright$ Quiz}) –
+tippe auf einen früheren Punkt, um zurückzuspringen.
+
+\section{Fragen laden (Set importieren)}
+\begin{enumerate}
+  \item \textbf{„CSV-/Markdown-Datei laden“} und Datei wählen, oder
+  \item \textbf{„Text einfügen“} (Markdown/CSV direkt einkleben), oder
+  \item \textbf{„Beispielfragen laden“} bzw. \textbf{„Beispiel: Mathe mit LaTeX“}.
+\end{enumerate}
+Vor dem Speichern erscheint eine \textbf{Vorschau} (Set-Name änderbar, Fragen, Hinweise), dann „Importieren“.
+Gibt es das Set schon: \textbf{Ersetzen / Ergänzen / Abbrechen}.
+
+\subsection{CSV-Format (z.\,B. aus Excel/Google Sheets)}
+\begin{lstlisting}
+Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort
+"Mathe 7a";"Grundrechenarten";"Was ist 7 x 8?";"54|56|63";56
+\end{lstlisting}
+Trennzeichen \texttt{;} oder \texttt{,} wird automatisch erkannt; Optionen mit \texttt{|} (max.\ 3);
+Antwort = Text der richtigen Option oder 1-basierte Nummer. In Excel/Sheets: \textit{Datei $\rightarrow$ Speichern unter $\rightarrow$ CSV}.
+
+\subsection{Markdown-Format (zum Eintippen)}
+\begin{lstlisting}
+## Was ist 7 x 8?
+- [ ] 54
+- [x] 56
+- [ ] 63
+\end{lstlisting}
+
+\subsection{Mathe mit \LaTeX{}}
+Formeln in \texttt{\$...\$} werden als Mathe angezeigt, z.\,B.\ \texttt{\$\textbackslash frac\{3\}\{4\} + \textbackslash frac\{1\}\{4\}\$}
+(Bruch als \(3/4\), Mal als Punkt \(\cdot\), Wurzel \(\sqrt{x}\), Hochstellung \(x^2\)).
+
+\section{Lernen (Quiz)}
+\begin{itemize}
+  \item Start-Screen: \textbf{„Heute lernen: \{Set\}“} – ein Klick ins Quiz (Runde max.\ 10 Fragen, niedrige Level zuerst).
+  \item Antworten A/B/C; danach Feedback (grün/rot) mit der richtigen Antwort.
+  \item \textbf{Streak} oben (Streak Tage in Folge). Zählt nur, wenn nicht alles schon L4 ist –
+        im Set-Detail steht dann \enquote{Alle Fragen sitzen (L4) – zählt nicht mehr zum Streak}.
+\end{itemize}
+
+\section{Sets verwalten \& teilen}
+\begin{itemize}
+  \item Set antippen $\rightarrow$ Detail: Level-Verteilung (L0--L4), Statistik (Richtig-Quote, \(\varnothing\) Antwortzeit), QR-Info.
+  \item \textbf{Exportieren/Teilen}: CSV/Markdown-Datei über das Share-Sheet (Quick Share, WhatsApp, E-Mail) oder
+        \textbf{QR-Code(s)} anzeigen (Set-Detail zeigt „Als QR teilbar: N Code(s)“).
+  \item Anderes Gerät: Start $\rightarrow$ \textbf{„QR-Code scannen“} (Kamera-Berechtigung) $\rightarrow$ Vorschau $\rightarrow$ Importieren.
+  \item \textbf{Sammlungen} (z.\,B. „Schule“) mit Filter-Chips oben in der Liste.
+  \item \textbf{Löschen} zweistufig: ganzes Set oder nur bestimmte Level (mit Sicherheitsabfrage).
+\end{itemize}
+
+\section{Menü / Einstellungen ($\vdots$)}
+Dark Mode (System/Hell/Dunkel), Sammlungen, Über \& Lizenz mit \textbf{Version + Build}.
+
+\section{Datenschutz \& Lizenz}
+Alles bleibt lokal. Einzige Berechtigung: \textbf{Kamera} nur fürs QR-Scannen.
+Freie Software unter \textbf{GNU GPL-3.0} (Quellcode, \texttt{LICENSE}, \texttt{CREDITS.md} im Repository).
+
+\end{document}

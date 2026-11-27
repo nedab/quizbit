@@ -7,6 +7,12 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.kotlin.serialization) // @Serializable für type-safe NavKeys
     alias(libs.plugins.detekt) // Static Analysis (Kotlin), Build-Tool – Task: :app:detekt
+    alias(libs.plugins.dokka) // API-Doku aus KDoc – Task: :app:dokkaHtml (Phase 6)
+}
+
+// Dokka: Doku nur aus unserem Paket, Ausgabe nach build/dokka/
+dokka {
+    moduleName.set("Lernkarten-Quiz")
 }
 
 // detekt 2.0-alpha (dev.detekt): läuft auf JDK 25+. Eigene Config mit begründeten Ausnahmen.
