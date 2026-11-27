@@ -92,6 +92,10 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
   Unicode, Depth-Limit 32 gegen bösartige `$…$`, bei Fehler Klartext-Fallback) + `ui/components/MathText.kt`
   (`$…$`-Segmente inline rendern, sonst normales Text). Eingebunden in QuizScreen (Frage + Optionen).
 - Verifiziert: 8 Parser-Tests + Emulator-Screenshot („Was ist 45 ÷ 9 + 2?“ gerendert). Details `docs/speicher-design.md` §8.
+- **Darstellung (User-Wunsch 2026-11-27):** Mal-Zeichen als **Punkt `·`** (`\times` → `·`, deutsch üblich, nicht `×`);
+  **Brüche einzeilig als `Zähler/Nenner`** (`\frac{a}{b}` → `a/b`) – in den 56-dp-Optionen-Buttons war der
+  gestapelte Bruch abgeschnitten. Emulator-verifiziert: „Was ist 1/2 · 10?“ (Screenshot
+  `../test-v1-figcraft/screenshots/2026-11-27-emulator/15_quiz_bruch.png`).
 
 ## Menü (Feature – 2026-11-21)
 
