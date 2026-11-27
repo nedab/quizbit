@@ -298,6 +298,7 @@ fun SetsScreen(
             "🧮 Mathe mit LaTeX ($…$)" to SampleSets.MATHE_LATEX,
             "🌊 Erdkunde: Nordsee" to SampleSets.ERDKUNDE_NORDSEE,
             "🛢️ Chemie: Erdöl" to SampleSets.CHEMIE_ERDOEL,
+            "🇫🇷 Französisch Kl. 7: Weg fragen" to SampleSets.FRANZOESISCH_WEG,
         )
         AlertDialog(
             onDismissRequest = { showSamplesDialog = false },

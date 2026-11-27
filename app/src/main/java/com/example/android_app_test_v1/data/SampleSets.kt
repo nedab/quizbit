@@ -21,8 +21,11 @@ object SampleSets {
     /** Beispiel-Set Chemie: Erdöl (Hauptschule Niedersachsen, passt in 1 QR-Code). */
     const val CHEMIE_ERDOEL = "beispiele/chemie-erdoel.csv"
 
+    /** Beispiel-Set Französisch Kl. 7: nach dem Weg fragen (2 QR-Codes). */
+    const val FRANZOESISCH_WEG = "beispiele/franzoesisch-weg.csv"
+
     /** Alle Beispiel-Sets (für den Beispiele-Dialog). */
-    val ALL = listOf(ALLGEMEINWISSEN, MATHE_LATEX, ERDKUNDE_NORDSEE, CHEMIE_ERDOEL)
+    val ALL = listOf(ALLGEMEINWISSEN, MATHE_LATEX, ERDKUNDE_NORDSEE, CHEMIE_ERDOEL, FRANZOESISCH_WEG)
 
     /** Lädt ein Beispiel-CSV aus den Assets als Text (UTF-8). */
     fun load(context: Context, assetPath: String): String =
