@@ -23,3 +23,20 @@ jobs:
       # Release-Gate: R8/minify + AAB bauen (unsigned ohne keystore.properties – Signing nur lokal/Play)
       - name: bundleRelease (R8/minify, unsigned ohne Keystore)
         run: ./gradlew :app:bundleRelease
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      # API-Doku aus KDoc (Dokka 2) – kein Gate, nur Artefakt
+      - name: Dokka HTML
+        run: ./gradlew :app:dokkaGenerateModuleHtml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dokka-html
+          path: app/build/dokka-module/html/

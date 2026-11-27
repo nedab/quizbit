@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -17,6 +18,11 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.android_app_test_v1.ui.navigation.AppNavKey
 import com.example.android_app_test_v1.ui.navigation.Collections
+import com.example.android_app_test_v1.ui.navigation.DetailPlaceholderText
+import com.example.android_app_test_v1.ui.navigation.LIST_DETAIL_MIN_WIDTH_DP
+import com.example.android_app_test_v1.ui.navigation.detailPaneMetadata
+import com.example.android_app_test_v1.ui.navigation.listPaneMetadata
+import com.example.android_app_test_v1.ui.navigation.rememberListDetailSceneStrategy
 import com.example.android_app_test_v1.ui.navigation.QrScan
 import com.example.android_app_test_v1.ui.navigation.QrShow
 import com.example.android_app_test_v1.ui.navigation.Quiz
@@ -46,7 +52,17 @@ import com.example.android_app_test_v1.ui.screens.SummaryScreen
 fun QuizNavHost() {
     val backStack = rememberNavBackStack(SetsList())
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    // Master-Detail: ab 840 dp Breite zweispaltig (Liste+Detail), darunter einzelner Screen
+    // Adaptiv: Content nie gestreckt – bis 840 dp zentriert mit max 600 dp, darüber volle Breite (zweispaltig)
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val wide = maxWidth.value >= LIST_DETAIL_MIN_WIDTH_DP
+        val listDetailStrategy: androidx.navigation3.scene.SceneStrategy<androidx.navigation3.runtime.NavKey> =
+            rememberListDetailSceneStrategy<androidx.navigation3.runtime.NavKey>(
+                isWide = wide,
+                detailPlaceholder = { DetailPlaceholderText() },
+            )
+
+        Column(modifier = Modifier.fillMaxSize()) {
         // Breadcrumb oben (wie Browser-Adressleiste): zeigt die aktuelle Ebene, Klick springt zurück
         BreadcrumbBar(
             backStack = backStack,
@@ -54,22 +70,24 @@ fun QuizNavHost() {
                 while (backStack.size > index + 1) backStack.removeLastOrNull()
             },
         )
-        // Adaptiv: Content nie gestreckt – auf breiten Screens (Tablet) zentriert mit max 600 dp
-        // (zweispaltiges Master-Detail als eigenes Feature geplant, siehe speicher-design §8)
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             NavDisplay(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .widthIn(max = 600.dp)
-                    .fillMaxHeight(),
+                modifier = if (wide) {
+                    Modifier.fillMaxSize()
+                } else {
+                    Modifier.align(Alignment.TopCenter).widthIn(max = 600.dp).fillMaxHeight()
+                },
                 backStack = backStack,
+                sceneStrategies = listOf(listDetailStrategy),
             onBack = { backStack.removeLastOrNull() },
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(),
             ),
             entryProvider = entryProvider {
-            entry<SetsList> { key ->
+            entry<SetsList>(
+                metadata = listPaneMetadata(),
+            ) { key ->
                 SetsScreen(
                     collectionId = key.collectionId,
                     onSetClick = { set -> backStack.add(SetDetail(set.id, set.name)) },
@@ -101,7 +119,7 @@ fun QuizNavHost() {
                     },
                 )
             }
-            entry<SetDetail> { key ->
+            entry<SetDetail>(metadata = detailPaneMetadata()) { key ->
                 SetDetailScreen(
                     setId = key.setId,
                     onBack = { backStack.removeLastOrNull() },
@@ -139,6 +157,7 @@ fun QuizNavHost() {
             }
             },
             )
+        }
         }
     }
 }

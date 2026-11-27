@@ -118,6 +118,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
+- **Neue Beispiel-Sets (User 2026-11-27):** `erdkunde-nordsee.csv` + `chemie-erdoel.csv` (Hauptschule
+  Niedersachsen, je 7 kurze Fragen), beide garantiert ≤ 1 QR-Code (`AssetQrSizeTest`). SetsScreen hat
+  jetzt einen Beispielfragen-Dialog mit 4 Sets (alle über Import-Vorschau). 56/56 Tests grün.
 - **Phase 6 (Doku) begonnen 2026-11-27:** README + `docs/handbuch.md` komplett aktualisiert (alle
   Features: Vorschau, Text einfügen, Sammlungen, QR-Transfer, Statistik/Streak, Breadcrumbs, Menü);
   LaTeX-Handbuch `docs/handbuch.tex` (lualatex kompiliert fehlerfrei → handbuch.pdf, PDF gitignored,

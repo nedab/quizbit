@@ -107,6 +107,7 @@ fun SetsScreen(
     var lastImport by remember { mutableStateOf<ImportRequest?>(null) }
     var preview by remember { mutableStateOf<PreviewData?>(null) } // Import-Vorschau vor dem Speichern
     var showPasteDialog by remember { mutableStateOf(false) }    // „Text einfügen" (Markdown/CSV)
+    var showSamplesDialog by remember { mutableStateOf(false) }  // Beispielfragen-Auswahl
 
     // Sammlungs-Filter aus dem NavKey übernehmen
     LaunchedEffect(collectionId) { viewModel.setCollectionFilter(collectionId) }
@@ -273,28 +274,9 @@ fun SetsScreen(
                 icon = painterResource(R.drawable.ic_upload),
             )
             AppOutlinedButton(
-                text = "▶ Beispielfragen laden",
-                onClick = {
-                    val content = SampleSets.load(context, SampleSets.ALLGEMEINWISSEN)
-                    lastImport = ImportRequest(content, "beispiel-allgemeinwissen.csv", emptyMap())
-                    when (val parsed = QuestionParser.parse(content, "beispiel-allgemeinwissen.csv")) {
-                        is ParseResult.Success -> preview = PreviewData(content, "beispiel-allgemeinwissen.csv", parsed, emptyMap())
-                        is ParseResult.Error -> scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
-                    }
-                },
+                text = "▶ Beispielfragen laden …",
+                onClick = { showSamplesDialog = true },
                 icon = painterResource(R.drawable.ic_play),
-            )
-            AppOutlinedButton(
-                text = "🧮 Beispiel: Mathe mit LaTeX",
-                onClick = {
-                    val content = SampleSets.load(context, SampleSets.MATHE_LATEX)
-                    lastImport = ImportRequest(content, "beispiel-mathe-latex.csv", emptyMap())
-                    when (val parsed = QuestionParser.parse(content, "beispiel-mathe-latex.csv")) {
-                        is ParseResult.Success -> preview = PreviewData(content, "beispiel-mathe-latex.csv", parsed, emptyMap())
-                        is ParseResult.Error -> scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
-                    }
-                },
-                icon = painterResource(R.drawable.ic_school),
             )
             AppOutlinedButton(
                 text = "📋 Text einfügen (Markdown/CSV)",
@@ -307,6 +289,40 @@ fun SetsScreen(
                 icon = painterResource(R.drawable.ic_quiz),
             )
         }
+    }
+
+    // Dialog: Beispielfragen wählen (jedes Set geht durch die Import-Vorschau)
+    if (showSamplesDialog) {
+        val samples = listOf(
+            "📘 Allgemeinwissen" to SampleSets.ALLGEMEINWISSEN,
+            "🧮 Mathe mit LaTeX ($…$)" to SampleSets.MATHE_LATEX,
+            "🌊 Erdkunde: Nordsee" to SampleSets.ERDKUNDE_NORDSEE,
+            "🛢️ Chemie: Erdöl" to SampleSets.CHEMIE_ERDOEL,
+        )
+        AlertDialog(
+            onDismissRequest = { showSamplesDialog = false },
+            title = { Text("Beispielfragen") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    samples.forEach { (label, path) ->
+                        TextButton(onClick = {
+                            showSamplesDialog = false
+                            val fileName = "beispiel-" + path.substringAfterLast('/')
+                            val content = SampleSets.load(context, path)
+                            lastImport = ImportRequest(content, fileName, emptyMap())
+                            when (val parsed = QuestionParser.parse(content, fileName)) {
+                                is ParseResult.Success -> preview = PreviewData(content, fileName, parsed, emptyMap())
+                                is ParseResult.Error -> scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
+                            }
+                        }) { Text(label) }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = {
+                TextButton(onClick = { showSamplesDialog = false }) { Text("Abbrechen") }
+            },
+        )
     }
 
     // Dialog: Text einfügen (Markdown-Tasklist oder CSV) – danach kommt die Vorschau

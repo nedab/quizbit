@@ -40,6 +40,7 @@ import com.example.android_app_test_v1.R
 import com.example.android_app_test_v1.data.LEVEL_COUNT
 import com.example.android_app_test_v1.data.SetExporter
 import com.example.android_app_test_v1.ui.SetDetailViewModel
+import com.example.android_app_test_v1.ui.navigation.LocalBackButtonVisibility
 import java.io.File
 import com.example.android_app_test_v1.ui.components.AppButton
 import com.example.android_app_test_v1.ui.components.AppOutlinedButton
@@ -74,8 +75,16 @@ fun SetDetailScreen(
 
     LaunchedEffect(setId) { viewModel.load(setId) }
 
+    // Im zweispaltigen Master-Detail (Tablet) ist die Liste sichtbar -> kein Zurück-Button nötig
+    val showBackButton = LocalBackButtonVisibility.current
+
     Scaffold(
-        topBar = { QuizTopAppBar(title = state.setName.ifBlank { "Set" }, onBack = onBack) },
+        topBar = {
+            QuizTopAppBar(
+                title = state.setName.ifBlank { "Set" },
+                onBack = if (showBackButton) onBack else null,
+            )
+        },
     ) { innerPadding ->
         Column(
             modifier = Modifier

@@ -17,7 +17,8 @@ e früheren Punkt, um zurückzuspringen.
 
 1. Tippe auf **„CSV-/Markdown-Datei laden“** und wähle eine Datei – oder
 2. **„📋 Text einfügen“** (Markdown oder CSV direkt aus WhatsApp/Notizen einkleben), oder
-3. **„▶ Beispielfragen laden“** / **„🧮 Beispiel: Mathe mit LaTeX“**.
+3. **„▶ Beispielfragen laden …“** – Dialog mit Beispielen: 📘 Allgemeinwissen, 🧮 Mathe mit LaTeX,
+   🌊 Erdkunde: Nordsee, 🛢️ Chemie: Erdöl (jeweils Hauptschulniveau Niedersachsen).
 
 Vor dem Speichern kommt eine **Vorschau**: Set-Name (änderbar), Anzahl Fragen, Hinweise.
 Danach „Importieren“. Gibt es das Set schon, fragt die App: **Ersetzen / Ergänzen / Abbrechen**.

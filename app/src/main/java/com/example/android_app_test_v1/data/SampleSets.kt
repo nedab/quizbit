@@ -15,6 +15,15 @@ object SampleSets {
     /** Dateiname des Beispiel-Sets „Mathe LaTeX“ (mit $…$-Formeln). */
     const val MATHE_LATEX = "beispiele/mathe-latex.csv"
 
+    /** Beispiel-Set Erdkunde: Nordsee (Hauptschule Niedersachsen, passt in 1 QR-Code). */
+    const val ERDKUNDE_NORDSEE = "beispiele/erdkunde-nordsee.csv"
+
+    /** Beispiel-Set Chemie: Erdöl (Hauptschule Niedersachsen, passt in 1 QR-Code). */
+    const val CHEMIE_ERDOEL = "beispiele/chemie-erdoel.csv"
+
+    /** Alle Beispiel-Sets (für den Beispiele-Dialog). */
+    val ALL = listOf(ALLGEMEINWISSEN, MATHE_LATEX, ERDKUNDE_NORDSEE, CHEMIE_ERDOEL)
+
     /** Lädt ein Beispiel-CSV aus den Assets als Text (UTF-8). */
     fun load(context: Context, assetPath: String): String =
         context.assets.open(assetPath).use { it.readBytes().toString(Charsets.UTF_8) }
