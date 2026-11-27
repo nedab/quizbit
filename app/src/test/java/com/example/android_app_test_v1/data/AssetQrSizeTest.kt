@@ -34,7 +34,7 @@ class AssetQrSizeTest {
     }
 
     @Test
-    fun `Franzoesisch-Set (Kl. 7, Weg fragen) braucht genau 2 QR-Codes (User-Wunsch)`() {
+    fun `Franzoesisch-Set Kl7 Weg fragen braucht genau 2 QR-Codes (User-Wunsch)`() {
         val content = File(assetsDir, "franzoesisch-weg.csv").readText()
         val parsed = QuestionParser.parse(content, "franzoesisch-weg.csv")
         assertTrue(parsed is ParseResult.Success)
