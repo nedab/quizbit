@@ -82,7 +82,7 @@ fun QuizNavHost() {
                 QrScanScreen(onBack = { backStack.removeLastOrNull() })
             }
             entry<QrShow> { key ->
-                QrShowScreen(setId = key.setId, onBack = { backStack.removeLastOrNull() })
+                QrShowScreen(setId = key.setId, setName = key.setName, onBack = { backStack.removeLastOrNull() })
             }
             entry<Settings> {
                 SettingsScreen(

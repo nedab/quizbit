@@ -26,6 +26,7 @@ class BreadcrumbTest {
         assertEquals("Auswertung", breadcrumbLabel(Summary("s1", 3, 10)))
         assertEquals("Einstellungen", breadcrumbLabel(Settings))
         assertEquals("QR teilen", breadcrumbLabel(QrShow("s1")))
+        assertEquals("Mathe LaTeX", breadcrumbLabel(QrShow("s1", "Mathe LaTeX"))) // Name statt ID
         assertEquals("QR scannen", breadcrumbLabel(QrScan))
     }
 }

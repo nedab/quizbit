@@ -59,7 +59,7 @@ fun SetDetailScreen(
     setId: String,
     onBack: () -> Unit,
     onStartQuiz: () -> Unit,
-    onShowQr: () -> Unit,
+    onShowQr: (setName: String) -> Unit,
     viewModel: SetDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -154,7 +154,7 @@ fun SetDetailScreen(
                     }) { Text("Als Markdown") }
                     TextButton(onClick = {
                         showExportDialog = false
-                        onShowQr() // QR-Codes anzeigen (Lokal-Transfer auf anderes Gerät)
+                        onShowQr(state.setName) // QR-Codes anzeigen (Lokal-Transfer); Name für Breadcrumb
                     }) { Text("Als QR-Code(s) – ${state.qrCodeCount}×") }
                 }
             },

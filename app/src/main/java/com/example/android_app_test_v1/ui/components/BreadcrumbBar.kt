@@ -90,9 +90,9 @@ fun breadcrumbLabel(key: NavKey): String = when (key) {
     is Quiz -> "Quiz"
     is Summary -> "Auswertung"
     is Settings -> "Einstellungen"
-    is QrShow -> "QR teilen"
+    is QrShow -> key.setName.ifBlank { "QR teilen" } // Set-Name statt ID anzeigen
     is QrScan -> "QR scannen"
-    else -> key.toString()
+    else -> "Seite" // Fallback: nie rohe IDs/ToString in der Breadcrumb zeigen
 }
 
 // ---- Previews: hell, dunkel, große Systemschrift ----

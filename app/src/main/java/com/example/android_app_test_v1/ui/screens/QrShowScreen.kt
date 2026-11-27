@@ -37,6 +37,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun QrShowScreen(
     setId: String,
+    setName: String = "",
     onBack: () -> Unit,
     viewModel: QrShowViewModel = hiltViewModel(),
 ) {
@@ -64,7 +65,7 @@ fun QrShowScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("„${state.setName}“ als QR-Code", style = MaterialTheme.typography.titleMedium)
+            Text("„${state.setName.ifBlank { setName }}“ als QR-Code", style = MaterialTheme.typography.titleMedium)
             when {
                 state.error != null -> Text("❌ ${state.error}")
                 state.chunks.isEmpty() -> Text("Lade …")
