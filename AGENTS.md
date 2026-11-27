@@ -84,13 +84,16 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 
 **Stand unserer App dazu:** Spaced Repetition = Level-System L0–L4 ✓; offline & ohne Konto/Werbung ✓ (bewusst: Datenschutz bei Minderjährigen – statt Cloud-Sync später manueller Export/Import); Microlearning: Runden aktuell 10 Fragen (Alternative: 5); Streaks/Erinnerung/Badges geplant; Multimedia (Audio) später via SoundCraft. Soziale Features (Bestenlisten/Duelle) nur lokal oder gar nicht – Alternative: Share-Card statt Leaderboard (Privacy!). Bei jeder Empfehlung ≥1 Alternative vorschlagen.
 
-## LaTeX-Mathe rendern (Feature-Idee 2026-11-21, „wenn nicht zu aufwändig")
+## LaTeX-Mathe rendern (REPARATUR offen – Nutzer-Meldung 2026-11-27)
 
-- Entscheidung: **KaTeX (MIT)** gebündelt in `assets/katex/` (npm-TAR, offline, keine Netzwerk-Calls),
-  gerendert in einer **sandboxed WebView** (nur JS-Render, kein Netzwerk/Dateizugriff).
-- Nur wenn Text `$…$` enthält; sonst normaler Text (Fallback immer Klartext).
-- Alternative (teurer): eigener Compose-Math-Renderer für Teilmenge – nicht empfohlen.
-- Umsetzung: `ui/components/MathText.kt` + KaTeX-Dist via npm-Tarball (assets), Phase 5.
+- **Bekannter Defekt:** Formeln (`$…$` in Fragen/Optionen, z. B. Beispiel-Set „Mathe LaTeX“) werden
+  **nicht angezeigt**. Der geplante Ansatz **KaTeX (MIT) in sandboxed WebView funktioniert nicht** –
+  nicht weiter verfolgen.
+- **Neue Richtung (zu entscheiden):** eigener kleiner **Compose-Math-Renderer** für eine Teilmenge
+  (Brüche, Hoch-/Tiefstellung, Wurzel, griechische Buchstaben, Grundrechenarten) in `ui/components/MathText.kt`;
+  nur rendern wenn Text `$…$` enthält, sonst Klartext-Fallback. Alternative: Formeln als vorgefertigte
+  Bilder/Bilder pro Set – aufwendiger für Ersteller:innen.
+- Umsetzung: Phase 4/5, siehe `docs/speicher-design.md` §8.
 
 ## Menü (Feature – 2026-11-21)
 

@@ -160,6 +160,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [🔄] Emulator-Test (run-and-see, begonnen 2026-11-27): AVD `Medium_Phone_API_35` läuft, Start-Screen ok,
     Taps via uiautomator debuggen (`/tmp/opencode/emulator-test3.sh`), dann kompletter Durchlauf +
     GUI-Abbild nach `../test-v1-figcraft/screenshots/`
+  - [ ] **LaTeX-Formeln anzeigen – REPARATUR (Nutzer-Meldung 2026-11-27):** `$…$` in Fragen/Optionen wird
+    nicht gerendert; KaTeX-in-WebView funktioniert nicht (nicht weiter verfolgen). Stattdessen eigener
+    Compose-Math-Renderer für Teilmenge (Bruch, Hoch/Tief, Wurzel, griechische Buchstaben) in
+    `ui/components/MathText.kt`; rendern nur bei `$…$`, sonst Klartext. Test mit mathe-latex.csv.
   - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
   - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)
   - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)

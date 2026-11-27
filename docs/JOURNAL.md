@@ -97,8 +97,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Start-Screen sieht gut aus (TopBar mit 📂 + ⋮, 3 Buttons). Screenshots: `../test-v1-figcraft/screenshots/2026-11-27-emulator/`.
   Offen: uiautomator-Taps treffen noch nicht zuverlässig (Skript in `/tmp/opencode/emulator-test3.sh` debuggen,
   dann kompletter Durchlauf: Import → Quiz → Summary → Statistik-Card → Dark Mode).
-- Nächste Phase-4-Punkte (Reihenfolge offen): Emulator-Test fertig debuggen, adaptive Layouts, Previews,
-  Import-Vorschau, „Text einfügen".
+- **Nutzer-Meldung 2026-11-27 (Reparatur offen):** LaTeX-Formeln (`$…$`, z. B. im Beispiel-Set „Mathe
+  LaTeX“) werden **nicht angezeigt**. Der geplante KaTeX-in-sandboxed-WebView-Ansatz **funktioniert
+  nicht** → nicht weiter verfolgen. Neue Richtung: eigener Compose-Math-Renderer für eine Teilmenge
+  (siehe AGENTS.md „LaTeX-Mathe rendern“ + speicher-design §8 Phase 4).
+- Nächste Phase-4-Punkte (Reihenfolge offen): LaTeX-Rendering reparieren, Emulator-Test fertig debuggen,
+  adaptive Layouts, Previews, Import-Vorschau, „Text einfügen".
 
 ## Session-Ende 2026-11-22 (Wiederaufnahme später – „keine Zeit mehr", User)
 
