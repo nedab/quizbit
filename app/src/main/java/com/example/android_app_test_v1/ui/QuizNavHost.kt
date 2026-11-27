@@ -11,11 +11,13 @@ import com.example.android_app_test_v1.ui.navigation.Collections
 import com.example.android_app_test_v1.ui.navigation.Quiz
 import com.example.android_app_test_v1.ui.navigation.SetDetail
 import com.example.android_app_test_v1.ui.navigation.SetsList
+import com.example.android_app_test_v1.ui.navigation.Settings
 import com.example.android_app_test_v1.ui.navigation.Summary
 import com.example.android_app_test_v1.ui.screens.CollectionsScreen
 import com.example.android_app_test_v1.ui.screens.QuizScreen
 import com.example.android_app_test_v1.ui.screens.SetDetailScreen
 import com.example.android_app_test_v1.ui.screens.SetsScreen
+import com.example.android_app_test_v1.ui.screens.SettingsScreen
 import com.example.android_app_test_v1.ui.screens.SummaryScreen
 
 /**
@@ -42,6 +44,13 @@ fun QuizNavHost() {
                 SetsScreen(
                     collectionId = key.collectionId,
                     onSetClick = { setId -> backStack.add(SetDetail(setId)) },
+                    onCollectionsClick = { backStack.add(Collections) },
+                    onOpenSettings = { backStack.add(Settings) },
+                )
+            }
+            entry<Settings> {
+                SettingsScreen(
+                    onBack = { backStack.removeLastOrNull() },
                     onCollectionsClick = { backStack.add(Collections) },
                 )
             }

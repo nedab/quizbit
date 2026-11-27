@@ -1,6 +1,8 @@
 package com.example.android_app_test_v1.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
 import dagger.Module
 import dagger.Provides
@@ -35,6 +37,12 @@ object QuizModule {
 
     @Provides
     fun provideQuizDao(database: QuizDatabase): QuizDao = database.quizDao()
+
+    /** DataStore für die App-Einstellungen (Dark Mode …) – siehe [SettingsRepository]. */
+    @Provides
+    @Singleton
+    fun provideSettingsDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
+        context.settingsDataStore
 
     @IoDispatcher
     @Provides

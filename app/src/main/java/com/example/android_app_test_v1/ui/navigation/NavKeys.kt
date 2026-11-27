@@ -17,6 +17,10 @@ data class SetsList(val collectionId: String? = null) : AppNavKey
 @Serializable
 data object Collections : AppNavKey
 
+/** Menü/Settings-Screen (Dark Mode, Sammlungen, Über & Lizenz). */
+@Serializable
+data object Settings : AppNavKey
+
 /** Detail eines Sets (Import-Info, Level-Verteilung, Löschen). */
 @Serializable
 data class SetDetail(val setId: String) : AppNavKey

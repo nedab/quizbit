@@ -154,7 +154,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     `MIGRATION_1_2`, Schema in `app/schemas/...QuizDatabase/2.json`). Messung: Uhr per DI (`QuizModule.provideClock`),
     QuizViewModel misst „Frage angezeigt → getippt". UI: `StatistikCard` im Set-Detail (Quote-Balken mit
     Semantik + Ø Zeit), Summary zeigt Runden-Quote + Ø Zeit (`Summary.avgAnswerMs`). Tests: Stats + Uhr.
-  - [ ] Menü/Settings-Screen (Overflow ⋮ in der TopBar: Dark Mode, Sammlungen, Über & Lizenz GPL-3.0)
+  - [x] Menü/Settings-Screen (2026-11-27): ⋮-Overflow in der TopBar der Setliste → `SettingsScreen`
+    mit Dark Mode (System/Hell/Dunkel, persistiert im DataStore via `SettingsRepository`, Theme reagiert
+    sofort – MainActivity liest den Flow) + Sammlungen + Über & Lizenz (GPL-3.0, Offline-Hinweis)
   - [ ] Adaptive Layouts: `WindowSizeClass` (zweispaltig auf Tablet, Content `widthIn(max = 600.dp)`)
   - [ ] Previews pro Screen/Komponente (Light + Dark + `fontScale = 1.5f`)
   - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)

@@ -13,10 +13,11 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 
 - **Master-Plan:** `docs/speicher-design.md` (Phasen 0–6 mit Checkboxes, Sicherheitskonzept,
   Dateiformat-Spezifikation). Vor Arbeiten Plan lesen, danach Checkboxen aktualisieren.
-- **Aktueller Stand:** Phasen 0–3 ✅, Phase 4 🔄 läuft – **gepusht auf main** (2026-11-22: Cleanup-Pass,
-  Navigation3-Decorators, Sammlungen-UI, Konflikt-Dialog Ersetzen/Ergänzen/Abbrechen; 22/22 Tests grün).
-  Offene Phase-4-Punkte als wachsende Liste in `docs/speicher-design.md` §8 (u. a. Menü/Settings, Statistik
-  Antwortzeit/Quote, adaptive Layouts, Previews, Import-Vorschau). Session-Ende-Details: `docs/JOURNAL.md`.
+- **Aktueller Stand:** Phasen 0–3 ✅, Phase 4 🔄 läuft – **gepusht auf main** (2026-11-27: Cleanup-Pass,
+  Navigation3-Decorators, Sammlungen-UI, Konflikt-Dialog, Statistik Antwortzeit/Quote, Menü/Settings mit
+  Dark Mode via DataStore; 28/28 Tests grün). Offene Phase-4-Punkte als wachsende Liste in
+  `docs/speicher-design.md` §8 (u. a. Emulator-Test, adaptive Layouts, Previews, Import-Vorschau).
+  Session-Ende-Details: `docs/JOURNAL.md`.
 - **GitHub:** `nedab/test-v1` (privat, Branch `main`). `gh auth setup-git` ist eingerichtet.
 - **Build/Test:** `./gradlew assembleDebug`, `./gradlew testDebugUnitTest`.
 

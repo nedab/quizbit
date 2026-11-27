@@ -85,8 +85,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Summary zeigt Runden-Quote + Ø Antwortzeit (NavKey `Summary.avgAnswerMs`).
 - DAO: `recordAnswer` pflegt Level + Statistik-Zähler in einem UPDATE; `observeSetStats` (SUM über das Set).
 - Tests: 26/26 grün (neu: `QuizRepositoryStatsTest` 2×, `QuizViewModelTest` 2× mit fester Uhr).
-- Nächste Phase-4-Punkte (Reihenfolge offen): Menü/Settings-Screen (⋮), Emulator-Test der Screens,
-  adaptive Layouts, Previews, Import-Vorschau, „Text einfügen".
+- **Menü/Settings-Screen (2026-11-27):** ⋮-Overflow in der TopBar der Setliste → `SettingsScreen`.
+  Dark Mode (System/Hell/Dunkel) liegt im **DataStore** (`SettingsRepository`, Flow) – MainActivity
+  liest ihn und setzt das Theme sofort um. Dazu: Sammlungen-Verwaltung + Über & Lizenz (GPL-3.0).
+  Neu: `SettingsRepository`/`SettingsViewModel`/`SettingsScreen`, NavKey `Settings`, Test 28/28 grün.
+- Nächste Phase-4-Punkte (Reihenfolge offen): Emulator-Test der Screens (run-and-see + GUI-Abbild nach
+  `../test-v1-figcraft/`), adaptive Layouts, Previews, Import-Vorschau, „Text einfügen".
 
 ## Session-Ende 2026-11-22 (Wiederaufnahme später – „keine Zeit mehr", User)
 
