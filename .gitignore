@@ -15,3 +15,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Temp/Scratch – NIEMALS committen (ggf. Secrets, Keystore, große Dateien)
+/tmp/
+/.tmp/
+*.keystore
+keystore.jks
