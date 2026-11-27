@@ -177,8 +177,21 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] Previews (2026-11-27): alle Komponenten in `ui/components/` mit @Preview hell/dunkel/`fontScale=1.5f`
     (AppButtons, LevelChips, StatistikCard, MathText, QuizTopAppBar, BreadcrumbBar). Screens brauchen Hilt-VM
     → bewusst nur Komponenten-Previews.
-  - [ ] Import-Vorschau vor dem Speichern (geparste Fragen + Warnungen mit Zeilennummer)
-  - [ ] „Text einfügen" (Markdown direkt, ohne Datei)
+  - [x] Import-Vorschau vor dem Speichern (2026-11-27): Dialog mit editierbarem Set-Namen, Fragenliste,
+    Warnungen – Speichern erst nach „Importieren“. „Text einfügen" (Markdown-Tasklist/CSV, 2026-11-27):
+    eigener Parserzweig `## Frage` + `- [x]`/`- [ ]`, Vorschau greift auch hier. Emulator verifiziert.
+  - [ ] **Feature: Transfer auf anderes Gerät (AirDrop-ähnlich) – Stufenplan (User-Idee 2026-11-27, Recherche siehe JOURNAL):**
+    - [x] **Stufe 0 – fertig:** Export als CSV/MD-Datei via ShareSheet → Quick Share (Nearby Share), WhatsApp,
+      E-Mail … erscheint automatisch im System-ShareSheet, **keine Permissions nötig**; Empfänger lädt per SAF
+      oder „Text einfügen“. Nearby Connections API (play-services-nearby) ist proprietär → gegen GPL-Regel, nein.
+    - [ ] **Stufe 1 – QR-Code-Transfer (empfohlen als Nächstes):** lokal, offline, offene Lizenzen.
+      Senden: Export-Dialog um „Als QR-Code“ (zxing-core, Apache-2.0; große Sets → mehrere QR mit Sequenz).
+      Empfangen: neuer Screen „QR scannen“ (CameraX + zxing decode, beide Apache-2.0) + CAMERA-Runtime-Permission
+      mit Erklärung im Play-Data-Safety; danach Import-Vorschau wie gehabt. Aufwand: mittel.
+    - [ ] **Stufe 2 – Mini-LAN-Transfer (experimentell):** Hotspot/WLAN + Mini-HTTP-Server (NanoHTTPD BSD-3/Ktor),
+      QR mit URL `http://192.168.x.x:port/set.csv`. Permissions (NEARBY_WIFI_DEVICES/ACCESS_FINE_LOCATION ab
+      Android 13) sind Play-policy-kritisch bei Minderjährigen → optional mit Settings-Toggle. Aufwand: groß.
+    - [ ] Extern empfehlen (im Handbuch): LocalSend (Apache-2.0, offline LAN-Transfer-App).
   - [x] Set exportieren/teilen (2026-11-27): `data/SetExporter.kt` (CSV roundtrip-sicher zum Parser + Markdown-Tasklist),
     `SetDetailViewModel.exportSet` schreibt nach `cacheDir/export/`, Teilen als Datei via FileProvider + ShareSheet
     (Manifest-Provider + `res/xml/file_paths.xml`). 3 Exporter-Tests (CSV-Roundtrip, Escaping, Markdown) – 41/41 Tests grün.

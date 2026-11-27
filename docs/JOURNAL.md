@@ -118,6 +118,13 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Adaptive Layouts + Previews (2026-11-27):** zentral in `QuizNavHost` Content auf `widthIn(max = 600.dp)`
   zentriert (Tablet nicht gestreckt – Emulator-Screenshot bei 1600 dp Breite). Alle `ui/components/` haben
   @Preview hell/dunkel/1.5×. Master-Detail zweispaltig bleibt offenes Feature (speicher-design §8).
+- **Recherche Geräte-Transfer (User-Idee 2026-11-27, „AirDrop-ähnlich"):** Quick Share (Nearby Share, Android 6+)
+  ist systemseitig – Senden über unseren ShareSheet (ACTION_SEND + Datei) reicht, Quick Share erscheint als Ziel,
+  **keine Permissions**, Empfänger nimmt systemseitig an und lädt per SAF. Nearby Connections API
+  (play-services-nearby) ist proprietär → gegen unsere GPL-/Nur-offene-Lizenzen-Regel → nicht nutzen.
+  Lokal/offline/offene Lizenzen: QR-Transfer (zxing + CameraX, beide Apache-2.0, CAMERA-Permission nötig) oder
+  Mini-LAN (NanoHTTPD BSD-3, WLAN-Permissions → Play-kritisch). Extern: LocalSend (Apache-2.0) empfehlen.
+  → Stufenplan in speicher-design §8 „Feature: Transfer auf anderes Gerät"; als Nächstes Stufe 1 (QR).
 - **Breadcrumbs eingebaut (User 2026-11-27: „unklar, auf welcher Ebene man ist"):** `BreadcrumbBar` oben
   über dem NavDisplay zeigt den Backstack-Pfad, Einträge klickbar (Zurücksprung), letzte Ebene fett.
   SetDetail/SetsList tragen Namen für die Anzeige. Emulator: „Meine Sets › Mathe LaTeX › Quiz“ ✓.

@@ -250,7 +250,10 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
 - Vorlagen (CSV + Markdown-Checkboxen) in der App anzeigen/kopierbar + „Beispiel-Set"
 - Import-Vorschau vor dem Speichern (geparste Fragen, Warnungen mit Zeilennummer, Set-Name editierbar)
 - Duplikat-Erkennung beim Re-Import (Dialog: ersetzen / ergänzen / abbrechen)
-- Set exportieren/teilen (CSV oder Markdown per ShareSheet)
+- Set exportieren/teilen (CSV oder Markdown per ShareSheet) ✅ 2026-11-27 (Datei via FileProvider)
+- **Transfer auf anderes Gerät (AirDrop-ähnlich)** – Stufenplan in `docs/speicher-design.md` §8:
+  Stufe 0 fertig (ShareSheet → Quick Share/WhatsApp + SAF-Import + Text einfügen); als Nächstes **Stufe 1:
+  QR-Code-Transfer** (zxing + CameraX, Apache-2.0, CAMERA-Permission); Stufe 2: Mini-LAN (experimentell)
 - „Text einfügen" statt Datei (Markdown direkt aus WhatsApp/Notizen einfügen)
 
 **Lernende (Anwender:innen):**
