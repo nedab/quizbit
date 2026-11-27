@@ -105,7 +105,7 @@ fun QuizNavHost() {
                     setId = key.setId,
                     onBack = { backStack.removeLastOrNull() },
                     onStartQuiz = { backStack.add(Quiz(key.setId)) },
-                    onShowQr = { backStack.add(QrShow(key.setId)) },
+                    onShowQr = { setName -> backStack.add(QrShow(key.setId, setName)) },
                 )
             }
             entry<Quiz> { key ->
