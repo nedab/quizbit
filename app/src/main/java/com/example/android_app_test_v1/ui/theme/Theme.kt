@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.theme
+package com.nedab.quizbit.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

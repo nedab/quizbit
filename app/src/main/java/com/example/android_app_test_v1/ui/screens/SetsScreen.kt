@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import android.content.Context
 import android.net.Uri
@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,8 +17,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -46,24 +49,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material3.OutlinedTextField
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.data.LegacyMigration
-import com.example.android_app_test_v1.data.ParseResult
-import com.example.android_app_test_v1.data.QuestionParser
-import com.example.android_app_test_v1.data.SampleSets
-import com.example.android_app_test_v1.ui.CollectionItem
-import com.example.android_app_test_v1.ui.SetItem
-import com.example.android_app_test_v1.ui.SetsEvent
-import com.example.android_app_test_v1.ui.SetsUiState
-import com.example.android_app_test_v1.ui.SetsViewModel
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.AppOutlinedButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.R
+import com.nedab.quizbit.data.LegacyMigration
+import com.nedab.quizbit.data.ParseResult
+import com.nedab.quizbit.data.QuestionParser
+import com.nedab.quizbit.data.SampleSets
+import com.nedab.quizbit.ui.CollectionItem
+import com.nedab.quizbit.ui.SetItem
+import com.nedab.quizbit.ui.SetsEvent
+import com.nedab.quizbit.ui.SetsUiState
+import com.nedab.quizbit.ui.SampleTile
+import com.nedab.quizbit.ui.SetsViewModel
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.AppOutlinedButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -191,8 +196,16 @@ fun SetsScreen(
                             expanded = menuOpen,
                             onDismissRequest = { menuOpen = false },
                         ) {
+                            // Version + Build direkt sichtbar im Menü (User 2026-11-28)
+                            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+                            val build = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
                             DropdownMenuItem(
-                                text = { Text("⚙️ Menü / Einstellungen") },
+                                text = { Text(stringResource(R.string.version_build, info.versionName ?: "1.0", build)) },
+                                onClick = { menuOpen = false },
+                                enabled = false,
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.settings)) },
                                 onClick = {
                                     menuOpen = false
                                     onOpenSettings()
@@ -217,6 +230,26 @@ fun SetsScreen(
                 is SetsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
                 is SetsUiState.Error -> Text("❌ ${s.message}", color = LocalExtendedColors.current.error)
                 is SetsUiState.Success -> {
+                    // Beispiel-Set-Kacheln (User-Todo 2026-11-28): nur Sets, die noch nicht geladen sind
+                    if (s.missingSamples.isNotEmpty()) {
+                        Text(stringResource(R.string.samples_title), style = MaterialTheme.typography.titleMedium)
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            s.missingSamples.forEach { tile ->
+                                SampleTileCard(tile = tile) {
+                                    val content = SampleSets.load(context, tile.path)
+                                    val fileName = "beispiel-" + tile.path.substringAfterLast('/')
+                                    lastImport = ImportRequest(content, fileName, emptyMap())
+                                    when (val parsed = QuestionParser.parse(content, fileName)) {
+                                        is ParseResult.Success -> preview = PreviewData(content, fileName, parsed, emptyMap())
+                                        is ParseResult.Error -> scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     // Flow: Direkteinstieg „Heute lernen" (1 Klick ins Quiz) + Streak-Anzeige
                     if (s.sets.isNotEmpty()) {
                         val first = s.sets.first()
@@ -239,7 +272,7 @@ fun SetsScreen(
                             FilterChip(
                                 selected = s.activeFilter == null,
                                 onClick = { viewModel.setCollectionFilter(null) },
-                                label = { Text("Alle") },
+                                label = { Text(stringResource(R.string.alle_2)) },
                             )
                             s.collections.forEach { c: CollectionItem ->
                                 FilterChip(
@@ -308,7 +341,7 @@ fun SetsScreen(
         )
         AlertDialog(
             onDismissRequest = { showSamplesDialog = false },
-            title = { Text("Beispielfragen") },
+            title = { Text(stringResource(R.string.beispielfragen_2)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     samples.forEach { (label, path) ->
@@ -327,7 +360,7 @@ fun SetsScreen(
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { showSamplesDialog = false }) { Text("Abbrechen") }
+                TextButton(onClick = { showSamplesDialog = false }) { Text(stringResource(R.string.abbrechen_16)) }
             },
         )
     }
@@ -337,12 +370,12 @@ fun SetsScreen(
         var text by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showPasteDialog = false },
-            title = { Text("Text einfügen") },
+            title = { Text(stringResource(R.string.text_einf_gen_2)) },
             text = {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("Markdown (`## Frage`, `- [x]`) oder CSV") },
+                    label = { Text(stringResource(R.string.markdown_frage_x_oder_csv_2)) },
                     modifier = Modifier.fillMaxWidth().height(200.dp),
                 )
             },
@@ -358,10 +391,10 @@ fun SetsScreen(
                                 scope.launch { snackbar.showSnackbar("❌ ${parsed.message}") }
                         }
                     },
-                ) { Text("Vorschau") }
+                ) { Text(stringResource(R.string.vorschau_2)) }
             },
             dismissButton = {
-                TextButton(onClick = { showPasteDialog = false }) { Text("Abbrechen") }
+                TextButton(onClick = { showPasteDialog = false }) { Text(stringResource(R.string.abbrechen_18)) }
             },
         )
     }
@@ -371,13 +404,13 @@ fun SetsScreen(
         var name by remember(p) { mutableStateOf(p.parsed.setName) }
         AlertDialog(
             onDismissRequest = { preview = null },
-            title = { Text("Import-Vorschau") },
+            title = { Text(stringResource(R.string.import_vorschau_2)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = name,
                         onValueChange = { name = it },
-                        label = { Text("Set-Name") },
+                        label = { Text(stringResource(R.string.set_name_6)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -403,10 +436,10 @@ fun SetsScreen(
                         preview = null
                         viewModel.importPreview(p.content, p.fileName, name, p.legacyBoxes)
                     },
-                ) { Text("Importieren") }
+                ) { Text(stringResource(R.string.importieren_4)) }
             },
             dismissButton = {
-                TextButton(onClick = { preview = null }) { Text("Abbrechen") }
+                TextButton(onClick = { preview = null }) { Text(stringResource(R.string.abbrechen_20)) }
             },
         )
     }
@@ -416,7 +449,7 @@ fun SetsScreen(
         val import = lastImport
         AlertDialog(
             onDismissRequest = { conflict = null },
-            title = { Text("Set existiert schon") },
+            title = { Text(stringResource(R.string.set_existiert_schon_2)) },
             text = { Text("„${pending.setName}“ gibt es bereits. Was soll mit der neuen Datei passieren?") },
             confirmButton = {
                 TextButton(
@@ -425,7 +458,7 @@ fun SetsScreen(
                         conflict = null
                         import?.let { viewModel.replaceExisting(pending.existingSetId, it.content, it.fileName, it.legacyBoxes) }
                     },
-                ) { Text("Ersetzen") }
+                ) { Text(stringResource(R.string.ersetzen_2)) }
             },
             dismissButton = {
                 Column {
@@ -435,11 +468,32 @@ fun SetsScreen(
                             conflict = null
                             import?.let { viewModel.appendToExisting(pending.existingSetId, it.content, it.fileName, it.legacyBoxes) }
                         },
-                    ) { Text("Ergänzen (nur neue Fragen)") }
-                    TextButton(onClick = { conflict = null }) { Text("Abbrechen") }
+                    ) { Text(stringResource(R.string.erg_nzen_nur_neue_fragen_2)) }
+                    TextButton(onClick = { conflict = null }) { Text(stringResource(R.string.abbrechen_22)) }
                 }
             },
         )
+    }
+}
+
+/** Eine Beispiel-Set-Kachel (Icon + Name), klickbar zum Laden. */
+@Composable
+private fun SampleTileCard(tile: SampleTile, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .width(160.dp)
+            .heightIn(min = 48.dp)
+            .clickable(onClick = onClick),
+        colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(painterResource(tile.icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(stringResource(tile.labelRes), style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 

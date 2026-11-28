@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
 /**
  * Minimaler, sicherer JSON-Parser (nur Lesen) in reinem Kotlin – ohne externe Bibliothek.

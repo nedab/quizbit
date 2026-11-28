@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -43,6 +44,8 @@ class SettingsRepository @Inject constructor(
 
         /** Öffentlich, damit der ReminderReceiver den Status synchron lesen kann. */
         val KEY_REMINDER_ENABLED = androidx.datastore.preferences.core.booleanPreferencesKey("reminder_enabled")
+        val KEY_REMINDER_HOUR = androidx.datastore.preferences.core.intPreferencesKey("reminder_hour")
+        private val KEY_SAMPLES_LOADED = androidx.datastore.preferences.core.booleanPreferencesKey("samples_loaded")
 
         /** Schlüssel „heute“/„gestern“ (Jahr+Tag) – java.time geht auf minSdk 24 nicht, daher Calendar. */
         fun todayKey(offsetDays: Int = 0): String {
@@ -72,13 +75,36 @@ class SettingsRepository @Inject constructor(
         dataStore.edit { prefs -> prefs[KEY_DARK_MODE] = mode.name }
     }
 
+    /** Wurden die Beispiel-Sets beim ersten Start schon vorgeladen? */
+    val samplesLoaded: Flow<Boolean> = dataStore.data.map { prefs -> prefs[KEY_SAMPLES_LOADED] == true }
+
+    suspend fun markSamplesLoaded() {
+        dataStore.edit { prefs -> prefs[KEY_SAMPLES_LOADED] = true }
+    }
+
     /** Tägliche Erinnerung aktiv (Default: aus). */
     val reminderEnabled: Flow<Boolean> = dataStore.data.map { prefs -> prefs[KEY_REMINDER_ENABLED] == true }
 
     /** Schaltet die Erinnerung an/aus und (de)aktiviert den Alarm sofort. */
     suspend fun setReminderEnabled(enabled: Boolean) {
         dataStore.edit { prefs -> prefs[KEY_REMINDER_ENABLED] = enabled }
-        if (enabled) ReminderScheduler.schedule(appContext) else ReminderScheduler.cancel(appContext)
+        if (enabled) ReminderScheduler.schedule(appContext, currentHour()) else ReminderScheduler.cancel(appContext)
+    }
+
+    /** Uhrzeit der täglichen Erinnerung (Default 18), 6–22 Uhr. */
+    val reminderHour: Flow<Int> = dataStore.data.map { prefs -> (prefs[KEY_REMINDER_HOUR] ?: 18).coerceIn(6, 22) }
+
+    private suspend fun currentHour(): Int =
+        dataStore.data.first()[KEY_REMINDER_HOUR] ?: 18
+
+    /** Ändert die Erinnerungs-Uhrzeit und plant den Alarm neu (User-Todo 2026-11-28). */
+    suspend fun setReminderHour(hour: Int) {
+        val h = hour.coerceIn(6, 22)
+        dataStore.edit { prefs -> prefs[KEY_REMINDER_HOUR] = h }
+        // nur neu planen, wenn Erinnerung an
+        if (dataStore.data.first()[KEY_REMINDER_ENABLED] == true) {
+            ReminderScheduler.schedule(appContext, h)
+        }
     }
 
     /** Aktuelle Lern-Serie (Tage in Folge). */

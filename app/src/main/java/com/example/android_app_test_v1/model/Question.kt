@@ -1,8 +1,8 @@
-package com.example.android_app_test_v1.model
+package com.nedab.quizbit.model
 
 /**
  * Eine Quiz-Frage mit mehreren Antwortmöglichkeiten (Domain-Modell für die UI-Schicht).
- * Entsteht aus einer [com.example.android_app_test_v1.data.QuestionEntity] beim Laden einer Runde.
+ * Entsteht aus einer [com.nedab.quizbit.data.QuestionEntity] beim Laden einer Runde.
  * [correctIndex] ist der 0-basierte Index der richtigen Option in [options].
  */
 data class Question(

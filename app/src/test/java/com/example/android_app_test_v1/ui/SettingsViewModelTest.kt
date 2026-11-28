@@ -1,8 +1,8 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import app.cash.turbine.test
-import com.example.android_app_test_v1.data.DarkMode
-import com.example.android_app_test_v1.data.SettingsRepository
+import com.nedab.quizbit.data.DarkMode
+import com.nedab.quizbit.data.SettingsRepository
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk

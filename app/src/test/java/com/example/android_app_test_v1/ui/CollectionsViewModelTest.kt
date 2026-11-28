@@ -1,8 +1,8 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import app.cash.turbine.test
-import com.example.android_app_test_v1.data.CollectionWithCount
-import com.example.android_app_test_v1.data.QuizRepository
+import com.nedab.quizbit.data.CollectionWithCount
+import com.nedab.quizbit.data.QuizRepository
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers

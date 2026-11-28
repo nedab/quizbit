@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
 /**
  * Exportiert ein Set als CSV (unser Haupt-Importformat – Roundtrip-sicher, siehe Test)
@@ -22,7 +22,7 @@ object SetExporter {
         "\"" + s.replace("\"", "\"\"").replace("\n", " ").replace("\r", "") + "\""
 
     /** Gleiche CSV für bereits geparste Fragen (z. B. Editor-Vorschau). */
-    fun exportCsv(setName: String, questions: List<ParsedQuestion>): String =
+    fun exportCsvParsed(setName: String, questions: List<ParsedQuestion>): String =
         exportCsv(setName, questions.map {
             QuestionEntity(id = "", setId = "", text = it.text, options = it.options, correctIndex = it.correctIndex, thema = it.thema)
         })

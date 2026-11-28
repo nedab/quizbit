@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -42,12 +42,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.ui.QuizViewModel
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.LevelChips
-import com.example.android_app_test_v1.ui.components.MathText
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.ui.QuizViewModel
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.LevelChips
+import com.nedab.quizbit.ui.components.MathText
+import com.nedab.quizbit.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
  * Quiz-Screen: eine Frage mit max. 3 Optionen (A/B/C-Badges), fester Fragen-Karte,

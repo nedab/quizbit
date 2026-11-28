@@ -1,6 +1,6 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
-import com.example.android_app_test_v1.model.Question
+import com.nedab.quizbit.model.Question
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import java.util.UUID

@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import android.content.Context
 import android.content.Intent
@@ -34,21 +34,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.data.LEVEL_COUNT
-import com.example.android_app_test_v1.data.SetExporter
-import com.example.android_app_test_v1.ui.SetDetailViewModel
-import com.example.android_app_test_v1.ui.navigation.LocalBackButtonVisibility
+import com.nedab.quizbit.R
+import com.nedab.quizbit.data.LEVEL_COUNT
+import com.nedab.quizbit.data.SetExporter
+import com.nedab.quizbit.ui.SetDetailViewModel
+import com.nedab.quizbit.ui.navigation.LocalBackButtonVisibility
 import java.io.File
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.AppOutlinedButton
-import com.example.android_app_test_v1.ui.components.LevelChips
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
-import com.example.android_app_test_v1.ui.components.StatistikCard
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.AppOutlinedButton
+import com.nedab.quizbit.ui.components.LevelChips
+import com.nedab.quizbit.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.components.StatistikCard
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
 
 /**
@@ -168,7 +169,7 @@ fun SetDetailScreen(
     if (showExportDialog) {
         AlertDialog(
             onDismissRequest = { showExportDialog = false },
-            title = { Text("Set exportieren") },
+            title = { Text(stringResource(R.string.set_exportieren_2)) },
             text = { Text("„${state.setName}“ als Datei teilen – CSV (zum Wieder-Import) oder Markdown:") },
             confirmButton = {
                 Column {
@@ -181,7 +182,7 @@ fun SetDetailScreen(
                     }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(painterResource(R.drawable.ic_clipboard), contentDescription = null)
-                            Text("Als CSV-Datei")
+                            Text(stringResource(R.string.als_csv_datei_2))
                         }
                     }
                     TextButton(onClick = {
@@ -192,7 +193,7 @@ fun SetDetailScreen(
                     }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(painterResource(R.drawable.ic_book), contentDescription = null)
-                            Text("Als Markdown")
+                            Text(stringResource(R.string.als_markdown_2))
                         }
                     }
                     TextButton(onClick = {
@@ -207,7 +208,7 @@ fun SetDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showExportDialog = false }) { Text("Abbrechen") }
+                TextButton(onClick = { showExportDialog = false }) { Text(stringResource(R.string.abbrechen_2)) }
             },
         )
     }
@@ -216,7 +217,7 @@ fun SetDetailScreen(
     if (showCollectionPicker) {
         AlertDialog(
             onDismissRequest = { showCollectionPicker = false },
-            title = { Text("Sammlung wählen") },
+            title = { Text(stringResource(R.string.sammlung_w_hlen_2)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -224,7 +225,7 @@ fun SetDetailScreen(
                             selected = selectedCollectionId == null,
                             onClick = { selectedCollectionId = null },
                         )
-                        Text("Keine Sammlung")
+                        Text(stringResource(R.string.keine_sammlung_2))
                     }
                     state.collections.forEach { c ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -244,10 +245,10 @@ fun SetDetailScreen(
                         val id = selectedCollectionId
                         scope.launch { viewModel.assignCollection(id) }
                     },
-                ) { Text("Zuordnen") }
+                ) { Text(stringResource(R.string.zuordnen_2)) }
             },
             dismissButton = {
-                TextButton(onClick = { showCollectionPicker = false }) { Text("Abbrechen") }
+                TextButton(onClick = { showCollectionPicker = false }) { Text(stringResource(R.string.abbrechen_4)) }
             },
         )
     }
@@ -256,7 +257,7 @@ fun SetDetailScreen(
     if (showDeleteChoice) {
         AlertDialog(
             onDismissRequest = { showDeleteChoice = false },
-            title = { Text("Set löschen?") },
+            title = { Text(stringResource(R.string.set_l_schen_2)) },
             text = { Text("„${state.setName}“ wirklich entfernen? Das kann nicht rückgängig gemacht werden.") },
             confirmButton = {
                 TextButton(onClick = {
@@ -269,9 +270,9 @@ fun SetDetailScreen(
             dismissButton = {
                 Column {
                     TextButton(onClick = { showDeleteChoice = false; showLevelPicker = true }) {
-                        Text("Nur bestimmte Level …")
+                        Text(stringResource(R.string.nur_bestimmte_level_2))
                     }
-                    TextButton(onClick = { showDeleteChoice = false }) { Text("Abbrechen") }
+                    TextButton(onClick = { showDeleteChoice = false }) { Text(stringResource(R.string.abbrechen_6)) }
                 }
             },
         )
@@ -281,7 +282,7 @@ fun SetDetailScreen(
     if (showLevelPicker) {
         AlertDialog(
             onDismissRequest = { showLevelPicker = false },
-            title = { Text("Welche Level löschen?") },
+            title = { Text(stringResource(R.string.welche_level_l_schen_2)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (level in 0 until LEVEL_COUNT) {
@@ -311,7 +312,7 @@ fun SetDetailScreen(
                     },
                 ) { Text("Ausgewählte löschen", color = LocalExtendedColors.current.error) }
             },
-            dismissButton = { TextButton(onClick = { showLevelPicker = false }) { Text("Abbrechen") } },
+            dismissButton = { TextButton(onClick = { showLevelPicker = false }) { Text(stringResource(R.string.abbrechen_8)) } },
         )
     }
 }

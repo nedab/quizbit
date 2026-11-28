@@ -1,11 +1,11 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.android_app_test_v1.model.Question
-import com.example.android_app_test_v1.data.IoDispatcher
-import com.example.android_app_test_v1.data.MAX_LEVEL
-import com.example.android_app_test_v1.data.QuizRepository
+import com.nedab.quizbit.model.Question
+import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.MAX_LEVEL
+import com.nedab.quizbit.data.QuizRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow

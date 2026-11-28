@@ -1,0 +1,13 @@
+# Dependabot: wöchentliche Updates für Gradle-Android-Dependencies und GitHub Actions.
+# CVEs werden zusätzlich vom OSV-Scan in security.yml gefangen.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

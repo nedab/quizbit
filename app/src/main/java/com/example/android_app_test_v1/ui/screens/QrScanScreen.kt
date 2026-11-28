@@ -1,5 +1,6 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
+import com.nedab.quizbit.R
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.SystemClock
@@ -30,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -39,13 +41,13 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.data.ParseResult
-import com.example.android_app_test_v1.data.QrTransfer
-import com.example.android_app_test_v1.data.QuestionParser
-import com.example.android_app_test_v1.ui.SetsEvent
-import com.example.android_app_test_v1.ui.SetsViewModel
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.nedab.quizbit.data.ParseResult
+import com.nedab.quizbit.data.QrTransfer
+import com.nedab.quizbit.data.QuestionParser
+import com.nedab.quizbit.ui.SetsEvent
+import com.nedab.quizbit.ui.SetsViewModel
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.MultiFormatReader
 import com.google.zxing.NotFoundException
@@ -172,13 +174,13 @@ fun QrScanScreen(
     qrPreview?.let { p ->
         AlertDialog(
             onDismissRequest = { qrPreview = null },
-            title = { Text("QR-Import-Vorschau") },
+            title = { Text(stringResource(R.string.qr_import_vorschau_2)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = qrPreviewName,
                         onValueChange = { qrPreviewName = it },
-                        label = { Text("Set-Name") },
+                        label = { Text(stringResource(R.string.set_name_2)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -193,9 +195,9 @@ fun QrScanScreen(
                         qrPreview = null
                         viewModel.importPreview(text, "qr-import.csv", qrPreviewName, emptyMap())
                     },
-                ) { Text("Importieren") }
+                ) { Text(stringResource(R.string.importieren_2)) }
             },
-            dismissButton = { TextButton(onClick = { qrPreview = null }) { Text("Abbrechen") } },
+            dismissButton = { TextButton(onClick = { qrPreview = null }) { Text(stringResource(R.string.abbrechen_14)) } },
         )
     }
 }

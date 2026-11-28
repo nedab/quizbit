@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.components
+package com.nedab.quizbit.ui.components
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.tooling.preview.Preview
 import android.content.res.Configuration
-import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
+import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 

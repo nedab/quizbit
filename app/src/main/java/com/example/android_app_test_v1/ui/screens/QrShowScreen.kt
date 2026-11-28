@@ -1,5 +1,6 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
+import com.nedab.quizbit.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,16 +18,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.ui.QrShowViewModel
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.AppOutlinedButton
-import com.example.android_app_test_v1.ui.components.QrCodeView
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.QrShowViewModel
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.AppOutlinedButton
+import com.nedab.quizbit.ui.components.QrCodeView
+import com.nedab.quizbit.ui.components.QuizTopAppBar
 import kotlinx.coroutines.delay
 
 /**
@@ -68,7 +70,7 @@ fun QrShowScreen(
             Text("„${state.setName.ifBlank { setName }}“ als QR-Code", style = MaterialTheme.typography.titleMedium)
             when {
                 state.error != null -> Text("❌ ${state.error}")
-                state.chunks.isEmpty() -> Text("Lade …")
+                state.chunks.isEmpty() -> Text(stringResource(R.string.lade_2))
                 else -> {
                     QrCodeView(
                         content = state.chunks[index.coerceIn(0, state.chunks.lastIndex)],

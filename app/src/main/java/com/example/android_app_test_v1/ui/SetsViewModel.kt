@@ -1,13 +1,13 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.android_app_test_v1.data.CollectionWithCount
-import com.example.android_app_test_v1.data.ImportOutcome
-import com.example.android_app_test_v1.data.IoDispatcher
-import com.example.android_app_test_v1.data.QuizRepository
-import com.example.android_app_test_v1.data.SetWithCount
-import com.example.android_app_test_v1.data.SettingsRepository
+import com.nedab.quizbit.data.CollectionWithCount
+import com.nedab.quizbit.data.ImportOutcome
+import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.SetWithCount
+import com.nedab.quizbit.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -29,6 +29,7 @@ sealed interface SetsUiState {
         val activeFilter: String? = null,                     // null = alle Sets
         val streak: Int = 0,                                  // Lern-Serie (🔥 Tage in Folge)
         val studiedToday: Boolean = false,                    // heute schon gelernt?
+        val missingSamples: List<SampleTile> = emptyList(),   // Beispiel-Sets, die noch nicht geladen sind (als Kacheln)
     ) : SetsUiState
     data class Error(val message: String) : SetsUiState
 }
@@ -47,6 +48,14 @@ data class SetItem(
 data class CollectionItem(
     val id: String,
     val name: String,
+)
+
+/** Eine Beispiel-Set-Kachel auf dem Start-Screen. */
+data class SampleTile(
+    val path: String,
+    val dbName: String,
+    val labelRes: Int,      // strings.xml (übersetzbar de/en/uk)
+    val icon: Int,          // drawable-Ressource
 )
 
 /** Einmalige Events (Import-Ergebnis, Löschen) – die UI zeigt Dialoge/Snackbars. */
@@ -90,6 +99,11 @@ class SetsViewModel @Inject constructor(
                     settingsRepository.streak,
                     settingsRepository.studiedToday,
                 ) { sets: List<SetWithCount>, collections: List<CollectionWithCount>, filter: String?, streak: Int, studiedToday: Boolean ->
+                    // Beispiel-Sets, die noch nicht in der DB sind (als Kacheln auf dem Start)
+                    val loadedNames = sets.map { it.name }.toHashSet()
+                    val missingSamples = com.nedab.quizbit.data.SampleSets.ALL_DEF
+                        .filter { it.dbName !in loadedNames }
+                        .map { SampleTile(it.path, it.dbName, it.labelRes, it.iconRes) }
                     val collectionNames = collections.associate { it.id to it.name }
                     SetsUiState.Success(
                         sets = sets
@@ -106,6 +120,7 @@ class SetsViewModel @Inject constructor(
                         activeFilter = filter,
                         streak = streak,
                         studiedToday = studiedToday,
+                        missingSamples = missingSamples,
                     )
                 }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {

@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
 /**
  * Ergebnis des Datei-Parsens – nie eine ungefangene Exception an die UI weitergeben.

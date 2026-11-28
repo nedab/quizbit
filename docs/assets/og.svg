@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <!-- Social preview (GitHub About): dark card, amber logo, brand name. Marketing image only – the app icon itself has NO text (language-neutral). -->
+  <rect width="1280" height="640" rx="64" fill="#1C1917"/>
+  <g transform="translate(96,160) scale(0.625)">
+    <rect width="512" height="512" rx="112" fill="#D97706"/>
+    <path fill-rule="evenodd" fill="#FFFFFF" d="M256,96 A160,160 0 1 0 256,416 A160,160 0 1 0 256,96 Z M256,144 A112,112 0 1 1 256,368 A112,112 0 1 1 256,144 Z"/>
+    <path d="M340,340 L448,448" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round" fill="none"/>
+    <path fill="#FFFFFF" d="M272,176 L196,296 L244,296 L224,336 L300,232 L252,232 Z"/>
+  </g>
+  <text x="480" y="340" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="120" fill="#FAFAF9">QuizBit</text>
+  <text x="484" y="430" font-family="DejaVu Sans, sans-serif" font-size="44" fill="#A8A29E">Offline flashcard quiz · GPL-3.0 · Android</text>
+</svg>

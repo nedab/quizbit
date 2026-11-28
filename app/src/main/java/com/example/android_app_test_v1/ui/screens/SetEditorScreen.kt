@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,15 +32,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.ui.SetEditorEvent
-import com.example.android_app_test_v1.ui.SetEditorViewModel
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.R
+import com.nedab.quizbit.ui.SetEditorEvent
+import com.nedab.quizbit.ui.SetEditorViewModel
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
 
 /**
@@ -93,7 +94,7 @@ fun SetEditorScreen(
             OutlinedTextField(
                 value = state.name,
                 onValueChange = { viewModel.setName(it) },
-                label = { Text("Set-Name") },
+                label = { Text(stringResource(R.string.set_name_4)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -127,7 +128,7 @@ fun SetEditorScreen(
                         OutlinedTextField(
                             value = q.text,
                             onValueChange = { viewModel.updateText(i, it) },
-                            label = { Text("Fragetext") },
+                            label = { Text(stringResource(R.string.fragetext_2)) },
                             modifier = Modifier.fillMaxWidth(),
                         )
                         q.options.forEachIndexed { j, opt ->

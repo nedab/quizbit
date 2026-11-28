@@ -42,8 +42,9 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
    (nicht hashCode). DataStore (Preferences) für Settings. Löschen kaskadiert (Set → Fragen → Levelstände).
 7. **Architektur:** MVVM + Repository + Room + Flow + Navigation Compose;
    Pakete `data/`, `ui/`, `model/`. Parser-Unit-Tests (Limits, Injection, bösartiges JSON).
-8. **Sprache:** App-Texte und Code-Kommentare auf **Deutsch**, einfache Sätze,
-   Zielgruppe zuerst **Jugendliche** (kurz, aktiv, Emojis).
+8. **Sprache:** UI-Texte (strings, Buttons, Dialoge) auf **Deutsch** (einfache Sätze, Zielgruppe
+   zuerst Jugendliche). **Code-Kommentare und KDoc auf Englisch** (2026-11-28, für internationale
+   Entwickler:innen und KI-Lesbarkeit).
 
 ## Coding-Standards (verbindlich – aktuelle Google/Android-Best-Practices)
 

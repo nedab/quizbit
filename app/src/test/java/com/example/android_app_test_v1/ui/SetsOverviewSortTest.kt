@@ -1,6 +1,6 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
-import com.example.android_app_test_v1.data.SetWithCount
+import com.nedab.quizbit.data.SetWithCount
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

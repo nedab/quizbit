@@ -1,9 +1,9 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
-import com.example.android_app_test_v1.ui.components.MathLatex
-import com.example.android_app_test_v1.ui.components.MathNode
-import com.example.android_app_test_v1.ui.components.MathSegment
-import com.example.android_app_test_v1.ui.components.splitMathSegments
+import com.nedab.quizbit.ui.components.MathLatex
+import com.nedab.quizbit.ui.components.MathNode
+import com.nedab.quizbit.ui.components.MathSegment
+import com.nedab.quizbit.ui.components.splitMathSegments
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

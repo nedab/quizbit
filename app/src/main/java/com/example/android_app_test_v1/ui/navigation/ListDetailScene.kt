@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.navigation
+package com.nedab.quizbit.ui.navigation
 
 // Zweispaltiges Master-Detail (Tablet), adaptiert aus dem offiziellen Nav3-Recipe
 // (github.com/android/nav3-recipes, ListDetailScene.kt – Apache-2.0, © 2025 The Android Open Source Project,

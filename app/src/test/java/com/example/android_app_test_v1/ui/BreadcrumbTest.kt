@@ -1,14 +1,14 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
-import com.example.android_app_test_v1.ui.components.breadcrumbLabel
-import com.example.android_app_test_v1.ui.navigation.Collections
-import com.example.android_app_test_v1.ui.navigation.QrScan
-import com.example.android_app_test_v1.ui.navigation.QrShow
-import com.example.android_app_test_v1.ui.navigation.Quiz
-import com.example.android_app_test_v1.ui.navigation.SetDetail
-import com.example.android_app_test_v1.ui.navigation.SetsList
-import com.example.android_app_test_v1.ui.navigation.Settings
-import com.example.android_app_test_v1.ui.navigation.Summary
+import com.nedab.quizbit.ui.components.breadcrumbLabel
+import com.nedab.quizbit.ui.navigation.Collections
+import com.nedab.quizbit.ui.navigation.QrScan
+import com.nedab.quizbit.ui.navigation.QrShow
+import com.nedab.quizbit.ui.navigation.Quiz
+import com.nedab.quizbit.ui.navigation.SetDetail
+import com.nedab.quizbit.ui.navigation.SetsList
+import com.nedab.quizbit.ui.navigation.Settings
+import com.nedab.quizbit.ui.navigation.Summary
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

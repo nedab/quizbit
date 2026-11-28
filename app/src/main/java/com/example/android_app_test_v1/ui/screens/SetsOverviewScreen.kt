@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -32,14 +32,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.ui.SetItem
-import com.example.android_app_test_v1.ui.SetsOverviewUiState
-import com.example.android_app_test_v1.ui.SetsOverviewViewModel
-import com.example.android_app_test_v1.ui.SetsSortMode
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.R
+import com.nedab.quizbit.ui.SetItem
+import com.nedab.quizbit.ui.SetsOverviewUiState
+import com.nedab.quizbit.ui.SetsOverviewViewModel
+import com.nedab.quizbit.ui.SetsSortMode
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

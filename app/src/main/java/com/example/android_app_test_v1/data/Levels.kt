@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
 /**
  * Konstanten für das Level-System (L0..L4).

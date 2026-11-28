@@ -1,12 +1,12 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.android_app_test_v1.data.IoDispatcher
-import com.example.android_app_test_v1.data.ParsedQuestion
-import com.example.android_app_test_v1.data.QrTransfer
-import com.example.android_app_test_v1.data.QuizRepository
-import com.example.android_app_test_v1.data.SetExporter
+import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.ParsedQuestion
+import com.nedab.quizbit.data.QrTransfer
+import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.SetExporter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -44,7 +44,7 @@ data class SetEditorUiState(
                 else ParsedQuestion(q.text.trim(), opts.take(3), q.correctIndex.coerceIn(0, opts.size - 1))
             }
             if (gueltig.isEmpty()) return 0
-            return QrTransfer.encode(SetExporter.exportCsv(name.ifBlank { "Set" }, gueltig)).size
+            return QrTransfer.encode(SetExporter.exportCsvParsed(name.ifBlank { "Set" }, gueltig)).size
         }
 }
 

@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.components
+package com.nedab.quizbit.ui.components
 
 /**
  * Mini-LaTeX-Parser (nur Lesen) für die Mathe-Teilmenge unserer Fragen – **ohne WebView/JS**
@@ -130,7 +130,7 @@ object MathLatex {
                             "left", "right" -> Unit // Klammer-Größe egal: nächstes Zeichen bleibt Klartext
                             "quad" -> out.add(MathNode.Text("    "))
                             "qquad" -> out.add(MathNode.Text("        "))
-                            ",", ":", ";", "!", " " -> out.add(MathNode.Text(" ")) // Abstände
+                            ",", ":", ";", "!", " " -> out.add(MathNode.Text(" ")) // spacing
                             "(", ")", "[", "]" -> out.add(MathNode.Text(name)) // \( \) \[ \]
                             else -> out.add(MathNode.Symbol(name))
                         }

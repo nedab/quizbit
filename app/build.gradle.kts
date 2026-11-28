@@ -33,7 +33,7 @@ ksp {
 }
 
 android {
-    namespace = "com.example.android_app_test_v1"
+    namespace = "com.nedab.quizbit"
     compileSdk {
         version = release(37)
     }

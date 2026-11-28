@@ -1,16 +1,16 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.android_app_test_v1.data.CollectionWithCount
-import com.example.android_app_test_v1.data.IoDispatcher
-import com.example.android_app_test_v1.data.LevelCount
-import com.example.android_app_test_v1.data.MAX_LEVEL
-import com.example.android_app_test_v1.data.QrTransfer
-import com.example.android_app_test_v1.data.QuizRepository
-import com.example.android_app_test_v1.data.SetExporter
-import com.example.android_app_test_v1.data.SetStats
+import com.nedab.quizbit.data.CollectionWithCount
+import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.LevelCount
+import com.nedab.quizbit.data.MAX_LEVEL
+import com.nedab.quizbit.data.QrTransfer
+import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.SetExporter
+import com.nedab.quizbit.data.SetStats
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher

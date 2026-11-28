@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
@@ -21,10 +21,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.AppOutlinedButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.nedab.quizbit.R
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.AppOutlinedButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
 
 /**
  * Auswertung nach einer Runde: Score, „Nochmal üben“,

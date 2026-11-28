@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.components
+package com.nedab.quizbit.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,9 +16,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import android.content.res.Configuration
-import com.example.android_app_test_v1.data.SetStats
-import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.data.SetStats
+import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
  * Statistik-Card für das Set-Detail: Richtigkeitsquote (als Balken) und Ø Antwortzeit.

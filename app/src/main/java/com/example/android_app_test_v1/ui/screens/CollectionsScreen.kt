@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,17 +33,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.ui.CollectionItemWithCount
-import com.example.android_app_test_v1.ui.CollectionsEvent
-import com.example.android_app_test_v1.ui.CollectionsUiState
-import com.example.android_app_test_v1.ui.CollectionsViewModel
-import com.example.android_app_test_v1.ui.components.AppButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
-import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+import com.nedab.quizbit.R
+import com.nedab.quizbit.ui.CollectionItemWithCount
+import com.nedab.quizbit.ui.CollectionsEvent
+import com.nedab.quizbit.ui.CollectionsUiState
+import com.nedab.quizbit.ui.CollectionsViewModel
+import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
  * Sammlungen-Screen: alle Sammlungen mit Set-Anzahl. Anlegen (➕), Löschen (mit
@@ -124,12 +125,12 @@ fun CollectionsScreen(
         var name by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showCreateDialog = false },
-            title = { Text("Neue Sammlung") },
+            title = { Text(stringResource(R.string.neue_sammlung_2)) },
             text = {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Name (z. B. „Schule“)") },
+                    label = { Text(stringResource(R.string.name_z_b_schule_2)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -141,10 +142,10 @@ fun CollectionsScreen(
                         showCreateDialog = false
                         viewModel.createCollection(name)
                     },
-                ) { Text("Anlegen") }
+                ) { Text(stringResource(R.string.anlegen_2)) }
             },
             dismissButton = {
-                TextButton(onClick = { showCreateDialog = false }) { Text("Abbrechen") }
+                TextButton(onClick = { showCreateDialog = false }) { Text(stringResource(R.string.abbrechen_10)) }
             },
         )
     }
@@ -153,7 +154,7 @@ fun CollectionsScreen(
     deleteTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
-            title = { Text("Sammlung löschen?") },
+            title = { Text(stringResource(R.string.sammlung_l_schen_2)) },
             text = { Text("„${target.name}“ wird gelöscht. Die ${target.setCount} zugeordneten Sets bleiben erhalten und landen wieder in „Alle Sets“.") },
             confirmButton = {
                 TextButton(
@@ -164,7 +165,7 @@ fun CollectionsScreen(
                 ) { Text("Löschen", color = LocalExtendedColors.current.error) }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTarget = null }) { Text("Abbrechen") }
+                TextButton(onClick = { deleteTarget = null }) { Text(stringResource(R.string.abbrechen_12)) }
             },
         )
     }

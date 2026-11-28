@@ -248,6 +248,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Repo umbenannt nedab/test-v1 -> nedab/quizbit, Doku-Links aktualisiert. Neues Logo: Q mit Blitz auf Amber
   (ic_launcher_foreground/background). 65/65 Tests grün.
 
+- **2026-11-28 (mittag, 3):** Preload der Beispiel-Sets beim ersten Start + Beispiel-Kacheln auf Start;
+  Erinnerungs-Uhrzeit änderbar (Settings +/-); Menü zeigt Version+Build direkt; M3-adaptive Top-Level-Navigation
+  (BottomBar phone / NavigationRail tablet); 3 Sprachen (de/en/uk via strings.xml); package umbenannt auf
+  com.nedab.quizbit; Tabler-Icons; Notification-Icon Glocke statt Joker-Karte; Mathe: `*` als Mal (rendert ·),
+  auch ohne $…$; Logo SVG+PNGs sprachneutral (kein Text im Icon). 65/65 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

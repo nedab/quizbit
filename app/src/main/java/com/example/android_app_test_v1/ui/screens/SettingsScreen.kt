@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.screens
+package com.nedab.quizbit.ui.screens
 
 import android.Manifest
 import android.content.Context
@@ -30,14 +30,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.data.DarkMode
-import com.example.android_app_test_v1.ui.SettingsViewModel
-import com.example.android_app_test_v1.ui.components.AppOutlinedButton
-import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.nedab.quizbit.R
+import com.nedab.quizbit.data.DarkMode
+import com.nedab.quizbit.ui.SettingsViewModel
+import com.nedab.quizbit.ui.components.AppOutlinedButton
+import com.nedab.quizbit.ui.components.QuizTopAppBar
 
 /**
  * Menü/Settings-Screen: Dark Mode (System/Hell/Dunkel, persistiert im DataStore –
@@ -159,7 +160,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
     val (versionName, buildNr) = remember { packageVersion(context) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("QuizBit") },
+        title = { Text(stringResource(R.string.quizbit_2)) },
         text = {
             Text(
                 "Version $versionName · Build $buildNr\n\n" +
@@ -168,7 +169,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
             )
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("OK") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok_2)) }
         },
     )
 }

@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.components
+package com.nedab.quizbit.ui.components
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.heightIn
 import android.content.res.Configuration
-import com.example.android_app_test_v1.R
-import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
+import com.nedab.quizbit.R
+import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 
 /**
  * Einheitliche Top-App-Bar für alle Screens: Primärfarbe als Hintergrund,

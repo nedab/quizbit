@@ -1,11 +1,11 @@
-package com.example.android_app_test_v1
+package com.nedab.quizbit
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.example.android_app_test_v1.data.ReminderScheduler
-import com.example.android_app_test_v1.data.SettingsRepository
-import com.example.android_app_test_v1.data.settingsDataStore
+import com.nedab.quizbit.data.ReminderScheduler
+import com.nedab.quizbit.data.SettingsRepository
+import com.nedab.quizbit.data.settingsDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
@@ -15,10 +15,10 @@ import kotlinx.coroutines.runBlocking
  */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val enabled = runBlocking {
-            context.settingsDataStore.data.first()[SettingsRepository.KEY_REMINDER_ENABLED] == true
-        }
+        val prefs = runBlocking { context.settingsDataStore.data.first() }
+        val enabled = prefs[SettingsRepository.KEY_REMINDER_ENABLED] == true
+        val hour = prefs[SettingsRepository.KEY_REMINDER_HOUR] ?: ReminderScheduler.DEFAULT_REMINDER_HOUR
         if (!enabled) return
-        ReminderScheduler.showNotificationAndReschedule(context)
+        ReminderScheduler.showNotificationAndReschedule(context, hour)
     }
 }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- QuizBit logo: rounded square in Amber (design B), white Q with lightning-bolt dot. No text (stays language-neutral). -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#D97706"/>
+  <!-- Q ring -->
+  <path fill-rule="evenodd" fill="#FFFFFF" d="M256,96 A160,160 0 1 0 256,416 A160,160 0 1 0 256,96 Z M256,144 A112,112 0 1 1 256,368 A112,112 0 1 1 256,144 Z"/>
+  <!-- Q tail -->
+  <path d="M340,340 L448,448" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round" fill="none"/>
+  <!-- lightning bolt as the Q's dot -->
+  <path fill="#FFFFFF" d="M272,176 L196,296 L244,296 L224,336 L300,232 L252,232 Z"/>
+</svg>

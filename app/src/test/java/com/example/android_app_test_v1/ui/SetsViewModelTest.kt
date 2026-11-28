@@ -1,9 +1,9 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import app.cash.turbine.test
-import com.example.android_app_test_v1.data.CollectionWithCount
-import com.example.android_app_test_v1.data.QuizRepository
-import com.example.android_app_test_v1.data.SetWithCount
+import com.nedab.quizbit.data.CollectionWithCount
+import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.SetWithCount
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -50,7 +50,7 @@ class SetsViewModelTest {
             listOf(CollectionWithCount("c1", "Schule", 0L, 1))
         )
 
-        val settings = mockk<com.example.android_app_test_v1.data.SettingsRepository>()
+        val settings = mockk<com.nedab.quizbit.data.SettingsRepository>()
         every { settings.streak } returns flowOf(0)
         every { settings.studiedToday } returns flowOf(false)
         val vm = SetsViewModel(repo, settings, testDispatcher)
@@ -80,7 +80,7 @@ class SetsViewModelTest {
             listOf(CollectionWithCount("c1", "Schule", 0L, 1))
         )
 
-        val settings = mockk<com.example.android_app_test_v1.data.SettingsRepository>()
+        val settings = mockk<com.nedab.quizbit.data.SettingsRepository>()
         every { settings.streak } returns flowOf(0)
         every { settings.studiedToday } returns flowOf(false)
         val vm = SetsViewModel(repo, settings, testDispatcher)
@@ -104,7 +104,7 @@ class SetsViewModelTest {
         coEvery { repo.observeSetsWithCounts() } returns kotlinx.coroutines.flow.flow { throw RuntimeException("DB kaputt") }
         coEvery { repo.observeCollectionsWithCounts() } returns flowOf(emptyList())
 
-        val settings = mockk<com.example.android_app_test_v1.data.SettingsRepository>()
+        val settings = mockk<com.nedab.quizbit.data.SettingsRepository>()
         every { settings.streak } returns flowOf(0)
         every { settings.studiedToday } returns flowOf(false)
         val vm = SetsViewModel(repo, settings, testDispatcher)

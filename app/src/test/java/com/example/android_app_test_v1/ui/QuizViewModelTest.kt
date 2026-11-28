@@ -1,8 +1,8 @@
-package com.example.android_app_test_v1.ui
+package com.nedab.quizbit.ui
 
 import app.cash.turbine.test
-import com.example.android_app_test_v1.data.QuizRepository
-import com.example.android_app_test_v1.model.Question
+import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.model.Question
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk

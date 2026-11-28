@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.components
+package com.nedab.quizbit.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import android.content.res.Configuration
-import com.example.android_app_test_v1.data.LEVEL_COUNT
-import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
+import com.nedab.quizbit.data.LEVEL_COUNT
+import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 
 /**
  * Level-Chips „L0: n“ … „L4: n“ als gefüllte Tonal-Chips (reine Anzeige, nicht klickbar).

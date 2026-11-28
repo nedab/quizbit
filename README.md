@@ -1,80 +1,94 @@
-# 🃏 QuizBit
+# ⚡ QuizBit
 
-Android-App (Kotlin, Jetpack Compose, Material 3) zum Lernen mit Fragen-Sets und
-**Level-System (L0–L4)**: Richtig beantwortete Fragen steigen auf (L1–L4), falsch
-beantwortete fallen zurück auf L0 (Sammelbecken). Alles läuft **offline lokal** –
-kein Konto, keine Werbung, keine Cloud.
+> 🇩🇪 [Deutsche Version](README.de.md)
+
+Free, offline flashcard/quiz app for Android (Kotlin, Jetpack Compose, Material 3, GPL-3.0).
+Import question sets (CSV / Markdown / text paste), learn with a level system (L0–L4, spaced
+repetition), streaks, per-set stats (accuracy + avg answer time), QR-code transfer to another
+device, export/share sets. No account, no ads, no cloud, minimal permissions.
+
+Built by an AI agent (OpenCode), directed, reviewed and released by a human — see
+[Transparency](#-transparency-human--ai) and `docs/JOURNAL.md`.
 
 ## ✨ Features
 
-- Fragen-Sets importieren: **CSV** (aus Excel/Google Sheets), **Markdown-Checkboxen** („Text einfügen“
-  oder Datei), JSON als stiller Fallback – mit **Import-Vorschau** (Set-Name editierbar, Fragen, Warnungen)
-  und Duplikat-Dialog (Ersetzen/Ergänzen/Abbrechen); eingebaute Beispiel-Sets (Allgemeinwissen, Mathe mit `$…$`)
-- **LaTeX-Formeln** in Fragen/Optionen werden nativ gerendert (eigener Compose-Renderer, kein WebView):
-  Brüche als `1/2`, Mal-Punkt `·`, `	imes`→`·`, Wurzeln, Hoch-/Tiefstellung, griechische Buchstaben
-- **Level-System L0–L4** im Quiz (max. 10 Fragen/Runde, niedrige Level zuerst, Fortschrittsbalken,
-  A/B/C-Optionen, Feedback-Tönung grün/rot); **Statistik** pro Set (Richtigkeitsquote + Ø Antwortzeit)
-  und **🔥 Streak** (zählt nur, wenn nicht alles schon L4 ist – Anti-Farming, im Set-Detail sichtbar)
-- **Sammlungen** (z. B. „Schule“) mit Filter-Chips in der Setliste
-- **Teilen & Transfer**: Set als CSV/Markdown-Datei per Share-Sheet (Quick Share/WhatsApp/…),
-  **QR-Code-Transfer** lokal auf anderes Gerät (Set-Detail zeigt „Als QR teilbar: N Code(s)“, Scan per Kamera)
-- **Breadcrumbs** oben zeigen die aktuelle Ebene („Meine Sets › Mathe › Quiz“) und springen per Klick zurück
-- Menü (⋮): Dark Mode (System/Hell/Dunkel), Sammlungen, **Version + Build** sichtbar, Über & Lizenz
-- Zweistufiges Löschen (ganzes Set oder nur bestimmte Level), barrierefrei (TalkBack, ≥48 dp,
-  dynamische Schrift), Tablet-adaptiv (Content zentriert, max 600 dp)
-- Persistenz: **SQLite via Room** (v2, Migrationen, Schema-Export), DataStore (Settings/Streak),
-  Hilt, Navigation 3 (type-safe, ViewModel pro Screen)
-- Sicherheit: SAF-Import mit Limits, CSV-Injection-Schutz, JSON-Tiefenlimit, CAMERA nur für QR-Scan;
-  CI-Gates: Unit-Tests + Android Lint + detekt + OSV-CVE-Scan (0 CVEs) + Dependency Verification (sha256)
-- Tests: **54 Unit-Tests** (Parser incl. BOM/Markdown/Injection, QR-Protokoll, Exporter-Roundtrip,
-  Streak-Logik, ViewModels – MockK + Turbine)
+- Import question sets: **CSV** (from Excel/Sheets), **Markdown checkboxes** ("paste text"), JSON
+  fallback – with **import preview** (editable set name, questions, warnings) and duplicate dialog
+  (replace / append / cancel); built-in sample sets (general knowledge, math with `$…$`,
+  geography/chemistry, French)
+- **LaTeX math** in questions/options rendered natively (own Compose renderer, no WebView):
+  fractions as `1/2`, multiplication dot `·`, roots, superscripts, Greek letters
+- **Level system L0–L4** in quizzes (max 10 questions/round, low levels first, progress bar,
+  A/B/C options, green/red feedback); **per-set stats** (accuracy + avg answer time) and a
+  **streak** (only counts if not everything is L4 yet – anti-farming, visible in set detail)
+- **Collections** (e.g. "School") with filter chips in the set list
+- **Share & transfer**: set as CSV/Markdown file via share sheet (Quick Share, WhatsApp…),
+  **QR-code transfer** to another device (set detail shows "shareable as N QR code(s)", scan via camera)
+- **Breadcrumbs** on top show the current level ("My sets › Math › Quiz") and jump back on tap
+- Menu (⋮): dark mode, collections, **version + build** visible, about & license
+- Two-stage delete (whole set or only certain levels), accessible (TalkBack, ≥48 dp targets,
+  dynamic font size), tablet-adaptive (centered content max 600 dp, two-pane master-detail ≥840 dp)
+- Sets overview page (sortable by name / created / last used) + per-level question view +
+  **set editor directly on the phone** (create/edit without a PC)
+- Daily reminder (18:00, local notification, optional)
+- Persistence: **SQLite via Room** (v3, migrations, schema export), DataStore (settings/streak),
+  Hilt, Navigation 3 (type-safe, ViewModel per screen)
+- Security: SAF import with limits, CSV-injection guard, JSON depth limit, CAMERA only for QR scan;
+  CI gates: 65 unit tests + Android Lint + detekt + OSV CVE scan (0 CVEs) + dependency verification (sha256)
 
 ## 📱 Build & Run
 
 ```bash
-./gradlew assembleDebug        # Debug-APK
-./gradlew testDebugUnitTest    # Unit-Tests (54)
-./gradlew :app:lintDebug :app:detekt   # Lint + detekt (report-only)
-./gradlew :app:assembleRelease :app:bundleRelease  # signiertes Release (keystore.properties, gitignored)
-python3 scripts/osv-scan.py    # CVE-Scan der Dependencies (OSV, ohne Key)
-./gradlew :app:dokkaGenerateModuleHtml   # API-Doku aus KDoc (Dokka 2) → app/build/dokka-module/html/
+./gradlew assembleDebug        # debug APK
+./gradlew testDebugUnitTest    # unit tests (65)
+./gradlew :app:lintDebug :app:detekt
+./gradlew :app:assembleRelease :app:bundleRelease  # signed release (keystore.properties, gitignored)
+python3 scripts/osv-scan.py    # CVE scan of dependencies (OSV, no key)
+./gradlew :app:dokkaGenerateModuleHtml   # API docs from KDoc
 ```
 
-In Android Studio öffnen (Projektwurzel = dieses Verzeichnis), Emulator/Gerät wählen, ▶ Run.
+Open in Android Studio (project root = this directory), pick emulator/device, ▶ Run.
 
-## 🗂 CSV-Format (zum Selbsterstellen)
+## 🗂 CSV format (for creating your own sets)
 
 ```
-Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort
-"Mathe 7a";"Grundrechenarten";"Was ist 7 x 8?";"54|56|63";56
+Set;Topic;Question;Opt1|Opt2|Opt3;Correct answer
+"Math 7a";"Basics";"What is 7 x 8?";"54|56|63";56
 ```
 
-Trennzeichen `;`/`,` (automatisch), Optionen mit `|` (max. 3), Antwort = Text oder 1-basierte Nummer.
-Beispiele liegen in `app/src/main/assets/beispiele/`.
+Delimiter `;`/`,` (auto), options separated by `|` (max 3), answer = text or 1-based number.
+Samples in `app/src/main/assets/beispiele/`.
 
-## 📚 Doku
+## 🎨 Logo & Icon
 
-- [Handbuch für Nutzer:innen](docs/handbuch.md) (+ LaTeX-Quelle `docs/handbuch.tex`)
-- [Architektur & Speicher-Design](docs/speicher-design.md) – Phasenplan wächst mit
-- [Entwicklungs-Tagebuch](docs/JOURNAL.md)
-- API-Doku: `./gradlew :app:dokkaHtml` (Dokka aus KDoc)
-- GitHub-Wiki (Staging): `../tmp/wiki-staging/` (Home, Handbuch, Architektur) – Push nach Wiki-Aktivierung + OK
-- [Lizenz GPL-3.0](LICENSE) · [Bibliotheks-Lizenzen](CREDITS.md)
+Logo/Icon are pure vector art with **no text** (language-neutral): `docs/assets/logo.svg`,
+PNGs `icon-*.png`, social preview `og-image.png`. App name comes from `strings.xml` (de/en/uk).
 
-Design-Mockups + Emulator-Screenshots liegen im Geschwister-Repo `test-v1-figcraft` (FigCraft).
+## 📚 Docs
 
-## 🤖 Transparenz: Mensch + KI
+- [Handbuch (DE)](docs/handbuch.de.md) · [Manual (EN)](docs/handbuch.en.md)
+- [Architecture & storage design](docs/speicher-design.md) – living phase plan
+- [Development journal (why decisions)](docs/JOURNAL.md)
+- [Release workflow & F-Droid/Play prep](docs/release-workflow.md) · `docs/f-droid.md` · `docs/play-console.md`
+- API docs: `./gradlew :app:dokkaGenerateModuleHtml` (Dokka from KDoc)
+- Wiki (GitHub): Home/Handbuch/Architektur – staging in `../tmp/wiki-staging/`
+- [License GPL-3.0](LICENSE) · [library licenses](CREDITS.md)
 
-Diese App wurde **von einer KI gebaut** (OpenCode-Agent, Mistral-Modell) – **angewiesen, reviewed und
-freigegeben von einem Menschen** (nedab, Repo-Owner). Alle Architektur-Entscheidungen, Prioritäten und
-Freigaben kamen vom Menschen; die KI hat Code, Tests und Doku umgesetzt (siehe `docs/JOURNAL.md`).
+Design mockups + emulator screenshots in the sibling repo `test-v1-figcraft` (FigCraft).
 
-## ⚖️ Lizenz
+## ⚖️ License
 
-**GNU GPL-3.0** – freie Software: Nutzung/Änderung/Weitergabe nur unter GPL-3.0 (Copyleft).
-Verwendete Open-Source-Bibliotheken (Apache-2.0/MIT/EPL): siehe [CREDITS.md](CREDITS.md).
+**GNU GPL-3.0** – free software: use/modify/share only under GPL-3.0 (copyleft).
+Libraries used (Apache-2.0/MIT/EPL): see [CREDITS.md](CREDITS.md).
 
-## 🔒 Datenschutz
+## 🔒 Privacy
 
-Offline, keine Datenerhebung, keine Werbung, kein Konto → Play-Data-Safety: „no data collected"
-(einzige Permission: **CAMERA** nur für den QR-Scan, runtime mit Erklärung).
+Fully offline; no data collected, no ads, no account → Play Data-Safety "no data collected".
+Only permissions: **CAMERA** (optional, QR scan only) and **POST_NOTIFICATIONS** (optional daily
+reminder), both requested at runtime only when the feature is used.
+
+## 🤖 Transparency: human + AI
+
+This app was **built by an AI** (OpenCode agent, Mistral model) — **directed, reviewed and released
+by a human** (nedab, repo owner). All architecture decisions, priorities and releases come from the
+human; the AI wrote code, tests and docs (see `docs/JOURNAL.md`).

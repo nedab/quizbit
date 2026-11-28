@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.data
+package com.nedab.quizbit.data
 
 import java.util.zip.Deflater
 import java.util.zip.Inflater

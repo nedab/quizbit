@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1.ui.navigation
+package com.nedab.quizbit.ui.navigation
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable

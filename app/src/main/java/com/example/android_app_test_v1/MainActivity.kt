@@ -1,4 +1,4 @@
-package com.example.android_app_test_v1
+package com.nedab.quizbit
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -7,10 +7,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.android_app_test_v1.data.DarkMode
-import com.example.android_app_test_v1.data.SettingsRepository
-import com.example.android_app_test_v1.ui.QuizNavHost
-import com.example.android_app_test_v1.ui.theme.Androidapptestv1Theme
+import com.nedab.quizbit.data.DarkMode
+import com.nedab.quizbit.data.SettingsRepository
+import com.nedab.quizbit.ui.QuizNavHost
+import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
