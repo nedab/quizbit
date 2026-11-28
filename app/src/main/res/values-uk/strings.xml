@@ -154,8 +154,8 @@
     <string name="levels_questions">Рівні та запитання (L0–L4)</string>
     <string name="light">Світла</string>
     <string name="link_copied">✅ Посилання скопійовано в буфер обміну</string>
-    <string name="link_qr">Посилання як QR-код</string>
-    <string name="link_qr_title">Поділитися посиланням QuizBit</string>
+    <string name="link_qr">📱 Посилання на APK як QR-код</string>
+    <string name="link_qr_title">Завантажити APK (скануйте QR-код)</string>
     <string name="load_file">Завантажити файл CSV/Markdown</string>
     <string name="loading">Завантаження …</string>
     <string name="manage_collections">Керувати колекціями</string>

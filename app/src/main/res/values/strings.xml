@@ -154,8 +154,8 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="levels_questions">Level &amp; Fragen ansehen (L0–L4)</string>
     <string name="light">Hell</string>
     <string name="link_copied">✅ Link in die Zwischenablage kopiert</string>
-    <string name="link_qr">Link als QR-Code</string>
-    <string name="link_qr_title">QuizBit-Link teilen</string>
+    <string name="link_qr">📱 APK-Link als QR-Code</string>
+    <string name="link_qr_title">APK herunterladen (QR-Code scannen)</string>
     <string name="load_file">CSV-/Markdown-Datei laden</string>
     <string name="loading">Lade …</string>
     <string name="manage_collections">Sammlungen verwalten</string>
