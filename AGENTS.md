@@ -293,6 +293,9 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
 - Ich darf **eigenständig an der App arbeiten** (neue Features, Fixes, Doku, Tests, CI) bis das Session-Budget
   (~60 $) aufgebraucht ist. Token-Budget wird serverseitig verwaltet – es gibt keine JSON dafür; diese
   Vereinbarung hier ist die verbindliche Dokumentation.
+- **Gilt NUR für dieses Projekt in diesem Ordner** (`/stuff/opencode/android`, Repo `test-v1` + `test-v1-figcraft`).
+  **Kein Root-Zugriff, keine anderen Ordner/Projekte, keine System-Installationen** – außerhalb dieses Ordners
+  wird grundsätzlich nichts angefasst.
 - **Einbehaltene Regeln dabei (unverändert verbindlich):** lokal committen jederzeit; **Push nur bei
   Meilensteinen nach kurzer Rückfrage**; **vor jeder Installation (npm/apt/pip/neue Gradle-Deps) erst fragen**;
   CI muss grün bleiben – **niemals pushen, wenn CI lokal nicht grün simuliert wurde** (Mail-Sturm vermeiden!);
