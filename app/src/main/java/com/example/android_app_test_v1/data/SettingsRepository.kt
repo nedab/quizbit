@@ -34,11 +34,15 @@ enum class DarkMode {
 @Singleton
 class SettingsRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>,
+    @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) {
     companion object {
         private val KEY_DARK_MODE = stringPreferencesKey("dark_mode")
         private val KEY_LAST_STUDY_DAY = stringPreferencesKey("last_study_day")
         private val KEY_STREAK = intPreferencesKey("streak")
+
+        /** Öffentlich, damit der ReminderReceiver den Status synchron lesen kann. */
+        val KEY_REMINDER_ENABLED = androidx.datastore.preferences.core.booleanPreferencesKey("reminder_enabled")
 
         /** Schlüssel „heute“/„gestern“ (Jahr+Tag) – java.time geht auf minSdk 24 nicht, daher Calendar. */
         fun todayKey(offsetDays: Int = 0): String {
@@ -66,6 +70,15 @@ class SettingsRepository @Inject constructor(
     /** Setzt den Dark Mode (persistiert im DataStore). */
     suspend fun setDarkMode(mode: DarkMode) {
         dataStore.edit { prefs -> prefs[KEY_DARK_MODE] = mode.name }
+    }
+
+    /** Tägliche Erinnerung aktiv (Default: aus). */
+    val reminderEnabled: Flow<Boolean> = dataStore.data.map { prefs -> prefs[KEY_REMINDER_ENABLED] == true }
+
+    /** Schaltet die Erinnerung an/aus und (de)aktiviert den Alarm sofort. */
+    suspend fun setReminderEnabled(enabled: Boolean) {
+        dataStore.edit { prefs -> prefs[KEY_REMINDER_ENABLED] = enabled }
+        if (enabled) ReminderScheduler.schedule(appContext) else ReminderScheduler.cancel(appContext)
     }
 
     /** Aktuelle Lern-Serie (Tage in Folge). */

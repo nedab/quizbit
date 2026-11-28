@@ -184,6 +184,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] Import-Vorschau vor dem Speichern (2026-11-27): Dialog mit editierbarem Set-Namen, Fragenliste,
     Warnungen – Speichern erst nach „Importieren“. „Text einfügen" (Markdown-Tasklist/CSV, 2026-11-27):
     eigener Parserzweig `## Frage` + `- [x]`/`- [ ]`, Vorschau greift auch hier. Emulator verifiziert.
+  - [x] Tägliche Erinnerung (2026-11-28): lokale Notification 18 Uhr, Settings-Toggle + POST_NOTIFICATIONS
+    (runtime), AlarmManager/Receiver, Re-Schedule nach Boot. Test: nextReminderMillis.
   - [x] **Flow/Streak (2026-11-27):** „Heute lernen"-Direkteinstieg + 🔥 Streak auf Start-Screen +
     Button-Press-Animation. Anti-Farming: Streak zählt nur bei Fragen unter L4; Set-Detail zeigt
     „alle L4 → zählt nicht mehr zum Streak“. Tests: 54/54 grün.

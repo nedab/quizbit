@@ -83,6 +83,10 @@ filtern die Chips oben („Alle“ + jede Sammlung).
 
 ## Menü / Einstellungen (⋮ oben rechts)
 
+- **Darstellung**: System folgen / Hell / Dunkel
+- **Tägliche Erinnerung um 18 Uhr** (lokale Benachrichtigung; auf Android 13+ fragt die App einmalig
+  nach der Berechtigung „Benachrichtigungen")
+
 - **Darstellung**: System folgen / Hell / Dunkel (Dark Mode)
 - Sammlungen verwalten
 - Über & Lizenz – dort steht auch **Version + Build** (z. B. „Version 1.0 · Build 1“)

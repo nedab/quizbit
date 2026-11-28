@@ -9,6 +9,8 @@
     <!-- Kamera nur für QR-Scan (Stufe 1 Transfer); zur Laufzeit abgefragt -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Tägliche Lern-Erinnerung: Notifications ab Android 13 zur Laufzeit abgefragt -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".QuizApplication"
@@ -32,6 +34,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Tägliche Erinnerung: Alarm + nach Neustart neu planen -->
+        <receiver android:name=".ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <!-- FileProvider für exportierte Sets (cacheDir/export) – Teilen per ShareSheet -->
         <provider

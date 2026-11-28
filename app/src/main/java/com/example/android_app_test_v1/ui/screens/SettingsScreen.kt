@@ -1,8 +1,10 @@
 package com.example.android_app_test_v1.ui.screens
 
+import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,6 +77,29 @@ fun SettingsScreen(
                         Text(mode.label())
                     }
                 }
+            }
+
+            // Tägliche Erinnerung um 18 Uhr (lokale Notification; POST_NOTIFICATIONS ab Android 13 runtime)
+            val context = LocalContext.current
+            val notificationLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+            ) { granted -> if (granted) viewModel.setReminderEnabled(true) }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.Switch(
+                    checked = state.reminderEnabled,
+                    onCheckedChange = { on ->
+                        if (on) {
+                            val needsPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                                PackageManager.PERMISSION_GRANTED
+                            if (needsPermission) notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            else viewModel.setReminderEnabled(true)
+                        } else {
+                            viewModel.setReminderEnabled(false)
+                        }
+                    },
+                )
+                Text("Tägliche Erinnerung um 18 Uhr 🕕", style = MaterialTheme.typography.bodyLarge)
             }
 
             Spacer(Modifier.height(8.dp))

@@ -120,7 +120,7 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 
 ## Google-Play-Readiness (Checkliste – aktualisiert 2026-11-27, Phase 5)
 
-- targetSdk 37 ✓, minSdk 24 ✓, 64-bit ✓; Permissions: nur **CAMERA** (QR-Scan, runtime, mit Erklärung in Play-Data-Safety)
+- targetSdk 37 ✓, minSdk 24 ✓, 64-bit ✓; Permissions: **CAMERA** (QR-Scan) + **POST_NOTIFICATIONS** (tägliche Erinnerung) – beide runtime, mit Erklärung in Play-Data-Safety
 - App-Name „Lernkarten-Quiz" (strings.xml) ✓; Launcher-Icon adaptiv (mipmap-anydpi-v26 + webp) ✓
 - Release: `minifyEnabled` + `shrinkResources` (R8) + `proguard-rules.pro` (Keep: Entities, NavKeys, Serializer) ✓
   Signing: `keystore.properties` (gitignored, Keystore außerhalb Repo) → signiertes AAB via `bundleRelease`;

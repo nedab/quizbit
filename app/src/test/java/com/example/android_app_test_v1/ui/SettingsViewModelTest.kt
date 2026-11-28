@@ -42,6 +42,7 @@ class SettingsViewModelTest {
     fun `init liest den Dark Mode reaktiv aus dem Repository`() = runTest(testDispatcher) {
         val repo = mockk<SettingsRepository>()
         every { repo.darkMode } returns flowOf(DarkMode.DARK)
+        every { repo.reminderEnabled } returns flowOf(false)
 
         val vm = SettingsViewModel(repo, testDispatcher)
 
@@ -56,6 +57,7 @@ class SettingsViewModelTest {
     fun `setDarkMode schreibt das Setting ins Repository`() = runTest(testDispatcher) {
         val repo = mockk<SettingsRepository>(relaxed = true)
         every { repo.darkMode } returns flowOf(DarkMode.SYSTEM)
+        every { repo.reminderEnabled } returns flowOf(false)
 
         val vm = SettingsViewModel(repo, testDispatcher)
         vm.setDarkMode(DarkMode.LIGHT)

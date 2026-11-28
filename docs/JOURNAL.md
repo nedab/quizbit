@@ -210,6 +210,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   GRADLE_USER_HOME simuliert. Regel (in AGENTS.md): nie pushen ohne lokale CI-Simulation.
 - **Tabler-Icons (MIT):** 11 fehlende UI-Icons als Vector-Drawables, Emojis in interaktiven Buttons ersetzt,
   CREDITS + `assets/licenses/Tabler-Icons-LICENSE.txt` (Nutzungsrecht MIT dokumentiert).
+- **Tägliche Erinnerung (2026-11-28):** AlarmManager + BroadcastReceiver (kein WorkManager nötig), Notification
+  18 Uhr, POST_NOTIFICATIONS runtime in Settings, re-schedule nach BOOT_COMPLETED. `nextReminderMillis` per Test.
+  59/59 Tests grün.
 - **Design-Varianten zur Auswahl:** `../test-v1-figcraft/design-varianten/` (Page + preview.png): A Indigo (aktuell),
   B Warm Amber, C Dunkel Minimal – Paletten in README, Umsetzung in theme/Color.kt nach Auswahl.
 
