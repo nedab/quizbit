@@ -9,27 +9,27 @@ import androidx.compose.ui.graphics.Color
  * nie hartkodierte Hex-Werte!
  */
 
-// ---- Primärpalette Light (V3: Indigo-600 + weiche Flächen) ----
-val LightPrimary = Color(0xFF4F46E5)
+// ---- Primärpalette Light: Design-Variante B „Warm Amber" (ausgewählt 2026-11-28, siehe test-v1-figcraft/design-varianten) ----
+val LightPrimary = Color(0xFFD97706)           // Amber-600
 val LightOnPrimary = Color(0xFFFFFFFF)
-val LightPrimaryContainer = Color(0xFFE0E7FF)
-val LightSecondary = Color(0xFFF59E0B)        // Amber-Akzent
-val LightOnSecondary = Color(0xFF1F2937)
-val LightBackground = Color(0xFFF8FAFC)
+val LightPrimaryContainer = Color(0xFFFDE68A)  // Amber-200
+val LightSecondary = Color(0xFF0D9488)         // Teal-Akzent (aus Variante B)
+val LightOnSecondary = Color(0xFFFFFFFF)
+val LightBackground = Color(0xFFFFFBEB)        // Amber-50
 val LightSurface = Color(0xFFFFFFFF)
-val LightOnSurface = Color(0xFF0F172A)         // sehr dunkles Blau-Grau = hoher Kontrast
-val LightCard = Color(0xFFF1F5F9)
+val LightOnSurface = Color(0xFF1C1917)         // Stone-900 = hoher Kontrast
+val LightCard = Color(0xFFFFF7ED)              // Orange-50
 
-// ---- Primärpalette Dark ----
-val DarkPrimary = Color(0xFFA5B4FC)
-val DarkOnPrimary = Color(0xFF1E1B4B)
-val DarkPrimaryContainer = Color(0xFF3730A3)
-val DarkSecondary = Color(0xFFFBBF24)
-val DarkOnSecondary = Color(0xFF451A03)
-val DarkBackground = Color(0xFF0B1020)
-val DarkSurface = Color(0xFF111827)
-val DarkOnSurface = Color(0xFFF1F5F9)
-val DarkCard = Color(0xFF1E293B)
+// ---- Primärpalette Dark (Amber) ----
+val DarkPrimary = Color(0xFFFBBF24)            // Amber-400 (dunkel kontrastreich)
+val DarkOnPrimary = Color(0xFF451A03)
+val DarkPrimaryContainer = Color(0xFF92400E)   // Amber-800
+val DarkSecondary = Color(0xFF5EEAD4)          // Teal-300
+val DarkOnSecondary = Color(0xFF042F2E)
+val DarkBackground = Color(0xFF1C1917)         // Stone-900
+val DarkSurface = Color(0xFF292524)            // Stone-800
+val DarkOnSurface = Color(0xFFFAFAF9)
+val DarkCard = Color(0xFF292524)
 
 // ---- Semantisch: Erfolg/Fehler (in beiden Modi kontrastreich) ----
 val SuccessLight = Color(0xFF16A34A)

@@ -230,6 +230,13 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Danach: Tabler-Icons (MIT) als Vector-Drawables ergänzen (CREDITS pflegen), Emojis in interaktiven Buttons
   durch Icons ersetzen.
 
+## Session-Update 2026-11-28 (mittag, 2)
+
+- **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
+  Shapes Radius 16. Emulator-Screenshot: ../test-v1-figcraft/screenshots/2026-11-28/95_amber_start.png.
+  Wiki-Staging lokal gepflegt (kein Push – Wiki offline bis Repo public).
+- 60/60 Tests grün, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag)
 
 - CI grün verifiziert (letzte Runs success) – Mail-Sturm vorbei. icons: Tabler (MIT) als VectorDrawables.

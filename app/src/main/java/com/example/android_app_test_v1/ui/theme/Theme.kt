@@ -36,13 +36,13 @@ private val LightColorScheme = lightColorScheme(
     onSurface = LightOnSurface,
 )
 
-/** Zentrale Eckenradien (8-dp-Grid): Karten und Buttons freundlich gerundet. */
+/** Zentrale Eckenradien – Design-Variante B „Warm Amber" (2026-11-28): weich, Radius 16 (statt 28). */
 private val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(14.dp),
+    extraLarge = RoundedCornerShape(16.dp),
 )
 
 @Composable
