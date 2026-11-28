@@ -77,6 +77,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="collections_hint">Group sets into collections – e.g. &quot;School&quot;.</string>
     <string name="collections_open">Open collections</string>
     <string name="collections_title">Collections</string>
+    <string name="color_title">Color</string>
     <string name="conflict_snackbar">⚠ &quot;%1$s&quot; already exists – please use a different name or delete the set first</string>
     <string name="conflict_text">&quot;%1$s&quot; already exists. What should happen with the new file?</string>
     <string name="conflict_title">Set already exists</string>
@@ -186,6 +187,11 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Option %1$s</string>
     <string name="page_fallback">Page</string>
+    <string name="palette_amber">Amber</string>
+    <string name="palette_indigo">Indigo</string>
+    <string name="palette_rose">Rose</string>
+    <string name="palette_teal">Teal</string>
+    <string name="palette_violet">Violet</string>
     <string name="paste_hint">Markdown (`## question`, `- [x]`) or CSV</string>
     <string name="paste_text">Paste text (Markdown/CSV)</string>
     <string name="paste_title">Paste text</string>
@@ -250,6 +256,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="saved_fmt">✅ &quot;%1$s&quot; saved – %2$s questions</string>
     <string name="scan_qr">Scan QR code (from another device)</string>
     <string name="scroll_more_cd">Question continues – scroll down</string>
+    <string name="selected_cd">selected</string>
     <string name="selfcheck_almost">🤏 Almost right</string>
     <string name="selfcheck_correct">✅ Correct</string>
     <string name="selfcheck_hint">You grade yourself – be honest! 😉</string>

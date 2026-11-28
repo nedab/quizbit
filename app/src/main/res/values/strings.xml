@@ -77,6 +77,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="collections_hint">Sets in Sammlungen gruppieren – z. B. „Schule“ oder „Hobbys“.</string>
     <string name="collections_open">Sammlungen öffnen</string>
     <string name="collections_title">Sammlungen</string>
+    <string name="color_title">Farbe</string>
     <string name="conflict_snackbar">⚠ „%1$s“ gibt es schon – bitte Datei/QR mit anderem Namen oder Set löschen</string>
     <string name="conflict_text">„%1$s“ gibt es bereits. Was soll mit der neuen Datei passieren?</string>
     <string name="conflict_title">Set existiert schon</string>
@@ -186,6 +187,11 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Option %1$s</string>
     <string name="page_fallback">Seite</string>
+    <string name="palette_amber">Bernstein</string>
+    <string name="palette_indigo">Indigo</string>
+    <string name="palette_rose">Rose</string>
+    <string name="palette_teal">Blaugrün</string>
+    <string name="palette_violet">Violett</string>
     <string name="paste_hint">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="paste_text">Text einfügen (Markdown/CSV)</string>
     <string name="paste_title">Text einfügen</string>
@@ -250,6 +256,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="saved_fmt">✅ „%1$s“ gespeichert – %2$s Fragen</string>
     <string name="scan_qr">QR-Code scannen (von anderem Gerät)</string>
     <string name="scroll_more_cd">Frage ist länger – nach unten scrollen</string>
+    <string name="selected_cd">ausgewählt</string>
     <string name="selfcheck_almost">🤏 Fast richtig</string>
     <string name="selfcheck_correct">✅ Richtig</string>
     <string name="selfcheck_hint">Du bewertest selbst – sei ehrlich! 😉</string>

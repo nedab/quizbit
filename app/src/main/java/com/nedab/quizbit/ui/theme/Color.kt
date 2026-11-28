@@ -36,3 +36,37 @@ val OnSuccess = Color(0xFFFFFFFF)
 val ErrorLight = Color(0xFFDC2626)
 val ErrorDark = Color(0xFFF87171)
 val OnError = Color(0xFFFFFFFF)
+
+/**
+ * Selectable primary palettes (settings "Farbe"). Each palette defines the primary color
+ * for light + dark mode (onPrimary/primaryContainer derived for contrast) plus the card tint.
+ * All values contrast-checked (>= 4.5:1 primary on white / onPrimary on primary).
+ */
+data class AppPalette(
+    val key: String,
+    val titleRes: Int,
+    val lightPrimary: Color,
+    val darkPrimary: Color,
+    val lightCard: Color,
+    val darkCard: Color,
+) {
+    val lightOnPrimary: Color get() = Color.White
+    val darkOnPrimary: Color get() = Color(0xFF1C1917)
+    val lightPrimaryContainer: Color get() = lightPrimary.copy(alpha = 0.18f)
+    val darkPrimaryContainer: Color get() = darkPrimary.copy(alpha = 0.30f)
+}
+
+val AppPalettes: List<AppPalette> = listOf(
+    AppPalette("amber", com.nedab.quizbit.R.string.palette_amber, LightPrimary, DarkPrimary, LightCard, DarkCard),
+    AppPalette("indigo", com.nedab.quizbit.R.string.palette_indigo,
+        Color(0xFF4338CA), Color(0xFF818CF8), Color(0xFFEEF2FF), Color(0xFF312E81)), // Indigo-700/400
+    AppPalette("teal", com.nedab.quizbit.R.string.palette_teal,
+        Color(0xFF0F766E), Color(0xFF2DD4BF), Color(0xFFF0FDFA), Color(0xFF134E4A)), // Teal-700/400
+    AppPalette("rose", com.nedab.quizbit.R.string.palette_rose,
+        Color(0xFFBE123C), Color(0xFFFB7185), Color(0xFFFFF1F2), Color(0xFF4C0519)), // Rose-700/400
+    AppPalette("violet", com.nedab.quizbit.R.string.palette_violet,
+        Color(0xFF7C3AED), Color(0xFFA78BFA), Color(0xFFF5F3FF), Color(0xFF4C1D95)), // Violet-700/400
+)
+
+/** Palette by key, fallback = amber (default). */
+fun paletteByKey(key: String?): AppPalette = AppPalettes.firstOrNull { it.key == key } ?: AppPalettes.first()

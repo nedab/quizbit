@@ -39,7 +39,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val darkMode by settingsRepository.darkMode.collectAsStateWithLifecycle(initialValue = DarkMode.SYSTEM)
-            Androidapptestv1Theme(darkTheme = darkMode.resolve(isSystemInDarkTheme())) {
+            val paletteKey by settingsRepository.colorScheme.collectAsStateWithLifecycle(initialValue = "amber")
+            Androidapptestv1Theme(darkTheme = darkMode.resolve(isSystemInDarkTheme()), paletteKey = paletteKey) {
                 QuizNavHost()
             }
         }

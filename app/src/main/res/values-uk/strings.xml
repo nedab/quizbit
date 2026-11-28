@@ -77,6 +77,7 @@
     <string name="collections_hint">Групуйте набори в колекції – напр. «Школа» чи «Хобі».</string>
     <string name="collections_open">Відкрити колекції</string>
     <string name="collections_title">Колекції</string>
+    <string name="color_title">Колір</string>
     <string name="conflict_snackbar">⚠ «%1$s» вже існує – використайте іншу назву або видаліть набір</string>
     <string name="conflict_text">«%1$s» вже існує. Що робити з новим файлом?</string>
     <string name="conflict_title">Набір вже існує</string>
@@ -186,6 +187,11 @@
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Варіант %1$s</string>
     <string name="page_fallback">Сторінка</string>
+    <string name="palette_amber">Бурштин</string>
+    <string name="palette_indigo">Індиго</string>
+    <string name="palette_rose">Рожевий</string>
+    <string name="palette_teal">Бірюзовий</string>
+    <string name="palette_violet">Фіолетовий</string>
     <string name="paste_hint">Markdown (`## запитання`, `- [x]`) або CSV</string>
     <string name="paste_text">Вставити текст (Markdown/CSV)</string>
     <string name="paste_title">Вставити текст</string>
@@ -250,6 +256,7 @@
     <string name="saved_fmt">✅ «%1$s» збережено – %2$s запитань</string>
     <string name="scan_qr">Сканувати QR-код (з іншого пристрою)</string>
     <string name="scroll_more_cd">Запитання довше — гортайте вниз</string>
+    <string name="selected_cd">вибрано</string>
     <string name="selfcheck_almost">🤏 Майже правильно</string>
     <string name="selfcheck_correct">✅ Правильно</string>
     <string name="selfcheck_hint">Ви оцінюєте себе самі — будьте чесними! 😉</string>

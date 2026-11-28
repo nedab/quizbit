@@ -19,6 +19,10 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -99,6 +103,41 @@ fun SettingsScreen(
                             onClick = { viewModel.setDarkMode(mode) },
                         )
                         Text(mode.label())
+                    }
+                }
+            }
+
+            // primary color palette: tappable swatches (48 dp touch targets), selected = ring
+            Text(stringResource(R.string.color_title), style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val dark = androidx.compose.foundation.isSystemInDarkTheme()
+                val selectedCd = stringResource(R.string.selected_cd)
+                com.nedab.quizbit.ui.theme.AppPalettes.forEach { palette ->
+                    val selected = state.colorScheme == palette.key
+                    val name = stringResource(palette.titleRes)
+                    val swatchColor = if (dark) palette.darkPrimary else palette.lightPrimary
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                                viewModel.setColorScheme(palette.key)
+                            }
+                            .semantics {
+                                contentDescription = name + (if (selected) ", $selectedCd" else "")
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        androidx.compose.foundation.Canvas(modifier = Modifier.size(40.dp)) {
+                            drawCircle(color = swatchColor)
+                        }
+                        if (selected) {
+                            Icon(
+                                painterResource(R.drawable.ic_check),
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        }
                     }
                 }
             }

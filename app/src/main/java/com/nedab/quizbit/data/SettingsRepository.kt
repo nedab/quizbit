@@ -45,6 +45,7 @@ class SettingsRepository @Inject constructor(
         /** Public so the ReminderReceiver can read the flag synchronously. */
         val KEY_REMINDER_ENABLED = androidx.datastore.preferences.core.booleanPreferencesKey("reminder_enabled")
         val KEY_REMINDER_HOUR = androidx.datastore.preferences.core.intPreferencesKey("reminder_hour")
+    private val KEY_COLOR_SCHEME = androidx.datastore.preferences.core.stringPreferencesKey("color_scheme")
         private val KEY_SAMPLES_LOADED = androidx.datastore.preferences.core.booleanPreferencesKey("samples_loaded")
 
         /** Key for "today"/"yesterday" (year+day) – java.time needs API 26+, so Calendar. */
@@ -89,6 +90,14 @@ class SettingsRepository @Inject constructor(
     suspend fun setReminderEnabled(enabled: Boolean) {
         dataStore.edit { prefs -> prefs[KEY_REMINDER_ENABLED] = enabled }
         if (enabled) ReminderScheduler.schedule(appContext, currentHour()) else ReminderScheduler.cancel(appContext)
+    }
+
+    /** Selected primary color palette key (default "amber") – see [com.nedab.quizbit.ui.theme.AppPalettes]. */
+    val colorScheme: Flow<String> = dataStore.data.map { prefs -> prefs[KEY_COLOR_SCHEME] ?: "amber" }
+
+    /** Sets the primary color palette (persisted; theme reacts instantly). */
+    suspend fun setColorScheme(key: String) {
+        dataStore.edit { it[KEY_COLOR_SCHEME] = key }
     }
 
     /** Hour of the daily reminder (default 18), 6–22. */

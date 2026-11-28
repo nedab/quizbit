@@ -298,6 +298,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   `assets/vorlage.csv` + „Vorlage kopieren“ (Zwischenablage). Damit ist eigenständiges Lernen komplett:
   Vorlage am PC ausfüllen → in App laden. Backslash-Escaping in strings.xml gefixt (\frac). 306 Keys de/en/uk.
 
+- **2026-11-28 (abend, 5):** Farb-Wähler im Menü (Settings „Farbe“): 5 Paletten (Bernstein/Indigo/Blaugrün/
+  Rose/Violett) als 48-dp-Swatches mit Check-Ring, persistiert im DataStore (`colorScheme`), Theme wechselt
+  live (MainActivity liest den Flow). Kontrast gecheckt (>=4,5:1). 315 Keys de/en/uk. 72/72 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

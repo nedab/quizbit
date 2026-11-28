@@ -19,6 +19,7 @@ data class SettingsUiState(
     val darkMode: DarkMode = DarkMode.SYSTEM,
     val reminderEnabled: Boolean = false,
     val reminderHour: Int = 18,
+    val colorScheme: String = "amber",
     val badges: List<BadgeItem> = emptyList(),
 )
 
@@ -46,13 +47,14 @@ class SettingsViewModel @Inject constructor(
                 settingsRepository.reminderEnabled,
                 settingsRepository.reminderHour,
                 settingsRepository.streak,
-            ) { mode, reminder, hour, streak -> SettingsUiState(darkMode = mode, reminderEnabled = reminder, reminderHour = hour).let { Triple(it, hour, streak) } }
+                settingsRepository.colorScheme,
+            ) { mode, reminder, hour, streak, color -> SettingsUiState(darkMode = mode, reminderEnabled = reminder, reminderHour = hour, colorScheme = color).let { Triple(it, streak, color) } }
             val badgeStats = kotlinx.coroutines.flow.combine(
                 quizRepository.observeSetsWithCounts(),
                 quizRepository.observeTotalAnswered(),
                 quizRepository.observeMasteredSetCount(),
             ) { sets, answered, mastered -> BadgeStats(setCount = sets.size, totalAnswered = answered, masteredSets = mastered) }
-            kotlinx.coroutines.flow.combine(settings, badgeStats) { (s, _, streak), stats ->
+            kotlinx.coroutines.flow.combine(settings, badgeStats) { (s, streak, _), stats ->
                 s.copy(badges = computeBadges(stats.copy(streak = streak)))
             }.collect { state -> _uiState.value = state }
         }
@@ -70,6 +72,11 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch(ioDispatcher) {
             settingsRepository.setReminderEnabled(enabled)
         }
+    }
+
+    /** Sets the primary color palette (persisted in the DataStore, theme reacts instantly). */
+    fun setColorScheme(key: String) {
+        viewModelScope.launch(ioDispatcher) { settingsRepository.setColorScheme(key) }
     }
 
     /** Changes the reminder hour (6–22) and reschedules the alarm. */
