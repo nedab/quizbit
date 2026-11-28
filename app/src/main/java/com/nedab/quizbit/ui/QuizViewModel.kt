@@ -18,9 +18,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * UiState einer Quiz-Runde (UDF: genau ein StateFlow).
- * [selected] = null, solange noch nicht geantwortet wurde.
- * [answeredCount]/[answeredTotalMs] sammeln die Statistik der laufenden Runde
+ * UiState a Quiz-Runde (UDF: genau a StateFlow).
+ * [selected] = null, solange still not geantwortet wurde.
+ * [answeredCount]/[answeredTotalMs] sammeln the stats the laufenden Runde
  * (Richtigkeit ist [correctCount]/[answeredCount], Ø Zeit = answeredTotalMs/answeredCount).
  */
 data class QuizUiState(
@@ -35,14 +35,14 @@ data class QuizUiState(
     val levelDistribution: Map<Int, Int> = emptyMap(), // L0..L4 -> Anzahl
     val error: String? = null,
 ) {
-    /** Ø Antwortzeit der bisherigen Runde in ms (0 wenn noch keine Antwort). */
+    /** Ø answer time the bisherigen Runde in ms (0 when still no answer). */
     val avgAnswerMs: Long get() = if (answeredCount == 0) 0L else answeredTotalMs / answeredCount
 }
 
 /**
- * ViewModel für die Quiz-Runde: baut die Runde aus dem Level-System,
- * zeichnet Antworten auf (Level +1 bis L4 bzw. zurück auf L0) und misst die
- * Antwortzeit (Uhr kommt per DI – in Tests eine feste Uhr, siehe [QuizModule.provideClock]).
+ * ViewModel for the Quiz-Runde: baut the Runde from dem level-system,
+ * zeichnet answers auf (level +1 bis L4 bzw. back auf L0) and misst the
+ * answer time (Uhr kommt per DI – in Tests a feste Uhr, siehe [QuizModule.provideClock]).
  */
 @HiltViewModel
 class QuizViewModel @Inject constructor(
@@ -56,15 +56,15 @@ class QuizViewModel @Inject constructor(
 
     private var queue: List<Question> = emptyList()
 
-    /** Zeitstempel (ms, monotonic), wann die aktuelle Frage angezeigt wurde – für die Antwortzeit. */
+    /** Zeitstempel (ms, monotonic), wann the current question shown wurde – for the answer time. */
     private var questionShownAtMs = 0L
 
-    /** Aktives Set als StateFlow: darüber läuft genau ein Collector für die Level-Verteilung. */
+    /** Active set as StateFlow: exactly one collector for the level distribution runs on it. */
     private val activeSetId = MutableStateFlow<String?>(null)
 
     init {
-        // Level-Verteilung (L-Chips) reaktiv verfolgen. collectLatest beendet den alten
-        // Collector, sobald ein neues Set aktiv wird – so gibt es nie zwei parallele Collector.
+        // level-Verteilung (L-Chips) reactive verfolgen. collectLatest beendet the alten
+        // collector, sobald a new Set active wird – so gibt es never zwei parallele collector.
         viewModelScope.launch(ioDispatcher) {
             activeSetId.filterNotNull().collectLatest { id ->
                 repository.observeLevelDistribution(id).collect { counts ->
@@ -76,14 +76,14 @@ class QuizViewModel @Inject constructor(
         }
     }
 
-    /** Startet eine neue Runde für das Set [setId]; [onlyDue] = nur fällige Fragen (L0–L1). */
+    /** Startet a neue Runde for the Set [setId]; [onlyDue] = nur due questions (L0–L1). */
     fun startRound(setId: String, onlyDue: Boolean = false) {
         activeSetId.value = setId
         viewModelScope.launch(ioDispatcher) {
             try {
                 queue = repository.startRound(setId, onlyDue)
                 questionShownAtMs = clock()
-                // levelDistribution behalten wir aus dem laufenden Collector (Chips sollen nicht flackern)
+                // levelDistribution behalten wir from dem laufenden collector (Chips sollen not flackern)
                 _uiState.value = QuizUiState(
                     question = queue.firstOrNull(),
                     index = 0,
@@ -101,7 +101,7 @@ class QuizViewModel @Inject constructor(
         }
     }
 
-    /** Antwort [index] auf die aktuelle Frage aufzeichnen – inkl. Antwortzeit in ms. */
+    /** answer [index] auf the current question aufzeichnen – inkl. answer time in ms. */
     fun answer(index: Int) {
         val state = _uiState.value
         if (state.selected != null || state.question == null) return
@@ -118,12 +118,12 @@ class QuizViewModel @Inject constructor(
         )
     }
 
-    /** Nächste Frage – oder Runde beendet. */
+    /** Next question – or round finished. */
     fun next() {
         val state = _uiState.value
         if (state.selected == null) return
         val nextIndex = state.index + 1
-        questionShownAtMs = clock() // nächste Frage wird jetzt angezeigt
+        questionShownAtMs = clock() // the next question is shown now
         _uiState.value = if (nextIndex < queue.size) {
             state.copy(question = queue[nextIndex], index = nextIndex, selected = null)
         } else {

@@ -8,13 +8,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * (KSP-Argument `room.schemaLocation`), neue Versionen landen dort als neue JSON-Datei.
  */
 
-/** v1 → v2: Statistik-Spalten in `level_states` (Richtigkeitsquote + Antwortzeit). */
+/** v1 -> v2: stats columns in `level_states` (accuracy + answer time). */
 val MIGRATION_1_2 = Migration(1, 2) {
     it.execSQL("ALTER TABLE level_states ADD COLUMN correctCount INTEGER NOT NULL DEFAULT 0")
     it.execSQL("ALTER TABLE level_states ADD COLUMN totalAnswerTimeMs INTEGER NOT NULL DEFAULT 0")
 }
 
-/** v2 → v3: `lastAnsweredAt` in `level_states` (für „zuletzt genutzt“ in der Sets-Übersicht). */
+/** v2 -> v3: `lastAnsweredAt` in `level_states` (for "last used" in the sets overview). */
 val MIGRATION_2_3 = Migration(2, 3) {
     it.execSQL("ALTER TABLE level_states ADD COLUMN lastAnsweredAt INTEGER NOT NULL DEFAULT 0")
 }

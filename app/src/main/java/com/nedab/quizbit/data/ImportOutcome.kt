@@ -1,11 +1,8 @@
 package com.nedab.quizbit.data
 
-/**
- * Ergebnis eines Datei-Imports – die UI entscheidet anhand des Typs,
- * was angezeigt wird (z. B. Duplikat-Dialog bei [Conflict]).
- */
+/** Result of a file import – the UI decides what to show based on the type (e.g. duplicate dialog on [Conflict]). */
 sealed interface ImportOutcome {
-    /** Import erfolgreich: [setId], [setName], Anzahl Fragen, Warnungen (zeilenweise). */
+    /** Import succeeded: [setId], [setName], question count, warnings (per line). */
     data class Imported(
         val setId: String,
         val setName: String,
@@ -13,9 +10,9 @@ sealed interface ImportOutcome {
         val warnings: List<String>,
     ) : ImportOutcome
 
-    /** Ein Set mit diesem Namen existiert schon → UI fragt: ersetzen / ergänzen / abbrechen. */
+    /** A set with this name already exists -> UI asks: replace / append / cancel. */
     data class Conflict(val existingSetId: String, val setName: String) : ImportOutcome
 
-    /** Datei ungültig – [message] ist eine fertige, einfache Fehlermeldung. */
+    /** File invalid – [message] is a ready-made, plain-language error message. */
     data class Invalid(val message: String) : ImportOutcome
 }

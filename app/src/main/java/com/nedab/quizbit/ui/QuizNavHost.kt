@@ -78,7 +78,7 @@ fun QuizNavHost() {
                 detailPlaceholder = { DetailPlaceholderText() },
             )
 
-        // Top-Level-Ziele für BottomBar/Rail
+        // Top-level-Ziele for BottomBar/Rail
         val topLevel: List<Pair<NavKey, Int>> = listOf(
             SetsList() to R.string.all_sets,
             Collections to R.string.collections_title,

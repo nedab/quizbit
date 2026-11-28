@@ -13,16 +13,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** UiState des Menü/Settings-Screens (Dark Mode + tägliche Erinnerung). */
+/** UiState the menu/Settings-Screens (Dark Mode + daily reminder). */
 data class SettingsUiState(
     val darkMode: DarkMode = DarkMode.SYSTEM,
     val reminderEnabled: Boolean = false,
 )
 
 /**
- * ViewModel für Menü/Settings: liest den Dark Mode reaktiv aus dem DataStore
- * (genau ein Collector in init – DataStore liefert Änderungen von allein)
- * und schreibt Änderungen zurück.
+ * ViewModel for menu/Settings: liest the Dark Mode reactive from dem DataStore
+ * (exactly one collector in init – DataStore emits changes by itself)
+ * and writes changes back.
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -43,14 +43,14 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    /** Setzt den Dark Mode (persistiert im DataStore, Theme reagiert sofort). */
+    /** Setzt the Dark Mode (persistiert im DataStore, Theme reagiert sofort). */
     fun setDarkMode(mode: DarkMode) {
         viewModelScope.launch(ioDispatcher) {
             settingsRepository.setDarkMode(mode)
         }
     }
 
-    /** Tägliche Erinnerung an/aus (plant/deaktiviert den Alarm). */
+    /** Daily reminder on/off (schedules/cancels the alarm). */
     fun setReminderEnabled(enabled: Boolean) {
         viewModelScope.launch(ioDispatcher) {
             settingsRepository.setReminderEnabled(enabled)

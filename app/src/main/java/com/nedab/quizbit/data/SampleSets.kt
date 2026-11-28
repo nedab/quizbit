@@ -4,12 +4,11 @@ import android.content.Context
 import com.nedab.quizbit.R
 
 /**
- * Built-in Beispiel-Sets als echte CSV-Dateien unter `assets/beispiele/` –
- * dadurch ist kein `$`/Escaping im Kotlin-Code nötig, und Ersteller:innen können
- * die Dateien direkt als Vorlage für eigene Sets verwenden.
+ * Built-in sample sets as real CSV files under `assets/beispiele/` – no `$`/escaping needed in
+ * Kotlin code, and creators can use the files directly as templates for their own sets.
  */
 
-/** Ein built-in Beispiel-Set: Asset-Pfad, DB-Name (Set-Spalte der CSV), Label-String-Res, Icon. */
+/** A built-in sample set: asset path, DB name (CSV "Set" column), label string res, icon. */
 data class SampleDef(
     val path: String,
     val dbName: String,
@@ -19,25 +18,25 @@ data class SampleDef(
 
 object SampleSets {
 
-    /** Dateiname (ohne Pfad) des Beispiel-Sets „Allgemeinwissen“. */
+    /** File name (without path) of the "Allgemeinwissen" sample set. */
     const val ALLGEMEINWISSEN = "beispiele/allgemeinwissen.csv"
 
-    /** Dateiname des Beispiel-Sets „Mathe LaTeX“ (mit $…$-Formeln). */
+    /** File name of the "Mathe LaTeX" sample set (with $…$ formulas). */
     const val MATHE_LATEX = "beispiele/mathe-latex.csv"
 
-    /** Beispiel-Set Erdkunde: Nordsee (Hauptschule Niedersachsen, passt in 1 QR-Code). */
+    /** Sample set geography: North Sea (German secondary school, fits in 1 QR code). */
     const val ERDKUNDE_NORDSEE = "beispiele/erdkunde-nordsee.csv"
 
-    /** Beispiel-Set Chemie: Erdöl (Hauptschule Niedersachsen, passt in 1 QR-Code). */
+    /** Sample set chemistry: petroleum (German secondary school, fits in 1 QR code). */
     const val CHEMIE_ERDOEL = "beispiele/chemie-erdoel.csv"
 
-    /** Beispiel-Set Französisch Kl. 7: nach dem Weg fragen (2 QR-Codes). */
+    /** Sample set French grade 7: asking for directions (2 QR codes). */
     const val FRANZOESISCH_WEG = "beispiele/franzoesisch-weg.csv"
 
-    /** Alle Beispiel-Sets (für den Beispielfragen-Dialog). */
+    /** All sample sets (for the sample-questions dialog). */
     val ALL = listOf(ALLGEMEINWISSEN, MATHE_LATEX, ERDKUNDE_NORDSEE, CHEMIE_ERDOEL, FRANZOESISCH_WEG)
 
-    /** Alle Beispiel-Sets mit DB-Namen + Label/Icon (für Kacheln auf dem Start + Vorladen beim ersten Start). */
+    /** All sample sets with DB name + label/icon (for tiles on the start screen + preload on first launch). */
     val ALL_DEF = listOf(
         SampleDef(ALLGEMEINWISSEN, "Allgemeinwissen", R.string.sample_general, R.drawable.ic_book),
         SampleDef(MATHE_LATEX, "Mathe LaTeX", R.string.sample_math, R.drawable.ic_school),
@@ -46,7 +45,7 @@ object SampleSets {
         SampleDef(FRANZOESISCH_WEG, "Franzoesisch 7: Weg fragen", R.string.sample_french, R.drawable.ic_language),
     )
 
-    /** Lädt ein Beispiel-CSV aus den Assets als Text (UTF-8). */
+    /** Loads a sample CSV from the assets as text (UTF-8). */
     fun load(context: Context, assetPath: String): String =
         context.assets.open(assetPath).use { it.readBytes().toString(Charsets.UTF_8) }
 }

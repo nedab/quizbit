@@ -21,9 +21,9 @@ import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
- * Statistik-Card für das Set-Detail: Richtigkeitsquote (als Balken) und Ø Antwortzeit.
- * Reine Theme-Farben, Fortschrittsbalken mit Semantik (TalkBack liest Prozent vor).
- * [stats] = null → noch keine Antworten (Hinweistext statt Balken).
+ * stats-card for the Set-Detail: accuracy (als bar) and Ø answer time.
+ * Reine Theme-Farben, Fortschrittsbalken with semantics (TalkBack liest Prozent before).
+ * [stats] = null → still no answers (Hinweistext statt bar).
  */
 @Composable
 fun StatistikCard(stats: SetStats?, modifier: Modifier = Modifier) {
@@ -65,7 +65,7 @@ fun StatistikCard(stats: SetStats?, modifier: Modifier = Modifier) {
     }
 }
 
-// ---- Previews: hell, dunkel, große Systemschrift ----
+// ---- Previews: light, dark, large system font ----
 
 @Preview(name = "StatistikCard hell (gefüllt)")
 @Preview(name = "StatistikCard dunkel (gefüllt)", uiMode = Configuration.UI_MODE_NIGHT_YES)

@@ -20,12 +20,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** UiState der Setliste (UDF: genau ein StateFlow, sealed). */
+/** UiState of the set list (UDF: genau a StateFlow, sealed). */
 sealed interface SetsUiState {
     data object Loading : SetsUiState
     data class Success(
         val sets: List<SetItem>,
-        val collections: List<CollectionItem> = emptyList(), // für die Filter-Chips
+        val collections: List<CollectionItem> = emptyList(), // for the filter chips
         val activeFilter: String? = null,                     // null = alle Sets
         val streak: Int = 0,                                  // Lern-Serie (🔥 Tage in Folge)
         val studiedToday: Boolean = false,                    // heute schon gelernt?
@@ -34,7 +34,7 @@ sealed interface SetsUiState {
     data class Error(val message: String) : SetsUiState
 }
 
-/** Ein Eintrag in der Setliste/Übersicht. */
+/** One entry in the set list/overview. */
 data class SetItem(
     val id: String,
     val name: String,
@@ -44,21 +44,21 @@ data class SetItem(
     val lastUsedAt: Long = 0,
 )
 
-/** Eine Sammlung als Filter-Chip. */
+/** Eine collection als Filter-Chip. */
 data class CollectionItem(
     val id: String,
     val name: String,
 )
 
-/** Eine Beispiel-Set-Kachel auf dem Start-Screen. */
+/** Eine Beispiel-Set-tile auf dem Start-Screen. */
 data class SampleTile(
     val path: String,
     val dbName: String,
-    val labelRes: Int,      // strings.xml (übersetzbar de/en/uk)
+    val labelRes: Int,      // strings.xml (translatable de/en/uk)
     val icon: Int,          // drawable-Ressource
 )
 
-/** Einmalige Events (Import-Ergebnis, Löschen) – die UI zeigt Dialoge/Snackbars. */
+/** Einmalige events (import-Ergebnis, delete) – the UI zeigt Dialoge/Snackbars. */
 sealed interface SetsEvent {
     data class Imported(val setName: String, val count: Int, val warnings: List<String>) : SetsEvent
     data class Conflict(val existingSetId: String, val setName: String) : SetsEvent
@@ -68,8 +68,8 @@ sealed interface SetsEvent {
 }
 
 /**
- * ViewModel für die Setliste: beobachtet die Room-DB als Flow (reaktiv, genau ein Collector
- * in init) und führt Import/Löschen/Filter aus – alles auf dem injizierten [IoDispatcher].
+ * ViewModel for the set list: observes the Room-DB als Flow (reactive, genau a collector
+ * in init) and runs import/delete/filter – all on the injected [IoDispatcher].
  */
 @HiltViewModel
 class SetsViewModel @Inject constructor(
@@ -88,8 +88,8 @@ class SetsViewModel @Inject constructor(
     private val collectionFilter = MutableStateFlow<String?>(null)
 
     init {
-        // Einmalig sammeln: Room liefert Änderungen (Import/Löschen/Zuordnen) automatisch
-        // als neuen Flow-Wert. Sets, Sammlungen, Filter + Streak werden zusammengeführt.
+        // Collect once: Room emits changes (import/delete/assign) automatically
+        // as a new Flow value. Sets, collections, filter + streak are combined.
         viewModelScope.launch(ioDispatcher) {
             try {
                 combine(
@@ -99,7 +99,7 @@ class SetsViewModel @Inject constructor(
                     settingsRepository.streak,
                     settingsRepository.studiedToday,
                 ) { sets: List<SetWithCount>, collections: List<CollectionWithCount>, filter: String?, streak: Int, studiedToday: Boolean ->
-                    // Beispiel-Sets, die noch nicht in der DB sind (als Kacheln auf dem Start)
+                    // Beispiel-Sets, the still not in the DB sind (als tiles auf dem Start)
                     val loadedNames = sets.map { it.name }.toHashSet()
                     val missingSamples = com.nedab.quizbit.data.SampleSets.ALL_DEF
                         .filter { it.dbName !in loadedNames }
@@ -129,13 +129,13 @@ class SetsViewModel @Inject constructor(
         }
     }
 
-    /** Setzt den Sammlungs-Filter der Liste (null = alle Sets anzeigen). */
+    /** Setzt the Sammlungs-Filter the Liste (null = alle Sets show). */
     fun setCollectionFilter(collectionId: String?) {
         collectionFilter.value = collectionId
     }
 
     /**
-     * Importiert eine Datei (Inhalt wurde bereits vom Screen gelesen – inkl. Größencheck).
+     * Imports a file (content was already read by the screen – incl. size check).
      * [legacyBoxes] = alte SharedPreferences-Fortschritte (Migration auf L0..L4).
      */
     fun importText(content: String, fileName: String, legacyBoxes: Map<String, Int>) {
@@ -143,24 +143,24 @@ class SetsViewModel @Inject constructor(
     }
 
     /**
-     * Import nach der Vorschau: [setName] wurde vom Nutzer im Vorschau-Dialog editiert
-     * und überschreibt den Namen aus der Datei.
+     * import after the preview: [setName] wurde from Nutzer im preview-dialog editiert
+     * and overrides the name from the file.
      */
     fun importPreview(content: String, fileName: String, setName: String, legacyBoxes: Map<String, Int>) {
         launchImport { repository.importText(content, fileName, legacyBoxes, setNameOverride = setName) }
     }
 
-    /** „Ersetzen" im Konflikt-Dialog: altes Set löschen, Datei als neues Set importieren. */
+    /** „Ersetzen" im Konflikt-dialog: altes Set delete, file als new Set importieren. */
     fun replaceExisting(existingSetId: String, content: String, fileName: String, legacyBoxes: Map<String, Int>) {
         launchImport { repository.replaceSet(existingSetId, content, fileName, legacyBoxes) }
     }
 
-    /** „Ergänzen" im Konflikt-Dialog: neue Fragen an das vorhandene Set anhängen. */
+    /** "Append" in the conflict dialog: appends new questions to the existing set. */
     fun appendToExisting(existingSetId: String, content: String, fileName: String, legacyBoxes: Map<String, Int>) {
         launchImport { repository.appendToSet(existingSetId, content, fileName, legacyBoxes) }
     }
 
-    /** Gemeinsamer Pfad für alle Import-Ergebnisse → ein Event pro Ergebnis (kein Duplikat). */
+    /** Gemeinsamer path for alle import-Ergebnisse → a event pro Ergebnis (no duplicate). */
     private fun launchImport(block: suspend () -> ImportOutcome) {
         viewModelScope.launch(ioDispatcher) {
             try {
@@ -178,7 +178,7 @@ class SetsViewModel @Inject constructor(
         }
     }
 
-    /** Löscht ein komplettes Set (kaskadiert Fragen + Level-Stände). */
+    /** Deletes a whole set (questions + level states cascade). */
     fun deleteSet(setId: String, setName: String) {
         viewModelScope.launch(ioDispatcher) {
             try {

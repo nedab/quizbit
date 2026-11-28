@@ -15,10 +15,10 @@ import com.nedab.quizbit.data.LEVEL_COUNT
 import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 
 /**
- * Level-Chips „L0: n“ … „L4: n“ als gefüllte Tonal-Chips (reine Anzeige, nicht klickbar).
- * Wird auf der Set-Detailseite und im Quiz-Screen verwendet.
+ * level chips „L0: n“ … „L4: n“ as filled tonal chips (display only, not clickable).
+ * Wird auf the Set-Detailseite and im Quiz-Screen verwendet.
  *
- * @param levelCounts Map Level (0..4) → Anzahl Fragen in diesem Level
+ * @param levelCounts Map level (0..4) → count questions in diesem level
  */
 @Composable
 fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier) {
@@ -37,7 +37,7 @@ fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier) {
     }
 }
 
-// ---- Previews: hell, dunkel, große Systemschrift ----
+// ---- Previews: light, dark, large system font ----
 
 @Preview(name = "LevelChips hell")
 @Preview(name = "LevelChips dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)

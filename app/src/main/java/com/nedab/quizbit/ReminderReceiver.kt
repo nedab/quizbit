@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 /**
- * Empfängt den täglichen Alarm und BOOT_COMPLETED: zeigt die Erinnerung (falls in den Settings aktiv)
- * und plant den nächsten Tag. DataStore wird hier synchron gelesen (Receiver-Kontext, kurz).
+ * Receives the daily alarm and BOOT_COMPLETED: shows the reminder (if enabled in settings)
+ * and schedules the next day. The DataStore is read synchronously here (receiver context, short).
  */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {

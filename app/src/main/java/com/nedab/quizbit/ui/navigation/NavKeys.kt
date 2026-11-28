@@ -4,51 +4,51 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 /**
- * Type-Safe Navigation 3: Jede Destination ist ein eigener, serialisierbarer Key
- * (Argumente liegen direkt auf dem Key – kein String-Routing, kein "type-unsafe" Bundle).
+ * Type-Safe Navigation 3: Jede Destination ist a eigener, serialisierbarer Key
+ * (Argumente liegen direkt auf dem Key – no String-Routing, no "type-unsafe" Bundle).
  */
 sealed interface AppNavKey : NavKey
 
-/** Setliste (Start); [collectionId]/[collectionName] = aktiver Sammlungs-Filter (für Breadcrumb). */
+/** Set list (start); [collectionId]/[collectionName] = active collection filter (for the breadcrumb). */
 @Serializable
 data class SetsList(val collectionId: String? = null, val collectionName: String? = null) : AppNavKey
 
-/** Sammlungen-Verwaltung (anlegen, löschen, Sets zuordnen). */
+/** Collections management (create, delete, assign sets). */
 @Serializable
 data object Collections : AppNavKey
 
-/** Menü/Settings-Screen (Dark Mode, Sammlungen, Über & Lizenz). */
+/** Menu/settings screen (dark mode, collections, about & license). */
 @Serializable
 data object Settings : AppNavKey
 
-/** QR-Codes eines Sets anzeigen; [setName] nur für die Breadcrumb (menschenlesbar, keine IDs). */
+/** Show QR codes of a set; [setName] only for the breadcrumb (human-readable, no IDs). */
 @Serializable
 data class QrShow(val setId: String, val setName: String = "") : AppNavKey
 
-/** QR-Codes scannen (Import von anderem Gerät). */
+/** scan QR codes (import from another device). */
 @Serializable
 data object QrScan : AppNavKey
 
-/** Alle Sets als übersichtliche Liste (sortierbar) – eigene Unterseite, weil der Start voll wird. */
+/** All sets as a sortable overview list – own page because the start screen gets crowded. */
 @Serializable
 data object SetsOverview : AppNavKey
 
-/** Level-Ansicht eines Sets: Level-Chips + Fragen des gewählten Levels. */
+/** level view of a set: level chips + questions of the selected level. */
 @Serializable
 data class SetLevels(val setId: String, val setName: String = "") : AppNavKey
 
-/** Set-Editor (neu erstellen oder bearbeiten) – direkt am Handy, ohne PC. */
+/** Set-Editor (new erstellen or edit) – direkt am phone, without PC. */
 @Serializable
 data class SetEditor(val setId: String? = null) : AppNavKey
 
-/** Detail eines Sets; [setName] nur für die Breadcrumb-Anzeige. */
+/** Detail of a set; [setName] only for the breadcrumb display. */
 @Serializable
 data class SetDetail(val setId: String, val setName: String = "") : AppNavKey
 
-/** Quiz-Runde für ein Set; [onlyDue] = nur fällige Fragen (L0–L1) statt alle. */
+/** Quiz round for a set; [onlyDue] = only due questions (L0–L1) instead of all. */
 @Serializable
 data class Quiz(val setId: String, val onlyDue: Boolean = false) : AppNavKey
 
-/** Auswertung nach einer Runde (Ergebnis direkt im Key, inkl. Ø Antwortzeit der Runde in ms). */
+/** Summary after a round (result directly in the key, incl. avg answer time of the round in ms). */
 @Serializable
 data class Summary(val setId: String, val correct: Int, val total: Int, val avgAnswerMs: Long = 0) : AppNavKey

@@ -47,9 +47,9 @@ import com.nedab.quizbit.ui.components.QuizTopAppBar
 import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
- * Sammlungen-Screen: alle Sammlungen mit Set-Anzahl. Anlegen (➕), Löschen (mit
- * Sicherheitsabfrage – Sets bleiben erhalten) und Klick auf eine Sammlung öffnet
- * die entsprechend gefilterte Setliste.
+ * collections-Screen: alle collections with Set-count. Anlegen (➕), delete (with
+ * confirmation – sets remain) and tapping a collection opens
+ * the entsprechend gefilterte Setliste.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,7 +63,7 @@ fun CollectionsScreen(
     var showCreateDialog by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<CollectionItemWithCount?>(null) }
 
-    // Events als Snackbar
+    // events als snackbar
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
@@ -120,7 +120,7 @@ fun CollectionsScreen(
         }
     }
 
-    // Dialog: neue Sammlung anlegen (Name eingeben)
+    // dialog: neue collection anlegen (Name eingeben)
     if (showCreateDialog) {
         var name by remember { mutableStateOf("") }
         AlertDialog(
@@ -150,7 +150,7 @@ fun CollectionsScreen(
         )
     }
 
-    // Sicherheitsabfrage vor dem Löschen einer Sammlung
+    // confirmation before deleting a collection
     deleteTarget?.let { target ->
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
@@ -171,7 +171,7 @@ fun CollectionsScreen(
     }
 }
 
-/** Eine Sammlung als Karte (Touch-Ziel mind. 48 dp). */
+/** Eine collection als Karte (touch target mind. 48 dp). */
 @Composable
 private fun CollectionCard(
     collection: CollectionItemWithCount,

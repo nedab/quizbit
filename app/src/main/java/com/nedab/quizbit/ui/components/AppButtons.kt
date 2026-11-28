@@ -28,9 +28,9 @@ import android.content.res.Configuration
 import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 
 /**
- * Primärer App-Button: volle Breite, Touch-Ziel mind. 48 dp (Barrierefreiheit),
- * pill-förmig (extraLarge-Radius), optional mit Icon links vom Text.
- * Ersetzt das sechsfach kopierte Button-Muster in den Screens.
+ * Primary app button: full width, touch target min 48 dp (accessibility),
+ * pill-shaped (extraLarge radius), optional icon left of the text.
+ * Ersetzt the sechsfach kopierte Button-Muster in the Screens.
  */
 @Composable
 fun AppButton(
@@ -41,7 +41,7 @@ fun AppButton(
     enabled: Boolean = true,
     colors: ButtonColors = ButtonDefaults.buttonColors(),
 ) {
-    // Flow: sanftes „Eindrücken" beim Tippen (97 % Scale)
+    // flow: soft "press-in" on tap (97 % scale)
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(if (isPressed) 0.97f else 1f, label = "press_scale")
@@ -61,8 +61,8 @@ fun AppButton(
 }
 
 /**
- * Sekundärer App-Button (Outline-Variante) – gleiche Maße wie [AppButton],
- * z. B. für „Set löschen …“ mit Fehlerfarbe.
+ * Secondary app button (outline variant) – same dimensions as [AppButton],
+ * z. B. for „Set delete …“ with Fehlerfarbe.
  */
 @Composable
 fun AppOutlinedButton(
@@ -73,7 +73,7 @@ fun AppOutlinedButton(
     enabled: Boolean = true,
     colors: ButtonColors = ButtonDefaults.outlinedButtonColors(),
 ) {
-    // Flow: sanftes „Eindrücken" beim Tippen (97 % Scale)
+    // flow: soft "press-in" on tap (97 % scale)
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(if (isPressed) 0.97f else 1f, label = "press_scale")
@@ -92,7 +92,7 @@ fun AppOutlinedButton(
     }
 }
 
-/** Gemeinsamer Inhalt: Icon (dekorativ, TalkBack ignoriert es) + Text. */
+/** Gemeinsamer content: Icon (dekorativ, TalkBack ignoriert es) + text. */
 @Composable
 private fun ButtonContent(text: String, icon: Painter?) {
     if (icon != null) {
@@ -102,7 +102,7 @@ private fun ButtonContent(text: String, icon: Painter?) {
     Text(text)
 }
 
-// ---- Previews: hell, dunkel, große Systemschrift (Barrierefreiheit) ----
+// ---- Previews: light, dark, large system font (accessibility) ----
 
 @Preview(name = "AppButtons hell")
 @Preview(name = "AppButtons dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)

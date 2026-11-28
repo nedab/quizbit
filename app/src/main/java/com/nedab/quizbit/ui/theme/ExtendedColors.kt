@@ -4,9 +4,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Erweiterte, semantische Farben (über MaterialTheme hinaus):
- * Erfolg/Fehler und Karten-Hintergrund. Werden vom Theme über
- * [LocalExtendedColors] bereitgestellt – nie hartkodiert in Composables verwenden.
+ * Extended semantic colors (beyond MaterialTheme):
+ * success/error and card background. Provided by the theme via
+ * [LocalExtendedColors] bereitgestellt – never hartkodiert in Composables verwenden.
  */
 data class ExtendedColors(
     val success: Color,

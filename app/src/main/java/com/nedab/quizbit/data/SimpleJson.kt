@@ -1,11 +1,10 @@
 package com.nedab.quizbit.data
 
 /**
- * Minimaler, sicherer JSON-Parser (nur Lesen) in reinem Kotlin – ohne externe Bibliothek.
+ * Minimal, safe JSON parser (read-only) in pure Kotlin – no external library.
  *
- * Sicherheit: Verschachtelung ist auf [MAX_DEPTH] begrenzt (wirft [JsonException]),
- * damit bösartig tief verschachteltes JSON keinen StackOverflow auslösen kann.
- * Auf der JVM (Unit-Tests) und auf Android voll nutzbar.
+ * Safety: nesting is limited to [MAX_DEPTH] (throws [JsonException]) so maliciously deep
+ * JSON cannot cause a StackOverflow. Fully usable on the JVM (unit tests) and on Android.
  */
 object SimpleJson {
 
@@ -24,11 +23,11 @@ object SimpleJson {
         return value
     }
 
-    /** Serialisiert eine String-Liste als JSON-Array (korrektes Escaping). */
+    /** Serializes a string list as a JSON array (correct escaping). */
     fun listToJson(list: List<String>): String =
         list.joinToString(prefix = "[", separator = ",", postfix = "]") { escape(it) }
 
-    /** Liest ein JSON-Array of Strings zurück (für Room-TypeConverter). */
+    /** Reads a JSON array of strings back (for the Room type converter). */
     fun jsonToList(json: String): List<String> {
         val v = parse(json)
         if (v !is List<*>) throw JsonException("Kein JSON-Array.")

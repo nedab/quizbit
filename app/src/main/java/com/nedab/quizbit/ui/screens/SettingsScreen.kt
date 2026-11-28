@@ -41,9 +41,9 @@ import com.nedab.quizbit.ui.components.AppOutlinedButton
 import com.nedab.quizbit.ui.components.QuizTopAppBar
 
 /**
- * Menü/Settings-Screen: Dark Mode (System/Hell/Dunkel, persistiert im DataStore –
- * das Theme reagiert sofort), Einstieg zu den Sammlungen und Über & Lizenz (GPL-3.0).
- * Erreichbar über das ⋮-Overflow-Menü in der TopBar der Setliste.
+ * menu/Settings-Screen: Dark Mode (system/light/dark, persistiert im DataStore –
+ * the Theme reagiert sofort), Einstieg zu the collections and about & license (GPL-3.0).
+ * Reachable via the ⋮ overflow menu in the top bar of the set list.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +80,7 @@ fun SettingsScreen(
                 }
             }
 
-            // Tägliche Erinnerung um 18 Uhr (lokale Notification; POST_NOTIFICATIONS ab Android 13 runtime)
+            // Daily reminder at 18:00 (local notification; POST_NOTIFICATIONS runtime from Android 13)
             val context = LocalContext.current
             val notificationLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
                 androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
@@ -115,7 +115,7 @@ fun SettingsScreen(
                 icon = painterResource(R.drawable.ic_info),
             )
 
-            // Version + Build-Nr. direkt sichtbar (User-Wunsch 2026-11-27: Menü soll Version/Build zeigen)
+            // version + build-Nr. direkt visible (User-Wunsch 2026-11-27: menu soll version/build zeigen)
             val (versionName, buildNr) = remember { packageVersion(context) }
             Text(
                 text = "Version $versionName · Build $buildNr",
@@ -130,14 +130,14 @@ fun SettingsScreen(
     }
 }
 
-/** Anzeigetext eines DarkMode-Werts (UI-Text bleibt hier im Screen, nicht im Datenmodell). */
+/** Anzeigetext eines DarkMode-Werts (UI-text stays here im Screen, not im Datenmodell). */
 private fun DarkMode.label(): String = when (this) {
     DarkMode.SYSTEM -> "System folgen"
     DarkMode.LIGHT -> "Hell"
     DarkMode.DARK -> "Dunkel"
 }
 
-/** Liest VersionName + Build-Nr. (versionCode) aus dem PackageManager. */
+/** Liest VersionName + build-Nr. (versionCode) from dem PackageManager. */
 private fun packageVersion(context: Context): Pair<String, Long> {
     return try {
         val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -153,7 +153,7 @@ private fun packageVersion(context: Context): Pair<String, Long> {
     }
 }
 
-/** Dialog „Über & Lizenz“: App-Name, Version + Build, Offline-Hinweis, GPL-3.0. */
+/** dialog „about & license“: app name, version + build, Offline-Hinweis, GPL-3.0. */
 @Composable
 private fun AboutDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current

@@ -52,9 +52,9 @@ import com.nedab.quizbit.ui.components.QuizTopAppBar
 import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
- * Quiz-Screen: eine Frage mit max. 3 Optionen (A/B/C-Badges), fester Fragen-Karte,
- * Abstand zwischen den Optionen (gezielt treffbar), Feedback-Tönung (grün/rot, Fade 300 ms).
- * Zustand kommt aus dem [QuizViewModel] (StateFlow).
+ * Quiz-Screen: a question with max. 3 options (A/B/C-Badges), fester questions-Karte,
+ * spacing between the options (easy to hit), feedback tint (green/red, 300 ms fade).
+ * Zustand kommt from dem [QuizViewModel] (StateFlow).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,7 +74,7 @@ fun QuizScreen(
     val extColors = LocalExtendedColors.current
     val question = state.question
 
-    // Feedback-Tönung (grün/rot) mit schnellem Faden – reine Zusatz-Info (Text/Icon tragen die Bedeutung)
+    // feedback tint (green/red) with a quick fade – pure extra info (text/icon carry the meaning)
     val tintTarget = when {
         question == null || state.selected == null -> Color.Transparent
         state.selected == question.correctIndex -> extColors.success
@@ -128,13 +128,13 @@ fun QuizScreen(
                 )
                 LevelChips(state.levelDistribution)
 
-                // Fragen-Karte: feste Höhe, langer Text scrollt innen (Layout bleibt stabil)
+                // question card: fixed height, long text scrolls inside (layout stays stable)
                 Card(
                     modifier = Modifier.fillMaxWidth().height(120.dp),
                     colors = CardDefaults.cardColors(containerColor = extColors.card),
                     shape = MaterialTheme.shapes.large,
                 ) {
-                    // MathText: $…$-Formeln werden nativ gerendert (eigener Renderer, kein WebView)
+                    // MathText: $…$-Formeln werden nativ gerendert (eigener Renderer, no WebView)
                     MathText(
                         text = question.text,
                         modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
@@ -142,7 +142,7 @@ fun QuizScreen(
                     )
                 }
 
-                // Optionen: feste Höhe 56 dp + 12 dp Abstand (6 dp padding oben/unten)
+                // options: fixed height 56 dp + 12 dp spacing (6 dp padding top/bottom)
                 question.options.forEachIndexed { i, option ->
                     val colors = when {
                         state.selected != null && i == question.correctIndex ->
@@ -186,8 +186,8 @@ fun QuizScreen(
                     }
                 }
 
-                // Fester Feedback-Bereich (48 dp): kein Springen; TalkBack liest Ergebnis vor.
-                // MathText: $…$ in der richtigen Antwort wird als Formel gerendert (nicht roh mit $)
+                // Fester Feedback-range (48 dp): no Springen; TalkBack liest Ergebnis before.
+                // MathText: $…$ in the richtigen answer wird als formula gerendert (not roh with $)
                 Box(modifier = Modifier.fillMaxWidth().height(48.dp)) {
                     if (state.selected != null) {
                         val correct = state.selected == question.correctIndex

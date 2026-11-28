@@ -18,14 +18,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Eine Frage im Editor (max. 3 Optionen, eine als richtig markiert). */
+/** Eine question im Editor (max. 3 options, a als correct markiert). */
 data class EditorQuestion(
     val text: String = "",
     val options: List<String> = List(3) { "" },
     val correctIndex: Int = 0,
 )
 
-/** UiState des Set-Editors (neu oder bearbeiten). */
+/** UiState the Set-Editors (new or edit). */
 data class SetEditorUiState(
     val setId: String? = null,
     val name: String = "",
@@ -33,8 +33,8 @@ data class SetEditorUiState(
     val error: String? = null,
 ) {
     /**
-     * Wie viele QR-Codes das Set beim Teilen bräuchte (reelle Zahl, live berechnet aus dem Editor-Inhalt).
-     * > 1 → Hinweis „zu groß für 1 QR". Nur gültige Fragen zählen (Text + mind. 2 Optionen).
+     * How many QR codes the set would need when shared (real number, computed live from the editor content).
+     * > 1 -> hint "too big for 1 QR". Only valid questions count (text + min 2 options).
      */
     val qrCodeCount: Int
         get() {
@@ -48,15 +48,15 @@ data class SetEditorUiState(
         }
 }
 
-/** Einmalige Events. */
+/** Einmalige events. */
 sealed interface SetEditorEvent {
     data class Saved(val setId: String, val setName: String, val count: Int) : SetEditorEvent
     data class Error(val message: String) : SetEditorEvent
 }
 
 /**
- * ViewModel für den Set-Editor (direkt am Handy erstellen/bearbeiten – ohne PC/CSV).
- * Speichern ersetzt beim Bearbeiten die Fragen; Level-Stände bleiben pro gleichem Fragetext erhalten.
+ * ViewModel for the Set-Editor (direkt am phone erstellen/edit – without PC/CSV).
+ * save replaces the questions when editing; level states are kept per identical question text.
  */
 @HiltViewModel
 class SetEditorViewModel @Inject constructor(
@@ -70,7 +70,7 @@ class SetEditorViewModel @Inject constructor(
     private val _events = MutableSharedFlow<SetEditorEvent>()
     val events: SharedFlow<SetEditorEvent> = _events.asSharedFlow()
 
-    /** Lädt ein bestehendes Set zum Bearbeiten – oder startet leer (neues Set). */
+    /** Loads an existing set for editing – or starts empty (new set). */
     fun load(setId: String?) {
         if (setId == null) {
             _uiState.value = SetEditorUiState(setId = null, questions = listOf(EditorQuestion()))
@@ -115,7 +115,7 @@ class SetEditorViewModel @Inject constructor(
         )
     }
 
-    /** Speichert das Set. Ungültige Fragen (leerer Text / < 2 Optionen) werden mit Hinweis verworfen. */
+    /** Saves the set. Invalid questions (empty text / < 2 options) are discarded with a note. */
     fun save() {
         val state = _uiState.value
         viewModelScope.launch(ioDispatcher) {

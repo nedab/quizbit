@@ -18,21 +18,21 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
 
-/** UiState der Sammlungsliste (UDF: genau ein StateFlow, sealed). */
+/** UiState the Sammlungsliste (UDF: genau a StateFlow, sealed). */
 sealed interface CollectionsUiState {
     data object Loading : CollectionsUiState
     data class Success(val collections: List<CollectionItemWithCount>) : CollectionsUiState
     data class Error(val message: String) : CollectionsUiState
 }
 
-/** Ein Eintrag in der Sammlungsliste. */
+/** Ein Eintrag in the Sammlungsliste. */
 data class CollectionItemWithCount(
     val id: String,
     val name: String,
     val setCount: Int,
 )
 
-/** Einmalige Events – die UI zeigt Snackbars/Dialoge. */
+/** Einmalige events – the UI zeigt Snackbars/Dialoge. */
 sealed interface CollectionsEvent {
     data class Created(val name: String) : CollectionsEvent
     data class AlreadyExists(val name: String) : CollectionsEvent
@@ -41,8 +41,8 @@ sealed interface CollectionsEvent {
 }
 
 /**
- * ViewModel für den Sammlungen-Screen: beobachtet die Room-DB reaktiv (genau ein Collector
- * in init) und legt Sammlungen an / löscht sie – alles auf dem injizierten [IoDispatcher].
+ * ViewModel for the collections-Screen: observes the Room-DB reactive (genau a collector
+ * in init) and creates/deletes collections – all on the injected [IoDispatcher].
  */
 @HiltViewModel
 class CollectionsViewModel @Inject constructor(
@@ -70,7 +70,7 @@ class CollectionsViewModel @Inject constructor(
         }
     }
 
-    /** Legt eine neue Sammlung an; leerer oder doppelter Name → entsprechendes Event. */
+    /** Legt a neue collection an; leerer or doppelter Name → entsprechendes event. */
     fun createCollection(name: String) {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) {
@@ -97,7 +97,7 @@ class CollectionsViewModel @Inject constructor(
         }
     }
 
-    /** Löscht eine Sammlung; zugeordnete Sets bleiben erhalten (collectionId → null). */
+    /** Deletes a collection; assigned sets remain (their collectionId -> null). */
     fun deleteCollection(id: String, name: String) {
         viewModelScope.launch(ioDispatcher) {
             try {

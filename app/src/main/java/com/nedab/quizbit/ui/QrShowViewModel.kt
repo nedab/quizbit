@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** UiState des QR-Anzeige-Screens: die QR-Chunks eines Sets + Set-Name. */
+/** UiState the QR-Anzeige-Screens: the QR-chunks eines Sets + set name. */
 data class QrShowUiState(
     val setName: String = "",
     val chunks: List<String> = emptyList(),
@@ -22,8 +22,8 @@ data class QrShowUiState(
 )
 
 /**
- * ViewModel für „Set als QR-Code teilen": exportiert das Set als CSV (roundtrip-sicher)
- * und kodiert es via [QrTransfer] in QR-Chunks (1..n – die Anzahl ist die Anzeige „N Codes").
+ * ViewModel for „Set als QR-code share": exportiert the Set als CSV (roundtrip-safe)
+ * and kodiert es via [QrTransfer] in QR-chunks (1..n – the count ist the Anzeige „N codes").
  */
 @HiltViewModel
 class QrShowViewModel @Inject constructor(
@@ -34,7 +34,7 @@ class QrShowViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(QrShowUiState())
     val uiState: StateFlow<QrShowUiState> = _uiState.asStateFlow()
 
-    /** Lädt das Set und berechnet die QR-Codes. */
+    /** Loads the set and computes the QR codes. */
     fun load(setId: String) {
         viewModelScope.launch(ioDispatcher) {
             try {

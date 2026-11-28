@@ -1,10 +1,8 @@
 package com.nedab.quizbit.data
 
-/**
- * Ergebnis des Datei-Parsens – nie eine ungefangene Exception an die UI weitergeben.
- */
+/** Result of file parsing – never let an uncaught exception reach the UI. */
 sealed interface ParseResult {
-    /** Datei war gültig; [warnings] enthält übersprungene Zeilen (in einfacher Sprache). */
+    /** File was valid; [warnings] contains skipped lines (in plain language). */
     data class Success(
         val setName: String,
         val collectionName: String?,
@@ -12,11 +10,11 @@ sealed interface ParseResult {
         val warnings: List<String>,
     ) : ParseResult
 
-    /** Datei war ungültig; [message] ist eine fertige, einfache Fehlermeldung für die UI. */
+    /** File was invalid; [message] is a ready-made, plain-language error for the UI. */
     data class Error(val message: String) : ParseResult
 }
 
-/** Eine geparste Frage – bekommt erst beim Import in die DB eine UUID. */
+/** A parsed question – gets a UUID only when imported into the DB. */
 data class ParsedQuestion(
     val text: String,
     val options: List<String>,
@@ -25,41 +23,40 @@ data class ParsedQuestion(
 )
 
 /**
- * Parst Fragen aus JSON- oder CSV-Dateien – gehärtet gegen falsche/bösartige Eingaben:
+ * Parses questions from JSON or CSV files – hardened against wrong/malicious input:
  *
- * - Größen-/Zeilen-/Feld-Limits (siehe Konstanten) → keine Speicher/CPU-Überlastung
- * - JSON mit Tiefenlimit ([SimpleJson.MAX_DEPTH]) → kein StackOverflow
- * - CSV-Formel-Injection: Zellen mit `= + - @` (am Zellenanfang) bekommen ein `'` vorangestellt,
- *   damit Tabellenprogramme sie nicht als Formel ausführen
- * - alle Fehler landen als [ParseResult.Error] mit einfacher Meldung, nie als Crash
+ * - size/line/field limits (see constants) -> no memory/CPU overload
+ * - JSON with depth limit ([SimpleJson.MAX_DEPTH]) -> no StackOverflow
+ * - CSV formula injection: cells starting with `= + - @` get a `'` prefix so spreadsheets don't execute them
+ * - all errors become [ParseResult.Error] with a plain message, never a crash
  */
 object QuestionParser {
 
-    /** Max. Dateigröße in Zeichen (ca. 5 MB). Vor dem Lesen prüft der Aufrufer zusätzlich OpenableColumns.SIZE. */
+    /** Max file size in characters (~5 MB). Before reading, the caller additionally checks OpenableColumns.SIZE. */
     const val MAX_CONTENT_CHARS = 5_000_000
-    /** Max. Zeilen in einer CSV-Datei. */
+    /** Max lines in a CSV file. */
     const val MAX_LINES = 20_000
-    /** Max. Fragen pro Datei. */
+    /** Max questions per file. */
     const val MAX_QUESTIONS = 5_000
-    /** Max. Zeichen pro Feld (Frage/Option/Antwort/Thema). */
+    /** Max characters per field (question/option/answer/topic). */
     const val MAX_FIELD_CHARS = 2_000
-    /** Max. Antwortoptionen pro Frage – 3 sind genug (Design-Entscheidung 2026-11-21). */
+    /** Max answer options per question – 3 are enough (design decision 2026-11-21). */
     const val MAX_OPTIONS = 3
-    /** Min. Antwortoptionen pro Frage. */
+    /** Min answer options per question. */
     const val MIN_OPTIONS = 2
 
-    /** Parst [content]; [fileName] entscheidet nur über die Endung, der Inhalt entscheidet das Format. */
+    /** Parses [content]; [fileName] only decides the extension, the content decides the format. */
     fun parse(content: String, fileName: String = ""): ParseResult {
         if (content.length > MAX_CONTENT_CHARS)
             return ParseResult.Error("Die Datei ist zu groß (max. ${MAX_CONTENT_CHARS / 1_000_000} MB). Bitte kleinere Datei wählen.")
-        // UTF-8-BOM am Dateianfang strippen – trim() entfernt ihn nicht (U+FEFF > U+0020),
-        // sonst wird die erste Kopfzeile nicht erkannt (bekannter Bug 2026-11-21).
+        // Strip UTF-8 BOM at the start of the file – trim() doesn't remove it (U+FEFF > U+0020),
+        // otherwise the first header row isn't recognized (known bug 2026-11-21).
         val c = content.removePrefix("\uFEFF").trim()
         if (c.isEmpty()) return ParseResult.Error("Die Datei ist leer.")
         return when {
             fileName.endsWith(".json", ignoreCase = true) || c.startsWith("[") || c.startsWith("{") ->
                 parseJson(c, fileName)
-            c.startsWith("## ") -> parseMarkdown(c, fileName) // Markdown-Tasklist (Text einfügen)
+            c.startsWith("## ") -> parseMarkdown(c, fileName) // Markdown tasklist (paste text)
             else -> parseCsv(c, fileName)
         }
     }
@@ -67,8 +64,8 @@ object QuestionParser {
     // ------------------------------------------------------------------ Markdown (Tasklist)
 
     /**
-     * Markdown-Checkboxen (GFM-Tasklist): `## Frage?` als Überschrift, Optionen als
-     * `- [ ] falsch` / `- [x] richtig`. Erlaubt „Text einfügen" ohne Datei (z. B. aus WhatsApp/Notizen).
+     * Markdown checkboxes (GFM tasklist): `## question?` as heading, options as
+     * `- [ ] wrong` / `- [x] right`. Allows "paste text" without a file (e.g. from WhatsApp/notes).
      */
     private fun parseMarkdown(content: String, fileName: String): ParseResult {
         val questions = mutableListOf<ParsedQuestion>()
@@ -110,7 +107,7 @@ object QuestionParser {
         flush()
 
         return if (questions.isEmpty()) {
-            ParseResult.Error("Keine Fragen im Markdown gefunden – erwartet: `## Frage` und Optionen als `- [ ]` / `- [x]`.")
+            ParseResult.Error("No questions found in the Markdown – expected: `## Frage` and options as `- [ ]` / `- [x]`.")
         } else {
             ParseResult.Success(defaultSetName(fileName), null, questions, warnings)
         }
@@ -173,7 +170,7 @@ object QuestionParser {
         val header = parseCsvLine(lines.first(), delimiter).map { it.trim().lowercase() }
         val hasHeader = header.any { it.contains("frage") || it.contains("question") }
 
-        // Spalten-Indizes über die Kopfzeile (oder ohne Kopfzeile: Frage;Optionen;Antwort)
+        // column indexes via the header row (or without header: Frage;Optionen;Antwort)
         val colSet = header.indexOfFirst { it == "set" || it.startsWith("set ") }.takeIf { it >= 0 && hasHeader }
         val colThema = header.indexOfFirst { it.contains("thema") || it.contains("kategorie") || it == "category" }.takeIf { it >= 0 && hasHeader }
         val colFrage = if (hasHeader) header.indexOfFirst { it.contains("frage") || it.contains("question") || it == "q" || it == "text" } else 0
@@ -215,7 +212,7 @@ object QuestionParser {
         else ParseResult.Success(setName, null, questions, warnings)
     }
 
-    /** Zerlegt eine CSV-Zeile inkl. "quoted fields" (Verdopplung ""). */
+    /** Splits a CSV line incl. "quoted fields" (escaped ""). */
     private fun parseCsvLine(line: String, delimiter: Char): List<String> {
         val fields = mutableListOf<String>()
         val sb = StringBuilder()
@@ -243,8 +240,8 @@ object QuestionParser {
     // ------------------------------------------------------------------ Helfer
 
     /**
-     * Findet die richtige Option: [answer] ist eine Nummer (CSV: 1-basiert, JSON: 0-basiert
-     * oder Zahl) oder der Text einer Option. Liefert null, wenn nichts passt.
+     * Finds the correct option: [answer] is a number (CSV: 1-based, JSON: 0-based or number)
+     * or the text of an option. Returns null if nothing matches.
      */
     private fun resolveAnswer(answerRaw: Any?, options: List<String>): Int? = when (answerRaw) {
         null -> null
@@ -259,9 +256,8 @@ object QuestionParser {
     }
 
     /**
-     * Neutralisiert CSV-Formel-Injection und kürzt das Feld:
-     * Zellen, die mit `=`, `+`, `-`, `@` oder Tab beginnen, bekommen ein `'` vorangestellt,
-     * damit Excel/LibreOffice sie nicht als Formel ausführt.
+     * Neutralizes CSV formula injection and truncates the field: cells starting with
+     * `=`, `+`, `-`, `@` or a tab get a `'` prefix so Excel/LibreOffice don't execute them as formulas.
      */
     private fun sanitize(s: String): String {
         val t = s.trim().take(MAX_FIELD_CHARS)

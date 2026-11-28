@@ -7,9 +7,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * Typo-Skala der App: Nur `bodyLarge` wird überschrieben (17 sp statt M3-Standard 16 sp –
- * besser lesbar für ältere Nutzer:innen und bei großer System-Schrift; skaliert weiterhin
- * mit der Systemeinstellung). Alle anderen Stile kommen direkt von Material 3 (kontrastgeprüft).
+ * Typography scale of the app: only `bodyLarge` is overridden (17sp instead of M3 default 16sp –
+ * more readable for older users and with large system font; still scales with the system setting).
+ * All other styles come straight from Material 3 (contrast-checked).
  */
 val Typography = Typography(
     bodyLarge = TextStyle(

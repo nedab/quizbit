@@ -1,7 +1,7 @@
 package com.nedab.quizbit.model
 
 /**
- * Eine Quiz-Frage mit mehreren Antwortmöglichkeiten (Domain-Modell für die UI-Schicht).
+ * A quiz question with several answer options (domain model for the UI layer).
  * Entsteht aus einer [com.nedab.quizbit.data.QuestionEntity] beim Laden einer Runde.
  * [correctIndex] ist der 0-basierte Index der richtigen Option in [options].
  */
@@ -11,6 +11,6 @@ data class Question(
     val options: List<String>,
     val correctIndex: Int,
 ) {
-    /** Text der richtigen Antwort – praktisch für das Feedback nach einer falschen Antwort. */
+    /** Text of the correct answer – handy for the feedback after a wrong answer. */
     val correctAnswer: String get() = options[correctIndex]
 }

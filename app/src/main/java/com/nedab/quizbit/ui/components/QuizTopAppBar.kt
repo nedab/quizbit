@@ -21,14 +21,14 @@ import com.nedab.quizbit.R
 import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 
 /**
- * Einheitliche Top-App-Bar für alle Screens: Primärfarbe als Hintergrund,
- * optionaler Zurück-Button (48 dp Touch-Ziel, TalkBack-Text „Zurück“).
- * Ersetzt die vierfach kopierte TopAppBar-Konfiguration in den Screens.
+ * Unified top app bar for all screens: primary color as background,
+ * optionaler back-Button (48 dp touch target, TalkBack-text „back“).
+ * Ersetzt the vierfach kopierte TopAppBar-Konfiguration in the Screens.
  *
  * @param title angezeigter Titel
- * @param onBack wenn gesetzt, erscheint links ein Zurück-Button (sonst keiner, z. B. Start-Screen)
- * @param large true für den Start-Screen (LargeTopAppBar mit großer Überschrift)
- * @param actions rechts in der Bar (z. B. ⋮-Menü oder Ordner-Icon für Sammlungen)
+ * @param onBack when gesetzt, erscheint links a back-Button (otherwise keiner, z. B. Start-Screen)
+ * @param large true for the start screen (LargeTopAppBar with a big headline)
+ * @param actions rechts in the Bar (z. B. ⋮-menu or Ordner-Icon for collections)
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,7 +38,7 @@ fun QuizTopAppBar(
     large: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    // Gleiche Farb-Konfiguration überall – zentral statt in jedem Screen kopiert
+    // same color config everywhere – centralized instead of copied in every screen
     val colors = TopAppBarDefaults.topAppBarColors(
         containerColor = MaterialTheme.colorScheme.primary,
         titleContentColor = MaterialTheme.colorScheme.onPrimary,
@@ -68,7 +68,7 @@ fun QuizTopAppBar(
     }
 }
 
-// ---- Previews: hell, dunkel, große Systemschrift ----
+// ---- Previews: light, dark, large system font ----
 
 @Preview(name = "QuizTopAppBar hell")
 @Preview(name = "QuizTopAppBar dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)

@@ -15,14 +15,14 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
-/** Qualifier für den IO-Dispatcher (DB/Datei), injizierbar und in Tests austauschbar. */
+/** Qualifier for the IO dispatcher (DB/file), injectable and replaceable in tests. */
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class IoDispatcher
 
 /**
- * Hilt-Modul: stellt die Room-Datenbank (inkl. Migrationen), das DAO, den IO-Dispatcher
- * und die Uhr als Singletons bereit. Das Repository hängt per `@Inject constructor` daran.
+ * Hilt module: provides the Room database (incl. migrations), the DAO, the IO dispatcher
+ * and the clock as singletons. The repository depends on it via `@Inject constructor`.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -38,7 +38,7 @@ object QuizModule {
     @Provides
     fun provideQuizDao(database: QuizDatabase): QuizDao = database.quizDao()
 
-    /** DataStore für die App-Einstellungen (Dark Mode …) – siehe [SettingsRepository]. */
+    /** DataStore for app settings (dark mode …) – see [SettingsRepository]. */
     @Provides
     @Singleton
     fun provideSettingsDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
@@ -49,8 +49,8 @@ object QuizModule {
     fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
 
     /**
-     * Uhr als injizierbare Funktion (ms seit Gerätestart, monotonic) – in Tests durch
-     * eine feste Uhr ersetzbar, damit Antwortzeiten deterministisch prüfbar sind.
+     * Clock as an injectable function (ms since device boot, monotonic) – replaceable with
+     * a fixed clock in tests so answer times are deterministic.
      */
     @Provides
     fun provideClock(): () -> Long = SystemClock::elapsedRealtime

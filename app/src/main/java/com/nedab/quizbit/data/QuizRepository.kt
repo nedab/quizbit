@@ -8,13 +8,13 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Zentrales Repository (Data-Layer): kapselt alle DB-Zugriffe hinter einem Interface,
- * damit ViewModels/Domain testbar bleiben (MockK kann das Repository mocken).
+ * Central repository (data layer): wraps all DB access behind an interface so
+ * ViewModels/domain stay testable (MockK can mock the repository).
  *
- * Alle Schreibzugriffe sind `suspend` und gehören auf `Dispatchers.IO` – das Repository
- * selbst wechselt den Dispatcher nicht; der Aufrufer (ViewModel via viewModelScope auf Main)
- * sollte DB-Calls in `withContext(Dispatchers.IO)` legen oder suspend-Calls direkt nutzen
- * (Room suspend-APIs wechseln intern auf den IO-Executor).
+ * All writes are `suspend` and belong on `Dispatchers.IO` – the repository itself does not
+ * switch dispatchers; the caller (ViewModel via viewModelScope on Main) should wrap DB calls
+ * in `withContext(Dispatchers.IO)` or use suspend calls directly (Room suspend APIs switch to
+ * the IO executor internally).
  */
 @Singleton
 class QuizRepository @Inject constructor(
@@ -24,15 +24,15 @@ class QuizRepository @Inject constructor(
 
     // ------------------------------------------------------------- Sets
 
-    /** Sets inkl. Fragenanzahl als Stream (eine Liste für die Setliste). */
+    /** Sets incl. question count as a stream (one list for the set list). */
     fun observeSetsWithCounts(): Flow<List<SetWithCount>> = dao.observeSetsWithCounts()
 
     /**
-     * Importiert eine geparste Datei als neues Set.
-     * [legacyBoxes] ist die alte SharedPreferences-Box-Verteilung (siehe [LegacyMigration]),
-     * damit re-importierte Fragen ihren alten Lernstand behalten.
-     * [setNameOverride] überschreibt den Set-Namen aus der Datei (Import-Vorschau: Nutzer hat ihn editiert).
-     * Duplikat (gleicher Set-Name) → [ImportOutcome.Conflict], ohne etwas zu schreiben.
+     * Imports a parsed file as a new set.
+     * [legacyBoxes] is the old SharedPreferences box distribution (see [LegacyMigration]) so
+     * re-imported questions keep their old learning state.
+     * [setNameOverride] overrides the set name from the file (import preview: user edited it).
+     * Duplicate (same set name) -> [ImportOutcome.Conflict], nothing is written.
      */
     suspend fun importText(
         content: String,
@@ -64,7 +64,7 @@ class QuizRepository @Inject constructor(
                     thema = q.thema,
                 )
             }
-            // Level-Stände anlegen: gemigrerte alte Werte übernehmen, sonst L0
+            // create level states: keep migrated old values, else L0
             val levels = parsed.questions.zip(questions).map { (pq, qe) ->
                 LevelStateEntity(
                     questionId = qe.id,
@@ -78,9 +78,8 @@ class QuizRepository @Inject constructor(
     }
 
     /**
-     * Baut die nächste Runde für ein Set: Fragen aus niedrigen Leveln zuerst
-     * (innerhalb eines Levels zufällig), max. [ROUND_SIZE] Fragen.
-     * [onlyDue] = true → nur „fällige" Fragen (L0..[DUE_MAX_LEVEL]), sonst alle.
+     * Builds the next round for a set: questions from low levels first (random within a level),
+     * max [ROUND_SIZE] questions. [onlyDue] = true -> only "due" questions (L0..[DUE_MAX_LEVEL]), else all.
      */
     suspend fun startRound(setId: String, onlyDue: Boolean = false): List<Question> {
         val entities = dao.getQuestionsOfSet(setId)
@@ -100,20 +99,20 @@ class QuizRepository @Inject constructor(
 
     suspend fun findSetByName(name: String): QuestionSetEntity? = dao.findSetByName(name)
 
-    /** Lädt Set + alle Fragen (z. B. für den Export) – null, wenn das Set nicht mehr existiert. */
+    /** Loads set + all questions (e.g. for export) – null if the set no longer exists. */
     suspend fun loadSetWithQuestions(setId: String): Pair<QuestionSetEntity, List<QuestionEntity>>? {
         val set = dao.getSet(setId) ?: return null
         return set to dao.getQuestionsOfSet(setId)
     }
 
-    /** Löscht ein komplettes Set (Fragen + Level-Stände kaskadieren). */
+    /** Deletes a whole set (questions + level states cascade). */
     suspend fun deleteSet(setId: String) = dao.deleteSet(setId)
 
     /**
-     * Speichert ein im Editor erstelltes/bearbeitetes Set (Set-Name + Fragen).
-     * Bei Bearbeitung (setId != null): Fragen werden ersetzt; Level-Stände bleiben für Fragen
-     * mit gleichem Text erhalten (wie beim Re-Import), neue Fragen starten auf L0.
-     * @return setId des gespeicherten Sets
+     * Saves a set created/edited in the editor (set name + questions).
+     * When editing (setId != null): questions are replaced; level states are kept for questions
+     * with the same text (like re-import), new questions start at L0.
+     * @return setId of the saved set
      */
     suspend fun saveEditedSet(
         setId: String?,
@@ -131,7 +130,7 @@ class QuizRepository @Inject constructor(
                 questions.map { LevelStateEntity(questionId = it.toEntity(id).id) },
             )
         } else {
-            // alte Level-Stände pro Fragetext merken, dann Fragen ersetzen
+            // remember old level states per question text, then replace the questions
             val oldLevels = dao.getQuestionsOfSet(id).associate { it.text to (dao.getLevelState(it.id)?.level ?: NEW_LEVEL) }
             dao.deleteQuestionsOfSetTransaction(id, questions.map { it.toEntity(id) }, oldLevels)
         }
@@ -148,8 +147,8 @@ class QuizRepository @Inject constructor(
     )
 
     /**
-     * Teillöschung: löscht nur die Fragen eines Sets, deren Level in [levels] liegt.
-     * @return Anzahl der gelöschten Fragen
+     * Partial delete: deletes only the questions of a set whose level is in [levels].
+     * @return number of deleted questions
      */
     suspend fun deleteQuestionsInLevels(setId: String, levels: List<Int>): Int =
         dao.deleteQuestionsInLevels(setId, levels)
@@ -159,14 +158,14 @@ class QuizRepository @Inject constructor(
 
     // ------------------------------------------------------------- Level-System
 
-    /** Aktuelles Level einer Frage; unbekannte Fragen gelten als L0 (neu). */
+    /** Current level of a question; unknown questions count as L0 (new). */
     suspend fun levelOf(questionId: String): Int =
         dao.getLevelState(questionId)?.level?.coerceIn(0, MAX_LEVEL) ?: NEW_LEVEL
 
     /**
-     * Antwort eintragen und neues Level berechnen (richtig -> +1 bis L4, falsch -> L0).
-     * [durationMs] ist die Antwortzeit (gemessen vom Anzeigen der Frage bis zum Tippen)
-     * und fließt in die Statistik (Ø Antwortzeit) ein.
+     * Records an answer and computes the new level (correct -> +1 up to L4, wrong -> L0).
+     * [durationMs] is the answer time (measured from showing the question to tapping)
+     * and feeds the stats (avg answer time).
      */
     suspend fun recordAnswer(questionId: String, correct: Boolean, durationMs: Long) {
         val current = levelOf(questionId)
@@ -174,18 +173,18 @@ class QuizRepository @Inject constructor(
             questionId, nextLevel(current, correct), correct,
             if (correct) 1 else 0, durationMs, System.currentTimeMillis(),
         )
-        // Streak zählt nur, wenn wirklich etwas zu lernen war (Frage noch nicht auf L4 „sitzt“)
+        // streak only counts if there was actually something to learn (question not yet at L4 "mastered")
         settingsRepository.markStudied(learnedSomething = current < MAX_LEVEL)
     }
 
-    /** Statistik eines Sets (Antworten, Richtig-Quote, Ø Antwortzeit) – reaktiv. */
+    /** Stats of a set (answers, accuracy, avg answer time) – reactive. */
     fun observeSetStats(setId: String): Flow<SetStats> = dao.observeSetStats(setId)
 
-    /** Level-Verteilung eines Sets für die L-Chips (L0..L4 mit Anzahl). */
+    /** Level distribution of a set for the L chips (L0..L4 with count). */
     fun observeLevelDistribution(setId: String): Flow<List<LevelCount>> =
         dao.observeLevelDistribution(setId)
 
-    /** Fragen eines Sets in einem Level (Level-Ansicht) – reaktiv und einmalig. */
+    /** Questions of a set in a given level (level view) – reactive and one-shot. */
     fun observeQuestionsInLevel(setId: String, level: Int): Flow<List<QuestionEntity>> =
         dao.observeQuestionsInLevel(setId, level)
 
@@ -193,8 +192,8 @@ class QuizRepository @Inject constructor(
         dao.getQuestionsInLevel(setId, level)
 
     /**
-     * Ersetzt ein vorhandenes Set durch den neuen Import („Ersetzen" im Konflikt-Dialog):
-     * altes Set wird gelöscht (Fragen + Level-Stände kaskadieren), dann [content] neu importiert.
+     * Replaces an existing set with the new import ("Replace" in the conflict dialog):
+     * the old set is deleted (questions + level states cascade), then [content] is imported fresh.
      */
     suspend fun replaceSet(
         existingSetId: String,
@@ -207,9 +206,9 @@ class QuizRepository @Inject constructor(
     }
 
     /**
-     * Ergänzt ein vorhandenes Set um die Fragen aus [content] („Ergänzen" im Konflikt-Dialog).
-     * Duplikat-Erkennung per Fragetext: Fragen, die es im Set schon gibt, werden übersprungen
-     * und als Warnung gemeldet. [ImportOutcome.Imported.questionCount] = Anzahl neuer Fragen.
+     * Appends the questions from [content] to an existing set ("Append" in the conflict dialog).
+     * Duplicate detection by question text: questions already in the set are skipped and reported
+     * as a warning. [ImportOutcome.Imported.questionCount] = number of new questions.
      */
     suspend fun appendToSet(
         existingSetId: String,
@@ -255,13 +254,13 @@ class QuizRepository @Inject constructor(
 
     // ------------------------------------------------------------- Sammlungen
 
-    /** Alle Sammlungen inkl. Set-Anzahl als Stream (Sammlungsliste + Filter-Chips). */
+    /** All collections incl. set count as a stream (collections list + filter chips). */
     fun observeCollectionsWithCounts(): Flow<List<CollectionWithCount>> = dao.observeCollectionsWithCounts()
 
     suspend fun findCollectionByName(name: String): CollectionEntity? = dao.findCollectionByName(name)
 
     suspend fun insertCollection(collection: CollectionEntity) = dao.insertCollection(collection)
 
-    /** Löscht eine Sammlung; zugeordnete Sets bleiben erhalten (ihre collectionId wird null). */
+    /** Deletes a collection; assigned sets remain (their collectionId is set to null). */
     suspend fun deleteCollectionCascade(collectionId: String) = dao.deleteCollectionCascade(collectionId)
 }

@@ -1,35 +1,35 @@
 package com.nedab.quizbit.data
 
 /**
- * Exportiert ein Set als CSV (unser Haupt-Importformat – Roundtrip-sicher, siehe Test)
- * oder als Markdown-Checkboxen (`## Frage` + `- [ ] falsch` / `- [x] richtig`, GFM-Tasklist).
- * Reiner Text-Builder, kein Android – daher komplett per Unit-Test prüfbar.
+ * Exports a set as CSV (our main import format – roundtrip-safe, see test) or as Markdown
+ * checkboxes (`## Frage` + `- [ ] wrong` / `- [x] right`, GFM tasklist).
+ * Pure text builder, no Android – fully unit-testable.
  */
 object SetExporter {
 
-    /** Export-Format. */
+    /** Export format. */
     enum class Format { CSV, MARKDOWN }
 
-    /** Exportiert [questions] des Sets [setName] im gewünschten [format]. */
+    /** Exports the [questions] of set [setName] in the given [format]. */
     fun export(setName: String, questions: List<QuestionEntity>, format: Format): String =
         when (format) {
             Format.CSV -> exportCsv(setName, questions)
             Format.MARKDOWN -> exportMarkdown(questions)
         }
 
-    /** Ein CSV-Feld: in Anführungszeichen, " verdoppelt, Zeilenumbrüche entfernt (Parser liest zeilenweise). */
+    /** One CSV field: quoted, " doubled, newlines removed (the parser reads line by line). */
     private fun csvField(s: String): String =
         "\"" + s.replace("\"", "\"\"").replace("\n", " ").replace("\r", "") + "\""
 
-    /** Gleiche CSV für bereits geparste Fragen (z. B. Editor-Vorschau). */
+    /** Same CSV for already parsed questions (e.g. editor preview). */
     fun exportCsvParsed(setName: String, questions: List<ParsedQuestion>): String =
         exportCsv(setName, questions.map {
             QuestionEntity(id = "", setId = "", text = it.text, options = it.options, correctIndex = it.correctIndex, thema = it.thema)
         })
 
     /**
-     * CSV im eigenen Importformat – Kopfzeile `Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort`,
-     * Antwort als Text der richtigen Option (Parser matcht per Text).
+     * CSV in our own import format – header `Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort`,
+     * answer as the text of the correct option (parser matches by text).
      */
     fun exportCsv(setName: String, questions: List<QuestionEntity>): String = buildString {
         appendLine("Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort")
@@ -39,7 +39,7 @@ object SetExporter {
         }
     }
 
-    /** Markdown mit GFM-Tasklist-Checkboxen (`- [x]` = richtig). */
+    /** Markdown with GFM tasklist checkboxes (`- [x]` = correct). */
     fun exportMarkdown(questions: List<QuestionEntity>): String = buildString {
         for (q in questions) {
             appendLine("## ${q.text}")

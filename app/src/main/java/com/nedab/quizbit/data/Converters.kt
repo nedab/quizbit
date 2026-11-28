@@ -2,10 +2,7 @@ package com.nedab.quizbit.data
 
 import androidx.room.TypeConverter
 
-/**
- * Room-TypeConverter zwischen `List<String>` (Optionen einer Frage) und JSON-String.
- * Nutzt den eigenen [SimpleJson] (korrektes Escaping, kein externes Paket nötig).
- */
+/** Room type converter between `List<String>` (options of a question) and a JSON string. Uses our own [SimpleJson] (correct escaping, no external package needed). */
 class Converters {
 
     @TypeConverter

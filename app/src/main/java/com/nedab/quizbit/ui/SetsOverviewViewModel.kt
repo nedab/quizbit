@@ -13,18 +13,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Sortiermodi der Sets-Übersicht. */
+/** Sortiermodi the Sets-overview. */
 enum class SetsSortMode { NAME, CREATED, LAST_USED }
 
-/** UiState der Sets-Übersicht (alle Sets, sortierbar). */
+/** UiState the Sets-overview (alle Sets, sortable). */
 data class SetsOverviewUiState(
     val sets: List<SetItem> = emptyList(),
     val sortMode: SetsSortMode = SetsSortMode.LAST_USED,
 )
 
 /**
- * ViewModel für die Sets-Übersicht (eigene Unterseite, weil der Start voll wird):
- * alle Sets als reaktivem Flow, sortierbar nach Name / Erstellt / Zuletzt genutzt.
+ * ViewModel for the Sets-overview (eigene subpage, because the Start voll wird):
+ * alle Sets als reaktivem Flow, sortable after Name / Erstellt / Zuletzt used.
  */
 @HiltViewModel
 class SetsOverviewViewModel @Inject constructor(
@@ -54,7 +54,7 @@ class SetsOverviewViewModel @Inject constructor(
     fun setSortMode(mode: SetsSortMode) { sortMode.value = mode }
 
     companion object {
-        /** Reine Sortierlogik (testbar): Name A–Z, Erstellt (neueste zuerst), Zuletzt genutzt (neueste zuerst, nie gespielt zuletzt). */
+        /** Reine Sortierlogik (testbar): Name A–Z, Erstellt (newest zuerst), Zuletzt used (newest zuerst, never played zuletzt). */
         fun sortSets(sets: List<SetWithCount>, mode: SetsSortMode): List<SetWithCount> = when (mode) {
             SetsSortMode.NAME -> sets.sortedBy { it.name.lowercase() }
             SetsSortMode.CREATED -> sets.sortedByDescending { it.createdAt }

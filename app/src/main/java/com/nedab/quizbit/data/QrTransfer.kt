@@ -9,12 +9,12 @@ import java.util.zip.Inflater
  * Ein QR-Code fasst ~2.300 Bytes (Version 40, EC-Level M). Unser Set-Text wird deflate-komprimiert
  * und base64-kodiert, dann auf Chunks verteilt:
  * - klein genug: ein Code `LZQ1:<base64>`
- * - groß: Sequenz `LZQ2:<i>/<n>:<base64-chunk>` (i = 1..n)
+ * - large: sequence `LZQ2:<i>/<n>:<hex-chunk>` (i = 1..n)
  *
  * [Assembler] sammelt gescannte Chunks und liefert das fertige Set erst, wenn alle Teile da sind
- * (Duplikate werden überschrieben, inkonsistente Sequenzen abgelehnt).
+ * (duplicates are overwritten, inconsistent sequences rejected).
  *
- * Reine JVM-Klassen (eigene Base64, weil minSdk 24 < java.util.Base64) → vollständig per Unit-Test prüfbar.
+ * Pure JVM classes (own hex codec, because minSdk 24 < java.util.Base64) -> fully unit-testable.
  */
 object QrTransfer {
 
@@ -24,18 +24,18 @@ object QrTransfer {
     /** Hex-Zeichen pro Chunk (1.100 hex = 550 Bytes → sicher unter QR-Byte-Mode V40-M mit 2.331 Bytes). */
     private const val CHUNK_HEX_CHARS = 1100
 
-    /** Ein gescannter QR-Code, dekodiert. */
+    /** A scanned QR code, decoded. */
     sealed interface ParsedChunk {
         data class Single(val payloadHex: String) : ParsedChunk
         data class Part(val index: Int, val total: Int, val payloadHex: String) : ParsedChunk
     }
 
-    /** Ergebnis, wenn ein Scan-Chunk zusammengesetzt werden kann. */
+    /** Result when a scanned chunk can be assembled. */
     data class Assembled(val text: String)
 
     /**
-     * Kodiert [text] (CSV/Markdown eines Sets) in eine Liste von QR-Strings.
-     * Ergebnisgröße = Anzahl der nötigen QR-Codes (für die Anzeige im Set-Detail).
+     * Encodes [text] (CSV/Markdown of a set) into a list of QR strings.
+     * Result size = number of QR codes needed (for the display in the set detail).
      */
     fun encode(text: String): List<String> {
         val hex = deflate(text.toByteArray(Charsets.UTF_8)).toHex()
@@ -45,7 +45,7 @@ object QrTransfer {
         return chunks.mapIndexed { i, c -> "$PREFIX_MULTI${i + 1}/$total:$c" }
     }
 
-    /** Parst einen gescannten QR-String. null = kein gültiger LZQ-Code. */
+    /** Parses a scanned QR string. null = not a valid LZQ code. */
     fun parseChunk(qr: String): ParsedChunk? {
         val q = qr.trim()
         if (q.startsWith(PREFIX_SINGLE)) return ParsedChunk.Single(q.removePrefix(PREFIX_SINGLE))
@@ -66,8 +66,8 @@ object QrTransfer {
     }
 
     /**
-     * Sammelt gescannte QR-Codes. [add] liefert [Assembled], sobald das Set komplett ist
-     * (bei Single sofort), sonst null. [progress] = „3/12" für die Anzeige.
+     * Collects scanned QR codes. [add] returns [Assembled] once the set is complete
+     * (immediately for Single), else null. [progress] = "3/12" for the display.
      */
     class Assembler {
         private val parts = mutableMapOf<Int, String>()
@@ -119,7 +119,7 @@ object QrTransfer {
     }
 }
 
-/** Hex-Kodierung (2 Zeichen/Byte) – simpel und auf JVM wie Android fehlerfrei testbar. */
+/** Hex encoding (2 chars/byte) – simple and test-safe on JVM and Android. */
 private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 
 private fun String.hexToBytes(): ByteArray =

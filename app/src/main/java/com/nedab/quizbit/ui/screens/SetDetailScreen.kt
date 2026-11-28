@@ -53,8 +53,8 @@ import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
 
 /**
- * Set-Detail: Name, Fragenanzahl, Level-Verteilung (L0..L4) + Aktionen:
- * Quiz starten, zweistufiges Löschen (ganzes Set ODER nur bestimmte L-Bereiche).
+ * Set-Detail: Name, Fragenanzahl, level-Verteilung (L0..L4) + Aktionen:
+ * Quiz starten, zweistufiges delete (whole Set ODER nur bestimmte L-Bereiche).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,7 +78,7 @@ fun SetDetailScreen(
 
     LaunchedEffect(setId) { viewModel.load(setId) }
 
-    // Im zweispaltigen Master-Detail (Tablet) ist die Liste sichtbar -> kein Zurück-Button nötig
+    // In two-pane master-detail (tablet) the list is visible -> no back button needed
     val showBackButton = LocalBackButtonVisibility.current
 
     Scaffold(
@@ -102,17 +102,17 @@ fun SetDetailScreen(
             Text("Level-Verteilung:", style = MaterialTheme.typography.titleMedium)
             LevelChips(state.levelCounts)
 
-            // Statistik: Richtigkeitsquote + Ø Antwortzeit (gemessen im Quiz)
+            // stats: accuracy + Ø answer time (measured im Quiz)
             StatistikCard(stats = state.stats)
 
-            // QR-Teilbarkeit: reelle Anzahl Codes, die das Set bräuchte (User-Wunsch 2026-11-27)
+            // QR shareability: real number of codes the set would need (user request 2026-11-27)
             if (state.qrCodeCount > 0) {
                 Text(
                     "Als QR teilbar: ${state.qrCodeCount} Code(s)",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            // Sichtbar machen: fertiges Set (alles L4) zählt nicht mehr zum Streak (Anti-Farming)
+            // Make it visible: a finished set (all L4) no longer counts toward the streak (anti-farming)
             if (state.allMastered) {
                 Text(
                     "✅ Alle Fragen sitzen (L4) – dieses Set zählt nicht mehr zum Streak 🔥",
@@ -128,7 +128,7 @@ fun SetDetailScreen(
                 icon = painterResource(R.drawable.ic_play),
                 enabled = state.questionCount > 0,
             )
-            // „Nur fällige Fragen": nur L0–L1 (neue/wenig gelernte) – schneller Flow im Alltag
+            // "Only due questions": only L0–L1 (new/less-learned) – faster flow in daily use
             val dueCount = (0..1).sumOf { state.levelCounts[it] ?: 0 }
             AppOutlinedButton(
                 text = "Nur fällige Fragen (L0–L1: $dueCount)",
@@ -165,7 +165,7 @@ fun SetDetailScreen(
         }
     }
 
-    // Dialog: Export-Format wählen (CSV = Hauptformat, Markdown = Checkboxen) -> ShareSheet
+    // dialog: choose export format (CSV = main format, Markdown = checkboxes) -> share sheet
     if (showExportDialog) {
         AlertDialog(
             onDismissRequest = { showExportDialog = false },
@@ -173,7 +173,7 @@ fun SetDetailScreen(
             text = { Text(stringResource(R.string.export_dialog_text, state.setName)) },
             confirmButton = {
                 Column {
-                    // Icons statt nur Text (User-Wunsch 2026-11-28)
+                    // Icons statt nur text (User-Wunsch 2026-11-28)
                     TextButton(onClick = {
                         showExportDialog = false
                         scope.launch {
@@ -198,7 +198,7 @@ fun SetDetailScreen(
                     }
                     TextButton(onClick = {
                         showExportDialog = false
-                        onShowQr(state.setName) // QR-Codes anzeigen (Lokal-Transfer); Name für Breadcrumb
+                        onShowQr(state.setName) // show QR codes (local transfer); name for breadcrumb
                     }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(painterResource(R.drawable.ic_qr), contentDescription = null)
@@ -213,7 +213,7 @@ fun SetDetailScreen(
         )
     }
 
-    // Dialog: Sammlung zuordnen (Radio-Auswahl, „Keine Sammlung“ = null)
+    // dialog: collection assign (Radio-Auswahl, „Keine collection“ = null)
     if (showCollectionPicker) {
         AlertDialog(
             onDismissRequest = { showCollectionPicker = false },
@@ -253,7 +253,7 @@ fun SetDetailScreen(
         )
     }
 
-    // Schritt 1: ganzes Set oder nur bestimmte L-Bereiche?
+    // Schritt 1: whole Set or nur bestimmte L-Bereiche?
     if (showDeleteChoice) {
         AlertDialog(
             onDismissRequest = { showDeleteChoice = false },
@@ -278,7 +278,7 @@ fun SetDetailScreen(
         )
     }
 
-    // Schritt 2: L-Bereiche auswählen (Checkboxen mit Anzahl)
+    // Step 2: choose levels (checkboxes with count)
     if (showLevelPicker) {
         AlertDialog(
             onDismissRequest = { showLevelPicker = false },
@@ -307,7 +307,7 @@ fun SetDetailScreen(
                         scope.launch {
                             val n = viewModel.deleteLevels(selectedLevels.toList())
                             selectedLevels = emptySet()
-                            if (n >= state.questionCount) onBack() // Set ist leer -> zurück
+                            if (n >= state.questionCount) onBack() // set is empty -> back
                         }
                     },
                 ) { Text("Ausgewählte löschen", color = LocalExtendedColors.current.error) }
@@ -317,7 +317,7 @@ fun SetDetailScreen(
     }
 }
 
-/** Teilt eine exportierte Datei über den System-ShareSheet (FileProvider-Uri, read-only). */
+/** Shares an exported file via the system share sheet (FileProvider URI, read-only). */
 private fun Context.shareExportFile(file: File) {
     val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
     val intent = Intent(Intent.ACTION_SEND).apply {

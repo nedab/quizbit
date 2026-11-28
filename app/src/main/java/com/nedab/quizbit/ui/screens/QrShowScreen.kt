@@ -32,8 +32,8 @@ import com.nedab.quizbit.ui.components.QuizTopAppBar
 import kotlinx.coroutines.delay
 
 /**
- * QR-Anzeige-Screen: zeigt die QR-Codes eines Sets einzeln (auto-weiterschalten alle ~2 s,
- * manuell per Zurück/Weiter) – „Code i von n“. Der andere Nutzer scannt mit „QR scannen“.
+ * QR-Anzeige-Screen: zeigt the QR-codes eines Sets einzeln (auto-weiterschalten alle ~2 s,
+ * manuell per back/Weiter) – „code i von n“. Der andere Nutzer scannt with „QR scan“.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,7 +48,7 @@ fun QrShowScreen(
 
     LaunchedEffect(setId) { viewModel.load(setId) }
 
-    // automatisch weiterschalten (zum bequemen Scannen mehrerer Codes)
+    // automatisch weiterschalten (zum bequemen Scannen mehrerer codes)
     LaunchedEffect(index, state.chunks.size) {
         if (state.chunks.size > 1) {
             delay(2000)

@@ -30,8 +30,8 @@ import com.nedab.quizbit.ui.components.QuizTopAppBar
 import com.nedab.quizbit.ui.theme.LocalExtendedColors
 
 /**
- * Level-Ansicht eines Sets: klickbare Level-Chips (L0..L4) + die Fragen des gewählten Levels
- * (Text + Optionen, richtige markiert) – zum Nachschlagen/Prüfen am Handy.
+ * Level view of a set: tappable level chips (L0..L4) + the questions of the selected level
+ * (text + options, correct one marked) – for looking up / checking on the phone.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

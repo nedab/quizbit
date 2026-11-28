@@ -38,10 +38,10 @@ import com.nedab.quizbit.ui.navigation.Settings
 import com.nedab.quizbit.ui.navigation.Summary
 
 /**
- * Breadcrumb-Leiste (wie die Adressleiste im Browser): zeigt den aktuellen Pfad durch die App
- * („Meine Sets › Mathe LaTeX › Quiz“) und erlaubt per Klick das Zurückspringen auf eine Ebene.
- * Die letzte (aktuelle) Ebene ist fett hervorgehoben und nicht klickbar.
- * Blendet sich auf dem Start-Screen aus (nur eine Ebene).
+ * Breadcrumb-Leiste (how the Adressleiste im Browser): zeigt the aktuellen path durch the App
+ * („Meine Sets › Mathe LaTeX › Quiz“) and allow jumping back to a level with one tap.
+ * Die last (current) level ist fett hervorgehoben and not klickbar.
+ * Blendet sich auf dem Start-Screen from (nur a level).
  */
 @Composable
 fun BreadcrumbBar(
@@ -49,7 +49,7 @@ fun BreadcrumbBar(
     onNavigateTo: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (backStack.size <= 1) return // Start-Screen: keine Breadcrumbs nötig
+    if (backStack.size <= 1) return // start screen: no breadcrumbs needed
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceVariant,
@@ -63,7 +63,7 @@ fun BreadcrumbBar(
         ) {
             backStack.forEachIndexed { index, key ->
                 if (index > 0) {
-                    // Trenner als Icon (statt Text-„›“)
+                    // Trenner als Icon (statt text-„›“)
                     Icon(
                         painterResource(R.drawable.ic_chevron_right),
                         contentDescription = null,
@@ -95,7 +95,7 @@ fun BreadcrumbBar(
     }
 }
 
-/** Anzeigename einer NavKey-Ebene für die Breadcrumb (unbekannt → toString). */
+/** Anzeigename a NavKey-level for the Breadcrumb (unbekannt → toString). */
 fun breadcrumbLabel(key: NavKey): String = when (key) {
     is SetsList -> key.collectionName ?: "Meine Sets"
     is Collections -> "Sammlungen"
@@ -108,7 +108,7 @@ fun breadcrumbLabel(key: NavKey): String = when (key) {
     else -> "Seite" // Fallback: nie rohe IDs/ToString in der Breadcrumb zeigen
 }
 
-// ---- Previews: hell, dunkel, große Systemschrift ----
+// ---- Previews: light, dark, large system font ----
 
 @Preview(name = "BreadcrumbBar hell")
 @Preview(name = "BreadcrumbBar dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)

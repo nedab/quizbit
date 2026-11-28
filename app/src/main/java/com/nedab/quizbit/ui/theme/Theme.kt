@@ -36,7 +36,7 @@ private val LightColorScheme = lightColorScheme(
     onSurface = LightOnSurface,
 )
 
-/** Zentrale Eckenradien – Design-Variante B „Warm Amber" (2026-11-28): weich, Radius 16 (statt 28). */
+/** Central corner radii – design variant B "Warm Amber" (2026-11-28): soft, radius 16 (instead of 28). */
 private val AppShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
     small = RoundedCornerShape(10.dp),
@@ -48,7 +48,7 @@ private val AppShapes = Shapes(
 @Composable
 fun Androidapptestv1Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic Color ist an, damit das Branding der App (eigene Palette) konsistent bleibt:
+    // Dynamic Color ist an, so that the Branding the App (eigene Palette) konsistent stays:
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -61,7 +61,7 @@ fun Androidapptestv1Theme(
         else -> LightColorScheme
     }
 
-    // Semantische Zusatzfarben an den Modus anpassen (Erfolg/Fehler kontrastreich in light+dark)
+    // Semantische Zusatzfarben an the Modus anpassen (Erfolg/error kontrastreich in light+dark)
     val extended = ExtendedColors(
         success = if (darkTheme) SuccessDark else SuccessLight,
         onSuccess = OnSuccess,

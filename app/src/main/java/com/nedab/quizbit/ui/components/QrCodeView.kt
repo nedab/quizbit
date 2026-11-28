@@ -14,8 +14,8 @@ import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 
 /**
- * Zeigt einen einzelnen QR-Code als Bitmap (zxing QRCodeWriter, Apache-2.0).
- * Schwarz/weiß ist funktional bedingt (QR-Kontrast) – keine Theme-Farbe nötig.
+ * Zeigt einen einzelnen QR-code als Bitmap (zxing QRCodeWriter, Apache-2.0).
+ * Black/white is functional (QR contrast) – no theme color needed.
  */
 @Composable
 fun QrCodeView(content: String, modifier: Modifier = Modifier, sizePx: Int = 512) {

@@ -22,22 +22,22 @@ import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
 
-/** UiState der Set-Detailseite. */
+/** UiState the Set-Detailseite. */
 data class SetDetailUiState(
     val setName: String = "",
     val questionCount: Int = 0,
     val levelCounts: Map<Int, Int> = emptyMap(),  // L0..L4 -> Anzahl (nur vorhandene)
-    val collections: List<CollectionItem> = emptyList(), // für den Zuordnen-Dialog
+    val collections: List<CollectionItem> = emptyList(), // for the assign-collection dialog
     val currentCollectionId: String? = null,      // aktuell zugeordnete Sammlung
     val stats: SetStats? = null,                  // Statistik-Card (Quote + Ø Antwortzeit)
     val qrCodeCount: Int = 0,                     // „als QR teilbar: N Code(s)“
-    val allMastered: Boolean = false,             // alle Fragen auf L4 -> Set zählt nicht mehr zum Streak
+    val allMastered: Boolean = false,             // all questions at L4 -> set no longer counts toward the streak
     val error: String? = null,
 )
 
 /**
- * ViewModel für die Set-Detailseite: Set-Infos + Level-Verteilung + Sammlungen (reaktiv aus Room)
- * und die Aktionen Löschen (ganzes Set oder nur bestimmte L-Bereiche) + Sammlung zuordnen.
+ * ViewModel for the Set-Detailseite: Set-Infos + level-Verteilung + collections (reactive from Room)
+ * and the Aktionen delete (whole Set or nur bestimmte L-Bereiche) + collection assign.
  */
 @HiltViewModel
 class SetDetailViewModel @Inject constructor(
@@ -51,10 +51,10 @@ class SetDetailViewModel @Inject constructor(
 
     private var currentSetId: String? = null
 
-    /** Beobachtet Set + Level-Verteilung + Sammlungen (ein Collector, combine). */
+    /** Beobachtet Set + level-Verteilung + collections (a collector, combine). */
     fun load(setId: String) {
         currentSetId = setId
-        // zusätzlich: QR-Code-Anzahl fürs Teilen berechnen (CSV-Export → QrTransfer.encode)
+        // additionally: compute the QR-code count for sharing (CSV export -> QrTransfer.encode)
         viewModelScope.launch(ioDispatcher) {
             val loaded = repository.loadSetWithQuestions(setId)
             val count = loaded?.let { (set, qs) ->
@@ -80,7 +80,7 @@ class SetDetailViewModel @Inject constructor(
                         collections = collections.map { CollectionItem(it.id, it.name) },
                         currentCollectionId = set?.collectionId,
                         stats = stats,
-                        // alle Fragen auf L4 -> Set ist „fertig" und farmt keinen Streak mehr
+                        // alle questions auf L4 -> Set ist „fertig" and farmt keinen streak mehr
                         allMastered = questionCount > 0 && (dist[MAX_LEVEL] ?: 0) >= questionCount,
                     )
                 }.collect { state -> _uiState.value = state }
@@ -90,7 +90,7 @@ class SetDetailViewModel @Inject constructor(
         }
     }
 
-    /** Ordnet das Set einer Sammlung zu (null = keine Sammlung). */
+    /** Ordnet the Set a collection zu (null = no collection). */
     suspend fun assignCollection(collectionId: String?): Boolean {
         val id = currentSetId ?: return false
         return try {
@@ -102,7 +102,7 @@ class SetDetailViewModel @Inject constructor(
         }
     }
 
-    /** Löscht das komplette Set (kaskadiert). Ergebnis als Boolean (true = ok). */
+    /** Deletes the whole set (cascades). Result as Boolean (true = ok). */
     suspend fun deleteWholeSet(): Boolean {
         val id = currentSetId ?: return false
         return try {
@@ -115,8 +115,8 @@ class SetDetailViewModel @Inject constructor(
     }
 
     /**
-     * Exportiert das aktuelle Set als Datei unter `cacheDir/export/` (für den ShareSheet/FileProvider).
-     * Format siehe [SetExporter.Format]. Liefert null, wenn kein Set geladen ist.
+     * Exportiert the current Set als file unter `cacheDir/export/` (for the ShareSheet/FileProvider).
+     * format siehe [SetExporter.format]. Liefert null, when no Set loaded ist.
      */
     suspend fun exportSet(format: SetExporter.Format): File? {
         val id = currentSetId ?: return null
@@ -129,7 +129,7 @@ class SetDetailViewModel @Inject constructor(
         return File(dir, "$safeName.$ext").apply { writeText(text) }
     }
 
-    /** Löscht nur Fragen in den gewählten Leveln (L0..L4). @return Anzahl gelöschter Fragen. */
+    /** Deletes only questions in the chosen levels (L0..L4). @return number of deleted questions. */
     suspend fun deleteLevels(levels: List<Int>): Int {
         val id = currentSetId ?: return 0
         return try {

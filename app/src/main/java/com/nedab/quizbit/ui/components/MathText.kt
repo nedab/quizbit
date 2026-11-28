@@ -3,7 +3,7 @@ package com.nedab.quizbit.ui.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-// (Column in Previews genutzt)
+// (Column in Previews used)
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,12 +20,12 @@ import android.content.res.Configuration
 import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 
 /**
- * Text-Composable mit Mathe-Rendering: Segmente zwischen `$…$` werden vom eigenen
- * [MathLatex]-Renderer als native Compose-Layouts gezeichnet (kein WebView – der
- * KaTeX-Ansatz funktionierte nicht), alles andere bleibt normaler Text.
- * Ungültiges LaTeX wird als Rohtext angezeigt (Fallback), nie ein Crash.
+ * text-Composable with Mathe-Rendering: Segmente zwischen `$…$` werden from eigenen
+ * [MathLatex]-Renderer als native Compose-Layouts gezeichnet (no WebView – the
+ * KaTeX-Ansatz funktionierte not), alles andere stays normaler text.
+ * Invalid LaTeX is shown as raw text (fallback), never a crash.
  *
- * Nutzt nur Theme-Typografie/Farbe; ohne `$` im Text ist es ein normales [Text].
+ * Nutzt nur Theme-Typografie/Farbe; without `$` im text ist es a normales [text].
  */
 @Composable
 fun MathText(
@@ -37,7 +37,7 @@ fun MathText(
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
     val segments = remember(text) { splitMathSegments(text) }
-    // schneller Pfad: kein $ im Text -> normales Text (maxLines/overflow wie gewohnt)
+    // faster path: no $ im text -> normales text (maxLines/overflow how gewohnt)
     if (segments.all { it is MathSegment.Plain }) {
         Text(text, modifier = modifier, style = style, color = color, maxLines = maxLines, overflow = overflow)
         return
@@ -51,7 +51,7 @@ fun MathText(
                 is MathSegment.Math -> {
                     val nodes = remember(segment.latex) { MathLatex.parse(segment.latex) }
                     if (nodes == null) {
-                        // Fallback: ungültiges LaTeX als Klartext
+                        // fallback: invalid LaTeX as plain text
                         Text("$${segment.latex}$", style = style, color = color, maxLines = maxLines, overflow = overflow)
                     } else {
                         nodes.forEach { MathNodeView(it, style, lineColor) }
@@ -62,7 +62,7 @@ fun MathText(
     }
 }
 
-/** Rendert einen [MathNode] als natives Compose-Layout (Row/Column/Text). */
+/** Rendert einen [MathNode] als natives Compose-Layout (Row/Column/text). */
 @Composable
 private fun MathNodeView(node: MathNode, style: TextStyle, color: Color) {
     when (node) {
@@ -73,8 +73,8 @@ private fun MathNodeView(node: MathNode, style: TextStyle, color: Color) {
         is MathNode.Text -> Text(node.s, style = style, color = color)
         is MathNode.Symbol -> Text(MathLatex.symbolChar(node.name), style = style, color = color)
         is MathNode.Frac -> {
-            // Bruch EINZEILIG als Zähler/Nenner – in engen Zeilen (Optionen-Buttons 56 dp)
-            // ist ein gestapelter Bruch abgeschnitten/quetscht (User-Feedback 2026-11-27)
+            // Fraction INLINE as numerator/denominator – in narrow rows (option buttons 56 dp)
+            // ist a gestapelter Bruch abgeschnitten/quetscht (User-Feedback 2026-11-27)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 MathNodeView(node.num, style, color)
                 Text("/", style = style, color = color)
@@ -106,7 +106,7 @@ private fun MathNodeView(node: MathNode, style: TextStyle, color: Color) {
     }
 }
 
-// ---- Previews: hell, dunkel, große Systemschrift (mit Formel) ----
+// ---- Previews: light, dark, large system font (with formula) ----
 
 @Preview(name = "MathText hell")
 @Preview(name = "MathText dunkel", uiMode = Configuration.UI_MODE_NIGHT_YES)

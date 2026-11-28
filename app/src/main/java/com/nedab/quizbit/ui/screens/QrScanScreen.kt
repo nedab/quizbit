@@ -57,9 +57,9 @@ import com.google.zxing.qrcode.QRCodeReader
 import kotlinx.coroutines.launch
 
 /**
- * QR-Scan-Screen: scannt QR-Codes mit der Kamera (CameraX + zxing, CAMERA-Runtime-Permission),
- * setzt sie über [QrTransfer.Assembler] zusammen (Multi-QR: „3/12 gescannt“) und zeigt dann die
- * normale Import-Vorschau. Import läuft über den lokalen [SetsViewModel] (gleiche Room-DB).
+ * QR-scan-Screen: scannt QR-codes with the camera (CameraX + zxing, CAMERA-Runtime-Permission),
+ * assembles them via [QrTransfer.Assembler] (multi-QR: "3/12 scanned") and then shows the
+ * normal import preview. Import runs via the local [SetsViewModel] (same Room DB).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +87,7 @@ fun QrScanScreen(
         if (!hasPermission) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
-    // Import-Events als Snackbar
+    // import-events als snackbar
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
@@ -170,7 +170,7 @@ fun QrScanScreen(
         }
     }
 
-    // Import-Vorschau nach erfolgreichem Scan (wie „Text einfügen“)
+    // import preview after a successful scan (like "paste text")
     qrPreview?.let { p ->
         AlertDialog(
             onDismissRequest = { qrPreview = null },
@@ -202,7 +202,7 @@ fun QrScanScreen(
     }
 }
 
-/** Dekodiert einen QR-Code aus einem CameraX-Image (nur Y-Ebene nötig). */
+/** Decodes a QR code from a CameraX image (only the Y plane is needed). */
 private fun decodeQr(image: androidx.camera.core.ImageProxy): String? {
     return try {
         val buffer = image.planes[0].buffer

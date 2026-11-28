@@ -7,10 +7,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
-/**
- * DAO für alle DB-Zugriffe. Lesezugriffe liefern [Flow], damit die UI reaktiv bleibt;
- * Schreibzugriffe sind `suspend` (laufen vom Aufrufer auf Dispatchers.IO).
- */
+/** DAO for all DB access. Reads return [Flow] so the UI stays reactive; writes are `suspend` (run on Dispatchers.IO by the caller). */
 @Dao
 interface QuizDao {
 
@@ -25,14 +22,14 @@ interface QuizDao {
     @Query("SELECT * FROM sets WHERE name = :name LIMIT 1")
     suspend fun findSetByName(name: String): QuestionSetEntity?
 
-    /** Löscht ein komplettes Set; Fragen und Level-Stände kaskadieren mit. */
+    /** Deletes a whole set; questions and level states cascade. */
     @Query("DELETE FROM sets WHERE id = :setId")
     suspend fun deleteSet(setId: String)
 
     @Query("UPDATE sets SET collectionId = :collectionId WHERE id = :setId")
     suspend fun assignToCollection(setId: String, collectionId: String?)
 
-    /** Alle Sets inkl. Fragenanzahl + letzter Nutzung, neueste zuerst – eine Liste für die UI. */
+    /** All sets incl. question count + last used, newest first – one list for the UI. */
     @Query(
         "SELECT s.id, s.name, s.sourceFileName, s.createdAt, s.collectionId, " +
             "(SELECT COUNT(*) FROM questions q WHERE q.setId = s.id) AS questionCount, " +
@@ -48,13 +45,13 @@ interface QuizDao {
     suspend fun insertQuestions(questions: List<QuestionEntity>)
 
     /**
-     * Teillöschung: löscht nur die Fragen eines Sets, deren Level in [levels] liegt.
-     * Die Level-Stände kaskadieren mit. Liefert die Anzahl der gelöschten Fragen.
+     * Partial delete: deletes only the questions of a set whose level is in [levels].
+     * Level states cascade along. Returns the number of deleted questions.
      */
     @Query("DELETE FROM questions WHERE setId = :setId AND id IN (SELECT questionId FROM level_states WHERE level IN (:levels))")
     suspend fun deleteQuestionsInLevels(setId: String, levels: List<Int>): Int
 
-    // ------------------------------------------------------------- Level-Stände
+    // ------------------------------------------------------------- Level states
 
     @Query("SELECT * FROM level_states WHERE questionId = :questionId")
     suspend fun getLevelState(questionId: String): LevelStateEntity?
@@ -63,9 +60,8 @@ interface QuizDao {
     suspend fun upsertLevelState(state: LevelStateEntity)
 
     /**
-     * Trägt eine Antwort ein: [newLevel] wurde zuvor mit [nextLevel] berechnet.
-     * Zusätzlich werden die Statistik-Zähler gepflegt: [correctBoost] (1/0) für die
-     * Richtigkeitsquote und [durationMs] für die Ø Antwortzeit.
+     * Records an answer: [newLevel] was computed beforehand via [nextLevel].
+     * Also updates the stats counters: [correctBoost] (1/0) for accuracy and [durationMs] for the avg answer time.
      */
     @Query(
         "UPDATE level_states SET level = :newLevel, answeredCount = answeredCount + 1, lastCorrect = :correct, " +
@@ -81,11 +77,11 @@ interface QuizDao {
         answeredAt: Long,
     )
 
-    /** Löscht alle Fragen eines Sets (für Bearbeiten/Ersetzen im Editor); Level-Stände kaskadieren. */
+    /** Deletes all questions of a set (for edit/replace in the editor); level states cascade. */
     @Query("DELETE FROM questions WHERE setId = :setId")
     suspend fun deleteQuestionsOfSet(setId: String)
 
-    /** Aggregierte Statistik eines Sets (für die Statistik-Card im Set-Detail). */
+    /** Aggregated stats of a set (for the stats card in the set detail). */
     @Query(
         "SELECT (SELECT COUNT(*) FROM questions q WHERE q.setId = :setId) AS questionCount, " +
             "COALESCE(SUM(ls.answeredCount), 0) AS answeredCount, " +
@@ -95,7 +91,7 @@ interface QuizDao {
     )
     fun observeSetStats(setId: String): Flow<SetStats>
 
-    /** Level-Verteilung eines Sets (für die L-Chips). */
+    /** Level distribution of a set (for the L chips). */
     @Query(
         "SELECT level, COUNT(*) AS count FROM level_states " +
             "WHERE questionId IN (SELECT id FROM questions WHERE setId = :setId) GROUP BY level"
@@ -110,7 +106,7 @@ interface QuizDao {
     @Query("SELECT * FROM collections WHERE name = :name LIMIT 1")
     suspend fun findCollectionByName(name: String): CollectionEntity?
 
-    /** Alle Sammlungen inkl. Anzahl zugeordneter Sets – für die Sammlungsliste. */
+    /** All collections incl. number of assigned sets – for the collections list. */
     @Query(
         "SELECT c.id, c.name, c.createdAt, " +
             "(SELECT COUNT(*) FROM sets s WHERE s.collectionId = c.id) AS setCount " +
@@ -125,8 +121,7 @@ interface QuizDao {
     suspend fun deleteCollection(collectionId: String)
 
     /**
-     * Löscht eine Sammlung – atomar. Zugeordnete Sets bleiben erhalten,
-     * ihre `collectionId` wird auf null gesetzt (kein Dangling-Verweis).
+     * Deletes a collection – atomically. Assigned sets remain, their `collectionId` is set to null (no dangling reference).
      */
     @Transaction
     suspend fun deleteCollectionCascade(collectionId: String) {
@@ -136,7 +131,7 @@ interface QuizDao {
 
     // ------------------------------------------------------------- Import (atomar)
 
-    /** Import inkl. Level-Ständen (z. B. gemigrerte alte Fortschritte) – atomar, bei Fehler bleibt die DB unverändert. */
+    /** Import incl. level states (e.g. migrated old progress) – atomic; on error the DB stays unchanged. */
     @Transaction
     suspend fun importSetWithLevels(
         set: QuestionSetEntity,
@@ -148,7 +143,7 @@ interface QuizDao {
         levels.forEach { upsertLevelState(it) }
     }
 
-    /** Hängt neue Fragen (+ Level-Stände) an ein bestehendes Set an – atomar. */
+    /** Appends new questions (+ level states) to an existing set – atomically. */
     @Transaction
     suspend fun appendQuestionsToSet(
         questions: List<QuestionEntity>,
@@ -158,7 +153,7 @@ interface QuizDao {
         levels.forEach { upsertLevelState(it) }
     }
 
-    /** Editor: alle Fragen eines Sets ersetzen (atomar); Level pro Fragetext aus [oldLevelsByText] übernehmen. */
+    /** Editor: replace all questions of a set (atomic); keep the level per question text from [oldLevelsByText]. */
     @Transaction
     suspend fun deleteQuestionsOfSetTransaction(
         setId: String,
@@ -172,11 +167,11 @@ interface QuizDao {
         }
     }
 
-    /** Alle Fragen eines Sets als Liste (einmalig, z. B. für den Runden-Start). */
+    /** All questions of a set as a list (one-shot, e.g. for starting a round). */
     @Query("SELECT * FROM questions WHERE setId = :setId")
     suspend fun getQuestionsOfSet(setId: String): List<QuestionEntity>
 
-    /** Fragen eines Sets in einem bestimmten Level (für die Level-Ansicht). */
+    /** Questions of a set in a given level (for the level view). */
     @Query(
         "SELECT q.* FROM questions q JOIN level_states ls ON ls.questionId = q.id " +
             "WHERE q.setId = :setId AND ls.level = :level ORDER BY q.text"

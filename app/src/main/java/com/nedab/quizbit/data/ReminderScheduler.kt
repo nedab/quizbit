@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.first
 import java.util.Calendar
 
 /**
- * Tägliche Lern-Erinnerung (lokal, ohne Konto/Cloud): AlarmManager + BroadcastReceiver,
+ * Daily learning reminder (local, no account/cloud): AlarmManager + BroadcastReceiver,
  * Notification um [REMINDER_HOUR] Uhr. Reine Zeit-Logik in [nextReminderMillis] (testbar).
  *
  * Permissions: POST_NOTIFICATIONS (Android 13+, runtime) – in Settings beim Einschalten abgefragt.
@@ -32,7 +32,7 @@ object ReminderScheduler {
     private const val CHANNEL_ID = "erinnerung"
     private const val REQUEST_CODE = 4711
 
-    /** Nächster Erinnerungszeitpunkt (heute [hour]:00, falls schon vorbei → morgen). */
+    /** Next reminder time (today [hour]:00, if already past -> tomorrow). */
     fun nextReminderMillis(nowMillis: Long, hour: Int = DEFAULT_REMINDER_HOUR): Long {
         val c = Calendar.getInstance().apply { timeInMillis = nowMillis }
         c.set(Calendar.HOUR_OF_DAY, hour)
@@ -43,7 +43,7 @@ object ReminderScheduler {
         return c.timeInMillis
     }
 
-    /** (Re-)plant die tägliche Erinnerung. */
+    /** (Re)schedules the daily reminder. */
     fun schedule(context: Context, hour: Int = DEFAULT_REMINDER_HOUR) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java)
@@ -63,7 +63,7 @@ object ReminderScheduler {
         }
     }
 
-    /** Schaltet die Erinnerung aus (Alarm löschen). */
+    /** Disables the reminder (cancels the alarm). */
     fun cancel(context: Context) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, ReminderReceiver::class.java)
@@ -74,7 +74,7 @@ object ReminderScheduler {
         alarmManager.cancel(pending)
     }
 
-    /** Zeigt die Notification (nur wenn POST_NOTIFICATIONS erteilt) und plant den nächsten Tag. */
+    /** Shows the notification (only if POST_NOTIFICATIONS granted) and schedules the next day. */
     fun showNotificationAndReschedule(context: Context, hour: Int = DEFAULT_REMINDER_HOUR) {
         createChannel(context)
         val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||

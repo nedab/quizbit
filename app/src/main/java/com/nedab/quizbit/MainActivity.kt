@@ -15,7 +15,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
 /**
- * Einstiegspunkt der App: Theme (Dark Mode kommt reaktiv aus dem DataStore)
+ * Einstiegspunkt the App: Theme (Dark Mode kommt reactive from dem DataStore)
  * + Navigation (Navigation 3, type-safe). Alle Screens liegen unter ui/ – siehe QuizNavHost.
  */
 @AndroidEntryPoint

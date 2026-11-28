@@ -46,8 +46,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Sets-Übersicht (eigene Unterseite – der Start wird mit der Zeit voll):
- * alle Sets, sortierbar nach Name / Erstellt / Zuletzt genutzt; „➕ Neues Set" öffnet den Editor.
+ * Sets-overview (eigene subpage – the Start wird with the Zeit voll):
+ * all sets, sortable by name / created / last used; "➕ new set" opens the editor.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -110,7 +110,7 @@ fun SetsOverviewScreen(
     }
 }
 
-/** Eine Set-Karte in der Übersicht mit Bearbeiten-Button. */
+/** Eine Set-Karte in the overview with Bearbeiten-Button. */
 @Composable
 private fun OverviewSetCard(set: SetItem, onClick: () -> Unit, onEdit: () -> Unit) {
     Card(

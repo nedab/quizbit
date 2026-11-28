@@ -1,30 +1,30 @@
 package com.nedab.quizbit.data
 
 /**
- * Konstanten für das Level-System (L0..L4).
+ * Constants for the level system (L0..L4).
  *
- * L0 ist das Sammelbecken für alle neuen Fragen. Richtig beantwortet steigt eine Frage
- * eine Stufe auf (bis max. L4 = „sitzt"), falsch beantwortet fällt sie zurück auf L0.
+ * L0 is the inbox for all new questions. A correct answer moves a question up one
+ * level (up to max L4 = "mastered"), a wrong answer drops it back to L0.
  */
 
-/** Anzahl der Level-Bereiche: L0, L1, L2, L3, L4. */
+/** Number of level ranges: L0, L1, L2, L3, L4. */
 const val LEVEL_COUNT = 5
 
-/** Wie viele Fragen eine Runde (Session) umfasst (Microlearning: kurz). */
+/** How many questions a round (session) contains (microlearning: short). */
 const val ROUND_SIZE = 10
 
-/** Höchstes Level (L4). */
+/** Highest level (L4). */
 const val MAX_LEVEL = LEVEL_COUNT - 1
 
-/** Start-Level jeder neuen Frage (L0 = Sammelbecken). */
+/** Starting level of every new question (L0 = inbox). */
 const val NEW_LEVEL = 0
 
-/** „Fällig" für den Modus „nur fällige Fragen üben": Level L0..L1. */
+/** "Due" for the "only due questions" mode: levels L0..L1. */
 const val DUE_MAX_LEVEL = 1
 
 /**
- * Berechnet das nächste Level nach einer Antwort:
- * richtig -> [current] + 1 (gedeckelt auf [MAX_LEVEL]), falsch -> [NEW_LEVEL] (L0).
+ * Computes the next level after an answer:
+ * correct -> [current] + 1 (capped at [MAX_LEVEL]), wrong -> [NEW_LEVEL] (L0).
  */
 fun nextLevel(current: Int, correct: Boolean): Int =
     if (correct) minOf(MAX_LEVEL, current + 1) else NEW_LEVEL

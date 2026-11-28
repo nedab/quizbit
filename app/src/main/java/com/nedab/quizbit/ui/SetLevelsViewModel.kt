@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** UiState der Level-Ansicht eines Sets (Level-Chips + Fragen des gewählten Levels). */
+/** UiState of the level view of a set (level chips + questions of the selected level). */
 data class SetLevelsUiState(
     val setName: String = "",
     val levelCounts: Map<Int, Int> = emptyMap(),
@@ -23,7 +23,7 @@ data class SetLevelsUiState(
     val questions: List<QuestionEntity> = emptyList(),
 )
 
-/** ViewModel für die Level-Ansicht: Level-Verteilung (reaktiv) + Fragen des angeklickten Levels (L0..L4). */
+/** ViewModel for the level-Ansicht: level-Verteilung (reactive) + questions the angeklickten Levels (L0..L4). */
 @HiltViewModel
 class SetLevelsViewModel @Inject constructor(
     private val repository: QuizRepository,
@@ -38,7 +38,7 @@ class SetLevelsViewModel @Inject constructor(
 
     fun load(id: String, name: String) {
         setId = id
-        // Level-Verteilung reaktiv; Fragen des Levels bei jedem Wechsel neu laden
+        // level-Verteilung reactive; questions the Levels bei jedem Wechsel new load
         viewModelScope.launch(ioDispatcher) {
             combine(
                 repository.observeSetsWithCounts(),
@@ -57,6 +57,6 @@ class SetLevelsViewModel @Inject constructor(
         }
     }
 
-    /** Level-Chip geklickt → Fragen dieses Levels laden. */
+    /** level-Chip geklickt → questions dieses Levels load. */
     fun selectLevel(level: Int) { selectedLevel.value = level }
 }

@@ -1,6 +1,6 @@
 package com.nedab.quizbit.ui.navigation
 
-// Zweispaltiges Master-Detail (Tablet), adaptiert aus dem offiziellen Nav3-Recipe
+// Zweispaltiges Master-Detail (Tablet), adaptiert from dem offiziellen Nav3-Recipe
 // (github.com/android/nav3-recipes, ListDetailScene.kt – Apache-2.0, © 2025 The Android Open Source Project,
 //  siehe CREDITS.md). Angepasst: eigenes Package, Detail-Placeholder, Dp-Schwelle statt WindowSizeClass.
 
@@ -27,12 +27,12 @@ import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
 
-/** Ab dieser Breite zweispaltig (Tablet). */
+/** Two-pane from this width on (tablet). */
 const val LIST_DETAIL_MIN_WIDTH_DP = 840f
 
 /**
- * Szene mit Liste links (40 %) und Detail rechts (60 %) – auf breiten Screens (≥ [LIST_DETAIL_MIN_WIDTH_DP] dp).
- * Auf schmalen Screens greift der Default (Single-Pane) – dann ist alles wie gehabt.
+ * Szene with Liste links (40 %) and Detail rechts (60 %) – auf breiten Screens (≥ [LIST_DETAIL_MIN_WIDTH_DP] dp).
+ * Auf schmalen Screens greift the Default (Single-Pane) – then ist alles how gehabt.
  */
 data class ListDetailScene<T : Any>(
     override val key: Any,
@@ -51,7 +51,7 @@ data class ListDetailScene<T : Any>(
             }
             Column(modifier = Modifier.weight(0.6f)) {
                 if (detailEntry != null) {
-                    // im Detail-Pane kein Zurück-Button (Liste ist ja sichtbar)
+                    // no back button in the detail pane (the list is visible)
                     CompositionLocalProvider(LocalBackButtonVisibility provides false) {
                         detailEntry.Content()
                     }
@@ -71,21 +71,21 @@ data class ListDetailScene<T : Any>(
     companion object
 }
 
-/** Metadata-Keys (top-level, damit sie überall referenzierbar sind). */
+/** Metadata keys (top-level so they are referenceable everywhere). */
 object ListPaneKey : NavMetadataKey<Boolean>
 object DetailPaneKey : NavMetadataKey<Boolean>
 
-// typisierte Aliase für Map-Lookups (Metadata-Map ist Map<NavMetadataKey<*>, Any>)
+// typed aliases for map lookups (the metadata map is Map<NavMetadataKey<*>, Any>)
 val listPaneKey: NavMetadataKey<Boolean> = ListPaneKey
 val detailPaneKey: NavMetadataKey<Boolean> = DetailPaneKey
 
-/** Metadata für den Listen-Eintrag (zweispaltige Liste). */
+/** Metadata for the list entry (two-pane list). */
 fun listPaneMetadata() = metadata { put(ListPaneKey, true) }
 
-/** Metadata für den Detail-Eintrag (rechte Spalte). */
+/** Metadata for the detail entry (right column). */
 fun detailPaneMetadata() = metadata { put(DetailPaneKey, true) }
 
-/** Im Detail-Pane (zweispaltig) soll der Zurück-Button ausgeblendet sein (Default: true). */
+/** In the detail pane (two-pane) the back button should be hidden (default: true). */
 val LocalBackButtonVisibility = compositionLocalOf { true }
 
 class ListDetailSceneStrategy<T : Any>(
@@ -96,7 +96,7 @@ class ListDetailSceneStrategy<T : Any>(
     override fun SceneStrategyScope<T>.calculateScene(entries: List<NavEntry<T>>): Scene<T>? {
         if (!isWide) return null
         val listEntry = entries.findLast { it.metadata.containsKey(ListPaneKey.toString()) } ?: return null
-        // ohne offenes Detail (last entry ist nicht detail) -> null, dann Single-Pane (vermeidet ANR durch Doppel-Entry)
+        // without offenes Detail (last entry ist not detail) -> null, then Single-Pane (vermeidet ANR durch Doppel-Entry)
         val detailEntry = entries.lastOrNull()?.takeIf { it.metadata.containsKey(DetailPaneKey.toString()) } ?: return null
         return ListDetailScene(
             key = listEntry.contentKey,
@@ -108,18 +108,18 @@ class ListDetailSceneStrategy<T : Any>(
     }
 }
 
-/** Scene-Strategy, die ab [isWide] (z. B. maxWidth ≥ 840 dp) zweispaltig rendert; [detailPlaceholder] rechts, wenn kein Detail offen. */
+/** Scene-Strategy, the ab [isWide] (z. B. maxWidth ≥ 840 dp) zweispaltig rendert; [detailPlaceholder] rechts, when no Detail offen. */
 @Composable
 fun <T : Any> rememberListDetailSceneStrategy(
     isWide: Boolean,
     detailPlaceholder: @Composable (() -> Unit)? = null,
 ): ListDetailSceneStrategy<T> = remember(isWide, detailPlaceholder) { ListDetailSceneStrategy(isWide, detailPlaceholder) }
 
-/** Platzhalter-Text fürs leere Detail-Pane. */
+/** Placeholder text for the empty detail pane. */
 @Composable
 fun DetailPlaceholderText() {
     Text("Set links wählen", style = MaterialTheme.typography.bodyLarge)
 }
 
-/** Breite in dp (für die Schwelle) – aus BoxWithConstraints. */
+/** Width in dp (for the threshold) – from BoxWithConstraints. */
 fun Dp.toDpFloat(): Float = value

@@ -3,18 +3,17 @@ package com.nedab.quizbit.data
 import android.content.Context
 
 /**
- * Einmalige Migration des alten SharedPreferences-Fortschritts (Phase 0–2)
- * in das neue Level-System (Room).
+ * One-time migration of the old SharedPreferences progress (phase 0–2) into the new level system (Room).
  *
- * Alt: Fortschritt in "quiz_prefs" als "id:kasten;…" mit kasten 1..5 und id = "q" + text.hashCode().
- * Neu: Level 0..4 (L0..L4) in der Room-Tabelle level_states → kasten 1..5 wird zu L0..L4 (kasten - 1).
+ * Old: progress in "quiz_prefs" as "id:box;…" with box 1..5 and id = "q" + text.hashCode().
+ * New: level 0..4 (L0..L4) in the Room table level_states -> box 1..5 becomes L0..L4 (box - 1).
  */
 object LegacyMigration {
 
     private const val PREFS_NAME = "quiz_prefs"
     private const val KEY_BOXES = "boxes"
 
-    /** Liest die alte Box-Verteilung als Map legacyId -> kasten (1..5). */
+    /** Reads the old box distribution as a map legacyId -> box (1..5). */
     fun readLegacyBoxes(context: Context): Map<String, Int> {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         return prefs.getString(KEY_BOXES, null)
@@ -29,9 +28,8 @@ object LegacyMigration {
     }
 
     /**
-     * Level (0..4) für eine neu importierte Frage mit Text [questionText]:
-     * gibt es einen alten Eintrag (gleicher Text → gleiche legacyId), wird dessen
-     * Kasten übernommen (kasten 1..5 → L0..L4), sonst [NEW_LEVEL] (L0).
+     * Level (0..4) for a newly imported question with text [questionText]:
+     * if there is an old entry (same text -> same legacyId), its box is kept (box 1..5 -> L0..L4), else [NEW_LEVEL] (L0).
      */
     fun levelFor(questionText: String, legacyBoxes: Map<String, Int>): Int {
         val legacyId = "q${questionText.hashCode()}"

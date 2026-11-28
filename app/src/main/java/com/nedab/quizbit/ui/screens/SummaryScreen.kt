@@ -27,8 +27,8 @@ import com.nedab.quizbit.ui.components.AppOutlinedButton
 import com.nedab.quizbit.ui.components.QuizTopAppBar
 
 /**
- * Auswertung nach einer Runde: Score, „Nochmal üben“,
- * „Ergebnis teilen“ (ShareSheet – die Kanal-Icons kommen vom System) und zurück zur Liste.
+ * Summary after a round: score, "practice again",
+ * „Ergebnis share“ (ShareSheet – the Kanal-Icons kommen from system) and back zur Liste.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,7 +74,7 @@ fun SummaryScreen(
             AppButton(
                 text = "Ergebnis teilen",
                 onClick = {
-                    // Ergebnis als Text teilen – ShareSheet zeigt WhatsApp/Instagram/etc.
+                    // Ergebnis als text share – ShareSheet zeigt WhatsApp/Instagram/etc.
                     val text = "QuizBit: $correct von $total richtig! 🎉 (App: QuizBit)"
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"

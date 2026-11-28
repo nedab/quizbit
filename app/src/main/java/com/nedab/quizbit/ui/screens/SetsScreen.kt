@@ -74,13 +74,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Start-Screen „Meine Sets": Liste aller importierten Sets + Import (CSV/Markdown/JSON)
- * + Beispielfragen. SAF-Dateipicker, Größencheck vor dem Lesen, Datei-IO auf Dispatchers.IO.
+ * Start-Screen „Meine Sets": Liste aller importierten Sets + import (CSV/Markdown/JSON)
+ * + sample questions. SAF file picker, size check before reading, file IO on Dispatchers.IO.
  */
-/** Was der Konflikt-Dialog braucht, um „Ersetzen"/„Ergänzen" auszuführen. */
+/** What the conflict dialog needs to run "replace"/"append". */
 private data class ImportRequest(val content: String, val fileName: String, val legacyBoxes: Map<String, Int>)
 
-/** Import-Vorschau: geparster Inhalt + (editierbarer) Set-Name – Speichern erst nach „Importieren“. */
+/** import-preview: geparster content + (editierbarer) set name – save erst after „import“. */
 private data class PreviewData(
     val content: String,
     val fileName: String,
@@ -88,7 +88,7 @@ private data class PreviewData(
     val legacyBoxes: Map<String, Int>,
 )
 
-/** Konflikt-Dialog: alter Set-Name + ID. */
+/** Konflikt-dialog: alter set name + ID. */
 private data class ConflictPending(val existingSetId: String, val setName: String)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -109,27 +109,27 @@ fun SetsScreen(
     val snackbar = remember { SnackbarHostState() }
     var menuOpen by remember { mutableStateOf(false) }
     var conflict by remember { mutableStateOf<ConflictPending?>(null) }
-    var pendingUri by remember { mutableStateOf<Uri?>(null) } // nur merken – Lesen läuft auf Dispatchers.IO
+    var pendingUri by remember { mutableStateOf<Uri?>(null) } // only remember it – reading happens on Dispatchers.IO
     var lastImport by remember { mutableStateOf<ImportRequest?>(null) }
     var preview by remember { mutableStateOf<PreviewData?>(null) } // Import-Vorschau vor dem Speichern
-    var showPasteDialog by remember { mutableStateOf(false) }    // „Text einfügen" (Markdown/CSV)
+    var showPasteDialog by remember { mutableStateOf(false) }    // "paste text" (Markdown/CSV)
     var showSamplesDialog by remember { mutableStateOf(false) }  // Beispielfragen-Auswahl
 
-    // Sammlungs-Filter aus dem NavKey übernehmen
+    // take the collection filter from the NavKey
     LaunchedEffect(collectionId) { viewModel.setCollectionFilter(collectionId) }
 
-    // Datei wählen (SAF) – der Callback merkt sich nur die Uri
+    // pick file (SAF) – the callback only remembers the Uri
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         pendingUri = uri
     }
 
-    // Lesen + Größencheck + Import. Datei-IO nie auf dem Main-Thread (sonst ANR bei großen Dateien).
+    // read + size check + import. File IO never on the main thread (otherwise ANR with big files).
     LaunchedEffect(pendingUri) {
         val uri = pendingUri ?: return@LaunchedEffect
         pendingUri = null
         val (name, size) = withContext(Dispatchers.IO) { dateiInfo(context, uri) }
-        // Grob-Prüfung in Bytes vor dem Lesen (Bytes >= Zeichen, also konservativ);
-        // das Zeichen-Limit greift zusätzlich im Parser.
+        // Grob-check in Bytes before dem Lesen (Bytes >= chars, also konservativ);
+        // the char limit applies additionally in the parser.
         if (size > QuestionParser.MAX_CONTENT_CHARS) {
             snackbar.showSnackbar("❌ „$name“ ist zu groß (max. 5 MB). Bitte kleinere Datei wählen.")
             return@LaunchedEffect
@@ -141,14 +141,14 @@ fun SetsScreen(
         }
         val legacyBoxes = withContext(Dispatchers.IO) { LegacyMigration.readLegacyBoxes(context) }
         lastImport = ImportRequest(content, name, legacyBoxes)
-        // erst Vorschau zeigen – speichern passiert nach „Importieren" im Dialog
+        // erst preview zeigen – save passiert after „import" im dialog
         when (val parsed = QuestionParser.parse(content, name)) {
             is ParseResult.Success -> preview = PreviewData(content, name, parsed, legacyBoxes)
             is ParseResult.Error -> snackbar.showSnackbar("❌ ${parsed.message}")
         }
     }
 
-    // Events (Import-Ergebnis etc.) als Snackbar / Konflikt-Dialog
+    // events (import-Ergebnis etc.) als snackbar / Konflikt-dialog
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
@@ -180,7 +180,7 @@ fun SetsScreen(
                             tint = MaterialTheme.colorScheme.onPrimary,
                         )
                     }
-                    // ⋮-Overflow-Menü: Einstieg ins Menü/Settings
+                    // ⋮-Overflow-menu: Einstieg ins menu/Settings
                     Box {
                         IconButton(
                             onClick = { menuOpen = true },
@@ -196,7 +196,7 @@ fun SetsScreen(
                             expanded = menuOpen,
                             onDismissRequest = { menuOpen = false },
                         ) {
-                            // Version + Build direkt sichtbar im Menü (User 2026-11-28)
+                            // version + build direkt visible im menu (User 2026-11-28)
                             val info = context.packageManager.getPackageInfo(context.packageName, 0)
                             val build = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
                             DropdownMenuItem(
@@ -230,7 +230,7 @@ fun SetsScreen(
                 is SetsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
                 is SetsUiState.Error -> Text(stringResource(R.string.error_fmt, s.message), color = LocalExtendedColors.current.error)
                 is SetsUiState.Success -> {
-                    // Beispiel-Set-Kacheln (User-Todo 2026-11-28): nur Sets, die noch nicht geladen sind
+                    // Beispiel-Set-tiles (User-Todo 2026-11-28): nur Sets, the still not loaded sind
                     if (s.missingSamples.isNotEmpty()) {
                         Text(stringResource(R.string.samples_title), style = MaterialTheme.typography.titleMedium)
                         Row(
@@ -250,7 +250,7 @@ fun SetsScreen(
                             }
                         }
                     }
-                    // Flow: Direkteinstieg „Heute lernen" (1 Klick ins Quiz) + Streak-Anzeige
+                    // Flow: Direkteinstieg „Heute lernen" (1 tap ins Quiz) + streak-Anzeige
                     if (s.sets.isNotEmpty()) {
                         val first = s.sets.first()
                         AppButton(
@@ -266,7 +266,7 @@ fun SetsScreen(
                             )
                         }
                     }
-                    // Filter-Chips: „Alle“ + jede Sammlung
+                    // Filter-Chips: „Alle“ + jede collection
                     if (s.collections.isNotEmpty()) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(
@@ -330,7 +330,7 @@ fun SetsScreen(
         }
     }
 
-    // Dialog: Beispielfragen wählen (jedes Set geht durch die Import-Vorschau)
+    // dialog: choose sample questions (each set goes through the import preview)
     if (showSamplesDialog) {
         val samples = listOf(
             "Allgemeinwissen" to SampleSets.ALLGEMEINWISSEN,
@@ -365,7 +365,7 @@ fun SetsScreen(
         )
     }
 
-    // Dialog: Text einfügen (Markdown-Tasklist oder CSV) – danach kommt die Vorschau
+    // dialog: paste text (Markdown tasklist or CSV) – then the preview
     if (showPasteDialog) {
         var text by remember { mutableStateOf("") }
         AlertDialog(
@@ -399,7 +399,7 @@ fun SetsScreen(
         )
     }
 
-    // Import-Vorschau vor dem Speichern: Set-Name editierbar, Fragen + Warnungen sichtbar
+    // import-preview before dem save: set name editable, questions + warnings visible
     preview?.let { p ->
         var name by remember(p) { mutableStateOf(p.parsed.setName) }
         AlertDialog(
@@ -444,7 +444,7 @@ fun SetsScreen(
         )
     }
 
-    // Konflikt-Dialog beim Re-Import: Ersetzen / Ergänzen / Abbrechen
+    // conflict dialog on re-import: replace / append / cancel
     conflict?.let { pending ->
         val import = lastImport
         AlertDialog(
@@ -476,7 +476,7 @@ fun SetsScreen(
     }
 }
 
-/** Eine Beispiel-Set-Kachel (Icon + Name), klickbar zum Laden. */
+/** Eine Beispiel-Set-tile (Icon + Name), klickbar zum load. */
 @Composable
 private fun SampleTileCard(tile: SampleTile, onClick: () -> Unit) {
     Card(
@@ -497,7 +497,7 @@ private fun SampleTileCard(tile: SampleTile, onClick: () -> Unit) {
     }
 }
 
-/** Liest Dateiname und Größe über SAF – muss auf Dispatchers.IO laufen. */
+/** Reads file name and size via SAF – must run on Dispatchers.IO. */
 private fun dateiInfo(context: Context, uri: Uri): Pair<String, Long> {
     val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
         ?.use { c -> if (c.moveToFirst()) c.getString(0) else "datei.csv" } ?: "datei.csv"
@@ -506,11 +506,11 @@ private fun dateiInfo(context: Context, uri: Uri): Pair<String, Long> {
     return name to size
 }
 
-/** Liest den Datei-Inhalt als UTF-8-Text – muss auf Dispatchers.IO laufen. */
+/** Liest the file-content als UTF-8-text – muss auf Dispatchers.IO laufen. */
 private fun dateiLesen(context: Context, uri: Uri): String? =
     context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
 
-/** Eine Set-Karte in der Liste (Touch-Ziel mind. 48 dp). */
+/** Eine Set-Karte in the Liste (touch target mind. 48 dp). */
 @Composable
 private fun SetCard(set: SetItem, onClick: () -> Unit) {
     Card(

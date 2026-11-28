@@ -1,25 +1,25 @@
 package com.nedab.quizbit.ui.components
 
 /**
- * Mini-LaTeX-Parser (nur Lesen) für die Mathe-Teilmenge unserer Fragen – **ohne WebView/JS**
- * (der KaTeX-WebView-Ansatz funktionierte nicht, Nutzer-Meldung 2026-11-27).
+ * Mini-LaTeX-parser (nur Lesen) for the Mathe-Teilmenge unserer questions – **without WebView/JS**
+ * (the KaTeX-WebView-Ansatz funktionierte not, Nutzer-Meldung 2026-11-27).
  *
- * Unterstützt: `\frac{a}{b}` (auch dfrac/tfrac), `\sqrt{x}` / `\sqrt[n]{x}`, Hoch-/Tiefstellung
- * `x^{2}` / `x_i`, griechische Buchstaben und Operatoren (→ Unicode-Zeichen, siehe [symbolChar]),
- * `\left`/`\right` (werden ignoriert, Klammer bleibt Klartext), Abstände (`\, \; \quad`).
- * Unbekannte Befehle werden als Klartext `\name` gerendert – der Parser crasht nie.
+ * Supports: `\frac{a}{b}` (incl. dfrac/tfrac), `\sqrt{x}` / `\sqrt[n]{x}`, superscript/subscript
+ * `x^{2}` / `x_i`, griechische Buchstaben and Operatoren (→ Unicode-chars, siehe [symbolChar]),
+ * `\left`/`\right` (are ignored, the bracket stays plain text), spacing (`\, \; \quad`).
+ * Unbekannte Befehle werden als Klartext `\name` gerendert – the parser crasht never.
  *
- * Sicherheit: Verschachtelung ist auf [MAX_DEPTH] begrenzt (bösartige `$…$`-Inhalte aus CSV
- * können keinen StackOverflow auslösen); bei Fehler liefert [parse] null → Klartext-Fallback.
+ * security: Verschachtelung ist auf [MAX_DEPTH] begrenzt (malicious `$…$`-Inhalte from CSV
+ * can't cause a StackOverflow); on error [parse] returns null -> plain-text fallback.
  */
 
-/** Ein Segment eines Textes: Klartext oder Mathe (`$…$`). */
+/** Ein Segment eines Textes: Klartext or Mathe (`$…$`). */
 sealed interface MathSegment {
     data class Plain(val text: String) : MathSegment
     data class Math(val latex: String) : MathSegment
 }
 
-/** Ein Knoten des Math-Baums. */
+/** Ein Knoten the Math-Baums. */
 sealed interface MathNode {
     data class Seq(val items: List<MathNode>) : MathNode
     data class Text(val s: String) : MathNode
@@ -29,7 +29,7 @@ sealed interface MathNode {
     data class Symbol(val name: String) : MathNode
 }
 
-/** Zerlegt [text] an `$…$` in Klartext-/Mathe-Segmente. `\$` ist ein literales Dollarzeichen. */
+/** Zerlegt [text] an `$…$` in Klartext-/Mathe-Segmente. `\$` ist a literales Dollarzeichen. */
 fun splitMathSegments(text: String): List<MathSegment> {
     val out = mutableListOf<MathSegment>()
     var start = 0
@@ -49,7 +49,7 @@ fun splitMathSegments(text: String): List<MathSegment> {
         i++
     }
     val rest = text.substring(start)
-    // ungerades $ am Ende: Rest ist Klartext (mit dem $ davor)
+    // ungerades $ am Ende: Rest ist Klartext (with dem $ davor)
     out.add(if (inMath) MathSegment.Plain("$" + rest) else MathSegment.Plain(rest))
     return out
         .filter { it !is MathSegment.Plain || it.text.isNotEmpty() }
@@ -58,19 +58,19 @@ fun splitMathSegments(text: String): List<MathSegment> {
 
 object MathLatex {
 
-    /** Maximale Verschachtelungstiefe (Schutz gegen bösartige Eingaben). */
+    /** Maximale Verschachtelungstiefe (Schutz gegen malicious input). */
     const val MAX_DEPTH = 32
 
     /**
-     * Parst eine Mathe-Teilmenge (Inhalt zwischen `$` und `$`) zu einem Math-Baum.
-     * Liefert null bei ungültigem LaTeX – der Aufrufer zeigt dann den Rohtext an.
+     * Parst a Mathe-Teilmenge (content zwischen `$` and `$`) zu a Math-Baum.
+     * Returns null on invalid LaTeX – the caller then shows the raw text.
      */
     fun parse(input: String): List<MathNode>? = Parser(input).parseSeq(depth = 0, stop = null)
 
-    /** Bildet einen LaTeX-Befehlsnamen auf ein Unicode-Zeichen ab; unbekannt → `\name` als Text. */
+    /** Bildet einen LaTeX-Befehlsnamen auf a Unicode-chars ab; unbekannt → `\name` als text. */
     fun symbolChar(name: String): String = SYMBOLS[name] ?: "\\$name"
 
-    /** Griechische Buchstaben + Operatoren + Pfeile (kleine, übliche Teilmenge). */
+    /** Greek letters + operators + arrows (small, common subset). */
     private val SYMBOLS = mapOf(
         "alpha" to "α", "beta" to "β", "gamma" to "γ", "delta" to "δ", "epsilon" to "ε",
         "zeta" to "ζ", "eta" to "η", "theta" to "θ", "iota" to "ι", "kappa" to "κ",
@@ -78,7 +78,7 @@ object MathLatex {
         "sigma" to "σ", "tau" to "τ", "phi" to "φ", "chi" to "χ", "psi" to "ψ", "omega" to "ω",
         "Gamma" to "Γ", "Delta" to "Δ", "Theta" to "Θ", "Lambda" to "Λ", "Xi" to "Ξ",
         "Pi" to "Π", "Sigma" to "Σ", "Phi" to "Φ", "Psi" to "Ψ", "Omega" to "Ω",
-        // Mal-Zeichen als Punkt (·), wie in Deutschland üblich – nicht × (User-Wunsch 2026-11-27)
+        // multiplication as a dot (·), as usual in Germany – not × (user request 2026-11-27)
         "times" to "·", "div" to "÷", "cdot" to "·", "pm" to "±", "mp" to "∓",
         "neq" to "≠", "leq" to "≤", "le" to "≤", "geq" to "≥", "ge" to "≥", "approx" to "≈",
         "equiv" to "≡", "infty" to "∞", "partial" to "∂", "nabla" to "∇", "in" to "∈",
@@ -89,7 +89,7 @@ object MathLatex {
         "otimes" to "⊗", "ldots" to "…", "cdots" to "⋯",
     )
 
-    // ---------------------------------------------------------- Parser
+    // ---------------------------------------------------------- parser
 
     private class Parser(val s: String) {
         var pos = 0
@@ -97,7 +97,7 @@ object MathLatex {
         fun atEnd() = pos >= s.length
         fun peek(): Char = if (atEnd()) '\u0000' else s[pos]
 
-        /** Parst bis Dateiende (stop = null) oder bis [stop] (nicht konsumiert). null bei Fehler. */
+        /** Parst bis Dateiende (stop = null) or bis [stop] (not konsumiert). null bei error. */
         fun parseSeq(depth: Int, stop: Char?): List<MathNode>? {
             if (depth > MAX_DEPTH) return null
             val out = mutableListOf<MathNode>()
@@ -105,7 +105,7 @@ object MathLatex {
                 val c = s[pos]
                 if (stop != null && c == stop) return out
                 when (c) {
-                    '}' -> return null // schließende Klammer ohne Gruppe
+                    '}' -> return null // closing brace without group
                     '{' -> return null
                     '\\' -> {
                         pos++
@@ -127,7 +127,7 @@ object MathLatex {
                                 val radicand = readGroup(depth) ?: return null
                                 out.add(MathNode.Sqrt(index, radicand))
                             }
-                            "left", "right" -> Unit // Klammer-Größe egal: nächstes Zeichen bleibt Klartext
+                            "left", "right" -> Unit // bracket size doesn't matter: the next char stays plain text
                             "quad" -> out.add(MathNode.Text("    "))
                             "qquad" -> out.add(MathNode.Text("        "))
                             ",", ":", ";", "!", " " -> out.add(MathNode.Text(" ")) // spacing
@@ -154,7 +154,7 @@ object MathLatex {
             return if (stop != null) null else out // Dateiende bei offenem Block → Fehler
         }
 
-        /** Liest einen Befehlsnamen nach `\` (Buchstaben) oder ein Einzelzeichen (`\,`, `\(` …). */
+        /** Liest einen Befehlsnamen after `\` (Buchstaben) or a Einzelzeichen (`\,`, `\(` …). */
         private fun readCommandName(): String? {
             if (atEnd()) return null
             val c = s[pos]
@@ -167,7 +167,7 @@ object MathLatex {
             return s.substring(start, pos)
         }
 
-        /** Liest eine Gruppe `{…}` oder ein einzelnes Atom (Zeichen/Befehl) als einen Knoten. */
+        /** Liest a Gruppe `{…}` or a einzelnes Atom (chars/Befehl) als einen Knoten. */
         private fun readGroup(depth: Int): MathNode? {
             if (peek() == '{') {
                 pos++
@@ -190,7 +190,7 @@ object MathLatex {
             }
         }
 
-        /** Ein einzelner Knoten, sonst Seq – aufeinanderfolgende Text-Nodes werden verschmolzen. */
+        /** Ein einzelner Knoten, otherwise Seq – aufeinanderfolgende text-Nodes werden verschmolzen. */
         private fun wrap(nodes: List<MathNode>): MathNode {
             val merged = mutableListOf<MathNode>()
             for (n in nodes) {

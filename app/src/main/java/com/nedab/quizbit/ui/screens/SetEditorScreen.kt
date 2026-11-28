@@ -45,8 +45,8 @@ import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
 
 /**
- * Set-Editor: Set direkt am Handy erstellen/bearbeiten (viral für Jugendliche – kein PC nötig).
- * Name + Fragen (Text, 3 Optionen, richtige per Radio). „Speichern" legt an oder ersetzt.
+ * Set editor: create/edit a set directly on the phone (viral for young users – no PC needed).
+ * Name + questions (text, 3 options, richtige per Radio). „save" legt an or ersetzt.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -98,7 +98,7 @@ fun SetEditorScreen(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
-            // Set-Größe in QR-Codes (User-Todo 2026-11-28): >1 Code = zu groß für einfachen QR-Share
+            // set size in QR codes (user todo 2026-11-28): >1 code = too big for a simple QR share
             if (state.qrCodeCount > 0) {
                 Text(
                     text = if (state.qrCodeCount == 1) {
