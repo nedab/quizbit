@@ -342,6 +342,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Set-Karten sind jetzt direkt sichtbar. Share-Card: Set-Name + verdiente Badge-Icons + APK-Link (releases/latest).
   Quiz shuffelt Optionen (Test fix: correctIndex dynamisch). 73/73 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend, 11):** Version tiefer gestapelt (User: „v1 = präsentierfähig“): v0.9.0 → **v0.5.0**
+  (versionName + Tag/Release neu als v0.5.0, v0.9.0 zurückgezogen); Alpha-Hinweis jetzt versionslos „0.x“.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

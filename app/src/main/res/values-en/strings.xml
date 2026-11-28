@@ -22,7 +22,7 @@
     <string name="abbrechen_7">Abbrechen</string>
     <string name="abbrechen_8">Abbrechen</string>
     <string name="abbrechen_9">Abbrechen</string>
-    <string name="about_early">⚠️ Early version (0.9.x) – use at your own risk. Feedback welcome (GitHub issues)!</string>
+    <string name="about_early">⚠️ Early version (0.x) – use at your own risk. Feedback welcome (GitHub issues)!</string>
     <string name="about_license">About &amp; license</string>
     <string name="about_text">Version %1$s · Build %2$s
 

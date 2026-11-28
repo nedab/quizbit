@@ -230,12 +230,12 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     ShareSheet, Link als QR); ✅ Share-Card trägt jetzt den App-Link unten; ✅ QR im Über-Dialog;
     ✅ **Home-Screen-Widget** (`ui/widget/`, RemoteViews, kein neue Dependency): fällige Fragen (L0–L1, alle Sets)
     + Streak, Tap öffnet App; aktualisiert bei App-Start (MainActivity.onResume) + 30-min-Refresh + Broadcast.
-  - [x] **v0.9.0 Early Release ✅ (2026-11-28):** GitHub Release https://github.com/nedab/quizbit/releases/tag/v0.9.0
+  - [x] **v0.5.0 Early Release ✅ (2026-11-28):** GitHub Release https://github.com/nedab/quizbit/releases/tag/v0.5.0 (v0.9.0-Tag zurückgezogen – User: v1 soll präsentierfähig bedeuten)
     mit signierter APK (apksigner verify OK, CN=nedab) + Alpha-Hinweis in Release-Notes UND im Über-Dialog der App
-    („Frühe Version – Nutzung auf eigene Gefahr“). versionName 0.9.0; v1.0.0 = erste stabile Version.
+    („Frühe Version – Nutzung auf eigene Gefahr“). versionName 0.5.0; v1.0.0 = präsentierfähig/stabil.
     Security-Audit vorher: keine Secrets im Repo, 2 optionale Permissions, R8, Dependency Verification, 72/72 Tests.
   - [ ] F-Droid-MR + Wiki-Push (nach erstem Web-Edit; Wiki-Staging deutsch)
-  - ⏸️ **F-Droid auf PAUSE (User 2026-11-28):** APK über GitHub-Releases reicht erstmal (v0.9.0). Unterlagen liegen bereit (`fdroid/`, `docs/f-droid.md`).
+  - ⏸️ **F-Droid auf PAUSE (User 2026-11-28):** APK über GitHub-Releases reicht erstmal (v0.5.0). Unterlagen liegen bereit (`fdroid/`, `docs/f-droid.md`).
   - [ ] **TODO (User 2026-11-28):** Popups checken – Konflikt-Popup beim Set-Import (gleicher Name) ist zu kurz.
     Wahrscheinliche Ursache: Snackbars laufen mit `SnackbarDuration.Short` (4 s) → für Konflikt/Fehler `Long`/`Indefinite`
     mit „OK“-Action. Alle Dialoge/Snackbars systematisch auf Ablesbarkeit prüfen (auch lange Texte).

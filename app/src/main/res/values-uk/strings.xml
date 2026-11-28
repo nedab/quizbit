@@ -22,7 +22,7 @@
     <string name="abbrechen_7">Abbrechen</string>
     <string name="abbrechen_8">Abbrechen</string>
     <string name="abbrechen_9">Abbrechen</string>
-    <string name="about_early">⚠️ Рання версія (0.9.x) — використовуйте на власний розсуд. Зауваження — через issues на GitHub!</string>
+    <string name="about_early">⚠️ Рання версія (0.x) — використовуйте на власний розсуд. Зауваження — через issues на GitHub!</string>
     <string name="about_license">Про застосунок і ліцензію</string>
     <string name="about_text">Версія %1$s · збірка %2$s
 
