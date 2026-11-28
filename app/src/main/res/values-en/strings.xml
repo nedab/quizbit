@@ -80,6 +80,8 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="conflict_snackbar">⚠ &quot;%1$s&quot; already exists – please use a different name or delete the set first</string>
     <string name="conflict_text">&quot;%1$s&quot; already exists. What should happen with the new file?</string>
     <string name="conflict_title">Set already exists</string>
+    <string name="copy_repo">Copy GitHub repo link</string>
+    <string name="copy_wiki">Copy wiki link</string>
     <string name="correct_of">Correct: %1$d of %2$d</string>
     <string name="create">Create</string>
     <string name="created_fmt">✅ Collection &quot;%1$s&quot; created</string>
@@ -139,6 +141,9 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="level_title">Level: %1$s</string>
     <string name="levels_questions">Levels &amp; questions (L0–L4)</string>
     <string name="light">Light</string>
+    <string name="link_copied">✅ Link copied to clipboard</string>
+    <string name="link_qr">Link as QR code</string>
+    <string name="link_qr_title">Share QuizBit link</string>
     <string name="load_file">Load CSV/Markdown file</string>
     <string name="loading">Loading …</string>
     <string name="manage_collections">Manage collections</string>
@@ -207,6 +212,8 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="quiz_title_selfcheck">Self-check</string>
     <string name="quizbit">QuizBit</string>
     <string name="quizbit_2">QuizBit</string>
+    <string name="recommend_app">Recommend the app</string>
+    <string name="recommend_title">Recommend QuizBit</string>
     <string name="reminder">Daily reminder at %1$s:00 🕕</string>
     <string name="reminder_at">Daily reminder at %1$s:00 🕕</string>
     <string name="reminder_hour_dec">One hour earlier</string>
@@ -254,10 +261,12 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Pick a set on the left</string>
     <string name="settings">Menu / Settings</string>
+    <string name="share_app_text">QuizBit – free offline flashcard app, no account, no ads: %1$s</string>
     <string name="share_card">Share as image</string>
     <string name="share_card_title">Share result card</string>
     <string name="share_result">Share result</string>
     <string name="share_result_text">QuizBit: %1$s of %2$s correct! 🎉 (App: QuizBit)</string>
+    <string name="share_section">Share &amp; links</string>
     <string name="share_set">Share set</string>
     <string name="sort">Sort</string>
     <string name="sort_created">Created (newest first)</string>

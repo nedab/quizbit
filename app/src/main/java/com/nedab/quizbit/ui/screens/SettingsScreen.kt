@@ -4,6 +4,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.heightIn
+import android.content.Intent
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalClipboardManager
+import com.nedab.quizbit.ui.AppLinks
+import com.nedab.quizbit.ui.components.QrCodeView
+import kotlinx.coroutines.launch
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -11,6 +19,7 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,9 +69,15 @@ fun SettingsScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showAbout by remember { mutableStateOf(false) }
+    var showLinkQr by remember { mutableStateOf(false) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val clipboard = LocalClipboardManager.current
+    val linkCopiedMsg = stringResource(R.string.link_copied)
 
     Scaffold(
         topBar = { QuizTopAppBar(title = stringResource(R.string.settings), onBack = onBack) },
+        snackbarHost = { SnackbarHost(snackbar) },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -130,6 +145,43 @@ fun SettingsScreen(
                 icon = painterResource(R.drawable.ic_info),
             )
 
+            // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
+            Text(stringResource(R.string.share_section), style = MaterialTheme.typography.titleMedium)
+            AppOutlinedButton(
+                text = stringResource(R.string.copy_repo),
+                onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(AppLinks.REPO_URL))
+                    scope.launch { snackbar.showSnackbar(linkCopiedMsg) }
+                },
+                icon = painterResource(R.drawable.ic_clipboard),
+            )
+            AppOutlinedButton(
+                text = stringResource(R.string.copy_wiki),
+                onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(AppLinks.WIKI_URL))
+                    scope.launch { snackbar.showSnackbar(linkCopiedMsg) }
+                },
+                icon = painterResource(R.drawable.ic_book),
+            )
+            val recommendText = stringResource(R.string.share_app_text, AppLinks.REPO_URL)
+            val recommendTitle = stringResource(R.string.recommend_title)
+            AppOutlinedButton(
+                text = stringResource(R.string.recommend_app),
+                onClick = {
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, recommendText)
+                    }
+                    context.startActivity(Intent.createChooser(intent, recommendTitle))
+                },
+                icon = painterResource(R.drawable.ic_share_variant),
+            )
+            AppOutlinedButton(
+                text = stringResource(R.string.link_qr),
+                onClick = { showLinkQr = true },
+                icon = painterResource(R.drawable.ic_qr),
+            )
+
             // badges (derived from global stats; earned = full color, locked = dimmed)
             Text(stringResource(R.string.badges_title), style = MaterialTheme.typography.titleMedium)
             androidx.compose.foundation.layout.FlowRow(
@@ -169,6 +221,23 @@ fun SettingsScreen(
 
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
+    }
+
+    // dialog: repo link as QR code (shareable by scanning – works offline, no account)
+    if (showLinkQr) {
+        AlertDialog(
+            onDismissRequest = { showLinkQr = false },
+            title = { Text(stringResource(R.string.link_qr_title)) },
+            text = {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    QrCodeView(content = AppLinks.REPO_URL, modifier = Modifier.size(220.dp))
+                    Text(AppLinks.REPO_URL, style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLinkQr = false }) { Text(stringResource(R.string.ok)) }
+            },
+        )
     }
 }
 

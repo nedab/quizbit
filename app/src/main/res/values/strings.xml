@@ -80,6 +80,8 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="conflict_snackbar">⚠ „%1$s“ gibt es schon – bitte Datei/QR mit anderem Namen oder Set löschen</string>
     <string name="conflict_text">„%1$s“ gibt es bereits. Was soll mit der neuen Datei passieren?</string>
     <string name="conflict_title">Set existiert schon</string>
+    <string name="copy_repo">GitHub-Repo-Link kopieren</string>
+    <string name="copy_wiki">Wiki-Link kopieren</string>
     <string name="correct_of">Richtig: %1$d von %2$d</string>
     <string name="create">Anlegen</string>
     <string name="created_fmt">✅ Sammlung „%1$s“ angelegt</string>
@@ -139,6 +141,9 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="level_title">Level: %1$s</string>
     <string name="levels_questions">Level &amp; Fragen ansehen (L0–L4)</string>
     <string name="light">Hell</string>
+    <string name="link_copied">✅ Link in die Zwischenablage kopiert</string>
+    <string name="link_qr">Link als QR-Code</string>
+    <string name="link_qr_title">QuizBit-Link teilen</string>
     <string name="load_file">CSV-/Markdown-Datei laden</string>
     <string name="loading">Lade …</string>
     <string name="manage_collections">Sammlungen verwalten</string>
@@ -207,6 +212,8 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="quiz_title_selfcheck">Selbst-Check</string>
     <string name="quizbit">QuizBit</string>
     <string name="quizbit_2">QuizBit</string>
+    <string name="recommend_app">App weiterempfehlen</string>
+    <string name="recommend_title">QuizBit weiterempfehlen</string>
     <string name="reminder">Tägliche Erinnerung um 18 Uhr 🕕</string>
     <string name="reminder_at">Tägliche Erinnerung um %1$s Uhr 🕕</string>
     <string name="reminder_hour_dec">Eine Stunde früher</string>
@@ -254,10 +261,12 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Set links wählen</string>
     <string name="settings">Menü / Einstellungen</string>
+    <string name="share_app_text">QuizBit – kostenlose Offline-Lernkarten-App ohne Konto und Werbung: %1$s</string>
     <string name="share_card">Als Bild teilen</string>
     <string name="share_card_title">Ergebnis-Karte teilen</string>
     <string name="share_result">Ergebnis teilen</string>
     <string name="share_result_text">QuizBit: %1$s von %2$s richtig! 🎉 (App: QuizBit)</string>
+    <string name="share_section">Teilen &amp; Links</string>
     <string name="share_set">Set teilen</string>
     <string name="sort">Sortieren</string>
     <string name="sort_created">Erstellt (neueste zuerst)</string>

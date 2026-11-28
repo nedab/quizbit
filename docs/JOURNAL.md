@@ -276,6 +276,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Format-Strings (OK, Quiz, L%1$d…). Verbleibende deutsche Strings nur noch Parser/VM-Fehlermeldungen (Parkplatz §8,
   Plan: UserMessage+resId). 72/72 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend):** Settings-Sektion „Teilen & Links“: Repo-Link kopieren, Wiki-Link kopieren
+  (Zwischenablage + Snackbar), „App weiterempfehlen“ (ACTION_SEND mit fertigem Text + Repo-URL → ShareSheet
+  mit WhatsApp & Co.), „Link als QR-Code“ (Dialog mit QrCodeView). Links als Konstanten in `ui/AppLinks.kt`
+  (nicht lokalisiert). Emulator de-DE verifiziert. 72/72 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
