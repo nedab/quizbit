@@ -280,7 +280,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Pick a set on the left</string>
     <string name="settings">Menu / Settings</string>
-    <string name="share_app_text">QuizBit – free offline flashcard app, no account, no ads: %1$s</string>
+    <string name="share_app_text">QuizBit – free offline flashcard app, no account, no ads. Signed APK here: %1$s</string>
     <string name="share_card">Share as image</string>
     <string name="share_card_title">Share result card</string>
     <string name="share_result">Share result</string>

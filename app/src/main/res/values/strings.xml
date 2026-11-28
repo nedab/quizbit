@@ -280,7 +280,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Set links wählen</string>
     <string name="settings">Menü / Einstellungen</string>
-    <string name="share_app_text">QuizBit – kostenlose Offline-Lernkarten-App ohne Konto und Werbung: %1$s</string>
+    <string name="share_app_text">QuizBit – kostenlose Offline-Lernkarten-App ohne Konto und Werbung. APK (signiert) gibt es hier: %1$s</string>
     <string name="share_card">Als Bild teilen</string>
     <string name="share_card_title">Ergebnis-Karte teilen</string>
     <string name="share_result">Ergebnis teilen</string>

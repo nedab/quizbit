@@ -330,6 +330,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **2026-11-28 (abend, 7):** Dep-Batch 2: camerax 1.7.0 + GitHub-Actions auf v7/v6 (4b78312), PRs #1–#5 geschlossen;
   nur #6 (compose-bom, braucht compileSdk 38) bleibt offen. TODO Homescreen-Karussell in §8 notiert.
 
+- **2026-11-28 (abend, 8):** Weiterempfehlen-Link zeigt jetzt auf die **Releases-Seite mit der signierten APK**
+  (`AppLinks.RELEASES_URL` = …/releases/latest): Share-Text („APK (signiert) gibt es hier: …“), Share-Card unten,
+  QR-Codes in Settings + Über-Dialog. „Repo/Wiki kopieren“ bleibt bewusst der Repo-Link. 72/72 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

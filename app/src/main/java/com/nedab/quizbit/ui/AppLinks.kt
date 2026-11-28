@@ -7,4 +7,6 @@ package com.nedab.quizbit.ui
 object AppLinks {
     const val REPO_URL = "https://github.com/nedab/quizbit"
     const val WIKI_URL = "https://github.com/nedab/quizbit/wiki"
+    /** Releases-Seite mit der signierten APK – das ist der Link fürs Weiterempfehlen/QR (User 2026-11-28). */
+    const val RELEASES_URL = "https://github.com/nedab/quizbit/releases/latest"
 }

@@ -280,7 +280,7 @@
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Оберіть набір ліворуч</string>
     <string name="settings">Меню / Налаштування</string>
-    <string name="share_app_text">QuizBit – безкоштовний офлайн-додаток для карток без акаунта й реклами: %1$s</string>
+    <string name="share_app_text">QuizBit – безкоштовний офлайн-додаток карток без акаунта й реклами. Підписаний APK тут: %1$s</string>
     <string name="share_card">Поділитися як зображення</string>
     <string name="share_card_title">Поділитися карткою результату</string>
     <string name="share_result">Поділитися результатом</string>

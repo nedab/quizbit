@@ -106,7 +106,7 @@ object ShareCardRenderer {
             textSize = 34f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText(AppLinks.REPO_URL.removePrefix("https://"), WIDTH / 2f, 990f, linkPaint)
+        canvas.drawText(AppLinks.RELEASES_URL.removePrefix("https://"), WIDTH / 2f, 990f, linkPaint)
 
         val dir = File(context.cacheDir, "share").apply { mkdirs() }
         val file = File(dir, "quizbit_result.png")

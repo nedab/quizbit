@@ -212,7 +212,7 @@ fun SettingsScreen(
                 },
                 icon = painterResource(R.drawable.ic_book),
             )
-            val recommendText = stringResource(R.string.share_app_text, AppLinks.REPO_URL)
+            val recommendText = stringResource(R.string.share_app_text, AppLinks.RELEASES_URL)
             val recommendTitle = stringResource(R.string.recommend_title)
             AppOutlinedButton(
                 text = stringResource(R.string.recommend_app),
@@ -335,8 +335,8 @@ fun SettingsScreen(
             title = { Text(stringResource(R.string.link_qr_title)) },
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    QrCodeView(content = AppLinks.REPO_URL, modifier = Modifier.size(220.dp))
-                    Text(AppLinks.REPO_URL, style = MaterialTheme.typography.bodySmall)
+                    QrCodeView(content = AppLinks.RELEASES_URL, modifier = Modifier.size(220.dp))
+                    Text(AppLinks.RELEASES_URL, style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
@@ -387,8 +387,8 @@ private fun AboutDialog(onDismiss: () -> Unit) {
                     color = MaterialTheme.colorScheme.secondary,
                 )
                 // QR of the repo link – scannable share, offline, no account (user request 2026-11-28)
-                QrCodeView(content = AppLinks.REPO_URL, modifier = Modifier.size(150.dp))
-                Text(AppLinks.REPO_URL, style = MaterialTheme.typography.bodySmall)
+                QrCodeView(content = AppLinks.RELEASES_URL, modifier = Modifier.size(150.dp))
+                Text(AppLinks.RELEASES_URL, style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {
