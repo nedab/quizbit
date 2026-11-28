@@ -33,6 +33,9 @@ import com.nedab.quizbit.ui.navigation.QrScan
 import com.nedab.quizbit.ui.navigation.QrShow
 import com.nedab.quizbit.ui.navigation.Quiz
 import com.nedab.quizbit.ui.navigation.SetDetail
+import com.nedab.quizbit.ui.navigation.SetsOverview
+import com.nedab.quizbit.ui.navigation.SetEditor
+import com.nedab.quizbit.ui.navigation.SetLevels
 import com.nedab.quizbit.ui.navigation.SetsList
 import com.nedab.quizbit.ui.navigation.Settings
 import com.nedab.quizbit.ui.navigation.Summary
@@ -114,6 +117,9 @@ fun breadcrumbText(key: NavKey): BreadcrumbText = when (key) {
     is Settings -> BreadcrumbText.Res(R.string.settings)
     is QrShow -> key.setName.takeIf { it.isNotBlank() }?.let { BreadcrumbText.Name(it) } ?: BreadcrumbText.Res(R.string.qr_share_fallback)
     is QrScan -> BreadcrumbText.Res(R.string.qr_scan_title)
+    is SetsOverview -> BreadcrumbText.Res(R.string.all_sets)
+    is SetEditor -> if (key.setId != null) BreadcrumbText.Res(R.string.edit_set_title) else BreadcrumbText.Res(R.string.new_set)
+    is SetLevels -> key.setName.takeIf { it.isNotBlank() }?.let { BreadcrumbText.Name(it) } ?: BreadcrumbText.Res(R.string.levels_questions)
     else -> BreadcrumbText.Res(R.string.page_fallback)
 }
 

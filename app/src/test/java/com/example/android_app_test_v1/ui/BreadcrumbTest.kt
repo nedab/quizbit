@@ -30,6 +30,10 @@ class BreadcrumbTest {
                 com.nedab.quizbit.R.string.settings -> "Einstellungen"
                 com.nedab.quizbit.R.string.qr_share_fallback -> "QR teilen"
                 com.nedab.quizbit.R.string.qr_scan_title -> "QR scannen"
+                com.nedab.quizbit.R.string.all_sets -> "Alle Sets"
+                com.nedab.quizbit.R.string.edit_set_title -> "Set bearbeiten"
+                com.nedab.quizbit.R.string.new_set -> "Neues Set erstellen"
+                com.nedab.quizbit.R.string.levels_questions -> "Level & Fragen"
                 else -> "Seite"
             }
         }
@@ -44,6 +48,10 @@ class BreadcrumbTest {
         assertEquals("QR teilen", label(QrShow("s1")))
         assertEquals("Mathe LaTeX", label(QrShow("s1", "Mathe LaTeX"))) // name instead of ID
         assertEquals("QR scannen", label(QrScan))
-        assertEquals("Seite", label(SetsOverview)) // unknown key -> generic page label
+        assertEquals("Alle Sets", label(SetsOverview))
+        assertEquals("Set bearbeiten", label(com.nedab.quizbit.ui.navigation.SetEditor("s1")))
+        assertEquals("Neues Set erstellen", label(com.nedab.quizbit.ui.navigation.SetEditor(null)))
+        assertEquals("Mathe LaTeX", label(com.nedab.quizbit.ui.navigation.SetLevels("s1", "Mathe LaTeX")))
+        assertEquals("Level & Fragen", label(com.nedab.quizbit.ui.navigation.SetLevels("s1")))
     }
 }
