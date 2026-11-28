@@ -79,14 +79,14 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(8.dp))
             AppOutlinedButton(
-                text = "📂 Sammlungen verwalten",
+                text = "Sammlungen verwalten",
                 onClick = onCollectionsClick,
                 icon = painterResource(R.drawable.ic_folder_open),
             )
             AppOutlinedButton(
-                text = "ℹ️ Über & Lizenz",
+                text = "Über & Lizenz",
                 onClick = { showAbout = true },
-                icon = painterResource(R.drawable.ic_quiz),
+                icon = painterResource(R.drawable.ic_info),
             )
 
             // Version + Build-Nr. direkt sichtbar (User-Wunsch 2026-11-27: Menü soll Version/Build zeigen)

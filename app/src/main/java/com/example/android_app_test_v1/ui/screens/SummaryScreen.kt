@@ -67,12 +67,12 @@ fun SummaryScreen(
 
             Spacer(Modifier.height(8.dp))
             AppButton(
-                text = "🔁 Nochmal üben",
+                text = "Nochmal üben",
                 onClick = onAgain,
                 icon = painterResource(R.drawable.ic_play),
             )
             AppButton(
-                text = "📤 Ergebnis teilen",
+                text = "Ergebnis teilen",
                 onClick = {
                     // Ergebnis als Text teilen – ShareSheet zeigt WhatsApp/Instagram/etc.
                     val text = "Lernkarten-Quiz: $correct von $total richtig! 🎉 (App: Lernkarten-Quiz)"

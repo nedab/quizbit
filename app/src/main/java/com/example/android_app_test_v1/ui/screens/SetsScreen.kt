@@ -225,7 +225,7 @@ fun SetsScreen(
                             icon = painterResource(R.drawable.ic_play),
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (s.streak > 0) Text("🔥 ${s.streak} Tage in Folge", style = MaterialTheme.typography.bodyMedium)
+                            if (s.streak > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) { Icon(painterResource(R.drawable.ic_flame), contentDescription = null, tint = MaterialTheme.colorScheme.primary); Text("${s.streak} Tage in Folge", style = MaterialTheme.typography.bodyMedium) }
                             Text(
                                 if (s.studiedToday) "Heute schon gelernt ✅" else "Heute noch nicht gelernt",
                                 style = MaterialTheme.typography.bodyMedium,
@@ -279,14 +279,14 @@ fun SetsScreen(
                 icon = painterResource(R.drawable.ic_play),
             )
             AppOutlinedButton(
-                text = "📋 Text einfügen (Markdown/CSV)",
+                text = "Text einfügen (Markdown/CSV)",
                 onClick = { showPasteDialog = true },
-                icon = painterResource(R.drawable.ic_plus),
+                icon = painterResource(R.drawable.ic_clipboard),
             )
             AppOutlinedButton(
-                text = "📷 QR-Code scannen (von anderem Gerät)",
+                text = "QR-Code scannen (von anderem Gerät)",
                 onClick = onScanQr,
-                icon = painterResource(R.drawable.ic_quiz),
+                icon = painterResource(R.drawable.ic_qr),
             )
         }
     }
@@ -294,11 +294,11 @@ fun SetsScreen(
     // Dialog: Beispielfragen wählen (jedes Set geht durch die Import-Vorschau)
     if (showSamplesDialog) {
         val samples = listOf(
-            "📘 Allgemeinwissen" to SampleSets.ALLGEMEINWISSEN,
-            "🧮 Mathe mit LaTeX ($…$)" to SampleSets.MATHE_LATEX,
-            "🌊 Erdkunde: Nordsee" to SampleSets.ERDKUNDE_NORDSEE,
-            "🛢️ Chemie: Erdöl" to SampleSets.CHEMIE_ERDOEL,
-            "🇫🇷 Französisch Kl. 7: Weg fragen" to SampleSets.FRANZOESISCH_WEG,
+            "Allgemeinwissen" to SampleSets.ALLGEMEINWISSEN,
+            "Mathe mit LaTeX ($…$)" to SampleSets.MATHE_LATEX,
+            "Erdkunde: Nordsee" to SampleSets.ERDKUNDE_NORDSEE,
+            "Chemie: Erdöl" to SampleSets.CHEMIE_ERDOEL,
+            "Französisch Kl. 7: Weg fragen" to SampleSets.FRANZOESISCH_WEG,
         )
         AlertDialog(
             onDismissRequest = { showSamplesDialog = false },
@@ -472,7 +472,7 @@ private fun SetCard(set: SetItem, onClick: () -> Unit) {
                 Text(set.name, style = MaterialTheme.typography.titleMedium)
                 Text("${set.questionCount} Fragen", style = MaterialTheme.typography.bodyMedium)
                 set.collectionName?.let {
-                    Text("📂 $it", style = MaterialTheme.typography.bodySmall)
+                    Text(it, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

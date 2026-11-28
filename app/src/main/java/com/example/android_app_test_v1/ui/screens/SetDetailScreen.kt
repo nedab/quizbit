@@ -126,7 +126,7 @@ fun SetDetailScreen(
                 enabled = state.questionCount > 0,
             )
             AppOutlinedButton(
-                text = "📂 Sammlung zuordnen …",
+                text = "Sammlung zuordnen …",
                 onClick = {
                     selectedCollectionId = state.currentCollectionId
                     showCollectionPicker = true
@@ -134,12 +134,12 @@ fun SetDetailScreen(
                 icon = painterResource(R.drawable.ic_folder_open),
             )
             AppOutlinedButton(
-                text = "📤 Set exportieren/teilen …",
+                text = "Set exportieren/teilen …",
                 onClick = { showExportDialog = true },
                 icon = painterResource(R.drawable.ic_share_variant),
             )
             AppOutlinedButton(
-                text = "🗑️ Set löschen …",
+                text = "Set löschen …",
                 onClick = { showDeleteChoice = true },
                 icon = painterResource(R.drawable.ic_delete),
                 colors = ButtonDefaults.outlinedButtonColors(
