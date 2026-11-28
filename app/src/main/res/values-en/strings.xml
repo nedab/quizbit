@@ -81,10 +81,20 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="conflict_text">&quot;%1$s&quot; already exists. What should happen with the new file?</string>
     <string name="conflict_title">Set already exists</string>
     <string name="copy_repo">Copy GitHub repo link</string>
+    <string name="copy_template">Copy template</string>
     <string name="copy_wiki">Copy wiki link</string>
     <string name="correct_of">Correct: %1$d of %2$d</string>
     <string name="create">Create</string>
     <string name="created_fmt">✅ Collection &quot;%1$s&quot; created</string>
+    <string name="csv_help">📋 CSV template for PC …</string>
+    <string name="csv_help_body">On your PC, save a text file (e.g. &quot;questions.csv&quot;) – separator semicolon, text in quotes.
+
+Columns: Set; Topic; Question; Opt1|Opt2|Opt3 (separated by |); Correct answer (text or number 1–3).
+
+Header row is detected. Math with $…$ (e.g. $\\frac{1}{2}$) renders in the app. &quot;*&quot; is the multiplication sign.
+
+In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
+    <string name="csv_help_title">What a CSV file looks like</string>
     <string name="dark">Dark</string>
     <string name="delete">Delete</string>
     <string name="delete_choice_title">Delete set?</string>
@@ -286,6 +296,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="studied_today">Already learned today ✅</string>
     <string name="summary_title">Results</string>
     <string name="system">Follow system</string>
+    <string name="template_copied">✅ Template copied – save as .csv on your PC and fill in</string>
     <string name="text_einf_gen">Text einfügen</string>
     <string name="text_einf_gen_2">Text einfügen</string>
     <string name="thema_all">All topics</string>

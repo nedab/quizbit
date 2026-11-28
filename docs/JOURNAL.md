@@ -293,6 +293,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   „Frage ist länger – nach unten scrollen“). Breadcrumb bekommt Card-Rahmen (Border + Inset), damit die
   Crumbs klickbar wirken. 301 Keys de/en/uk, 72/72 Tests, lint 0 Errors, Emulator de-DE verifiziert.
 
+- **2026-11-28 (abend, 4):** Menü „📋 CSV-Vorlage fürs PC …“: Dialog erklärt das CSV-Format (Spalten,
+  Semikolon, |-Optionen, Antwort als Text/Nr., Mathe $…$, * als Mal) + monospace Vorschau der echten
+  `assets/vorlage.csv` + „Vorlage kopieren“ (Zwischenablage). Damit ist eigenständiges Lernen komplett:
+  Vorlage am PC ausfüllen → in App laden. Backslash-Escaping in strings.xml gefixt (\frac). 306 Keys de/en/uk.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

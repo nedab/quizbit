@@ -17,6 +17,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -70,6 +72,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     var showAbout by remember { mutableStateOf(false) }
     var showLinkQr by remember { mutableStateOf(false) }
+    var showCsvHelp by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
@@ -143,6 +146,13 @@ fun SettingsScreen(
                 text = stringResource(R.string.about_license),
                 onClick = { showAbout = true },
                 icon = painterResource(R.drawable.ic_info),
+            )
+
+            // CSV template help: what a CSV file looks like when created on a PC + copy template
+            AppOutlinedButton(
+                text = stringResource(R.string.csv_help),
+                onClick = { showCsvHelp = true },
+                icon = painterResource(R.drawable.ic_clipboard),
             )
 
             // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
@@ -221,6 +231,42 @@ fun SettingsScreen(
 
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
+    }
+
+    // dialog: CSV format help with copyable template (assets/vorlage.csv) – for creating sets on a PC
+    if (showCsvHelp) {
+        val template = remember {
+            runCatching { context.assets.open("vorlage.csv").bufferedReader().use { it.readText() } }
+                .getOrElse { "" }
+        }
+        val templateCopiedMsg = stringResource(R.string.template_copied)
+        AlertDialog(
+            onDismissRequest = { showCsvHelp = false },
+            title = { Text(stringResource(R.string.csv_help_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.csv_help_body), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        template,
+                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
+                            .padding(8.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(template))
+                    scope.launch { snackbar.showSnackbar(templateCopiedMsg) }
+                    showCsvHelp = false
+                }) { Text(stringResource(R.string.copy_template)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCsvHelp = false }) { Text(stringResource(R.string.abbrechen)) }
+            },
+        )
     }
 
     // dialog: repo link as QR code (shareable by scanning – works offline, no account)

@@ -81,10 +81,20 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="conflict_text">„%1$s“ gibt es bereits. Was soll mit der neuen Datei passieren?</string>
     <string name="conflict_title">Set existiert schon</string>
     <string name="copy_repo">GitHub-Repo-Link kopieren</string>
+    <string name="copy_template">Vorlage kopieren</string>
     <string name="copy_wiki">Wiki-Link kopieren</string>
     <string name="correct_of">Richtig: %1$d von %2$d</string>
     <string name="create">Anlegen</string>
     <string name="created_fmt">✅ Sammlung „%1$s“ angelegt</string>
+    <string name="csv_help">📋 CSV-Vorlage fürs PC …</string>
+    <string name="csv_help_body">Am PC eine Textdatei speichern (z. B. „fragen.csv“) – Trennzeichen Semikolon, Text in Anführungszeichen.
+
+Spalten: Set; Thema; Frage; Opt1|Opt2|Opt3 (mit | getrennt); Richtige Antwort (Text oder Nummer 1–3).
+
+Kopfzeile wird erkannt. Mathe mit $…$ (z. B. $\\frac{1}{2}$) wird in der App gerendert. „*“ ist das Mal-Zeichen.
+
+In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
+    <string name="csv_help_title">So sieht eine CSV-Datei aus</string>
     <string name="dark">Dunkel</string>
     <string name="delete">Löschen</string>
     <string name="delete_choice_title">Set löschen?</string>
@@ -286,6 +296,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="studied_today">Heute schon gelernt ✅</string>
     <string name="summary_title">Auswertung</string>
     <string name="system">System folgen</string>
+    <string name="template_copied">✅ Vorlage kopiert – am PC als .csv speichern und ausfüllen</string>
     <string name="text_einf_gen">Text einfügen</string>
     <string name="text_einf_gen_2">Text einfügen</string>
     <string name="thema_all">Alle Themen</string>
