@@ -21,7 +21,7 @@ coroutinesTest = "1.10.2"      # Test: kotlinx-coroutines-test (Apache-2.0)
 detekt = "2.0.0-alpha.6"       # Build-Tool: Static Analysis Kotlin (Apache-2.0); 1.x crasht auf JDK 25+, 2.0-alpha.6 läuft auf JDK 25 (letztes verfügbares Alpha)
 dependencycheck = "12.1.8"     # Build-Tool: OWASP Dependency-Check, CVE-Scan der Dependencies (Apache-2.0)
 zxing = "3.5.4"                # QR-Code encode/decode (Apache-2.0)
-camerax = "1.5.1"              # Kamera-Preview + Analyse für QR-Scan (Apache-2.0)
+camerax = "1.7.0"              # Kamera-Preview + Analyse für QR-Scan (Apache-2.0)
 dokka = "2.3.0"                # API-Doku aus KDoc (Apache-2.0), Build-Tool: ./gradlew :app:dokkaHtml
 
 [libraries]
