@@ -116,11 +116,12 @@ fun QuizScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(stringResource(R.string.quiz_progress, state.index + 1, state.total), style = MaterialTheme.typography.titleMedium)
+                val progressCd = stringResource(R.string.quiz_progress_cd, state.index + 1, state.total)
                 LinearProgressIndicator(
                     progress = { (state.index + if (state.selected != null) 1 else 0).toFloat() / state.total.coerceAtLeast(1) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .semantics { contentDescription = stringResource(R.string.quiz_progress_cd, state.index + 1, state.total) },
+                        .semantics { contentDescription = progressCd },
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     strokeCap = StrokeCap.Round,
