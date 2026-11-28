@@ -72,6 +72,9 @@ fun SummaryScreen(
                 modifier = Modifier.height(64.dp))
             Text(stringResource(R.string.round_done), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.correct_of, correct, total), style = MaterialTheme.typography.titleLarge)
+            if (setName.isNotBlank()) {
+                Text(setName, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary) // Set-Name auf der Pokal-Seite (User-TODO 2026-11-28)
+            }
             if (avgAnswerMs > 0) {
                 Text(
                     stringResource(R.string.stats_avg, avgAnswerMs / 1000.0),
