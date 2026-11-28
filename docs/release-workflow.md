@@ -7,7 +7,7 @@
 - Ab jetzt: keine direkten Pushes auf main mehr (CI ist das Gate).
 
 ## Versioning & Releases
-- SemVer: `v1.0.0`, `v1.1.0`, … als Git-Tags. Tag-Push triggert den CI-Job `release-build`
+- SemVer: bis 1.0 ist die App **0.x (aktuell v0.9.0 = early/alpha)**, danach `v1.0.0`, `v1.1.0`, … als Git-Tags. Tag-Push triggert den CI-Job `release-build`
   (baut unsigned AAB/APK als Artefakte – CI hat keinen Keystore).
 - **GitHub Release mit der signierten APK wird lokal angelegt** (Keystore + `keystore.properties`
   liegen nur lokal, gitignored): `./gradlew :app:assembleRelease` → `gh release create vX.Y.Z app-release.apk …`.

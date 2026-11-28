@@ -309,6 +309,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   CI-Release-Job umgestellt auf build-only (unsigned Artefakte); signierte APK lokal gebaut (apksigner
   verify OK, CN=nedab) und als GitHub Release v1.0.0 veröffentlicht. Wiki-Staging ist deutsch.
 
+- **2026-11-28 (abend, Release):** v1.0.0-Tag zurückgezogen, stattdessen **v0.9.0 Early Release**
+  (Alpha-Signal in Versionsnummer + Release-Notes + Über-Dialog „Nutzung auf eigene Gefahr“). Signierte APK
+  auf https://github.com/nedab/quizbit/releases/tag/v0.9.0. versionName=0.9.0; v1.0.0 erst wenn stabil.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

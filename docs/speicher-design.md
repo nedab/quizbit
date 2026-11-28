@@ -230,8 +230,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     ShareSheet, Link als QR); ✅ Share-Card trägt jetzt den App-Link unten; ✅ QR im Über-Dialog;
     ✅ **Home-Screen-Widget** (`ui/widget/`, RemoteViews, kein neue Dependency): fällige Fragen (L0–L1, alle Sets)
     + Streak, Tap öffnet App; aktualisiert bei App-Start (MainActivity.onResume) + 30-min-Refresh + Broadcast.
-  - [x] **v1.0.0 Release ✅ (2026-11-28):** GitHub Release https://github.com/nedab/quizbit/releases/tag/v1.0.0
-    mit signierter APK (apksigner verify OK); Tag v1.0.0 triggert CI `release-build` (unsigned Artefakte).
+  - [x] **v0.9.0 Early Release ✅ (2026-11-28):** GitHub Release https://github.com/nedab/quizbit/releases/tag/v0.9.0
+    mit signierter APK (apksigner verify OK, CN=nedab) + Alpha-Hinweis in Release-Notes UND im Über-Dialog der App
+    („Frühe Version – Nutzung auf eigene Gefahr“). versionName 0.9.0; v1.0.0 = erste stabile Version.
     Security-Audit vorher: keine Secrets im Repo, 2 optionale Permissions, R8, Dependency Verification, 72/72 Tests.
   - [ ] F-Droid-MR + Wiki-Push (nach erstem Web-Edit; Wiki-Staging deutsch)
   - Dependabot-PRs mergen, sobald CI grün

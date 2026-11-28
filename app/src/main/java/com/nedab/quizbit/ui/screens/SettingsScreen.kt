@@ -381,6 +381,11 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.about_text, versionName, buildNr))
+                Text(
+                    stringResource(R.string.about_early),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
                 // QR of the repo link – scannable share, offline, no account (user request 2026-11-28)
                 QrCodeView(content = AppLinks.REPO_URL, modifier = Modifier.size(150.dp))
                 Text(AppLinks.REPO_URL, style = MaterialTheme.typography.bodySmall)
