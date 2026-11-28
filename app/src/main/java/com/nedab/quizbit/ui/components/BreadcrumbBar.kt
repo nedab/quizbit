@@ -80,11 +80,12 @@ fun BreadcrumbBar(
                         color = MaterialTheme.colorScheme.primary,
                     )
                 } else {
+                    val backCd = stringResource(R.string.back_to, label)
                     TextButton(
                         onClick = { onNavigateTo(index) },
                         modifier = Modifier
                             .heightIn(min = 48.dp)
-                            .semantics { contentDescription = stringResource(R.string.back_to, label) },
+                            .semantics { contentDescription = backCd },
                     ) {
                         Text(label, style = MaterialTheme.typography.labelLarge)
                     }
