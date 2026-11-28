@@ -239,6 +239,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [ ] **TODO (User 2026-11-28):** Popups checken – Konflikt-Popup beim Set-Import (gleicher Name) ist zu kurz.
     Wahrscheinliche Ursache: Snackbars laufen mit `SnackbarDuration.Short` (4 s) → für Konflikt/Fehler `Long`/`Indefinite`
     mit „OK“-Action. Alle Dialoge/Snackbars systematisch auf Ablesbarkeit prüfen (auch lange Texte).
+  - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
+    **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün
   - Tablet-Zweispaltig auf **echtem Gerät** visuell checken (Emulator-AVD klappt nicht zuverlässig)
   - Web-Port (Smartboard) liegt auf Eis – `docs/web-port.md`

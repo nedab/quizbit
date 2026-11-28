@@ -318,6 +318,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Rechtlich OK bestätigt: Fremdquellen-Hinweis auf GitHub ist Nutzerinformation, GPL-Quellcode am Tag, Disclaimer drin.
   Feedback: GitHub-Issues am public Repo — kann ich auswerten/verarbeiten. Wiki-Staging: deutsch.
 
+- **2026-11-28 (Session-Ende, Regel):** Jede Session startet mit GitHub-Check (`gh issue list` / `gh pr list`,
+  Nutzer wird erinnert/gefragt). Issue-Fixes haben Vorrang vor Optimierung – Reihenfolge: Issues → Features → Polish.
+  In AGENTS.md + §8 verankert.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

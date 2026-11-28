@@ -304,6 +304,12 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
   tmp/ nur Scratch, nie Secrets; Keystore nie committen.
 - Offene Punkte stehen in `docs/speicher-design.md` §8 (wachsender Plan).
 
+## Session-Start: GitHub ZUERST (verbindlich – User 2026-11-28)
+
+- Zu **Beginn jeder Session** zuerst `gh issue list` + `gh pr list --repo nedab/quizbit` checken und dem Nutzer melden.
+- **Issue-Fixes haben Vorrang vor Optimierungen/neuen Features** (User 2026-11-28: „Fixen von Issues ist wichtiger als Optimierung“).
+- Reihenfolge also: 1) Issues/PRs checken & melden, 2) offene Issues fixen, 3) dann Features/Optimierung aus §8.
+
 ## Git-Workflow (abgesprochen)
 
 - Lokale Commits jederzeit OK (lokale Sicherung).
