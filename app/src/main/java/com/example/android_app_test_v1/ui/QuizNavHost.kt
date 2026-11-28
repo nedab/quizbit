@@ -28,6 +28,9 @@ import com.example.android_app_test_v1.ui.navigation.QrShow
 import com.example.android_app_test_v1.ui.navigation.Quiz
 import com.example.android_app_test_v1.ui.navigation.SetDetail
 import com.example.android_app_test_v1.ui.navigation.SetsList
+import com.example.android_app_test_v1.ui.navigation.SetEditor
+import com.example.android_app_test_v1.ui.navigation.SetLevels
+import com.example.android_app_test_v1.ui.navigation.SetsOverview
 import com.example.android_app_test_v1.ui.navigation.Settings
 import com.example.android_app_test_v1.ui.navigation.Summary
 import com.example.android_app_test_v1.ui.components.BreadcrumbBar
@@ -37,6 +40,9 @@ import com.example.android_app_test_v1.ui.screens.QrShowScreen
 import com.example.android_app_test_v1.ui.screens.QuizScreen
 import com.example.android_app_test_v1.ui.screens.SetDetailScreen
 import com.example.android_app_test_v1.ui.screens.SetsScreen
+import com.example.android_app_test_v1.ui.screens.SetEditorScreen
+import com.example.android_app_test_v1.ui.screens.SetLevelsScreen
+import com.example.android_app_test_v1.ui.screens.SetsOverviewScreen
 import com.example.android_app_test_v1.ui.screens.SettingsScreen
 import com.example.android_app_test_v1.ui.screens.SummaryScreen
 
@@ -95,6 +101,29 @@ fun QuizNavHost() {
                     onOpenSettings = { backStack.add(Settings) },
                     onScanQr = { backStack.add(QrScan) },
                     onQuickStart = { setId -> backStack.add(Quiz(setId)) },
+                    onSetsOverview = { backStack.add(SetsOverview) },
+                )
+            }
+            entry<SetsOverview> {
+                SetsOverviewScreen(
+                    onBack = { backStack.removeLastOrNull() },
+                    onSetClick = { set -> backStack.add(SetDetail(set.id, set.name)) },
+                    onEditSet = { setId -> backStack.add(SetEditor(setId)) },
+                    onNewSet = { backStack.add(SetEditor(null)) },
+                )
+            }
+            entry<SetLevels> { key ->
+                SetLevelsScreen(setId = key.setId, setName = key.setName, onBack = { backStack.removeLastOrNull() })
+            }
+            entry<SetEditor> { key ->
+                SetEditorScreen(
+                    setId = key.setId,
+                    onBack = { backStack.removeLastOrNull() },
+                    onSaved = {
+                        while (backStack.isNotEmpty() && backStack.last() !is SetsOverview && backStack.last() !is SetsList) {
+                            backStack.removeLastOrNull()
+                        }
+                    },
                 )
             }
             entry<QrScan> {
@@ -125,6 +154,7 @@ fun QuizNavHost() {
                     onBack = { backStack.removeLastOrNull() },
                     onStartQuiz = { onlyDue -> backStack.add(Quiz(key.setId, onlyDue)) },
                     onShowQr = { setName -> backStack.add(QrShow(key.setId, setName)) },
+                        onShowLevels = { backStack.add(SetLevels(key.setId, key.setName)) },
                 )
             }
             entry<Quiz> { key ->

@@ -110,6 +110,44 @@ class QuizRepository @Inject constructor(
     suspend fun deleteSet(setId: String) = dao.deleteSet(setId)
 
     /**
+     * Speichert ein im Editor erstelltes/bearbeitetes Set (Set-Name + Fragen).
+     * Bei Bearbeitung (setId != null): Fragen werden ersetzt; Level-Stände bleiben für Fragen
+     * mit gleichem Text erhalten (wie beim Re-Import), neue Fragen starten auf L0.
+     * @return setId des gespeicherten Sets
+     */
+    suspend fun saveEditedSet(
+        setId: String?,
+        name: String,
+        questions: List<ParsedQuestion>,
+    ): String {
+        require(questions.isNotEmpty()) { "mindestens eine Frage nötig" }
+        require(name.isNotBlank()) { "Set-Name darf nicht leer sein" }
+        val id = setId ?: UUID.randomUUID().toString()
+        val existing = dao.getSet(id)
+        if (existing == null) {
+            dao.importSetWithLevels(
+                QuestionSetEntity(id = id, name = name.trim(), sourceFileName = "editor", createdAt = System.currentTimeMillis()),
+                questions.map { it.toEntity(id) },
+                questions.map { LevelStateEntity(questionId = it.toEntity(id).id) },
+            )
+        } else {
+            // alte Level-Stände pro Fragetext merken, dann Fragen ersetzen
+            val oldLevels = dao.getQuestionsOfSet(id).associate { it.text to (dao.getLevelState(it.id)?.level ?: NEW_LEVEL) }
+            dao.deleteQuestionsOfSetTransaction(id, questions.map { it.toEntity(id) }, oldLevels)
+        }
+        return id
+    }
+
+    private fun ParsedQuestion.toEntity(setId: String) = QuestionEntity(
+        id = UUID.randomUUID().toString(),
+        setId = setId,
+        text = text,
+        options = options,
+        correctIndex = correctIndex,
+        thema = thema,
+    )
+
+    /**
      * Teillöschung: löscht nur die Fragen eines Sets, deren Level in [levels] liegt.
      * @return Anzahl der gelöschten Fragen
      */
@@ -132,7 +170,10 @@ class QuizRepository @Inject constructor(
      */
     suspend fun recordAnswer(questionId: String, correct: Boolean, durationMs: Long) {
         val current = levelOf(questionId)
-        dao.recordAnswer(questionId, nextLevel(current, correct), correct, if (correct) 1 else 0, durationMs)
+        dao.recordAnswer(
+            questionId, nextLevel(current, correct), correct,
+            if (correct) 1 else 0, durationMs, System.currentTimeMillis(),
+        )
         // Streak zählt nur, wenn wirklich etwas zu lernen war (Frage noch nicht auf L4 „sitzt“)
         settingsRepository.markStudied(learnedSomething = current < MAX_LEVEL)
     }
@@ -143,6 +184,13 @@ class QuizRepository @Inject constructor(
     /** Level-Verteilung eines Sets für die L-Chips (L0..L4 mit Anzahl). */
     fun observeLevelDistribution(setId: String): Flow<List<LevelCount>> =
         dao.observeLevelDistribution(setId)
+
+    /** Fragen eines Sets in einem Level (Level-Ansicht) – reaktiv und einmalig. */
+    fun observeQuestionsInLevel(setId: String, level: Int): Flow<List<QuestionEntity>> =
+        dao.observeQuestionsInLevel(setId, level)
+
+    suspend fun getQuestionsInLevel(setId: String, level: Int): List<QuestionEntity> =
+        dao.getQuestionsInLevel(setId, level)
 
     /**
      * Ersetzt ein vorhandenes Set durch den neuen Import („Ersetzen" im Konflikt-Dialog):

@@ -80,6 +80,7 @@ data class LevelStateEntity(
     val lastCorrect: Boolean? = null,
     val correctCount: Int = 0,          // richtig beantwortete Versuche (Statistik)
     val totalAnswerTimeMs: Long = 0,     // Summe der Antwortzeiten in ms (Statistik)
+    val lastAnsweredAt: Long = 0,        // wann zuletzt beantwortet (für „zuletzt genutzt“ in der Sets-Übersicht)
 )
 
 /**
@@ -112,7 +113,7 @@ data class CollectionWithCount(
     val setCount: Int,
 )
 
-/** Set inkl. Fragenanzahl – für die Setliste (ein einziges Flow-Query, siehe [QuizDao]). */
+/** Set inkl. Fragenanzahl + letzter Nutzung – für Setliste/Übersicht (ein Flow-Query, siehe [QuizDao]). */
 data class SetWithCount(
     val id: String,
     val name: String,
@@ -120,4 +121,5 @@ data class SetWithCount(
     val createdAt: Long,
     val collectionId: String?,
     val questionCount: Int,
+    val lastUsedAt: Long = 0,            // MAX(level_states.lastAnsweredAt) – 0 = nie gespielt
 )

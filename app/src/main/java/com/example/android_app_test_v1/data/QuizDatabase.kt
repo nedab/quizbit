@@ -21,7 +21,7 @@ import androidx.room.TypeConverters
         LevelStateEntity::class,
         CollectionEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)

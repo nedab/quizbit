@@ -24,7 +24,7 @@ class QuizRepositoryStatsTest {
 
         repo.recordAnswer("q1", correct = true, durationMs = 1_500L)
 
-        coVerify { dao.recordAnswer("q1", newLevel = 2, correct = true, correctBoost = 1, durationMs = 1_500L) }
+        coVerify { dao.recordAnswer("q1", newLevel = 2, correct = true, correctBoost = 1, durationMs = 1_500L, answeredAt = any()) }
     }
 
     @Test
@@ -33,7 +33,7 @@ class QuizRepositoryStatsTest {
 
         repo.recordAnswer("q1", correct = false, durationMs = 900L)
 
-        coVerify { dao.recordAnswer("q1", newLevel = 0, correct = false, correctBoost = 0, durationMs = 900L) }
+        coVerify { dao.recordAnswer("q1", newLevel = 0, correct = false, correctBoost = 0, durationMs = 900L, answeredAt = any()) }
     }
 
     @Test

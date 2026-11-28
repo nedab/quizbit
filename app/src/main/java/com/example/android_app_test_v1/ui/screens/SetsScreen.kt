@@ -95,6 +95,7 @@ fun SetsScreen(
     onOpenSettings: () -> Unit,
     onScanQr: () -> Unit,
     onQuickStart: (setId: String) -> Unit,
+    onSetsOverview: () -> Unit,
     viewModel: SetsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -282,6 +283,11 @@ fun SetsScreen(
                 text = "Text einfügen (Markdown/CSV)",
                 onClick = { showPasteDialog = true },
                 icon = painterResource(R.drawable.ic_clipboard),
+            )
+            AppOutlinedButton(
+                text = "Alle Sets ansehen (sortieren, bearbeiten)",
+                onClick = onSetsOverview,
+                icon = painterResource(R.drawable.ic_book),
             )
             AppOutlinedButton(
                 text = "QR-Code scannen (von anderem Gerät)",

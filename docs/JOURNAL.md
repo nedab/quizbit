@@ -233,6 +233,14 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Play-Console-Vorbereitung:** `docs/play-console.md` (Data-Safety „no data collected" + Begründungen für
   CAMERA/POST_NOTIFICATIONS, Privacy-Policy-Entwurf, Release-Checkliste, Store-Texte).
 
+- **Sets-Übersicht + Level-Ansicht + Set-Editor am Handy (User 2026-11-28, viral ohne PC):** eigene Seite
+  `SetsOverview` (sortierbar: Name / Erstellt / Zuletzt genutzt – dafür Room v3 mit `lastAnsweredAt`),
+  `SetLevels` (Level-Chips + Fragen pro Level), `SetEditor` (neu/bearbeiten, Level bleibt pro Fragetext).
+  Tests: Sortierung 3×, saveEditedSet 2× – 65/65 grün. Room v3 + MIGRATION_2_3.
+- **Nebenfragen beantwortet (docs/web-port.md):** WebApp fürs Smartboard als KMP-Wasm-PWA möglich (alles lokal
+  im Browser, kein Admin; User-PS: bestehende Sets bearbeiten geht lokal – 1–2 Wochen Portierung);
+  iOS via KMP/CMP ohne Lizenzkosten, aber Mac+Xcode fürs Builden und 99 $/Jahr Apple Developer fürs Store.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

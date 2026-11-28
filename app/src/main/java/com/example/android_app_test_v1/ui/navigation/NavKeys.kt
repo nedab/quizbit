@@ -29,6 +29,18 @@ data class QrShow(val setId: String, val setName: String = "") : AppNavKey
 @Serializable
 data object QrScan : AppNavKey
 
+/** Alle Sets als übersichtliche Liste (sortierbar) – eigene Unterseite, weil der Start voll wird. */
+@Serializable
+data object SetsOverview : AppNavKey
+
+/** Level-Ansicht eines Sets: Level-Chips + Fragen des gewählten Levels. */
+@Serializable
+data class SetLevels(val setId: String, val setName: String = "") : AppNavKey
+
+/** Set-Editor (neu erstellen oder bearbeiten) – direkt am Handy, ohne PC. */
+@Serializable
+data class SetEditor(val setId: String? = null) : AppNavKey
+
 /** Detail eines Sets; [setName] nur für die Breadcrumb-Anzeige. */
 @Serializable
 data class SetDetail(val setId: String, val setName: String = "") : AppNavKey

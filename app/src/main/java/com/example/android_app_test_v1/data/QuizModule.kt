@@ -32,7 +32,7 @@ object QuizModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): QuizDatabase =
         Room.databaseBuilder(context, QuizDatabase::class.java, "quiz.db")
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .build()
 
     @Provides

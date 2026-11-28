@@ -33,12 +33,14 @@ sealed interface SetsUiState {
     data class Error(val message: String) : SetsUiState
 }
 
-/** Ein Eintrag in der Setliste. */
+/** Ein Eintrag in der Setliste/Übersicht. */
 data class SetItem(
     val id: String,
     val name: String,
     val questionCount: Int,
     val collectionName: String?,
+    val createdAt: Long = 0,
+    val lastUsedAt: Long = 0,
 )
 
 /** Eine Sammlung als Filter-Chip. */

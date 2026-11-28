@@ -1,0 +1,95 @@
+package com.example.android_app_test_v1.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.android_app_test_v1.data.LEVEL_COUNT
+import com.example.android_app_test_v1.ui.SetLevelsViewModel
+import com.example.android_app_test_v1.ui.components.QuizTopAppBar
+import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
+
+/**
+ * Level-Ansicht eines Sets: klickbare Level-Chips (L0..L4) + die Fragen des gewählten Levels
+ * (Text + Optionen, richtige markiert) – zum Nachschlagen/Prüfen am Handy.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SetLevelsScreen(
+    setId: String,
+    setName: String,
+    onBack: () -> Unit,
+    viewModel: SetLevelsViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(setId) { viewModel.load(setId, setName) }
+
+    Scaffold(
+        topBar = { QuizTopAppBar(title = "Level: ${state.setName.ifBlank { setName }}", onBack = onBack) },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (level in 0 until LEVEL_COUNT) {
+                    val count = state.levelCounts[level] ?: 0
+                    AssistChip(
+                        onClick = { viewModel.selectLevel(level) },
+                        label = { Text("L$level: $count") },
+                        colors = if (state.selectedLevel == level) {
+                            androidx.compose.material3.AssistChipDefaults.assistChipColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                labelColor = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        } else {
+                            androidx.compose.material3.AssistChipDefaults.assistChipColors()
+                        },
+                    )
+                }
+            }
+            if (state.questions.isEmpty()) {
+                Text("Keine Fragen in L${state.selectedLevel}.", style = MaterialTheme.typography.bodyLarge)
+            } else {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(state.questions, key = { it.id }) { q ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
+                            shape = MaterialTheme.shapes.large,
+                        ) {
+                            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(q.text, style = MaterialTheme.typography.titleMedium)
+                                q.options.forEachIndexed { i, opt ->
+                                    Text(
+                                        text = "${'A' + i}) $opt${if (i == q.correctIndex) "  ✓" else ""}",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = if (i == q.correctIndex) LocalExtendedColors.current.success else MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -17,6 +17,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -61,6 +62,7 @@ fun SetDetailScreen(
     onBack: () -> Unit,
     onStartQuiz: (onlyDue: Boolean) -> Unit,
     onShowQr: (setName: String) -> Unit,
+    onShowLevels: () -> Unit,
     viewModel: SetDetailViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -134,6 +136,11 @@ fun SetDetailScreen(
                 enabled = dueCount > 0,
             )
             AppOutlinedButton(
+                text = "Level & Fragen ansehen (L0–L4)",
+                onClick = onShowLevels,
+                icon = painterResource(R.drawable.ic_book),
+            )
+            AppOutlinedButton(
                 text = "Sammlung zuordnen …",
                 onClick = {
                     selectedCollectionId = state.currentCollectionId
@@ -165,22 +172,38 @@ fun SetDetailScreen(
             text = { Text("„${state.setName}“ als Datei teilen – CSV (zum Wieder-Import) oder Markdown:") },
             confirmButton = {
                 Column {
+                    // Icons statt nur Text (User-Wunsch 2026-11-28)
                     TextButton(onClick = {
                         showExportDialog = false
                         scope.launch {
                             viewModel.exportSet(SetExporter.Format.CSV)?.let { context.shareExportFile(it) }
                         }
-                    }) { Text("Als CSV-Datei") }
+                    }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(painterResource(R.drawable.ic_clipboard), contentDescription = null)
+                            Text("Als CSV-Datei")
+                        }
+                    }
                     TextButton(onClick = {
                         showExportDialog = false
                         scope.launch {
                             viewModel.exportSet(SetExporter.Format.MARKDOWN)?.let { context.shareExportFile(it) }
                         }
-                    }) { Text("Als Markdown") }
+                    }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(painterResource(R.drawable.ic_book), contentDescription = null)
+                            Text("Als Markdown")
+                        }
+                    }
                     TextButton(onClick = {
                         showExportDialog = false
                         onShowQr(state.setName) // QR-Codes anzeigen (Lokal-Transfer); Name für Breadcrumb
-                    }) { Text("Als QR-Code(s) – ${state.qrCodeCount}×") }
+                    }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(painterResource(R.drawable.ic_qr), contentDescription = null)
+                            Text("Als QR-Code(s) – ${state.qrCodeCount}×")
+                        }
+                    }
                 }
             },
             dismissButton = {
