@@ -76,12 +76,12 @@ class QuizViewModel @Inject constructor(
         }
     }
 
-    /** Startet eine neue Runde für das Set [setId]. */
-    fun startRound(setId: String) {
+    /** Startet eine neue Runde für das Set [setId]; [onlyDue] = nur fällige Fragen (L0–L1). */
+    fun startRound(setId: String, onlyDue: Boolean = false) {
         activeSetId.value = setId
         viewModelScope.launch(ioDispatcher) {
             try {
-                queue = repository.startRound(setId)
+                queue = repository.startRound(setId, onlyDue)
                 questionShownAtMs = clock()
                 // levelDistribution behalten wir aus dem laufenden Collector (Chips sollen nicht flackern)
                 _uiState.value = QuizUiState(

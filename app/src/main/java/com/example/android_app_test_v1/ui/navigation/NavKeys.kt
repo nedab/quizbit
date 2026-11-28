@@ -33,9 +33,9 @@ data object QrScan : AppNavKey
 @Serializable
 data class SetDetail(val setId: String, val setName: String = "") : AppNavKey
 
-/** Quiz-Runde für ein Set. */
+/** Quiz-Runde für ein Set; [onlyDue] = nur fällige Fragen (L0–L1) statt alle. */
 @Serializable
-data class Quiz(val setId: String) : AppNavKey
+data class Quiz(val setId: String, val onlyDue: Boolean = false) : AppNavKey
 
 /** Auswertung nach einer Runde (Ergebnis direkt im Key, inkl. Ø Antwortzeit der Runde in ms). */
 @Serializable

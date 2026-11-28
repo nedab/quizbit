@@ -210,6 +210,8 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   GRADLE_USER_HOME simuliert. Regel (in AGENTS.md): nie pushen ohne lokale CI-Simulation.
 - **Tabler-Icons (MIT):** 11 fehlende UI-Icons als Vector-Drawables, Emojis in interaktiven Buttons ersetzt,
   CREDITS + `assets/licenses/Tabler-Icons-LICENSE.txt` (Nutzungsrecht MIT dokumentiert).
+- **„Nur fällige Fragen" (2026-11-28):** Set-Detail hat 2. Button „Nur fällige (L0–L1: n)“; Quiz-NavKey +
+  `startRound(onlyDue)` filtert Level ≤ L1; Quiz-Titel zeigt Modus. Test: Filter L3 raus. 60/60 grün.
 - **Tägliche Erinnerung (2026-11-28):** AlarmManager + BroadcastReceiver (kein WorkManager nötig), Notification
   18 Uhr, POST_NOTIFICATIONS runtime in Settings, re-schedule nach BOOT_COMPLETED. `nextReminderMillis` per Test.
   59/59 Tests grün.

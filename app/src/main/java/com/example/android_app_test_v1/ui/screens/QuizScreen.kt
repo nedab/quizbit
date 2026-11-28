@@ -58,12 +58,13 @@ import com.example.android_app_test_v1.ui.theme.LocalExtendedColors
 @Composable
 fun QuizScreen(
     setId: String,
+    onlyDue: Boolean = false,
     onFinished: (correct: Int, total: Int, avgAnswerMs: Long) -> Unit,
     onQuit: () -> Unit,
     viewModel: QuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(setId) { viewModel.startRound(setId) }
+    LaunchedEffect(setId, onlyDue) { viewModel.startRound(setId, onlyDue) }
     LaunchedEffect(state.finished) {
         if (state.finished && state.total > 0) onFinished(state.correctCount, state.total, state.avgAnswerMs)
     }
@@ -86,7 +87,7 @@ fun QuizScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(
-                title = "Quiz",
+                title = if (onlyDue) "Quiz – nur fällige (L0–L1)" else "Quiz",
                 onBack = { onQuit() },
             )
         },

@@ -80,11 +80,13 @@ class QuizRepository @Inject constructor(
     /**
      * Baut die nächste Runde für ein Set: Fragen aus niedrigen Leveln zuerst
      * (innerhalb eines Levels zufällig), max. [ROUND_SIZE] Fragen.
+     * [onlyDue] = true → nur „fällige" Fragen (L0..[DUE_MAX_LEVEL]), sonst alle.
      */
-    suspend fun startRound(setId: String): List<Question> {
+    suspend fun startRound(setId: String, onlyDue: Boolean = false): List<Question> {
         val entities = dao.getQuestionsOfSet(setId)
         return entities
             .map { it to (dao.getLevelState(it.id)?.level?.coerceIn(0, MAX_LEVEL) ?: NEW_LEVEL) }
+            .filter { !onlyDue || it.second <= DUE_MAX_LEVEL }
             .groupBy { it.second }
             .toSortedMap()
             .flatMap { (_, pairs) -> pairs.shuffled().map { it.first } }

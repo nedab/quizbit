@@ -123,13 +123,14 @@ fun QuizNavHost() {
                 SetDetailScreen(
                     setId = key.setId,
                     onBack = { backStack.removeLastOrNull() },
-                    onStartQuiz = { backStack.add(Quiz(key.setId)) },
+                    onStartQuiz = { onlyDue -> backStack.add(Quiz(key.setId, onlyDue)) },
                     onShowQr = { setName -> backStack.add(QrShow(key.setId, setName)) },
                 )
             }
             entry<Quiz> { key ->
                 QuizScreen(
                     setId = key.setId,
+                    onlyDue = key.onlyDue,
                     onFinished = { correct, total, avgAnswerMs ->
                         backStack.removeLastOrNull()
                         backStack.add(Summary(key.setId, correct, total, avgAnswerMs))
@@ -145,7 +146,7 @@ fun QuizNavHost() {
                     avgAnswerMs = key.avgAnswerMs,
                     onAgain = {
                         backStack.removeLastOrNull()
-                        backStack.add(Quiz(key.setId))
+                        backStack.add(Quiz(key.setId, onlyDue = false))
                     },
                     onBackToSets = {
                         // Summary und evtl. Detail aus dem Stack nehmen, zur Liste

@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
 fun SetDetailScreen(
     setId: String,
     onBack: () -> Unit,
-    onStartQuiz: () -> Unit,
+    onStartQuiz: (onlyDue: Boolean) -> Unit,
     onShowQr: (setName: String) -> Unit,
     viewModel: SetDetailViewModel = hiltViewModel(),
 ) {
@@ -120,10 +120,18 @@ fun SetDetailScreen(
 
             Spacer(Modifier.height(8.dp))
             AppButton(
-                text = "▶ Quiz starten",
-                onClick = onStartQuiz,
+                text = "Quiz starten (alle Fragen)",
+                onClick = { onStartQuiz(false) },
                 icon = painterResource(R.drawable.ic_play),
                 enabled = state.questionCount > 0,
+            )
+            // „Nur fällige Fragen": nur L0–L1 (neue/wenig gelernte) – schneller Flow im Alltag
+            val dueCount = (0..1).sumOf { state.levelCounts[it] ?: 0 }
+            AppOutlinedButton(
+                text = "Nur fällige Fragen (L0–L1: $dueCount)",
+                onClick = { onStartQuiz(true) },
+                icon = painterResource(R.drawable.ic_flame),
+                enabled = dueCount > 0,
             )
             AppOutlinedButton(
                 text = "Sammlung zuordnen …",

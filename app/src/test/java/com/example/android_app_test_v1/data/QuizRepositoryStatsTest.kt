@@ -4,6 +4,7 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
 import org.junit.Test
 // MAX_LEVEL kommt aus dem data-Paket (gleicher Package)
 
@@ -33,6 +34,24 @@ class QuizRepositoryStatsTest {
         repo.recordAnswer("q1", correct = false, durationMs = 900L)
 
         coVerify { dao.recordAnswer("q1", newLevel = 0, correct = false, correctBoost = 0, durationMs = 900L) }
+    }
+
+    @Test
+    fun `startRound onlyDue filtert auf faellige Level L0 bis L1`() = runTest {
+        coEvery { dao.getQuestionsOfSet("s1") } returns listOf(
+            QuestionEntity("qNeu", "s1", "neu?", listOf("a", "b"), 0),
+            QuestionEntity("qSitzt", "s1", "sitzt?", listOf("a", "b"), 0),
+        )
+        coEvery { dao.getLevelState("qNeu") } returns LevelStateEntity("qNeu", level = 0)
+        coEvery { dao.getLevelState("qSitta") } returns null
+        coEvery { dao.getLevelState("qSitzt") } returns LevelStateEntity("qSitzt", level = 3)
+
+        val alle = repo.startRound("s1", onlyDue = false)
+        val faellig = repo.startRound("s1", onlyDue = true)
+
+        assertEquals(2, alle.size)
+        assertEquals(1, faellig.size)
+        assertEquals("qNeu", faellig.single().id)
     }
 
     @Test
