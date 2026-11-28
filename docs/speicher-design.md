@@ -261,6 +261,11 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     persistiert; `startRound(size)` + Rotation füllt kleine Sets auf Rundengröße (2 Tests).
   - [ ] **TODO Design (User 2026-11-28):** Level-Chips als vertikaler Statusbalken (Höhe ~ Fragenanzahl);
     Share-Card als Jahrmarkt-Rahmen mit Selfie-Ausschnitt (motivierend).
+  - [ ] **BUG (User 2026-11-28, nicht sofort fixen):** Nach dem Laden eines Online-Sets (z. B. „Irregular Verbs"
+    aus quizbit-sets) stürzt die App ab oder minimiert sich – erwartet: Liste bleibt offen/aktualisiert + Snackbar.
+    Verdacht: `importOnlineSet` in SettingsViewModel → Snackbar-Launch im Dialog-Kontext oder State-Update nach
+    Dialog-Dismiss; außerdem Liste wird nach Import nicht neu geladen. Reproduzieren: Settings → Online-Sets →
+    „English: Irregular Verbs“ laden.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

@@ -350,6 +350,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Große LargeTopAppBar-Header überall entfernt (kompakte TopBar). v0.5.1 veröffentlicht (Security-Audit + Icon,
   signierte APK, Notes repariert). 75/75 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend, 13):** BUG notiert (User, erst später fixen): Online-Set „Irregular Verbs“ laden → App stürzt
+  ab/minimiert. Verdacht: Snackbar/State nach Import im Settings-Dialog + Liste nicht aktualisiert. In §8.
+  v0.5.2 released (Online-Sets + Rundengröße + Chemie-Set im quizbit-sets-Repo). 80/80 Tests.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
