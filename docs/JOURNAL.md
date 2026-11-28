@@ -354,6 +354,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   ab/minimiert. Verdacht: Snackbar/State nach Import im Settings-Dialog + Liste nicht aktualisiert. In §8.
   v0.5.2 released (Online-Sets + Rundengröße + Chemie-Set im quizbit-sets-Repo). 80/80 Tests.
 
+- **2026-11-28 (Session-Ende, Wrap-up):** Alles gepusht & grün: 80/80 Tests, Lint 0 Errors. Live: v0.5.2
+  (signierte APK auf GitHub Releases). Repos: quizbit (App) + quizbit-sets (16 Community-Sets, kategorisiert,
+  cross-verlinkt). Branch-Protection main: API-422 (web UI später). Offen: BUG Online-Set-Import (Crash),
+  Popup-Dauern, Homescreen-Karussell, Level-Balken, Selfie-Share-Card, Wiki-Push, Tablet-Check, compose-bom
+  (braucht compileSdk 38). Session-Start-Regel aktiv: GitHub issues/PRs zuerst, Issues vor Features.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
