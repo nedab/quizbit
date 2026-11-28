@@ -230,6 +230,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Danach: Tabler-Icons (MIT) als Vector-Drawables ergänzen (CREDITS pflegen), Emojis in interaktiven Buttons
   durch Icons ersetzen.
 
+- **Play-Console-Vorbereitung:** `docs/play-console.md` (Data-Safety „no data collected" + Begründungen für
+  CAMERA/POST_NOTIFICATIONS, Privacy-Policy-Entwurf, Release-Checkliste, Store-Texte).
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
