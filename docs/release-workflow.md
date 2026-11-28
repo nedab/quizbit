@@ -7,8 +7,10 @@
 - Ab jetzt: keine direkten Pushes auf main mehr (CI ist das Gate).
 
 ## Versioning & Releases
-- SemVer: `v1.0.0`, `v1.1.0`, … als Git-Tags. Tag-Push triggert CI-Release-Job (`.github/workflows/ci.yml`):
-  baut signiertes AAB + APK und erstellt **GitHub Release mit APK** (`gh release create`, GH_TOKEN).
+- SemVer: `v1.0.0`, `v1.1.0`, … als Git-Tags. Tag-Push triggert den CI-Job `release-build`
+  (baut unsigned AAB/APK als Artefakte – CI hat keinen Keystore).
+- **GitHub Release mit der signierten APK wird lokal angelegt** (Keystore + `keystore.properties`
+  liegen nur lokal, gitignored): `./gradlew :app:assembleRelease` → `gh release create vX.Y.Z app-release.apk …`.
 - Changelog automatisch aus Commit-Messages (conventional commits: `feat:`, `fix:`, `docs:`, `chore:`).
 
 ## CI-Gates (schon da + neu)

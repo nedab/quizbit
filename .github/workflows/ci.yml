@@ -25,12 +25,12 @@ jobs:
       - name: bundleRelease (R8/minify, unsigned ohne Keystore)
         run: ./gradlew :app:bundleRelease
 
-  # Tag vX.Y.Z -> signiertes AAB/APK bauen + GitHub Release mit APK anlegen (docs/release-workflow.md)
-  release:
+  # Tag vX.Y.Z -> Release-Artefakte bauen (CI hat keinen Keystore -> unsigned) und als
+  # Workflow-Artefakte hochladen. Das GitHub Release mit der SIGNIERTEN APK wird lokal
+  # angelegt (Keystore liegt nur lokal, siehe docs/release-workflow.md).
+  release-build:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -38,17 +38,14 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: gradle
-      - name: assembleRelease + bundleRelease
+      - name: assembleRelease + bundleRelease (unsigned CI-Gate)
         run: ./gradlew :app:assembleRelease :app:bundleRelease
-      - name: GitHub Release mit APK + AAB
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            app/build/outputs/apk/release/app-release.apk \
-            app/build/outputs/bundle/release/app-release.aab \
-            --title "QuizBit ${GITHUB_REF_NAME}" \
-            --notes "Automatisch gebaut aus Tag ${GITHUB_REF_NAME}. Quellcode: dieser Tag (GPL-3.0)."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.ref_name }}
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/bundle/release/app-release.aab
 
   docs:
     runs-on: ubuntu-latest

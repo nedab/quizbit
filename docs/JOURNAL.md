@@ -302,6 +302,13 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Rose/Violett) als 48-dp-Swatches mit Check-Ring, persistiert im DataStore (`colorScheme`), Theme wechselt
   live (MainActivity liest den Flow). Kontrast gecheckt (>=4,5:1). 315 Keys de/en/uk. 72/72 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend, Release v1.0.0):** Security-/Absprachen-Audit vor Release: keine Secrets im Repo
+  (keystore.properties gitignored, .jks außerhalb), keine TODOs, nur CAMERA+POST_NOTIFICATIONS (runtime,
+  optional), R8/minify + ProGuard-Keeps, Dependency Verification sha256 aktiv, LICENSE GPL-3.0 + CREDITS.md
+  aktuell (Tabler-Zeile auf alle ic_*.xml erweitert), 315 Keys de/en/uk, 72/72 Tests, lint 0 Errors.
+  CI-Release-Job umgestellt auf build-only (unsigned Artefakte); signierte APK lokal gebaut (apksigner
+  verify OK, CN=nedab) und als GitHub Release v1.0.0 veröffentlicht. Wiki-Staging ist deutsch.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
