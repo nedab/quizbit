@@ -62,9 +62,10 @@ Formeln in `$…$` werden als Mathe angezeigt, z. B. `Was ist $\frac{3}{4} + \fr
 - Liste: alle Sets mit Fragenanzahl. Oben: Filter-Chips („Alle“ + Sammlungen).
 - Auf ein Set tippen → Detail: Level-Verteilung (L0–L4), **Statistik** (Antworten, Richtig-Quote,
   Ø Antwortzeit), QR-Info („Als QR teilbar: N Code(s)“).
-- **„▶ Quiz starten“**, **„📂 Sammlung zuordnen“**, **„📤 Set exportieren/teilen“** (CSV-Datei,
-  Markdown oder **QR-Code(s)** anzeigen), **„🗑️ Set löschen“** (ganzes Set oder nur bestimmte Level,
-  mit Sicherheitsabfrage).
+- **„Quiz starten (alle Fragen)“** oder **„Nur fällige Fragen (L0–L1: n)“** – die zweite Option übt nur
+  neue/wenig gelernte Fragen (schneller Flow im Alltag).
+- Sammlung zuordnen, Set exportieren/teilen (CSV-Datei, Markdown oder QR-Code(s)), Set löschen
+  (ganzes Set oder nur bestimmte Level, mit Sicherheitsabfrage).
 
 ## Auf ein anderes Gerät übertragen (lokal, ohne Internet)
 
