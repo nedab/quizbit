@@ -253,6 +253,14 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [ ] **TODO (User 2026-11-28, Homescreen):** Titel + untere Buttons fressen Platz, Sets in der Mitte kaum
     sichtbar, Mehrere-Sets nicht erkennbar. Idee: **Karussell (HorizontalPager) mit Set-Kacheln zum Swipen**
     oben, darunter kompakt „Alle Sets ansehen“. Alternativ: kompakterer Header + Sets als horizontale Kacheln.
+  - [x] **Online-Sets (2026-11-28, v0.5.2):** Menü „🌐 Fragen-Sets online laden“ – erst nach ausdrücklicher
+    Zustimmung (DataStore), lädt `index.json` + CSVs von github.com/nedab/quizbit-sets (eigenes Community-Repo,
+    Kategorien als Ordner, in der App gruppiert begehbar, mit Fragen- + QR-Anzahl pro Set). INTERNET-Permission,
+    Timeouts + Size-Caps, Path-Safety im Parser, 3 Tests. Separates Repo verlinkt (READMEs + Repo-Metadata).
+  - [x] **Rundengröße wählbar (2026-11-28):** 5/10/20 Fragen als Segment-Chips in Settings (Shading = aktiv),
+    persistiert; `startRound(size)` + Rotation füllt kleine Sets auf Rundengröße (2 Tests).
+  - [ ] **TODO Design (User 2026-11-28):** Level-Chips als vertikaler Statusbalken (Höhe ~ Fragenanzahl);
+    Share-Card als Jahrmarkt-Rahmen mit Selfie-Ausschnitt (motivierend).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

@@ -26,7 +26,7 @@
     <string name="about_license">Über &amp; Lizenz</string>
     <string name="about_text">Version %1$s · Build %2$s
 
-Offline-App: kein Konto, keine Werbung, keine Datenübertragung.
+Offline-App: kein Konto, keine Werbung. Datenübertragung nur auf deinen Wunsch (Fragen-Sets von GitHub laden).
 
 Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.</string>
     <string name="add_question">+ Frage hinzufügen</string>
@@ -69,6 +69,16 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="camera_active">Kamera aktiv – QR-Code vor die Kamera halten</string>
     <string name="camera_permission_needed">Kamera-Berechtigung nötig, um QR-Codes zu scannen.</string>
     <string name="cancel">Abbrechen</string>
+    <string name="cat_allgemein">Allgemeinwissen</string>
+    <string name="cat_alltag">Alltag</string>
+    <string name="cat_chemie">Chemie</string>
+    <string name="cat_daz">Deutsch als Fremdsprache (DaZ)</string>
+    <string name="cat_geografie">Geografie</string>
+    <string name="cat_geschichte">Geschichte</string>
+    <string name="cat_mathe">Mathe</string>
+    <string name="cat_natur">Naturwissenschaften</string>
+    <string name="cat_sonstiges">Sonstiges</string>
+    <string name="cat_sprachen">Sprachen</string>
     <string name="choose_levels">Welche Level löschen?</string>
     <string name="code_x_of_y">Code %1$s von %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -93,7 +103,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
 
 Spalten: Set; Thema; Frage; Opt1|Opt2|Opt3 (mit | getrennt); Richtige Antwort (Text oder Nummer 1–3).
 
-Kopfzeile wird erkannt. Mathe mit $…$ (z. B. $\\frac{1}{2}$) wird in der App gerendert. „*“ ist das Mal-Zeichen.
+Kopfzeile wird erkannt. Mathe mit $…$ (z. B. $\\frac{1}{2}$) wird in der App gerendert. „*“ ist das Mal-Zeichen. Chemie-Formeln: $H_2O$ wird als H₂O gerendert, Reaktionen z. B. $H_2 + Cl_2 \\rightarrow 2 HCl$.
 
 In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="csv_help_title">So sieht eine CSV-Datei aus</string>
@@ -185,6 +195,18 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="nur_bestimmte_level_2">Nur bestimmte Level …</string>
     <string name="ok">OK</string>
     <string name="ok_2">OK</string>
+    <string name="online_consent_body">Nur auf deinen Wunsch lädt QuizBit eine Liste von Fragen-Sets von GitHub (nedab/quizbit-sets) und das gewählte Set als CSV. Sonst bleibt die App komplett offline. Du kannst das jederzeit in den Einstellungen wieder abschalten.</string>
+    <string name="online_consent_ok">Verstanden – Liste laden</string>
+    <string name="online_consent_title">Fragen-Sets aus dem Internet laden?</string>
+    <string name="online_empty">Keine Sets gefunden.</string>
+    <string name="online_error">Konnte Liste nicht laden (offline?).</string>
+    <string name="online_exists">„%1$s“ gibt es schon in der App.</string>
+    <string name="online_import">%1$d Fragen – jetzt importieren?</string>
+    <string name="online_loaded">✅ „%1$s“ geladen – %2$d Fragen</string>
+    <string name="online_loading">Lade Liste …</string>
+    <string name="online_qr">QR: %1$d</string>
+    <string name="online_questions">%1$d Fragen</string>
+    <string name="online_sets">🌐 Fragen-Sets online laden (GitHub)</string>
     <string name="only_levels">Nur bestimmte Level …</string>
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Option %1$s</string>
@@ -238,6 +260,9 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="reminder_hour_inc">Eine Stunde später</string>
     <string name="replace">Ersetzen</string>
     <string name="round_done">Runde beendet! 🎉</string>
+    <string name="round_size">Rundengröße</string>
+    <string name="round_size_hint">Wähle, wie viele Fragen eine Runde hat – zum Abschätzen der Zeit.</string>
+    <string name="round_size_option">%1$d Fragen</string>
     <string name="s_">    </string>
     <string name="s__3">        </string>
     <string name="s__5"> </string>

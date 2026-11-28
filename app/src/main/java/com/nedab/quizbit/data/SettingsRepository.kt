@@ -46,6 +46,8 @@ class SettingsRepository @Inject constructor(
         val KEY_REMINDER_ENABLED = androidx.datastore.preferences.core.booleanPreferencesKey("reminder_enabled")
         val KEY_REMINDER_HOUR = androidx.datastore.preferences.core.intPreferencesKey("reminder_hour")
     private val KEY_COLOR_SCHEME = androidx.datastore.preferences.core.stringPreferencesKey("color_scheme")
+    private val KEY_ONLINE_SETS_CONSENT = androidx.datastore.preferences.core.booleanPreferencesKey("online_sets_consent")
+    private val KEY_ROUND_SIZE = androidx.datastore.preferences.core.intPreferencesKey("round_size")
         private val KEY_SAMPLES_LOADED = androidx.datastore.preferences.core.booleanPreferencesKey("samples_loaded")
 
         /** Key for "today"/"yesterday" (year+day) – java.time needs API 26+, so Calendar. */
@@ -94,6 +96,22 @@ class SettingsRepository @Inject constructor(
 
     /** Selected primary color palette key (default "amber") – see [com.nedab.quizbit.ui.theme.AppPalettes]. */
     val colorScheme: Flow<String> = dataStore.data.map { prefs -> prefs[KEY_COLOR_SCHEME] ?: "amber" }
+
+    /** Round size in questions (one of [ROUND_SIZE_OPTIONS], default [ROUND_SIZE]). */
+    val roundSize: Flow<Int> = dataStore.data.map { prefs -> (prefs[KEY_ROUND_SIZE] ?: ROUND_SIZE).coerceIn(ROUND_SIZE_OPTIONS.min(), ROUND_SIZE_OPTIONS.max()) }
+
+    /** Sets the round size (persisted). */
+    suspend fun setRoundSize(size: Int) {
+        dataStore.edit { it[KEY_ROUND_SIZE] = size.coerceIn(ROUND_SIZE_OPTIONS.min(), ROUND_SIZE_OPTIONS.max()) }
+    }
+
+    /** Consent for loading the community set list from GitHub (default: false – app stays offline). */
+    val onlineSetsConsent: Flow<Boolean> = dataStore.data.map { prefs -> prefs[KEY_ONLINE_SETS_CONSENT] ?: false }
+
+    /** Stores the consent for the online set list (only ever set to true via the consent dialog). */
+    suspend fun setOnlineSetsConsent(consent: Boolean) {
+        dataStore.edit { it[KEY_ONLINE_SETS_CONSENT] = consent }
+    }
 
     /** Sets the primary color palette (persisted; theme reacts instantly). */
     suspend fun setColorScheme(key: String) {

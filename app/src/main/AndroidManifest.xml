@@ -7,6 +7,8 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Tägliche Lern-Erinnerung: Notifications ab Android 13 zur Laufzeit abgefragt -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Nur für die optionale Online-Set-Liste (GitHub), erst nach ausdrücklicher Zustimmung der Nutzer:in -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:name=".QuizApplication"

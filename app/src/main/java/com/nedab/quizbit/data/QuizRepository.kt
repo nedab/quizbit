@@ -81,16 +81,24 @@ class QuizRepository @Inject constructor(
      * Builds the next round for a set: questions from low levels first (random within a level),
      * max [ROUND_SIZE] questions. [onlyDue] = true -> only "due" questions (L0..[DUE_MAX_LEVEL]), else all.
      */
-    suspend fun startRound(setId: String, onlyDue: Boolean = false): List<Question> {
+    suspend fun startRound(setId: String, onlyDue: Boolean = false, size: Int = ROUND_SIZE): List<Question> {
         val entities = dao.getQuestionsOfSet(setId)
-        return entities
+        // low levels first (L0..L4), shuffled within a level; "onlyDue" keeps L0..L1
+        val ordered = entities
             .map { it to (dao.getLevelState(it.id)?.level?.coerceIn(0, MAX_LEVEL) ?: NEW_LEVEL) }
             .filter { !onlyDue || it.second <= DUE_MAX_LEVEL }
             .groupBy { it.second }
             .toSortedMap()
             .flatMap { (_, pairs) -> pairs.shuffled().map { it.first } }
-            .take(ROUND_SIZE)
-            .map { it.toDomain() }
+        val roundSize = size.coerceAtLeast(1)
+        if (ordered.isEmpty()) return emptyList()
+        // fewer questions than ROUND_SIZE -> rotate (res shuffled per cycle) instead of a short round
+        // (user request 2026-11-28: small sets should still fill a round)
+        val result = mutableListOf<QuestionEntity>()
+        while (result.size < roundSize) {
+            result.addAll(ordered.shuffled().take(roundSize - result.size))
+        }
+        return result.map { it.toDomain() }
     }
 
     private fun QuestionEntity.toDomain() = Question(

@@ -10,6 +10,10 @@ device, export/share sets. No account, no ads, no cloud, minimal permissions.
 Built by an AI agent (OpenCode), directed, reviewed and released by a human — see
 [Transparency](#-transparency-human--ai) and `docs/JOURNAL.md`.
 
+## Community question sets
+
+Ready-made question sets (CSV, 10 questions each, incl. QR-code count per set) live in **[nedab/quizbit-sets](https://github.com/nedab/quizbit-sets)** – contribute your own via PR!
+
 ## ✨ Features
 
 - Import question sets: **CSV** (from Excel/Sheets), **Markdown checkboxes** ("paste text"), JSON

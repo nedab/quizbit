@@ -118,4 +118,34 @@ class QuizRepositoryImportTest {
         coVerify { dao.deleteSet("altes-set") }
         coVerify { dao.importSetWithLevels(any(), any(), any()) }
     }
+
+    @Test
+    fun `startRound rotiert bei kleinem Set auf ROUND_SIZE`() = runTest {
+        val q = listOf(
+            QuestionEntity(id = "q1", setId = "s1", text = "a?", options = listOf("1", "2"), correctIndex = 0),
+            QuestionEntity(id = "q2", setId = "s1", text = "b?", options = listOf("1", "2"), correctIndex = 1),
+            QuestionEntity(id = "q3", setId = "s1", text = "c?", options = listOf("1", "2"), correctIndex = 0),
+        )
+        coEvery { dao.getQuestionsOfSet("s1") } returns q
+        coEvery { dao.getLevelState(any()) } returns null // alle L0
+
+        val round = repo.startRound("s1")
+
+        assertEquals(ROUND_SIZE, round.size)               // volle Runde trotz nur 3 Fragen
+        assertEquals(setOf("q1", "q2", "q3"), round.map { it.id }.toSet()) // alle Fragen kommen vor
+    }
+
+    @Test
+    fun `startRound priorisiert niedrige Level`() = runTest {
+        val low = QuestionEntity(id = "low", setId = "s1", text = "neu?", options = listOf("1", "2"), correctIndex = 0)
+        val high = QuestionEntity(id = "high", setId = "s1", text = "sitzt?", options = listOf("1", "2"), correctIndex = 0)
+        coEvery { dao.getQuestionsOfSet("s1") } returns listOf(high, low)
+        coEvery { dao.getLevelState("low") } returns LevelStateEntity(questionId = "low", level = 0)
+        coEvery { dao.getLevelState("high") } returns LevelStateEntity(questionId = "high", level = 4)
+
+        val round = repo.startRound("s1", onlyDue = true)
+
+        assertEquals(ROUND_SIZE, round.size) // rotiert
+        assertEquals(setOf("low"), round.map { it.id }.toSet()) // nur fällig = L0..L1
+    }
 }

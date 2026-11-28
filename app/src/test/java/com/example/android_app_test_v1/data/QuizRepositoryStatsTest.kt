@@ -49,9 +49,9 @@ class QuizRepositoryStatsTest {
         val alle = repo.startRound("s1", onlyDue = false)
         val faellig = repo.startRound("s1", onlyDue = true)
 
-        assertEquals(2, alle.size)
-        assertEquals(1, faellig.size)
-        assertEquals("qNeu", faellig.single().id)
+        assertEquals(ROUND_SIZE, alle.size) // Rotation füllt auf Rundengröße auf
+        assertEquals(ROUND_SIZE, faellig.size) // fällig = nur qNeu, rotiert auf Rundengröße
+        assertEquals(setOf("qNeu"), faellig.map { it.id }.toSet())
     }
 
     @Test

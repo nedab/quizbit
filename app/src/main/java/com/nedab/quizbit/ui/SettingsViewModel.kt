@@ -5,14 +5,19 @@ import androidx.lifecycle.viewModelScope
 import com.nedab.quizbit.data.DarkMode
 import com.nedab.quizbit.data.IoDispatcher
 import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.RemoteSets
+import com.nedab.quizbit.data.RemoteSets.RemoteSet
 import com.nedab.quizbit.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
 
 /** UiState the menu/Settings-Screens (Dark Mode + daily reminder). */
 data class SettingsUiState(
@@ -21,6 +26,11 @@ data class SettingsUiState(
     val reminderHour: Int = 18,
     val colorScheme: String = "amber",
     val badges: List<BadgeItem> = emptyList(),
+    val onlineSetsConsent: Boolean = false,
+    val roundSize: Int = 10,
+    val onlineSets: List<RemoteSet> = emptyList(), // null = nicht geladen
+    val onlineLoading: Boolean = false,
+    val onlineError: String? = null,
 )
 
 /**
@@ -43,12 +53,22 @@ class SettingsViewModel @Inject constructor(
             // settings + badge stats (badges are derived from the stats, nothing stored).
             // kotlinx combine supports max 5 flows per call -> nested combine.
             val settings = kotlinx.coroutines.flow.combine(
-                settingsRepository.darkMode,
-                settingsRepository.reminderEnabled,
-                settingsRepository.reminderHour,
-                settingsRepository.streak,
-                settingsRepository.colorScheme,
-            ) { mode, reminder, hour, streak, color -> SettingsUiState(darkMode = mode, reminderEnabled = reminder, reminderHour = hour, colorScheme = color).let { Triple(it, streak, color) } }
+                kotlinx.coroutines.flow.combine(
+                    settingsRepository.darkMode,
+                    settingsRepository.reminderEnabled,
+                    settingsRepository.reminderHour,
+                ) { mode, reminder, hour -> Triple(mode, reminder, hour) },
+                kotlinx.coroutines.flow.combine(
+                    settingsRepository.streak,
+                    settingsRepository.colorScheme,
+                    settingsRepository.onlineSetsConsent,
+                    settingsRepository.roundSize,
+                ) { streak, color, consent, roundSize -> Quad(streak, color, consent, roundSize) },
+            ) { a, b ->
+                val (mode, reminder, hour) = a
+                val streak = b.a; val color = b.b; val consent = b.c; val roundSize = b.d
+                SettingsUiState(darkMode = mode, reminderEnabled = reminder, reminderHour = hour, colorScheme = color, onlineSetsConsent = consent, roundSize = roundSize).let { Triple(it, streak, color) }
+            }
             val badgeStats = kotlinx.coroutines.flow.combine(
                 quizRepository.observeSetsWithCounts(),
                 quizRepository.observeTotalAnswered(),
@@ -71,6 +91,45 @@ class SettingsViewModel @Inject constructor(
     fun setReminderEnabled(enabled: Boolean) {
         viewModelScope.launch(ioDispatcher) {
             settingsRepository.setReminderEnabled(enabled)
+        }
+    }
+
+    /** Sets the round size in questions (persisted). */
+    fun setRoundSize(size: Int) {
+        viewModelScope.launch(ioDispatcher) { settingsRepository.setRoundSize(size) }
+    }
+
+    /** Stores the consent for the online set list. */
+    fun setOnlineSetsConsent(consent: Boolean) {
+        viewModelScope.launch(ioDispatcher) { settingsRepository.setOnlineSetsConsent(consent) }
+    }
+
+    /** Loads the community set index from GitHub (only after consent). Caps + timeouts in [RemoteSets]. */
+    fun loadOnlineSets() {
+        viewModelScope.launch(ioDispatcher) {
+            _uiState.update { it.copy(onlineLoading = true, onlineError = null) }
+            try {
+                val json = RemoteSets.fetchText(RemoteSets.INDEX_URL, RemoteSets.MAX_INDEX_BYTES)
+                _uiState.update { it.copy(onlineSets = RemoteSets.parseIndex(json), onlineLoading = false) }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(onlineLoading = false, onlineError = e.message ?: "error") }
+            }
+        }
+    }
+
+    /** Downloads one community set's CSV and imports it (conflict -> reported, existing flow in SetsScreen). */
+    fun importOnlineSet(set: RemoteSet, onResult: (String) -> Unit) {
+        viewModelScope.launch(ioDispatcher) {
+            try {
+                val csv = RemoteSets.fetchText(RemoteSets.setUrl(set.file), RemoteSets.MAX_SET_BYTES)
+                when (val result = quizRepository.importText(csv, set.file.substringAfterLast('/'))) {
+                    is com.nedab.quizbit.data.ImportOutcome.Imported -> onResult("ok:${result.setName}:${result.questionCount}")
+                    is com.nedab.quizbit.data.ImportOutcome.Conflict -> onResult("exists:${set.name}")
+                    is com.nedab.quizbit.data.ImportOutcome.Invalid -> onResult("error:${result.message}")
+                }
+            } catch (e: Exception) {
+                onResult("error:${e.message ?: "?"}")
+            }
         }
     }
 

@@ -23,6 +23,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -56,6 +57,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nedab.quizbit.R
 import com.nedab.quizbit.data.DarkMode
+import com.nedab.quizbit.ui.theme.LocalExtendedColors
 import com.nedab.quizbit.ui.SettingsViewModel
 import com.nedab.quizbit.ui.components.AppOutlinedButton
 import com.nedab.quizbit.ui.components.QuizTopAppBar
@@ -77,6 +79,8 @@ fun SettingsScreen(
     var showAbout by remember { mutableStateOf(false) }
     var showLinkQr by remember { mutableStateOf(false) }
     var showCsvHelp by remember { mutableStateOf(false) }
+    var showOnlineConsent by remember { mutableStateOf(false) }
+    var showOnlineSets by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
@@ -104,6 +108,29 @@ fun SettingsScreen(
                         )
                         Text(mode.label())
                     }
+                }
+            }
+
+            // round size: segmented buttons, selected = filled (shading) – user can estimate round time
+            Text(stringResource(R.string.round_size), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.round_size_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                com.nedab.quizbit.data.ROUND_SIZE_OPTIONS.forEach { size ->
+                    val selected = state.roundSize == size
+                    androidx.compose.material3.FilterChip(
+                        selected = selected,
+                        onClick = { viewModel.setRoundSize(size) },
+                        label = { Text(stringResource(R.string.round_size_option, size)) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        colors = if (selected) {
+                            androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        } else {
+                            androidx.compose.material3.FilterChipDefaults.filterChipColors()
+                        },
+                    )
                 }
             }
 
@@ -192,6 +219,16 @@ fun SettingsScreen(
                 text = stringResource(R.string.csv_help),
                 onClick = { showCsvHelp = true },
                 icon = painterResource(R.drawable.ic_clipboard),
+            )
+
+            // community sets online (GitHub) – only after explicit consent, otherwise the app stays offline
+            AppOutlinedButton(
+                text = stringResource(R.string.online_sets),
+                onClick = {
+                    if (state.onlineSetsConsent) { showOnlineSets = true; viewModel.loadOnlineSets() }
+                    else showOnlineConsent = true
+                },
+                icon = painterResource(R.drawable.ic_upload),
             )
 
             // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
@@ -324,6 +361,111 @@ fun SettingsScreen(
                     }) { Text(stringResource(R.string.share_template)) }
                     TextButton(onClick = { showCsvHelp = false }) { Text(stringResource(R.string.abbrechen)) }
                 }
+            },
+        )
+    }
+
+    // consent dialog: loading the set list from GitHub needs internet – only with explicit consent
+    if (showOnlineConsent) {
+        AlertDialog(
+            onDismissRequest = { showOnlineConsent = false },
+            title = { Text(stringResource(R.string.online_consent_title)) },
+            text = { Text(stringResource(R.string.online_consent_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.setOnlineSetsConsent(true)
+                    showOnlineConsent = false
+                    showOnlineSets = true
+                    viewModel.loadOnlineSets()
+                }) { Text(stringResource(R.string.online_consent_ok)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showOnlineConsent = false }) { Text(stringResource(R.string.abbrechen)) }
+            },
+        )
+    }
+
+    // dialog: scrollable list of community sets, grouped by category (loaded from GitHub after consent)
+    if (showOnlineSets) {
+        val onlineErrorFmt = stringResource(R.string.error_fmt)
+        val loadedFmt = stringResource(R.string.online_loaded)
+        val existsFmt = stringResource(R.string.online_exists)
+        AlertDialog(
+            onDismissRequest = { showOnlineSets = false },
+            title = { Text(stringResource(R.string.online_sets)) },
+            text = {
+                when {
+                    state.onlineLoading -> Text(stringResource(R.string.online_loading))
+                    state.onlineError != null -> Text(onlineErrorFmt.format(state.onlineError!!))
+                    state.onlineSets.isEmpty() -> Text(stringResource(R.string.online_empty))
+                    else -> {
+                        val catLabel: @Composable (String) -> String = { slug ->
+                            when (slug) {
+                                "allgemein" -> stringResource(R.string.cat_allgemein)
+                                "mathe" -> stringResource(R.string.cat_mathe)
+                                "geografie" -> stringResource(R.string.cat_geografie)
+                                "geschichte" -> stringResource(R.string.cat_geschichte)
+                                "natur" -> stringResource(R.string.cat_natur)
+                                "sprachen" -> stringResource(R.string.cat_sprachen)
+                                "alltag" -> stringResource(R.string.cat_alltag)
+                                "daz" -> stringResource(R.string.cat_daz)
+                                "chemie" -> stringResource(R.string.cat_chemie)
+                                else -> stringResource(R.string.cat_sonstiges)
+                            }
+                        }
+                        androidx.compose.foundation.lazy.LazyColumn(
+                            modifier = Modifier.heightIn(max = 480.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            val grouped = state.onlineSets.groupBy { it.category }
+                            grouped.toSortedMap().forEach { (cat, sets) ->
+                                item { Text(catLabel(cat), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
+                                items(sets, key = { it.file }) { set ->
+                                    androidx.compose.material3.Card(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        colors = androidx.compose.material3.CardDefaults.cardColors(
+                                            containerColor = LocalExtendedColors.current.card,
+                                        ),
+                                        onClick = {
+                                            viewModel.importOnlineSet(set) { result ->
+                                                scope.launch {
+                                                    when {
+                                                        result.startsWith("ok:") -> {
+                                                            val parts = result.removePrefix("ok:").split(":")
+                                                            snackbar.showSnackbar(loadedFmt.format(parts[0], parts[1].toInt()))
+                                                        }
+                                                        result.startsWith("exists:") ->
+                                                            snackbar.showSnackbar(existsFmt.format(result.removePrefix("exists:")))
+                                                        else -> snackbar.showSnackbar(onlineErrorFmt.format(result.removePrefix("error:")))
+                                                    }
+                                                }
+                                            }
+                                        },
+                                    ) {
+                                        Row(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(set.name, style = MaterialTheme.typography.bodyLarge)
+                                                Text(
+                                                    "${set.lang} · " + stringResource(R.string.online_questions, set.questions) + " · " + stringResource(R.string.online_qr, set.qr),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                            Icon(painterResource(R.drawable.ic_upload), contentDescription = null)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showOnlineSets = false }) { Text(stringResource(R.string.ok)) }
             },
         )
     }

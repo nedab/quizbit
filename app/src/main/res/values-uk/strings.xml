@@ -69,6 +69,16 @@
     <string name="camera_active">Камера активна – наведіть QR-код</string>
     <string name="camera_permission_needed">Потрібен дозвіл на камеру, щоб сканувати QR-коди.</string>
     <string name="cancel">Скасувати</string>
+    <string name="cat_allgemein">Загальні знання</string>
+    <string name="cat_alltag">Повсякденність</string>
+    <string name="cat_chemie">Хімія</string>
+    <string name="cat_daz">Німецька як іноземна (DaZ)</string>
+    <string name="cat_geografie">Географія</string>
+    <string name="cat_geschichte">Історія</string>
+    <string name="cat_mathe">Математика</string>
+    <string name="cat_natur">Природничі науки</string>
+    <string name="cat_sonstiges">Інше</string>
+    <string name="cat_sprachen">Мови</string>
     <string name="choose_levels">Які рівні видалити?</string>
     <string name="code_x_of_y">Код %1$s з %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -93,7 +103,7 @@
 
 Стовпці: Set; Тема; Питання; Opt1|Opt2|Opt3 (через |); Правильна відповідь (текст або номер 1–3).
 
-Перший рядок розпізнається як заголовок. Математика з $…$ (напр. $\\frac{1}{2}$) відображається у застосунку. «*» — знак множення.
+Перший рядок розпізнається як заголовок. Математика з $…$ (напр. $\\frac{1}{2}$) відображається у застосунку. «*» — знак множення. Хімічні формули: $H_2O$ відображається як H₂O, реакції напр. $H_2 + Cl_2 \\rightarrow 2 HCl$.
 
 У застосунку: «Завантажити CSV/Markdown-файл» → виберіть файл.</string>
     <string name="csv_help_title">Як виглядає CSV-файл</string>
@@ -185,6 +195,18 @@
     <string name="nur_bestimmte_level_2">Nur bestimmte Level …</string>
     <string name="ok">OK</string>
     <string name="ok_2">OK</string>
+    <string name="online_consent_body">Лише з вашої згоди QuizBit завантажує список наборів із GitHub (nedab/quizbit-sets) та вибраний набір як CSV. Інакше додаток повністю офлайн. Можна вимкнути будь-коли в налаштуваннях.</string>
+    <string name="online_consent_ok">Зрозуміло — завантажити список</string>
+    <string name="online_consent_title">Завантажувати набори з інтернету?</string>
+    <string name="online_empty">Наборів не знайдено.</string>
+    <string name="online_error">Не вдалося завантажити список (офлайн?).</string>
+    <string name="online_exists">«%1$s» вже є в додатку.</string>
+    <string name="online_import">%1$d запитань — імпортувати зараз?</string>
+    <string name="online_loaded">✅ «%1$s» завантажено — %2$d запитань</string>
+    <string name="online_loading">Завантаження списку …</string>
+    <string name="online_qr">QR: %1$d</string>
+    <string name="online_questions">%1$d запитань</string>
+    <string name="online_sets">🌐 Завантажити набори онлайн (GitHub)</string>
     <string name="only_levels">Лише певні рівні …</string>
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Варіант %1$s</string>
@@ -238,6 +260,9 @@
     <string name="reminder_hour_inc">На годину пізніше</string>
     <string name="replace">Замінити</string>
     <string name="round_done">Раунд завершено! 🎉</string>
+    <string name="round_size">Розмір раунду</string>
+    <string name="round_size_hint">Виберіть, скільки запитань у раунді — щоб оцінити час.</string>
+    <string name="round_size_option">%1$d запитань</string>
     <string name="s_">    </string>
     <string name="s__3">        </string>
     <string name="s__5"> </string>

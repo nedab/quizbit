@@ -10,6 +10,9 @@ package com.nedab.quizbit.data
 /** Number of level ranges: L0, L1, L2, L3, L4. */
 const val LEVEL_COUNT = 5
 
+/** Selectable round sizes (settings) – rounds always fill up to this size (rotation). */
+val ROUND_SIZE_OPTIONS = listOf(5, 10, 20)
+
 /** How many questions a round (session) contains (microlearning: short). */
 const val ROUND_SIZE = 10
 

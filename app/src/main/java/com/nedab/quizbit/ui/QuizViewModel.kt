@@ -6,11 +6,13 @@ import com.nedab.quizbit.model.Question
 import com.nedab.quizbit.data.IoDispatcher
 import com.nedab.quizbit.data.MAX_LEVEL
 import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
@@ -51,6 +53,7 @@ data class QuizUiState(
 @HiltViewModel
 class QuizViewModel @Inject constructor(
     private val repository: QuizRepository,
+    private val settingsRepository: SettingsRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     private val clock: () -> Long,
 ) : ViewModel() {
@@ -86,7 +89,8 @@ class QuizViewModel @Inject constructor(
         viewModelScope.launch(ioDispatcher) {
             try {
                 // options shuffeln, damit die richtige Antwort nicht immer an derselben Stelle steht
-                queue = repository.startRound(setId, onlyDue).map { it.shuffled() }
+                val size = settingsRepository.roundSize.first()
+                queue = repository.startRound(setId, onlyDue, size).map { it.shuffled() }
                 questionShownAtMs = clock()
                 // levelDistribution behalten wir from dem laufenden collector (Chips sollen not flackern)
                 _uiState.value = QuizUiState(

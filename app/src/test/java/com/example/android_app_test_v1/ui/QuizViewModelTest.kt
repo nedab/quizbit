@@ -2,9 +2,11 @@ package com.nedab.quizbit.ui
 
 import app.cash.turbine.test
 import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.SettingsRepository
 import com.nedab.quizbit.model.Question
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -51,7 +53,7 @@ class QuizViewModelTest {
         coEvery { repo.startRound("s1", any()) } returns listOf(frage)
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
-        val vm = QuizViewModel(repo, testDispatcher, clock)
+        val vm = QuizViewModel(repo, mockk<SettingsRepository>(relaxed = true).also { every { it.roundSize } returns flowOf(10) }, testDispatcher, clock)
         vm.startRound("s1")
         advanceUntilIdle()
 
@@ -82,7 +84,7 @@ class QuizViewModelTest {
         coEvery { repo.startRound("s1", any()) } returns fragen
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
-        val vm = QuizViewModel(repo, testDispatcher, clock)
+        val vm = QuizViewModel(repo, mockk<SettingsRepository>(relaxed = true).also { every { it.roundSize } returns flowOf(10) }, testDispatcher, clock)
         vm.startRound("s1")
         advanceUntilIdle()
 
@@ -112,7 +114,7 @@ class QuizViewModelTest {
         coEvery { repo.startRound("s1", any()) } returns listOf(frage)
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
-        val vm = QuizViewModel(repo, testDispatcher, clock)
+        val vm = QuizViewModel(repo, mockk<SettingsRepository>(relaxed = true).also { every { it.roundSize } returns flowOf(10) }, testDispatcher, clock)
         vm.startRound("s1", selfCheck = true)
         advanceUntilIdle()
 
@@ -144,7 +146,7 @@ class QuizViewModelTest {
         coEvery { repo.startRound("s1", any()) } returns listOf(frage)
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
-        val vm = QuizViewModel(repo, testDispatcher, clock)
+        val vm = QuizViewModel(repo, mockk<SettingsRepository>(relaxed = true).also { every { it.roundSize } returns flowOf(10) }, testDispatcher, clock)
         vm.startRound("s1", selfCheck = true)
         advanceUntilIdle()
         vm.reveal()
@@ -164,7 +166,7 @@ class QuizViewModelTest {
         coEvery { repo.startRound("s1", any()) } returns listOf(frage)
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
-        val vm = QuizViewModel(repo, testDispatcher, clock)
+        val vm = QuizViewModel(repo, mockk<SettingsRepository>(relaxed = true).also { every { it.roundSize } returns flowOf(10) }, testDispatcher, clock)
         vm.startRound("s1")
         advanceUntilIdle()
 
