@@ -112,6 +112,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="deleted_fmt">🗑️ „%1$s“ gelöscht</string>
     <string name="edit_set">Set bearbeiten</string>
     <string name="edit_set_title">Set bearbeiten</string>
+    <string name="editor_correct_hint">Kreis antippen = richtige Antwort</string>
     <string name="empty_collections">Noch keine Sammlungen. Lege unten eine an.</string>
     <string name="empty_sets_home">Noch keine Sets. Lade eine CSV-Datei oder nimm die Beispielfragen.</string>
     <string name="empty_sets_overview">Noch keine Sets. Erstelle eines oder lade eine Datei.</string>

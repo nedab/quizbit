@@ -112,6 +112,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="deleted_fmt">🗑️ &quot;%1$s&quot; deleted</string>
     <string name="edit_set">Edit set</string>
     <string name="edit_set_title">Edit set</string>
+    <string name="editor_correct_hint">Tap the circle = correct answer</string>
     <string name="empty_collections">No collections yet. Create one below.</string>
     <string name="empty_sets_home">No sets yet. Load a CSV file or use the sample questions.</string>
     <string name="empty_sets_overview">No sets yet. Create one or load a file.</string>

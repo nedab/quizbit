@@ -155,4 +155,23 @@ class QuizViewModelTest {
         assertEquals(0, vm.uiState.value.correctCount)
         assertEquals(0, vm.uiState.value.fastCount)
     }
+
+    @Test
+    fun `startRound mischt die Optionen aber die richtige Antwort bleibt korrekt`() = runTest(testDispatcher) {
+        val clock: () -> Long = { 0L }
+        val repo = mockk<QuizRepository>(relaxed = true)
+        val frage = Question(id = "q1", text = "2+2?", options = listOf("3", "4", "5"), correctIndex = 1)
+        coEvery { repo.startRound("s1", any()) } returns listOf(frage)
+        coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
+
+        val vm = QuizViewModel(repo, testDispatcher, clock)
+        vm.startRound("s1")
+        advanceUntilIdle()
+
+        val shown = vm.uiState.value.question!!
+        // Optionen sind eine Permutation der Original-Optionen …
+        assertEquals(frage.options.toSortedSet(), shown.options.toSortedSet())
+        // … und correctIndex zeigt weiter auf "4"
+        assertEquals("4", shown.correctAnswer)
+    }
 }

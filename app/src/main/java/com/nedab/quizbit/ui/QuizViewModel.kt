@@ -85,7 +85,8 @@ class QuizViewModel @Inject constructor(
         activeSetId.value = setId
         viewModelScope.launch(ioDispatcher) {
             try {
-                queue = repository.startRound(setId, onlyDue)
+                // options shuffeln, damit die richtige Antwort nicht immer an derselben Stelle steht
+                queue = repository.startRound(setId, onlyDue).map { it.shuffled() }
                 questionShownAtMs = clock()
                 // levelDistribution behalten wir from dem laufenden collector (Chips sollen not flackern)
                 _uiState.value = QuizUiState(

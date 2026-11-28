@@ -334,6 +334,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   (`AppLinks.RELEASES_URL` = …/releases/latest): Share-Text („APK (signiert) gibt es hier: …“), Share-Card unten,
   QR-Codes in Settings + Über-Dialog. „Repo/Wiki kopieren“ bleibt bewusst der Repo-Link. 72/72 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend, 9):** (1) Set-Editor: gepinnter „Frage hinzufügen“-Button + imePadding/Scroll bei Tastatur,
+  Hinweis „Kreis antippen = richtige Antwort“; (2) Quiz shuffelt Optionen pro Runde (Question.shuffled,
+  correctIndex-Remap, Test). 317 Keys de/en/uk, 73/73 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

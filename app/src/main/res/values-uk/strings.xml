@@ -112,6 +112,7 @@
     <string name="deleted_fmt">🗑️ «%1$s» видалено</string>
     <string name="edit_set">Редагувати набір</string>
     <string name="edit_set_title">Редагувати набір</string>
+    <string name="editor_correct_hint">Торкніться кола = правильна відповідь</string>
     <string name="empty_collections">Ще немає колекцій. Створіть одну нижче.</string>
     <string name="empty_sets_home">Ще немає наборів. Завантаж CSV-файл або скористайся прикладами.</string>
     <string name="empty_sets_overview">Ще немає наборів. Створіть один або завантажте файл.</string>

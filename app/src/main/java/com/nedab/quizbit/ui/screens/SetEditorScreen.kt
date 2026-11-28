@@ -6,9 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -59,16 +58,19 @@ fun SetEditorScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    // format strings hoisted (LaunchedEffect is not @Composable)
+    val savedFmt = stringResource(R.string.saved_fmt)
+    val errorFmt = stringResource(R.string.error_fmt)
 
     LaunchedEffect(setId) { viewModel.load(setId) }
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
                 is SetEditorEvent.Saved -> {
-                    snackbar.showSnackbar("✅ „${event.setName}“ gespeichert – ${event.count} Fragen")
+                    snackbar.showSnackbar(savedFmt.format(event.setName, event.count))
                     onSaved()
                 }
-                is SetEditorEvent.Error -> snackbar.showSnackbar("❌ ${event.message}")
+                is SetEditorEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
             }
         }
     }
@@ -76,7 +78,7 @@ fun SetEditorScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(
-                title = if (setId == null) "Neues Set" else "Set bearbeiten",
+                title = if (setId == null) stringResource(R.string.new_set_editor) else stringResource(R.string.edit_set_title),
                 onBack = onBack,
                 actions = {
                     TextButton(onClick = { viewModel.save() }, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -86,9 +88,26 @@ fun SetEditorScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
+        // "Frage hinzufügen" gepinnt unten (48+ dp) – immer erreichbar, auch mit offener Tastatur
+        bottomBar = {
+            AppButton(
+                text = stringResource(R.string.add_question),
+                onClick = { viewModel.addQuestion() },
+                icon = painterResource(R.drawable.ic_plus),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        },
     ) { innerPadding ->
         Column(
-            modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp).verticalScroll(rememberScrollState()),
+            // scrollbarer Inhalt; imePadding schiebt das aktive Feld über die Tastatur (User-TODO 2026-11-28)
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
+                .imePadding()
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             OutlinedTextField(
@@ -131,6 +150,12 @@ fun SetEditorScreen(
                             label = { Text(stringResource(R.string.fragetext_2)) },
                             modifier = Modifier.fillMaxWidth(),
                         )
+                        // hint: the radio circle marks the correct answer (user todo 2026-11-28)
+                        Text(
+                            stringResource(R.string.editor_correct_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.secondary,
+                        )
                         q.options.forEachIndexed { j, opt ->
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 RadioButton(
@@ -149,11 +174,6 @@ fun SetEditorScreen(
                     }
                 }
             }
-            AppButton(
-                text = stringResource(R.string.add_question),
-                onClick = { viewModel.addQuestion() },
-                icon = painterResource(R.drawable.ic_plus),
-            )
         }
     }
 }
