@@ -279,6 +279,8 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="share_result_text">QuizBit: %1$s von %2$s richtig! 🎉 (App: QuizBit)</string>
     <string name="share_section">Teilen &amp; Links</string>
     <string name="share_set">Set teilen</string>
+    <string name="share_template">Als Datei teilen (Mail, Drive …)</string>
+    <string name="share_template_title">CSV-Vorlage teilen</string>
     <string name="sort">Sortieren</string>
     <string name="sort_created">Erstellt (neueste zuerst)</string>
     <string name="sort_last_used">Zuletzt genutzt</string>

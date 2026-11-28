@@ -240,6 +240,7 @@ fun SettingsScreen(
                 .getOrElse { "" }
         }
         val templateCopiedMsg = stringResource(R.string.template_copied)
+        val shareTemplateTitle = stringResource(R.string.share_template_title)
         AlertDialog(
             onDismissRequest = { showCsvHelp = false },
             title = { Text(stringResource(R.string.csv_help_title)) },
@@ -264,7 +265,26 @@ fun SettingsScreen(
                 }) { Text(stringResource(R.string.copy_template)) }
             },
             dismissButton = {
-                TextButton(onClick = { showCsvHelp = false }) { Text(stringResource(R.string.abbrechen)) }
+                Column(horizontalAlignment = Alignment.End) {
+                    // share the template as a real .csv file (mail / Drive / …) to fill it in on a PC
+                    TextButton(onClick = {
+                        val out = java.io.File(context.cacheDir, "export").apply { mkdirs() }
+                            .let { java.io.File(it, "vorlage.csv") }
+                        out.writeText(template)
+                        val uri = androidx.core.content.FileProvider.getUriForFile(
+                            context, "${context.packageName}.fileprovider", out,
+                        )
+                        val shareIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "text/csv"
+                            putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(android.content.Intent.createChooser(
+                            shareIntent, shareTemplateTitle))
+                        showCsvHelp = false
+                    }) { Text(stringResource(R.string.share_template)) }
+                    TextButton(onClick = { showCsvHelp = false }) { Text(stringResource(R.string.abbrechen)) }
+                }
             },
         )
     }

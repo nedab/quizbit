@@ -279,6 +279,8 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="share_result_text">QuizBit: %1$s of %2$s correct! 🎉 (App: QuizBit)</string>
     <string name="share_section">Share &amp; links</string>
     <string name="share_set">Share set</string>
+    <string name="share_template">Share as file (mail, Drive …)</string>
+    <string name="share_template_title">Share CSV template</string>
     <string name="sort">Sort</string>
     <string name="sort_created">Created (newest first)</string>
     <string name="sort_last_used">Last used</string>
