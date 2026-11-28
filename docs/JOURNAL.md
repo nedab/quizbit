@@ -327,6 +327,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   braucht compileSdk 38 (nur 37 installiert) → PR #6 kommentiert, bleibt offen bis SDK-Update.
   `.gitattributes` gegen GitHub-Sprachenwirrwar (docs/schemas/lockfiles = documentation/generated → Badge zeigt Kotlin).
 
+- **2026-11-28 (abend, 7):** Dep-Batch 2: camerax 1.7.0 + GitHub-Actions auf v7/v6 (4b78312), PRs #1–#5 geschlossen;
+  nur #6 (compose-bom, braucht compileSdk 38) bleibt offen. TODO Homescreen-Karussell in §8 notiert.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

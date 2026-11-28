@@ -239,6 +239,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [ ] **TODO (User 2026-11-28):** Popups checken – Konflikt-Popup beim Set-Import (gleicher Name) ist zu kurz.
     Wahrscheinliche Ursache: Snackbars laufen mit `SnackbarDuration.Short` (4 s) → für Konflikt/Fehler `Long`/`Indefinite`
     mit „OK“-Action. Alle Dialoge/Snackbars systematisch auf Ablesbarkeit prüfen (auch lange Texte).
+  - [ ] **TODO (User 2026-11-28, Homescreen):** Titel + untere Buttons fressen Platz, Sets in der Mitte kaum
+    sichtbar, Mehrere-Sets nicht erkennbar. Idee: **Karussell (HorizontalPager) mit Set-Kacheln zum Swipen**
+    oben, darunter kompakt „Alle Sets ansehen“. Alternativ: kompakterer Header + Sets als horizontale Kacheln.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün
