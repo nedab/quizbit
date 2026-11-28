@@ -22,6 +22,17 @@ Repo ist noch **privat** → Wiki/Store-Listing später nach Public. Diese Datei
 > Berechtigungen: Kamera nur für den QR-Code-Scan (optional); Benachrichtigungen nur für die optionale tägliche Erinnerung (lokal, 18 Uhr). Alle Daten (Fragen-Sets, Fortschritt, Einstellungen) liegen ausschließlich lokal auf dem Gerät (SQLite/DataStore) und werden über Android-Backup gesichert (allowBackup).
 > Lizenz: GNU GPL-3.0 – Quellcode: github.com/nedab/quizbit. Kontakt: <Entwickler-E-Mail>.
 
+## Permissions-Audit (Vertrauen – bewusst wenig Rechte, 2026-11-28)
+Nur 2 runtime-Permissions, beide optional und begründet (siehe `docs/f-droid.md`):
+- `CAMERA` – nur QR-Scan (`uses-feature required=false`, App läuft ohne Kamera)
+- `POST_NOTIFICATIONS` – nur optionale Erinnerung (default aus)
+Kein Internet, keine Location, kein direkter Storage-Zugriff (SAF/FileProvider).
+
+## Vertrieb ohne Play-Gebühr
+- **F-Droid** (gratis, GPL-ideal): Unterlagen vorbereitet – `fdroid/metadata/com.nedab.quizbit.yml`, Anleitung `docs/f-droid.md`.
+- **GitHub Releases**: APK kostenlos veröffentlichbar (`gh release create vX app-release.apk`); Source im selben Repo = GPL-konform.
+- Web-App (Smartboard) auf Eis (User 2026-11-28, `docs/web-port.md`).
+
 ## Release
 - Signiertes AAB: `./gradlew :app:bundleRelease` (Keystore lokal via keystore.properties, nie im Repo).
 - Vor Publish: Release-APK auf Gerät testen (crashfrei ✓ 2026-11-27), targetSdk 37, 64-bit ✓.

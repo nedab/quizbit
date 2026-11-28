@@ -207,6 +207,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     `SetDetailViewModel.exportSet` schreibt nach `cacheDir/export/`, Teilen als Datei via FileProvider + ShareSheet
     (Manifest-Provider + `res/xml/file_paths.xml`). 3 Exporter-Tests (CSV-Roundtrip, Escaping, Markdown) – 41/41 Tests grün.
 - [x] **Phase 5 – ✅ Sicherheit & Release (2026-11-27):** R8 `minifyEnabled`+`shrinkResources` + `proguard-rules.pro` (Keep: Entities, NavKeys, Serializer); Signing über `keystore.properties` (gitignored, Keystore außerhalb Repo) → signiertes APK/AAB; Backup-Regeln (allowBackup + backup_rules) ✓; App-Name „QuizBit" ✓; CAMERA-Permission nur für QR-Scan. **Release verifiziert:** signierte `app-release.apk` (2,5 MB) + `app-release.aab` (5,4 MB) gebaut, auf Emulator crashfrei (Import→Quiz→Feedback ✓). Parser-Sicherheit (Limits, BOM, Injection, JSON-Depth) per Unit-Tests. **Gates:** CI `ci.yml` (debug: tests+lint+detekt; + `bundleRelease` unsigned) + `security.yml` (OSV → **0 CVEs in 164 Deps**; dependency-check nur mit NVD_API_KEY) + Dependency Verification (sha256, ~1200 Komponenten)
+- [ ] **F-Droid-Vertrieb vorbereiten (User 2026-11-28; Kommentar: „Play Store kostet Geld“ – 25 $ einmalig,
+  F-Droid gratis).** Unterlagen: `fdroid/metadata/com.nedab.quizbit.yml` + `docs/f-droid.md`. App bewusst
+  **wenig Rechte** (Vertrauen!): nur CAMERA (QR-Scan, runtime, optional) + POST_NOTIFICATIONS (Erinnerung,
+  runtime, default aus) – Begründung in docs/play-console.md.
 - [~] **Phase 6 – 🔄 Build, Verify & Doku:** Release-APK auf Emulator crashfrei ✅ (Phase 5). Doku: README/handbuch.md aktualisiert ✅, `docs/handbuch.tex` (lualatex ok, PDF via CI) ✅, Dokka `:app:dokkaGenerateModuleHtml` ✅, Wiki-Staging `../tmp/wiki-staging/` ✅ (Push nach Wiki-Aktivierung + OK). Offen: Dokka in CI, Wiki-Push, Play-Console (Data-Safety CAMERA, Rating, Privacy-URL)
 
 ---

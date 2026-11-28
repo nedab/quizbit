@@ -2,11 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- QR-Scan (Stufe 1 Transfer): Kamera nur fürs Scannen, runtime-Permission mit Erklärung -->
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-
-    <!-- Kamera nur für QR-Scan (Stufe 1 Transfer); zur Laufzeit abgefragt -->
+    <!-- Kamera nur für QR-Scan (optional); zur Laufzeit abgefragt. App läuft auch ohne Kamera. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <!-- Tägliche Lern-Erinnerung: Notifications ab Android 13 zur Laufzeit abgefragt -->

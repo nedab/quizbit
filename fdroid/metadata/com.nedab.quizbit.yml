@@ -1,0 +1,19 @@
+Categories:
+  - Education
+License: GPL-3.0-only
+AuthorName: nedab
+SourceCode: https://github.com/nedab/quizbit
+IssueTracker: https://github.com/nedab/quizbit/issues
+Summary: QuizBit – Offline-Lernkarten-Quiz (Level L0–L4, Streak, QR-Transfer)
+Description: |-
+  QuizBit ist eine kostenlose, werbefreie Offline-App zum Lernen mit Fragen-Sets.
+  Import per CSV/Markdown (auch direkt per Text), Level-System L0–L4 (Spaced Repetition),
+  Statistik (Quote + Antwortzeit), Streak, QR-Code-Transfer aufs andere Gerät, Export/Share.
+  Wenig Rechte: nur Kamera (QR-Scan, optional) und Benachrichtigungen (optionale Erinnerung).
+  GPL-3.0, Quellcode im Repo.
+
+  Anti-Features: none (keine Werbung, kein Tracking, kein Konto).
+
+  Build: ./gradlew :app:assembleRelease (signing via keystore.properties, gitignored)
+  Package: com.nedab.quizbit
+MaintainerNotes: Erstveröffentlichung; reproduzierbarer Build via AGP default. Release-APK auch auf GitHub Releases.

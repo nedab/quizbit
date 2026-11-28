@@ -1,4 +1,4 @@
-# Idee: Web-App fürs Smartboard (alles nur im Browser) – Notizen 2026-11-28
+# Web-App fürs Smartboard – **AUF EIS** (User 2026-11-28) – Notizen kept 2026-11-28
 
 **User-PS:** Erstellen/Speichern „auf dem Smartboard unmöglich" – stimmt so nicht ganz: in einer
 Browser-PWA liegt ALLES lokal (IndexedDB/localStorage), kein Admin nötig. Bestehende Sets anzeigen
