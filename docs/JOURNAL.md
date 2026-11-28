@@ -241,6 +241,8 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   im Browser, kein Admin; User-PS: bestehende Sets bearbeiten geht lokal – 1–2 Wochen Portierung);
   iOS via KMP/CMP ohne Lizenzkosten, aber Mac+Xcode fürs Builden und 99 $/Jahr Apple Developer fürs Store.
 
+- Emulator verifiziert: Sets-Übersicht + Set-Editor live (Screenshots 2026-11-28). main = e7d068b.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
