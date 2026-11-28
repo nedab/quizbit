@@ -83,7 +83,7 @@ fun BreadcrumbBar(
                         onClick = { onNavigateTo(index) },
                         modifier = Modifier
                             .heightIn(min = 48.dp)
-                            .semantics { contentDescription = "Zurück zu $label" },
+                            .semantics { contentDescription = stringResource(R.string.back_to, label) },
                     ) {
                         Text(label, style = MaterialTheme.typography.labelLarge)
                     }

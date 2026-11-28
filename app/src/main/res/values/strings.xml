@@ -50,6 +50,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="assign_collection">Sammlung zuordnen …</string>
     <string name="avg_time">Ø Antwortzeit: {seconds} s</string>
     <string name="back">Zurück</string>
+    <string name="back_to">Zurück zu {label}</string>
     <string name="back_to_sets">Zurück zu meinen Sets</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
@@ -73,6 +74,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="dark">Dunkel</string>
     <string name="delete">Löschen</string>
     <string name="delete_choice_title">Set löschen?</string>
+    <string name="delete_collection_cd">Sammlung „{name}“ löschen</string>
     <string name="delete_collection_text">„{name}“ wird gelöscht. Die {count} zugeordneten Sets bleiben erhalten und landen wieder in „Alle Sets“.</string>
     <string name="delete_collection_title">Sammlung löschen?</string>
     <string name="delete_question">Frage löschen</string>

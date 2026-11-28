@@ -1,5 +1,6 @@
 package com.nedab.quizbit.ui.screens
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,7 +96,7 @@ fun SetsOverviewScreen(
             if (state.sets.isEmpty()) {
                 Text("Noch keine Sets. Erstelle eines oder lade eine Datei.", style = MaterialTheme.typography.bodyLarge)
             } else {
-                Text("Sortiert: ${state.sortMode.label()}", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.sorted_by, state.sortMode.label()), style = MaterialTheme.typography.bodySmall)
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(12.dp),

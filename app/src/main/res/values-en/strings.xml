@@ -50,6 +50,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="assign_collection">Assign collection …</string>
     <string name="avg_time">Avg answer time: {seconds} s</string>
     <string name="back">Back</string>
+    <string name="back_to">Back to {label}</string>
     <string name="back_to_sets">Back to my sets</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
@@ -73,6 +74,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="dark">Dark</string>
     <string name="delete">Delete</string>
     <string name="delete_choice_title">Delete set?</string>
+    <string name="delete_collection_cd">Delete collection &quot;{name}&quot;</string>
     <string name="delete_collection_text">&quot;{name}&quot; will be deleted. The {count} assigned sets remain.</string>
     <string name="delete_collection_title">Delete collection?</string>
     <string name="delete_question">Delete question</string>

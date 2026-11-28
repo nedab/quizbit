@@ -92,7 +92,7 @@ fun CollectionsScreen(
             )
             when (val s = state) {
                 is CollectionsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
-                is CollectionsUiState.Error -> Text("❌ ${s.message}", color = LocalExtendedColors.current.error)
+                is CollectionsUiState.Error -> Text(stringResource(R.string.error_fmt, s.message), color = LocalExtendedColors.current.error)
                 is CollectionsUiState.Success -> {
                     if (s.collections.isEmpty()) {
                         Text("Noch keine Sammlungen. Lege unten eine an.", style = MaterialTheme.typography.bodyLarge)
@@ -155,7 +155,7 @@ fun CollectionsScreen(
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text(stringResource(R.string.sammlung_l_schen_2)) },
-            text = { Text("„${target.name}“ wird gelöscht. Die ${target.setCount} zugeordneten Sets bleiben erhalten und landen wieder in „Alle Sets“.") },
+            text = { Text(stringResource(R.string.delete_collection_text, target.name, target.setCount)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -198,7 +198,7 @@ private fun CollectionCard(
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(collection.name, style = MaterialTheme.typography.titleMedium)
-                Text("${collection.setCount} Set(s)", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.set_count_fmt, collection.setCount), style = MaterialTheme.typography.bodyMedium)
             }
             IconButton(
                 onClick = onDelete,
@@ -206,7 +206,7 @@ private fun CollectionCard(
             ) {
                 Icon(
                     painterResource(R.drawable.ic_delete),
-                    contentDescription = "Sammlung „${collection.name}“ löschen",
+                    contentDescription = stringResource(R.string.delete_collection_cd, collection.name),
                     tint = LocalExtendedColors.current.error,
                 )
             }

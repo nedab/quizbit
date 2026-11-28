@@ -67,9 +67,9 @@ fun QrShowScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("„${state.setName.ifBlank { setName }}“ als QR-Code", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.qr_title, state.setName.ifBlank { setName }), style = MaterialTheme.typography.titleMedium)
             when {
-                state.error != null -> Text("❌ ${state.error}")
+                state.error != null -> Text(stringResource(R.string.error_fmt, state.error!!))
                 state.chunks.isEmpty() -> Text(stringResource(R.string.lade_2))
                 else -> {
                     QrCodeView(

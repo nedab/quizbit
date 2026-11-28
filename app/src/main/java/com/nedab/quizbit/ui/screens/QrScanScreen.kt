@@ -184,7 +184,7 @@ fun QrScanScreen(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Text("${p.questions.size} Fragen erkannt", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.questions_recognized, p.questions.size), style = MaterialTheme.typography.bodyLarge)
                 }
             },
             confirmButton = {

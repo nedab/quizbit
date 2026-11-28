@@ -97,7 +97,7 @@ fun SetDetailScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("${state.questionCount} Fragen geladen", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.questions_loaded, state.questionCount), style = MaterialTheme.typography.headlineSmall)
 
             Text("Level-Verteilung:", style = MaterialTheme.typography.titleMedium)
             LevelChips(state.levelCounts)
@@ -170,7 +170,7 @@ fun SetDetailScreen(
         AlertDialog(
             onDismissRequest = { showExportDialog = false },
             title = { Text(stringResource(R.string.set_exportieren_2)) },
-            text = { Text("„${state.setName}“ als Datei teilen – CSV (zum Wieder-Import) oder Markdown:") },
+            text = { Text(stringResource(R.string.export_dialog_text, state.setName)) },
             confirmButton = {
                 Column {
                     // Icons statt nur Text (User-Wunsch 2026-11-28)
@@ -202,7 +202,7 @@ fun SetDetailScreen(
                     }) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(painterResource(R.drawable.ic_qr), contentDescription = null)
-                            Text("Als QR-Code(s) – ${state.qrCodeCount}×")
+                            Text(stringResource(R.string.qr_codes_count, state.qrCodeCount))
                         }
                     }
                 }
@@ -258,7 +258,7 @@ fun SetDetailScreen(
         AlertDialog(
             onDismissRequest = { showDeleteChoice = false },
             title = { Text(stringResource(R.string.set_l_schen_2)) },
-            text = { Text("„${state.setName}“ wirklich entfernen? Das kann nicht rückgängig gemacht werden.") },
+            text = { Text(stringResource(R.string.delete_set_confirm, state.setName)) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteChoice = false
@@ -294,7 +294,7 @@ fun SetDetailScreen(
                                     selectedLevels = if (checked) selectedLevels + level else selectedLevels - level
                                 },
                             )
-                            Text("L$level${if (level == 0) " (neu)" else ""}: $count Frage(n)")
+                            Text(stringResource(R.string.level_row, level, if (level == 0) stringResource(R.string.level_new_suffix) else "", count))
                         }
                     }
                 }

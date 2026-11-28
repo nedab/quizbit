@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.screens
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -67,7 +69,7 @@ fun SetLevelsScreen(
                 }
             }
             if (state.questions.isEmpty()) {
-                Text("Keine Fragen in L${state.selectedLevel}.", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.no_questions_in_level, state.selectedLevel), style = MaterialTheme.typography.bodyLarge)
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(state.questions, key = { it.id }) { q ->

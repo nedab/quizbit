@@ -119,7 +119,7 @@ fun SetEditorScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Frage ${i + 1}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                            Text(stringResource(R.string.question_n, i + 1), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                             IconButton(onClick = { viewModel.removeQuestion(i) }, modifier = Modifier.heightIn(min = 48.dp)) {
                                 Icon(painterResource(R.drawable.ic_delete), contentDescription = "Frage löschen",
                                     tint = LocalExtendedColors.current.error)
@@ -140,7 +140,7 @@ fun SetEditorScreen(
                                 OutlinedTextField(
                                     value = opt,
                                     onValueChange = { viewModel.updateOption(i, j, it) },
-                                    label = { Text("Option ${'A' + j}") },
+                                    label = { Text(stringResource(R.string.option_x, 'A' + j)) },
                                     singleLine = true,
                                     modifier = Modifier.weight(1f),
                                 )

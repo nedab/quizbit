@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.screens
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -113,12 +115,12 @@ fun QuizScreen(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Frage ${state.index + 1} / ${state.total}", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.quiz_progress, state.index + 1, state.total), style = MaterialTheme.typography.titleMedium)
                 LinearProgressIndicator(
                     progress = { (state.index + if (state.selected != null) 1 else 0).toFloat() / state.total.coerceAtLeast(1) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .semantics { contentDescription = "Frage ${state.index + 1} von ${state.total}" },
+                        .semantics { contentDescription = stringResource(R.string.quiz_progress_cd, state.index + 1, state.total) },
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     strokeCap = StrokeCap.Round,

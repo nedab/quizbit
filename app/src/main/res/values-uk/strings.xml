@@ -50,6 +50,7 @@
     <string name="assign_collection">Призначити колекцію …</string>
     <string name="avg_time">Середній час відповіді: {seconds} с</string>
     <string name="back">Назад</string>
+    <string name="back_to">Назад до {label}</string>
     <string name="back_to_sets">Назад до моїх наборів</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
@@ -73,6 +74,7 @@
     <string name="dark">Темна</string>
     <string name="delete">Видалити</string>
     <string name="delete_choice_title">Видалити набір?</string>
+    <string name="delete_collection_cd">Видалити колекцію «{name}»</string>
     <string name="delete_collection_text">«{name}» буде видалено. {count} призначених наборів залишаться й перейдуть у «Всі набори».</string>
     <string name="delete_collection_title">Видалити колекцію?</string>
     <string name="delete_question">Видалити запитання</string>

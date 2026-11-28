@@ -228,7 +228,7 @@ fun SetsScreen(
             Text("Meine Sets", style = MaterialTheme.typography.headlineSmall)
             when (val s = state) {
                 is SetsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
-                is SetsUiState.Error -> Text("❌ ${s.message}", color = LocalExtendedColors.current.error)
+                is SetsUiState.Error -> Text(stringResource(R.string.error_fmt, s.message), color = LocalExtendedColors.current.error)
                 is SetsUiState.Success -> {
                     // Beispiel-Set-Kacheln (User-Todo 2026-11-28): nur Sets, die noch nicht geladen sind
                     if (s.missingSamples.isNotEmpty()) {
@@ -259,7 +259,7 @@ fun SetsScreen(
                             icon = painterResource(R.drawable.ic_play),
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (s.streak > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) { Icon(painterResource(R.drawable.ic_flame), contentDescription = null, tint = MaterialTheme.colorScheme.primary); Text("${s.streak} Tage in Folge", style = MaterialTheme.typography.bodyMedium) }
+                            if (s.streak > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) { Icon(painterResource(R.drawable.ic_flame), contentDescription = null, tint = MaterialTheme.colorScheme.primary); Text(stringResource(R.string.streak_days, s.streak), style = MaterialTheme.typography.bodyMedium) }
                             Text(
                                 if (s.studiedToday) "Heute schon gelernt ✅" else "Heute noch nicht gelernt",
                                 style = MaterialTheme.typography.bodyMedium,
@@ -414,18 +414,18 @@ fun SetsScreen(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Text("${p.parsed.questions.size} Fragen erkannt", style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.preview_questions, p.parsed.questions.size), style = MaterialTheme.typography.bodyLarge)
                     p.parsed.questions.take(3).forEach { q ->
-                        Text("• ${q.text} (${q.options.size} Optionen)", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.preview_q_item, q.text, q.options.size), style = MaterialTheme.typography.bodySmall)
                     }
                     if (p.parsed.questions.size > 3) {
-                        Text("… und ${p.parsed.questions.size - 3} weitere", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.preview_more, p.parsed.questions.size - 3), style = MaterialTheme.typography.bodySmall)
                     }
                     p.parsed.warnings.take(5).forEach { w ->
                         Text("⚠ $w", style = MaterialTheme.typography.bodySmall, color = LocalExtendedColors.current.error)
                     }
                     if (p.parsed.warnings.size > 5) {
-                        Text("… und ${p.parsed.warnings.size - 5} weitere Hinweise", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.preview_more_warnings, p.parsed.warnings.size - 5), style = MaterialTheme.typography.bodySmall)
                     }
                 }
             },
@@ -450,7 +450,7 @@ fun SetsScreen(
         AlertDialog(
             onDismissRequest = { conflict = null },
             title = { Text(stringResource(R.string.set_existiert_schon_2)) },
-            text = { Text("„${pending.setName}“ gibt es bereits. Was soll mit der neuen Datei passieren?") },
+            text = { Text(stringResource(R.string.conflict_text, pending.setName)) },
             confirmButton = {
                 TextButton(
                     enabled = import != null,
@@ -530,7 +530,7 @@ private fun SetCard(set: SetItem, onClick: () -> Unit) {
                 tint = MaterialTheme.colorScheme.primary)
             Column(modifier = Modifier.weight(1f)) {
                 Text(set.name, style = MaterialTheme.typography.titleMedium)
-                Text("${set.questionCount} Fragen", style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.questions_count_fmt, set.questionCount), style = MaterialTheme.typography.bodyMedium)
                 set.collectionName?.let {
                     Text(it, style = MaterialTheme.typography.bodySmall)
                 }
