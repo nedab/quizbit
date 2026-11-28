@@ -239,6 +239,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="save">Save</string>
     <string name="saved_fmt">✅ &quot;%1$s&quot; saved – %2$s questions</string>
     <string name="scan_qr">Scan QR code (from another device)</string>
+    <string name="scroll_more_cd">Question continues – scroll down</string>
     <string name="selfcheck_almost">🤏 Almost right</string>
     <string name="selfcheck_correct">✅ Correct</string>
     <string name="selfcheck_hint">You grade yourself – be honest! 😉</string>

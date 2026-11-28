@@ -66,10 +66,11 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
 ## Quiz-Ansicht: stabiles Layout (verbindlich – 2026-11-21)
 
 - **Max. 3 Antwortoptionen** (`QuestionParser.MAX_OPTIONS = 3`).
-- Layout ändert sich nicht bei jeder Frage: feste Höhen (Fragen-Karte 120 dp, Optionen 56 dp,
+- Layout ändert sich nicht bei jeder Frage: feste Höhen (Fragen-Karte 150 dp, Optionen 64 dp,
   Feedback-Bereich fix reserviert); lange Fragen/Antworten scrollen innerhalb der festen Karte
-  bzw. werden mit `maxLines` + `TextOverflow.Ellipsis` gekürzt – nie sprengt langer Text das Layout.
-- **Optionen nicht zu dicht (2026-11-21):** feste Höhe 56 dp **plus vertikaler Abstand 12 dp**
+  bzw. werden mit `maxLines` (Optionen: 3) + `TextOverflow.Ellipsis` gekürzt – nie sprengt langer Text das Layout.
+  (2026-11-28: 56 dp + Innen-Padding 6 dp hat 2-zeilige Antworten abgeschnitten → 64 dp ohne Innen-Padding.)
+- **Optionen nicht zu dicht (2026-11-21):** feste Höhe 64 dp **plus vertikaler Abstand 12 dp**
   (`Arrangement.spacedBy(12.dp)`) – so trifft man beim Navigieren/Tippen gezielt das richtige Feld.
 - **Feedback-Tönung (2026-11-21, cheap & a11y-safe):** nach einer Antwort färbt sich der
   Screen-Hintergrund kurz grün (richtig) bzw. rot (falsch) – `animateColorAsState` mit

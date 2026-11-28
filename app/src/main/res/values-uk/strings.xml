@@ -239,6 +239,7 @@
     <string name="save">Зберегти</string>
     <string name="saved_fmt">✅ «%1$s» збережено – %2$s запитань</string>
     <string name="scan_qr">Сканувати QR-код (з іншого пристрою)</string>
+    <string name="scroll_more_cd">Запитання довше — гортайте вниз</string>
     <string name="selfcheck_almost">🤏 Майже правильно</string>
     <string name="selfcheck_correct">✅ Правильно</string>
     <string name="selfcheck_hint">Ви оцінюєте себе самі — будьте чесними! 😉</string>

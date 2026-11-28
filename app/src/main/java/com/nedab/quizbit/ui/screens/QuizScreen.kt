@@ -24,12 +24,15 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -136,18 +139,36 @@ fun QuizScreen(
                 )
                 LevelChips(state.levelDistribution)
 
-                // question card: fixed height, long text scrolls inside (layout stays stable)
+                // question card: fixed height 150 dp, long text scrolls INSIDE (layout never shifts between questions)
                 Card(
-                    modifier = Modifier.fillMaxWidth().height(120.dp),
+                    modifier = Modifier.fillMaxWidth().height(150.dp),
                     colors = CardDefaults.cardColors(containerColor = extColors.card),
                     shape = MaterialTheme.shapes.large,
                 ) {
-                    // MathText: $…$-Formeln werden nativ gerendert (eigener Renderer, no WebView)
-                    MathText(
-                        text = question.text,
-                        modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
-                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                    )
+                    // scrollable question text; chevron-down signals "more below" only when scrollable
+                    val qScroll = rememberScrollState()
+                    val showScrollHint by remember { derivedStateOf { qScroll.canScrollForward } }
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        // MathText: $…$-Formeln werden nativ gerendert (eigener Renderer, no WebView)
+                        MathText(
+                            text = question.text,
+                            modifier = Modifier.padding(16.dp).verticalScroll(qScroll),
+                            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                        )
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = showScrollHint,
+                            enter = androidx.compose.animation.fadeIn(),
+                            exit = androidx.compose.animation.fadeOut(),
+                            modifier = Modifier.align(Alignment.BottomCenter),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_chevron_down),
+                                contentDescription = stringResource(R.string.scroll_more_cd),
+                                modifier = Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
                 }
 
                 // self-check hint before the reveal
@@ -160,7 +181,8 @@ fun QuizScreen(
                     )
                 }
 
-                // options: fixed height 56 dp + 12 dp spacing (6 dp padding top/bottom)
+                // options: fixed height 64 dp (NO inner padding – 56dp+6dp padding clipped 2-line answers,
+                // user report 2026-11-28 "Wattenmeer") + 12 dp spacing. Fixed heights = layout never shifts.
                 // self-check: options only visible after reveal (then disabled, correct one marked)
                 if (!state.selfCheck || state.revealed) question.options.forEachIndexed { i, option ->
                     val colors = when {
@@ -174,8 +196,7 @@ fun QuizScreen(
                         onClick = { if (!state.selfCheck) viewModel.answer(i) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp)
-                            .padding(vertical = 6.dp),
+                            .height(64.dp),
                         colors = colors,
                         enabled = !state.selfCheck && state.selected == null,
                         shape = MaterialTheme.shapes.large,
@@ -200,7 +221,7 @@ fun QuizScreen(
                                     )
                                 }
                             }
-                            MathText(option, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            MathText(option, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

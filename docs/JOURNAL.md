@@ -287,6 +287,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   (kopieren/weiterempfehlen/QR). 300 Keys de/en/uk. 72/72 Tests, lint 0 Errors. Emulator de-DE verifiziert
   (Provider registriert, Broadcast ohne Crash, About-QR sichtbar).
 
+- **2026-11-28 (abend, 3):** Quiz-Layout fix (User-Report Wattenmeer): Optionen 56→64 dp OHNE Innen-Padding
+  (hat 2-zeilige Antworten abgeschnitten), maxLines 3; Fragen-Karte 120→150 dp. Layout bleibt pro Frage fix
+  (nichts springt). Scroll-Hinweis: Chevron-down in der Fragen-Karte, nur wenn canScrollForward (a11y-Cd
+  „Frage ist länger – nach unten scrollen“). Breadcrumb bekommt Card-Rahmen (Border + Inset), damit die
+  Crumbs klickbar wirken. 301 Keys de/en/uk, 72/72 Tests, lint 0 Errors, Emulator de-DE verifiziert.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

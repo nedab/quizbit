@@ -239,6 +239,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="save">Speichern</string>
     <string name="saved_fmt">✅ „%1$s“ gespeichert – %2$s Fragen</string>
     <string name="scan_qr">QR-Code scannen (von anderem Gerät)</string>
+    <string name="scroll_more_cd">Frage ist länger – nach unten scrollen</string>
     <string name="selfcheck_almost">🤏 Fast richtig</string>
     <string name="selfcheck_correct">✅ Richtig</string>
     <string name="selfcheck_hint">Du bewertest selbst – sei ehrlich! 😉</string>
