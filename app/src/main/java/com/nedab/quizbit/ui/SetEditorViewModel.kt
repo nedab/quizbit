@@ -3,6 +3,7 @@ package com.nedab.quizbit.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.QuestionParser
 import com.nedab.quizbit.data.ParsedQuestion
 import com.nedab.quizbit.data.QrTransfer
 import com.nedab.quizbit.data.QuizRepository
@@ -41,7 +42,7 @@ data class SetEditorUiState(
             val gueltig = questions.mapNotNull { q ->
                 val opts = q.options.map { it.trim() }.filter { it.isNotBlank() }
                 if (q.text.isBlank() || opts.size < 2) null
-                else ParsedQuestion(q.text.trim(), opts.take(3), q.correctIndex.coerceIn(0, opts.size - 1))
+                else ParsedQuestion(q.text.trim().take(QuestionParser.MAX_FIELD_CHARS), opts.map { it.trim().take(QuestionParser.MAX_FIELD_CHARS) }.take(3), q.correctIndex.coerceIn(0, opts.size - 1))
             }
             if (gueltig.isEmpty()) return 0
             return QrTransfer.encode(SetExporter.exportCsvParsed(name.ifBlank { "Set" }, gueltig)).size

@@ -17,6 +17,13 @@ import java.util.zip.Inflater
  * Pure JVM classes (own hex codec, because minSdk 24 < java.util.Base64) -> fully unit-testable.
  */
 object QrTransfer {
+    /** Max hex chars per QR chunk (physical QR limit ~2.3 KB; cap is defense-in-depth). */
+    const val MAX_CHUNK_HEX = 4_096
+    /** Max parts per sequence (a set never needs more; protects the assembler). */
+    const val MAX_TOTAL_PARTS = 512
+    /** Max inflated bytes (zip-bomb guard before the parser limits apply). */
+    const val MAX_INFLATED_BYTES = 8_000_000
+
 
     private const val PREFIX_SINGLE = "LZQ1:"
     private const val PREFIX_MULTI = "LZQ2:"
@@ -48,7 +55,11 @@ object QrTransfer {
     /** Parses a scanned QR string. null = not a valid LZQ code. */
     fun parseChunk(qr: String): ParsedChunk? {
         val q = qr.trim()
-        if (q.startsWith(PREFIX_SINGLE)) return ParsedChunk.Single(q.removePrefix(PREFIX_SINGLE))
+        if (q.startsWith(PREFIX_SINGLE)) {
+            val payload = q.removePrefix(PREFIX_SINGLE)
+            if (payload.length > MAX_CHUNK_HEX) return null // too large -> reject (defense-in-depth)
+            return ParsedChunk.Single(payload)
+        }
         if (q.startsWith(PREFIX_MULTI)) {
             // LZQ2:<i>/<n>:<payload>
             val rest = q.removePrefix(PREFIX_MULTI)
@@ -60,7 +71,9 @@ object QrTransfer {
             val i = head.substring(0, slash).toIntOrNull() ?: return null
             val n = head.substring(slash + 1).toIntOrNull() ?: return null
             if (i !in 1..n || n < 2) return null
-            return ParsedChunk.Part(index = i, total = n, payloadHex = rest.substring(colon + 1))
+            val payload = rest.substring(colon + 1)
+            if (payload.length > MAX_CHUNK_HEX) return null // einzelner Chunk zu groß -> ablehnen
+            return ParsedChunk.Part(index = i, total = n, payloadHex = payload)
         }
         return null
     }
@@ -78,15 +91,16 @@ object QrTransfer {
         fun add(qr: String): Assembled? {
             when (val chunk = parseChunk(qr) ?: return null) {
                 is ParsedChunk.Single ->
-                    return Assembled(inflate(chunk.payloadHex.hexToBytes()).toString(Charsets.UTF_8))
+                    return Assembled(inflateCapped(chunk.payloadHex.hexToBytes()).toString(Charsets.UTF_8))
                 is ParsedChunk.Part -> {
+                    if (chunk.total > MAX_TOTAL_PARTS) return null // Sequenz zu groß -> ablehnen
                     if (total == -1) total = chunk.total
                     else if (total != chunk.total) return null // inkonsistente Sequenz
                     parts[chunk.index] = chunk.payloadHex
                     if (parts.size == total) {
                         if ((1..total).any { parts[it] == null }) return null
                         val hex = (1..total).joinToString("") { parts[it]!! }
-                        return Assembled(inflate(hex.hexToBytes()).toString(Charsets.UTF_8))
+                        return Assembled(inflateCapped(hex.hexToBytes()).toString(Charsets.UTF_8))
                     }
                 }
             }
@@ -104,7 +118,12 @@ object QrTransfer {
         return out.copyOf(n)
     }
 
-    private fun inflate(packed: ByteArray): ByteArray {
+    /**
+     * Inflate with an output cap (zip-bomb guard): a crafted QR sequence must not be able
+     * to inflate to gigabytes in memory. Content is re-checked by the parser limits anyway
+     * ([QuestionParser.MAX_CONTENT_CHARS]), this cap only protects the inflate step itself.
+     */
+    private fun inflateCapped(packed: ByteArray): ByteArray {
         val inf = Inflater()
         inf.setInput(packed)
         val buf = java.io.ByteArrayOutputStream()
@@ -113,6 +132,10 @@ object QrTransfer {
             val n = inf.inflate(tmp)
             if (n == 0) break
             buf.write(tmp, 0, n)
+            if (buf.size() > MAX_INFLATED_BYTES) {
+                inf.end()
+                throw SecurityException("QR payload too large after inflate (> ${MAX_INFLATED_BYTES / 1_000_000} MB)")
+            }
         }
         inf.end()
         return buf.toByteArray()

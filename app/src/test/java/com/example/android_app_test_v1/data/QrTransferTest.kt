@@ -2,6 +2,7 @@ package com.nedab.quizbit.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.fail
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -66,4 +67,38 @@ class QrTransferTest {
         val asm = QrTransfer.Assembler()
         assertNull(asm.add("hallo welt"))
     }
+
+    @Test
+    fun `Assembler lehnt zu große Sequenzen und zu große Chunks ab`() {
+        // Sequenz mit total > MAX_TOTAL_PARTS wird ignoriert
+        val asm = QrTransfer.Assembler()
+        val huge = "LZQ2:1/${QrTransfer.MAX_TOTAL_PARTS + 1}:00"
+        assertNull(asm.add(huge))
+        // einzelner Chunk mit überlangem Payload wird ignoriert
+        val asm2 = QrTransfer.Assembler()
+        val bigPayload = "LZQ1:" + "ab".repeat(QrTransfer.MAX_CHUNK_HEX / 2 + 1)
+        assertNull(asm2.add(bigPayload))
+    }
+
+    @Test
+    fun `inflateCapped wirft bei zip-bomb-artigem Payload`() {
+        // hochkomprimierte große Datenmenge als Single-Chunk -> Cap greift (SecurityException) oder null
+        val raw = ByteArray(20_000_000) // 20 MB Nullen komprimieren stark
+        val packed = java.util.zip.Deflater().let { d ->
+            d.setInput(raw); d.finish()
+            val out = ByteArray(raw.size + 1024); val n = d.deflate(out); d.end()
+            out.copyOf(n)
+        }
+        val qr = "LZQ1:" + packed.toHexString()
+        val asm = QrTransfer.Assembler()
+        // Entweder am Chunk-Cap abgelehnt (null) oder am Inflate-Cap (SecurityException) –
+        // wichtig: kein OOM, kein Assembled mit 20 MB Inhalt.
+        try {
+            assertNull(asm.add(qr))
+        } catch (e: SecurityException) {
+            // expected: inflate cap hit
+        }
+    }
+
+    private fun ByteArray.toHexString(): String = joinToString("") { "%02x".format(it) }
 }

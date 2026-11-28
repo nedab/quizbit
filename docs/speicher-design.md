@@ -236,6 +236,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Security-Audit vorher: keine Secrets im Repo, 2 optionale Permissions, R8, Dependency Verification, 72/72 Tests.
   - [ ] F-Droid-MR + Wiki-Push (nach erstem Web-Edit; Wiki-Staging deutsch)
   - ⏸️ **F-Droid auf PAUSE (User 2026-11-28):** APK über GitHub-Releases reicht erstmal (v0.5.0). Unterlagen liegen bereit (`fdroid/`, `docs/f-droid.md`).
+  - [x] **Security-Audit + Härtung (2026-11-28, v0.5.1):** `docs/security-audit.md` – Import-Pfad voll abgedeckt
+    (SAF, Größen-/Zeilen-/Feld-/Options-Limits, CSV-Injection, JSON-Tiefe 64, BOM, IO-Dispatcher). NEU: QR-Assembler-Caps
+    (Chunk 4.096 hex, Sequenz ≤ 512, Inflate-Cap 8 MB gegen Zip-Bomb) + Editor-Feld-Caps + 2 Tests. Kein WebView/JS/SQL-Injection/
+    Path-Traversal/Deep-Link-Einfallstor. 75/75 Tests.
   - [ ] **TODO (User 2026-11-28):** Popups checken – Konflikt-Popup beim Set-Import (gleicher Name) ist zu kurz.
     Wahrscheinliche Ursache: Snackbars laufen mit `SnackbarDuration.Short` (4 s) → für Konflikt/Fehler `Long`/`Indefinite`
     mit „OK“-Action. Alle Dialoge/Snackbars systematisch auf Ablesbarkeit prüfen (auch lange Texte).

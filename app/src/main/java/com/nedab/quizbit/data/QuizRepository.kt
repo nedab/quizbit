@@ -121,11 +121,12 @@ class QuizRepository @Inject constructor(
     ): String {
         require(questions.isNotEmpty()) { "mindestens eine Frage nötig" }
         require(name.isNotBlank()) { "Set-Name darf nicht leer sein" }
+        val safeName = name.trim().take(QuestionParser.MAX_FIELD_CHARS)
         val id = setId ?: UUID.randomUUID().toString()
         val existing = dao.getSet(id)
         if (existing == null) {
             dao.importSetWithLevels(
-                QuestionSetEntity(id = id, name = name.trim(), sourceFileName = "editor", createdAt = System.currentTimeMillis()),
+                QuestionSetEntity(id = id, name = safeName, sourceFileName = "editor", createdAt = System.currentTimeMillis()),
                 questions.map { it.toEntity(id) },
                 questions.map { LevelStateEntity(questionId = it.toEntity(id).id) },
             )
