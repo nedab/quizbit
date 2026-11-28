@@ -211,6 +211,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   F-Droid gratis).** Unterlagen: `fdroid/metadata/com.nedab.quizbit.yml` + `docs/f-droid.md`. App bewusst
   **wenig Rechte** (Vertrauen!): nur CAMERA (QR-Scan, runtime, optional) + POST_NOTIFICATIONS (Erinnerung,
   runtime, default aus) – Begründung in docs/play-console.md.
+- [ ] **v1.0.0 Release:** GitHub Release mit signierter APK (`gh release create v1.0.0 ...`, siehe docs/f-droid.md)
+  + F-Droid einreichen + Wiki-Seiten pushen (Repo public, Wiki enabled; .wiki.git erst nach erstem Web-Edit,
+  Seiten bereit in ../tmp/wiki-staging/)
 - [~] **Phase 6 – 🔄 Build, Verify & Doku:** Release-APK auf Emulator crashfrei ✅ (Phase 5). Doku: README/handbuch.md aktualisiert ✅, `docs/handbuch.tex` (lualatex ok, PDF via CI) ✅, Dokka `:app:dokkaGenerateModuleHtml` ✅, Wiki-Staging `../tmp/wiki-staging/` ✅ (Push nach Wiki-Aktivierung + OK). Offen: Dokka in CI, Wiki-Push, Play-Console (Data-Safety CAMERA, Rating, Privacy-URL)
 
 ---

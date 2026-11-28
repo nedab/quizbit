@@ -22,5 +22,15 @@ Keine weiteren Permissions (kein Internet, keine Location, kein Storage – SAF/
   Vorgehen: Tag `v1.0.0` pushen, dann `gh release create v1.0.0 app/build/outputs/apk/release/app-release.apk --title "QuizBit v1.0.0" --notes "..."`.
 - GitHub Pages (für Doku/Web später) auch kostenlos.
 
+## GitHub-Release mit APK (erstes Release, User 2026-11-28: „super, für erstes Release merken")
+- Nach `./gradlew :app:assembleRelease`: Tag + Release mit APK:
+  `git tag v1.0.0 && git push origin v1.0.0 && gh release create v1.0.0 app/build/outputs/apk/release/app-release.apk --title "QuizBit v1.0.0" --notes "..."`
+-Kostenlos, GPL-konform (Source im selben Repo).
+
+## Wiki
+- Repo `nedab/quizbit` ist **public**, Wiki enabled. `.wiki.git` existiert noch nicht (GitHub legt es beim
+  ersten Web-Edit an) – Seiten bereit in `../tmp/wiki-staging/` (Home/Handbuch/Architektur); dann:
+  `git clone https://github.com/nedab/quizbit.wiki.git && cp ../tmp/wiki-staging/*.md . && git push`.
+
 ## Web-App (Smartboard)
 - Auf Eis (User 2026-11-28) – siehe `docs/web-port.md`.
