@@ -75,7 +75,7 @@ fun SummaryScreen(
                 text = "Ergebnis teilen",
                 onClick = {
                     // Ergebnis als Text teilen – ShareSheet zeigt WhatsApp/Instagram/etc.
-                    val text = "Lernkarten-Quiz: $correct von $total richtig! 🎉 (App: Lernkarten-Quiz)"
+                    val text = "QuizBit: $correct von $total richtig! 🎉 (App: QuizBit)"
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_TEXT, text)

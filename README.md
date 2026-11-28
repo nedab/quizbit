@@ -1,4 +1,4 @@
-# 🃏 Lernkarten-Quiz
+# 🃏 QuizBit
 
 Android-App (Kotlin, Jetpack Compose, Material 3) zum Lernen mit Fragen-Sets und
 **Level-System (L0–L4)**: Richtig beantwortete Fragen steigen auf (L1–L4), falsch

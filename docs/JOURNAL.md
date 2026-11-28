@@ -1,4 +1,4 @@
-# JOURNAL – Entwicklungstagebuch Lernkarten-Quiz
+# JOURNAL – Entwicklungstagebuch QuizBit
 
 Kurze Einträge pro Arbeitssession: Was wurde entschieden & warum (nicht nur was).
 Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Warum".
@@ -25,7 +25,7 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 
 ## Session-Ende 2026-11-21 (Wiederaufnahme morgen)
 
-- Alles gepusht: `nedab/test-v1` main = aktuell (0 unpushed). Design-Repo `test-v1-figcraft` lokal committet (kein Remote – bei Bedarf morgen `gh repo create` + push mit OK).
+- Alles gepusht: `nedab/quizbit` main = aktuell (0 unpushed). Design-Repo `test-v1-figcraft` lokal committet (kein Remote – bei Bedarf morgen `gh repo create` + push mit OK).
 - Läuft gerade: FigCraft-App (Port 9886), Emulator `Medium_Phone_API_35` mit installierter App (läuft, crashfrei), Android Studio mit test-v1, Craft-Apps idle auf 9877/9880/9883/9885/9887. Vor `exit` alles schließen/stoppen (`./stop-figcraft.sh`, `/stuff/opencode/stop-all.sh`, adb emu kill).
 - Wiki: Staging in /tmp/opencode/wiki-staging, Push erst nach Wiki-Aktivierung + OK.
 - Nächste Schritte (Phase 5/6): CSV-BOM-Bug fixen (siehe Offene Bugs), KaTeX-Assets fürs LaTeX-Rendering,
@@ -138,7 +138,7 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Entities/NavKeys/Serializer); Signing via keystore.properties (gitignored; Keystore unter
   `/stuff/opencode/android/quiz-release.jks`, außerhalb des Repos). Signierte Release-APK 2,5 MB + AAB 5,4 MB
   gebaut und auf Emulator crashfrei getestet (Vorschau→Import→Quiz→Feedback; kein FATAL in logcat).
-  App-Name jetzt „Lernkarten-Quiz". CI baut zusätzlich unsigned AAB (bundleRelease) als Gate.
+  App-Name jetzt „QuizBit". CI baut zusätzlich unsigned AAB (bundleRelease) als Gate.
   Play-Checkliste in AGENTS.md aktualisiert (CAMERA-Permission für QR-Scan deklariert).
 - **Flow-Verbesserungen + Streak mit Anti-Farming (User 2026-11-27):** Start-Screen hat „▶ Heute lernen:
   {Set}“ (1 Klick ins Quiz) + Streak-Anzeige („🔥 n Tage in Folge“ / „heute schon gelernt ✅“), Buttons drücken
@@ -188,7 +188,7 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 
 ## Session-Ende 2026-11-22 (Wiederaufnahme später – „keine Zeit mehr", User)
 
-- **Gepusht:** `nedab/test-v1` main = Phase-4-Start. Commits: `a168256` (Cleanup-Pass: lesbarer Code),
+- **Gepusht:** `nedab/quizbit` main = Phase-4-Start. Commits: `a168256` (Cleanup-Pass: lesbarer Code),
   `3bb56af` (Sammlungen-UI, Konflikt-Dialog Ersetzen/Ergänzen/Abbrechen, Nav3-Decorators), + Doku-Commit.
 - Build grün (`assembleDebug` + `testDebugUnitTest`), **22/22 Unit-Tests grün**, keine Compiler-Warnungen.
 - Phasenplan ist „mitwachsend" (speicher-design.md §8): Phase 4 🔄 läuft mit offener Unterpunkt-Liste.
@@ -242,6 +242,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   iOS via KMP/CMP ohne Lizenzkosten, aber Mac+Xcode fürs Builden und 99 $/Jahr Apple Developer fürs Store.
 
 - Emulator verifiziert: Sets-Übersicht + Set-Editor live (Screenshots 2026-11-28). main = e7d068b.
+
+- **Rebranding auf „QuizBit" (User 2026-11-28):** Name geprüft (GitHub/App Store/Play frei, keine Marke gefunden;
+  Domain quizbit.app/.com vor Kauf separat checken). app_name=QuizBit, applicationId=com.nedab.quizbit,
+  Repo umbenannt nedab/test-v1 -> nedab/quizbit, Doku-Links aktualisiert. Neues Logo: Q mit Blitz auf Amber
+  (ic_launcher_foreground/background). 65/65 Tests grün.
 
 ## Session-Update 2026-11-28 (mittag, 2)
 

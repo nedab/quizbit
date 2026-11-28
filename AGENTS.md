@@ -1,4 +1,4 @@
-# AGENTS.md – Projekt-Gedächtnis „Lernkarten-Quiz" (test-v1)
+# AGENTS.md – Projekt-Gedächtnis „QuizBit" (test-v1)
 
 Dieses File ist das dauerhafte Gedächtnis des Projekts. Jede neue OpenCode-Session
 in diesem Verzeichnis lädt es automatisch (und auch ACP-Sessions aus Android Studio).
@@ -6,7 +6,7 @@ in diesem Verzeichnis lädt es automatisch (und auch ACP-Sessions aus Android St
 
 ## Was ist das Projekt?
 
-Android-App **„Lernkarten-Quiz"** (Jetpack Compose, Material 3), Paket
+Android-App **„QuizBit"** (Jetpack Compose, Material 3), Paket
 `com.example.android_app_test_v1`. Nutzer laden Fragen per CSV/JSON (SAF-Dateipicker)
 und lernen sie im Level-System (Karteikasten-Prinzip). **„Leitner" wird nirgends
 verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
@@ -19,7 +19,7 @@ verwendet** – die L-Bereiche heißen **Level-Bereiche (L = Level)**.
   `Medium_Phone_API_35` läuft noch (run-and-see debuggt Taps, `/tmp/opencode/emulator-test3.sh`),
   FigCraft aus. Offene Phase-4-Punkte als wachsende Liste in `docs/speicher-design.md` §8.
   Session-Details: `docs/JOURNAL.md`.
-- **GitHub:** `nedab/test-v1` (privat, Branch `main`). `gh auth setup-git` ist eingerichtet.
+- **GitHub:** `nedab/quizbit` (privat, Branch `main`). `gh auth setup-git` ist eingerichtet.
 - **Build/Test:** `./gradlew assembleDebug`, `./gradlew testDebugUnitTest`.
 
 ## Getroffene Entscheidungen (verbindlich, nur mit Absprache ändern)
@@ -121,7 +121,7 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
 ## Google-Play-Readiness (Checkliste – aktualisiert 2026-11-27, Phase 5)
 
 - targetSdk 37 ✓, minSdk 24 ✓, 64-bit ✓; Permissions: **CAMERA** (QR-Scan) + **POST_NOTIFICATIONS** (tägliche Erinnerung) – beide runtime, mit Erklärung in Play-Data-Safety
-- App-Name „Lernkarten-Quiz" (strings.xml) ✓; Launcher-Icon adaptiv (mipmap-anydpi-v26 + webp) ✓
+- App-Name „QuizBit" (strings.xml) ✓; Launcher-Icon adaptiv (mipmap-anydpi-v26 + webp) ✓
 - Release: `minifyEnabled` + `shrinkResources` (R8) + `proguard-rules.pro` (Keep: Entities, NavKeys, Serializer) ✓
   Signing: `keystore.properties` (gitignored, Keystore außerhalb Repo) → signiertes AAB via `bundleRelease`;
   ohne properties unsigned (CI-Gate baut unsigned AAB)
@@ -142,9 +142,9 @@ Vier Säulen (Quelle: Gemini-Skill „Konzeption & Bewertung attraktiver Lern-Ap
   Doku unter `docs/` mit Sprachcode (z. B. `docs/handbuch.en.md`).
 - Doku immer **mit der App im selben Repo** (GPL), nie extern ohne Versionierung.
 - **GitHub Wiki:** später (Repo muss ggf. public oder Wiki in den Settings aktiviert werden:
-  github.com/nedab/test-v1 → Settings → General → Features → ☑ Wikis).
+  github.com/nedab/quizbit → Settings → General → Features → ☑ Wikis).
   Seiten vorbereitet in `../tmp/wiki-staging/` (Home, Handbuch, Architektur – Agent-Temp-Ordner);
-  Push nach `nedab/test-v1.wiki.git` erst nach Wiki-Aktivierung + deinem OK.
+  Push nach `nedab/quizbit.wiki.git` erst nach Wiki-Aktivierung + deinem OK.
 - **Handbuch/Doku in LaTeX** (Quellen `docs/*.tex` im Repo – diff-/review-bar auf GitHub);
   PDF-Build später via LaTeX-Compiler (CI) – PdfCraft (MCP) nur für nachträgliches PDF-Rendering
   bestehender Dokumente. latex-Skill ist installiert (skills-first-Regel).

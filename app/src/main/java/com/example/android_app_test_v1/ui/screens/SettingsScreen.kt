@@ -159,7 +159,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
     val (versionName, buildNr) = remember { packageVersion(context) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Lernkarten-Quiz") },
+        title = { Text("QuizBit") },
         text = {
             Text(
                 "Version $versionName · Build $buildNr\n\n" +

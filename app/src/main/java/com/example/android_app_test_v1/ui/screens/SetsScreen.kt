@@ -162,7 +162,7 @@ fun SetsScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(
-                title = "Lernkarten-Quiz",
+                title = "QuizBit",
                 large = true,
                 actions = {
                     IconButton(

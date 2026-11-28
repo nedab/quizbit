@@ -3,7 +3,7 @@
 Repo ist noch **privat** → Wiki/Store-Listing später nach Public. Diese Datei ist die Arbeitsgrundlage.
 
 ## App-Details
-- Name: **Lernkarten-Quiz**
+- Name: **QuizBit**
 - Kurzbeschreibung (80 Z.): „Offline-Lernkarten-App: Fragen-Sets importieren (CSV/Markdown), Level-System L0–L4, Streak, Statistik, QR-Transfer aufs andere Gerät. Kein Konto, keine Werbung."
 - Langbeschreibung (max 4000 Z.): siehe `README.md` Features + `docs/handbuch.md`.
 - Kategorie: **Bildung (Educational)**; Content-Rating: Educational, keine UGC, keine Werbung, keine In-App-Käufe.
@@ -18,9 +18,9 @@ Repo ist noch **privat** → Wiki/Store-Listing später nach Public. Diese Datei
 - **Privacy-Policy-URL nötig** (auch bei „no data collected"): Entwurf siehe unten – auf eigener Domain/Repo-Page hosten (z. B. GitHub Pages der Doku) und in der Console eintragen.
 
 ### Privacy-Policy-Entwurf (kurz)
-> Lernkarten-Quiz ist eine Offline-App. Es werden keine personenbezogenen Daten erhoben, gespeichert oder übertragen. Die App benötigt keine Internetverbindung.
+> QuizBit ist eine Offline-App. Es werden keine personenbezogenen Daten erhoben, gespeichert oder übertragen. Die App benötigt keine Internetverbindung.
 > Berechtigungen: Kamera nur für den QR-Code-Scan (optional); Benachrichtigungen nur für die optionale tägliche Erinnerung (lokal, 18 Uhr). Alle Daten (Fragen-Sets, Fortschritt, Einstellungen) liegen ausschließlich lokal auf dem Gerät (SQLite/DataStore) und werden über Android-Backup gesichert (allowBackup).
-> Lizenz: GNU GPL-3.0 – Quellcode: github.com/nedab/test-v1. Kontakt: <Entwickler-E-Mail>.
+> Lizenz: GNU GPL-3.0 – Quellcode: github.com/nedab/quizbit. Kontakt: <Entwickler-E-Mail>.
 
 ## Release
 - Signiertes AAB: `./gradlew :app:bundleRelease` (Keystore lokal via keystore.properties, nie im Repo).

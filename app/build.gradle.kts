@@ -39,7 +39,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.android_app_test_v1"
+        applicationId = "com.nedab.quizbit"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

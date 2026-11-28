@@ -1,4 +1,4 @@
-# Handbuch – Lernkarten-Quiz 🃏
+# Handbuch – QuizBit 🃏
 
 *Für Nutzer:innen – in einfacher Sprache.*
 
