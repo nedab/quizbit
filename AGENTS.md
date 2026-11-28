@@ -288,6 +288,17 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
 - **CREDITS.md pflegen**: Jede neue Bibliothek mit Name, Version, Lizenz, Link eintragen
   (Namensnennung/Pflichtangaben der Lizenz, z. B. Apache-2.0-Copyright-Hinweise).
 
+## Autonomie-Vereinbarung (2026-11-28, Nutzer)
+
+- Ich darf **eigenständig an der App arbeiten** (neue Features, Fixes, Doku, Tests, CI) bis das Session-Budget
+  (~60 $) aufgebraucht ist. Token-Budget wird serverseitig verwaltet – es gibt keine JSON dafür; diese
+  Vereinbarung hier ist die verbindliche Dokumentation.
+- **Einbehaltene Regeln dabei (unverändert verbindlich):** lokal committen jederzeit; **Push nur bei
+  Meilensteinen nach kurzer Rückfrage**; **vor jeder Installation (npm/apt/pip/neue Gradle-Deps) erst fragen**;
+  CI muss grün bleiben – **niemals pushen, wenn CI lokal nicht grün simuliert wurde** (Mail-Sturm vermeiden!);
+  tmp/ nur Scratch, nie Secrets; Keystore nie committen.
+- Offene Punkte stehen in `docs/speicher-design.md` §8 (wachsender Plan).
+
 ## Git-Workflow (abgesprochen)
 
 - Lokale Commits jederzeit OK (lokale Sicherung).

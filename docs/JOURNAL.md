@@ -202,6 +202,19 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Start bei Bedarf: `../figcraft.sh` (Design), Emulator `Medium_Phone_API_35`.
 - Nächste Session: `AGENTS.md` + `docs/speicher-design.md` §8 lesen, dann nächsten Phase-4-Punkt bauen.
 
+## 2026-11-28 (Session 4 – Autonomie bis 60 $ Budget, User)
+
+- **Autonomie-Vereinbarung** (in AGENTS.md verankert): eigenständig an der App arbeiten bis ~60 $ Session-Budget.
+  Token-Budget ist serverseitig – keine JSON möglich; Regeln bleiben: Push nur bei Meilenstein nach Rückfrage,
+  Installationen immer erst fragen, CI grün halten (nie pushen ohne lokale CI-Simulation).
+- **CI-Mail-Sturm gefixt (User-Meldung ~40 Mails):** Ursache 1 – `security.yml` hatte `secrets` in job-level `if`
+  (GitHub: „workflow file issue", 0s-fail pro Push); jetzt Bedingung über `env`. Ursache 2 – CI failte wegen
+  Dependency Verification: `verification-metadata.xml` fehlten BOM/Parent-POM-Checksums (lokal gecached vor
+  Aktivierung). Fix: `--refresh-dependencies --write-verification-metadata sha256` über ALLE Tasks; danach lokale
+  CI-Simulation mit frischem GRADLE_USER_HOME (verification an) vor dem Push.
+- Danach: Tabler-Icons (MIT) als Vector-Drawables ergänzen (CREDITS pflegen), Emojis in interaktiven Buttons
+  durch Icons ersetzen.
+
 ## Session-Ende 2026-11-27 (Pause, User)
 
 - **Stand:** main aktuell gepusht (`23ea0b0`). 57/57 Unit-Tests grün, lint 0 Errors, signiertes Release-AAB gebaut.
