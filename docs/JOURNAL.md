@@ -230,6 +230,14 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - Danach: Tabler-Icons (MIT) als Vector-Drawables ergänzen (CREDITS pflegen), Emojis in interaktiven Buttons
   durch Icons ersetzen.
 
+## Session-Update 2026-11-28 (mittag)
+
+- CI grün verifiziert (letzte Runs success) – Mail-Sturm vorbei. icons: Tabler (MIT) als VectorDrawables.
+- Neue Features: tägliche Erinnerung 18 Uhr (Settings-Toggle, POST_NOTIFICATIONS, Boot-Reschedule),
+  Quiz-Modus „nur fällige Fragen (L0–L1)". Emulator verifiziert (Screenshots in ../test-v1-figcraft/screenshots/2026-11-28/).
+- Design-Varianten zur Auswahl: ../test-v1-figcraft/design-varianten/ (A Indigo aktuell / B Warm Amber / C Dunkel Minimal).
+- 60/60 Tests grün, lint 0 Errors. Emulator Medium_Phone_API_35 läuft.
+
 ## Session-Ende 2026-11-27 (Pause, User)
 
 - **Stand:** main aktuell gepusht (`23ea0b0`). 57/57 Unit-Tests grün, lint 0 Errors, signiertes Release-AAB gebaut.
