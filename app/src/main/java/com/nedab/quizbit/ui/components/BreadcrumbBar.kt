@@ -95,17 +95,33 @@ fun BreadcrumbBar(
     }
 }
 
-/** Anzeigename a NavKey-level for the Breadcrumb (unbekannt → toString). */
-fun breadcrumbLabel(key: NavKey): String = when (key) {
-    is SetsList -> key.collectionName ?: "Meine Sets"
-    is Collections -> "Sammlungen"
-    is SetDetail -> key.setName.ifBlank { "Set" }
-    is Quiz -> "Quiz"
-    is Summary -> "Auswertung"
-    is Settings -> "Einstellungen"
-    is QrShow -> key.setName.ifBlank { "QR teilen" } // Set-Name statt ID anzeigen
-    is QrScan -> "QR scannen"
-    else -> "Seite" // Fallback: nie rohe IDs/ToString in der Breadcrumb zeigen
+/** Breadcrumb text: either a concrete name (set/collection) or a string resource (localized). */
+sealed interface BreadcrumbText {
+    data class Name(val value: String) : BreadcrumbText
+    data class Res(val resId: Int) : BreadcrumbText
+}
+
+/**
+ * Pure mapping NavKey -> breadcrumb text (unknown -> generic page label) – unit-testable
+ * without Compose; raw IDs/toString are never shown.
+ */
+fun breadcrumbText(key: NavKey): BreadcrumbText = when (key) {
+    is SetsList -> key.collectionName?.let { BreadcrumbText.Name(it) } ?: BreadcrumbText.Res(R.string.my_sets)
+    is Collections -> BreadcrumbText.Res(R.string.collections_title)
+    is SetDetail -> BreadcrumbText.Name(key.setName.ifBlank { "" }).takeIf { it.value.isNotBlank() } ?: BreadcrumbText.Res(R.string.set_fallback)
+    is Quiz -> BreadcrumbText.Res(R.string.quiz_title)
+    is Summary -> BreadcrumbText.Res(R.string.summary_title)
+    is Settings -> BreadcrumbText.Res(R.string.settings)
+    is QrShow -> key.setName.takeIf { it.isNotBlank() }?.let { BreadcrumbText.Name(it) } ?: BreadcrumbText.Res(R.string.qr_share_fallback)
+    is QrScan -> BreadcrumbText.Res(R.string.qr_scan_title)
+    else -> BreadcrumbText.Res(R.string.page_fallback)
+}
+
+/** Display name of a NavKey level for the breadcrumb (resolves [BreadcrumbText.Res] via stringResource). */
+@Composable
+fun breadcrumbLabel(key: NavKey): String = when (val t = breadcrumbText(key)) {
+    is BreadcrumbText.Name -> t.value
+    is BreadcrumbText.Res -> stringResource(t.resId)
 }
 
 // ---- Previews: light, dark, large system font ----

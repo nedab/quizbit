@@ -170,6 +170,7 @@
     <string name="only_levels">Лише певні рівні …</string>
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Варіант %1$s</string>
+    <string name="page_fallback">Сторінка</string>
     <string name="paste_hint">Markdown (`## запитання`, `- [x]`) або CSV</string>
     <string name="paste_text">Вставити текст (Markdown/CSV)</string>
     <string name="paste_title">Вставити текст</string>
@@ -187,6 +188,7 @@
     <string name="qr_prev">◀ Назад</string>
     <string name="qr_scan_title">Сканувати QR-код</string>
     <string name="qr_scanned">Проскановано QR: %1$s</string>
+    <string name="qr_share_fallback">Поділитися QR</string>
     <string name="qr_shareable">QR: %1$s код(ів)</string>
     <string name="qr_shareable_one">Можна ділитися QR: 1 код ✓</string>
     <string name="qr_show_title">Поділитися QR-кодом</string>
@@ -241,6 +243,7 @@
     <string name="set_existiert_schon_2">Set existiert schon</string>
     <string name="set_exportieren">Set exportieren</string>
     <string name="set_exportieren_2">Set exportieren</string>
+    <string name="set_fallback">Набір</string>
     <string name="set_l_schen">Set löschen?</string>
     <string name="set_l_schen_2">Set löschen?</string>
     <string name="set_name">Назва набору</string>

@@ -170,6 +170,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="only_levels">Nur bestimmte Level …</string>
     <string name="option_line">%1$s) %2$s%3$s</string>
     <string name="option_x">Option %1$s</string>
+    <string name="page_fallback">Seite</string>
     <string name="paste_hint">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="paste_text">Text einfügen (Markdown/CSV)</string>
     <string name="paste_title">Text einfügen</string>
@@ -187,6 +188,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="qr_prev">◀ Zurück</string>
     <string name="qr_scan_title">QR-Code scannen</string>
     <string name="qr_scanned">QR gescannt: %1$s</string>
+    <string name="qr_share_fallback">QR teilen</string>
     <string name="qr_shareable">Als QR teilbar: %1$s Code(s)</string>
     <string name="qr_shareable_one">Als QR teilbar: 1 Code ✓</string>
     <string name="qr_show_title">QR-Code teilen</string>
@@ -241,6 +243,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="set_existiert_schon_2">Set existiert schon</string>
     <string name="set_exportieren">Set exportieren</string>
     <string name="set_exportieren_2">Set exportieren</string>
+    <string name="set_fallback">Set</string>
     <string name="set_l_schen">Set löschen?</string>
     <string name="set_l_schen_2">Set löschen?</string>
     <string name="set_name">Set-Name</string>

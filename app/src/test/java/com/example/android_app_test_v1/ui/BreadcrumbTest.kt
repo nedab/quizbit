@@ -1,12 +1,14 @@
 package com.nedab.quizbit.ui
 
-import com.nedab.quizbit.ui.components.breadcrumbLabel
+import com.nedab.quizbit.ui.components.BreadcrumbText
+import com.nedab.quizbit.ui.components.breadcrumbText
 import com.nedab.quizbit.ui.navigation.Collections
 import com.nedab.quizbit.ui.navigation.QrScan
 import com.nedab.quizbit.ui.navigation.QrShow
 import com.nedab.quizbit.ui.navigation.Quiz
 import com.nedab.quizbit.ui.navigation.SetDetail
 import com.nedab.quizbit.ui.navigation.SetsList
+import com.nedab.quizbit.ui.navigation.SetsOverview
 import com.nedab.quizbit.ui.navigation.Settings
 import com.nedab.quizbit.ui.navigation.Summary
 import org.junit.Assert.assertEquals
@@ -17,16 +19,31 @@ class BreadcrumbTest {
 
     @Test
     fun `Labels der Ebenen sind sprechend`() {
-        assertEquals("Meine Sets", breadcrumbLabel(SetsList()))
-        assertEquals("Schule", breadcrumbLabel(SetsList(collectionId = "c1", collectionName = "Schule")))
-        assertEquals("Sammlungen", breadcrumbLabel(Collections))
-        assertEquals("Mathe LaTeX", breadcrumbLabel(SetDetail("id", "Mathe LaTeX")))
-        assertEquals("Set", breadcrumbLabel(SetDetail("id"))) // Fallback ohne Name
-        assertEquals("Quiz", breadcrumbLabel(Quiz("s1")))
-        assertEquals("Auswertung", breadcrumbLabel(Summary("s1", 3, 10)))
-        assertEquals("Einstellungen", breadcrumbLabel(Settings))
-        assertEquals("QR teilen", breadcrumbLabel(QrShow("s1")))
-        assertEquals("Mathe LaTeX", breadcrumbLabel(QrShow("s1", "Mathe LaTeX"))) // Name statt ID
-        assertEquals("QR scannen", breadcrumbLabel(QrScan))
+        fun label(key: com.nedab.quizbit.ui.navigation.AppNavKey): String = when (val t = breadcrumbText(key)) {
+            is BreadcrumbText.Name -> t.value
+            is BreadcrumbText.Res -> when (t.resId) {
+                com.nedab.quizbit.R.string.my_sets -> "Meine Sets"
+                com.nedab.quizbit.R.string.collections_title -> "Sammlungen"
+                com.nedab.quizbit.R.string.set_fallback -> "Set"
+                com.nedab.quizbit.R.string.quiz_title -> "Quiz"
+                com.nedab.quizbit.R.string.summary_title -> "Auswertung"
+                com.nedab.quizbit.R.string.settings -> "Einstellungen"
+                com.nedab.quizbit.R.string.qr_share_fallback -> "QR teilen"
+                com.nedab.quizbit.R.string.qr_scan_title -> "QR scannen"
+                else -> "Seite"
+            }
+        }
+        assertEquals("Meine Sets", label(SetsList()))
+        assertEquals("Schule", label(SetsList(collectionId = "c1", collectionName = "Schule")))
+        assertEquals("Sammlungen", label(Collections))
+        assertEquals("Mathe LaTeX", label(SetDetail("id", "Mathe LaTeX")))
+        assertEquals("Set", label(SetDetail("id"))) // fallback without name
+        assertEquals("Quiz", label(Quiz("s1")))
+        assertEquals("Auswertung", label(Summary("s1", 3, 10)))
+        assertEquals("Einstellungen", label(Settings))
+        assertEquals("QR teilen", label(QrShow("s1")))
+        assertEquals("Mathe LaTeX", label(QrShow("s1", "Mathe LaTeX"))) // name instead of ID
+        assertEquals("QR scannen", label(QrScan))
+        assertEquals("Seite", label(SetsOverview)) // unknown key -> generic page label
     }
 }

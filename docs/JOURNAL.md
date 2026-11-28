@@ -270,6 +270,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   klickbaren Karten, alle contentDescription lokalisiert, Reminder-Uhrzeit jetzt einstellbar (−/+ in Settings).
   72/72 Tests, lint 0 Errors. strings.xml: 283 Keys × de/en/uk.
 
+- **2026-11-28 (spät):** i18n-Kohärenz-Fix nach Emulator-Review (en-Locale): Breadcrumb-Labels waren hartkodiert
+  deutsch („Meine Sets › … › Quiz“) → jetzt `breadcrumbText(key)` (pure, testbar) + `breadcrumbLabel` (@Composable,
+  stringResource). Audit: keine Umlaute mehr in en/uk-Strings; en/uk-Fallbacks nur noch bei identischen
+  Format-Strings (OK, Quiz, L%1$d…). Verbleibende deutsche Strings nur noch Parser/VM-Fehlermeldungen (Parkplatz §8,
+  Plan: UserMessage+resId). 72/72 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
