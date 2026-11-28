@@ -21,6 +21,12 @@ object SetExporter {
     private fun csvField(s: String): String =
         "\"" + s.replace("\"", "\"\"").replace("\n", " ").replace("\r", "") + "\""
 
+    /** Gleiche CSV für bereits geparste Fragen (z. B. Editor-Vorschau). */
+    fun exportCsv(setName: String, questions: List<ParsedQuestion>): String =
+        exportCsv(setName, questions.map {
+            QuestionEntity(id = "", setId = "", text = it.text, options = it.options, correctIndex = it.correctIndex, thema = it.thema)
+        })
+
     /**
      * CSV im eigenen Importformat – Kopfzeile `Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort`,
      * Antwort als Text der richtigen Option (Parser matcht per Text).

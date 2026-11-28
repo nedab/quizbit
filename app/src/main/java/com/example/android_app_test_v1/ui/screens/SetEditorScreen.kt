@@ -97,6 +97,19 @@ fun SetEditorScreen(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
+            // Set-Größe in QR-Codes (User-Todo 2026-11-28): >1 Code = zu groß für einfachen QR-Share
+            if (state.qrCodeCount > 0) {
+                Text(
+                    text = if (state.qrCodeCount == 1) {
+                        "Als QR teilbar: 1 Code ✓"
+                    } else {
+                        "Als QR teilbar: ${state.qrCodeCount} Codes – zu groß für 1 QR, besser Datei-Share (CSV/Markdown)"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (state.qrCodeCount == 1) LocalExtendedColors.current.success
+                            else MaterialTheme.colorScheme.secondary,
+                )
+            }
             state.questions.forEachIndexed { i, q ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),

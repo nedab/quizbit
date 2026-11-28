@@ -63,6 +63,12 @@ Beispiele liegen in `app/src/main/assets/beispiele/`.
 
 Design-Mockups + Emulator-Screenshots liegen im Geschwister-Repo `test-v1-figcraft` (FigCraft).
 
+## 🤖 Transparenz: Mensch + KI
+
+Diese App wurde **von einer KI gebaut** (OpenCode-Agent, Mistral-Modell) – **angewiesen, reviewed und
+freigegeben von einem Menschen** (nedab, Repo-Owner). Alle Architektur-Entscheidungen, Prioritäten und
+Freigaben kamen vom Menschen; die KI hat Code, Tests und Doku umgesetzt (siehe `docs/JOURNAL.md`).
+
 ## ⚖️ Lizenz
 
 **GNU GPL-3.0** – freie Software: Nutzung/Änderung/Weitergabe nur unter GPL-3.0 (Copyleft).

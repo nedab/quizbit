@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.android_app_test_v1.data.IoDispatcher
 import com.example.android_app_test_v1.data.ParsedQuestion
+import com.example.android_app_test_v1.data.QrTransfer
 import com.example.android_app_test_v1.data.QuizRepository
+import com.example.android_app_test_v1.data.SetExporter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -29,7 +31,22 @@ data class SetEditorUiState(
     val name: String = "",
     val questions: List<EditorQuestion> = emptyList(),
     val error: String? = null,
-)
+) {
+    /**
+     * Wie viele QR-Codes das Set beim Teilen bräuchte (reelle Zahl, live berechnet aus dem Editor-Inhalt).
+     * > 1 → Hinweis „zu groß für 1 QR". Nur gültige Fragen zählen (Text + mind. 2 Optionen).
+     */
+    val qrCodeCount: Int
+        get() {
+            val gueltig = questions.mapNotNull { q ->
+                val opts = q.options.map { it.trim() }.filter { it.isNotBlank() }
+                if (q.text.isBlank() || opts.size < 2) null
+                else ParsedQuestion(q.text.trim(), opts.take(3), q.correctIndex.coerceIn(0, opts.size - 1))
+            }
+            if (gueltig.isEmpty()) return 0
+            return QrTransfer.encode(SetExporter.exportCsv(name.ifBlank { "Set" }, gueltig)).size
+        }
+}
 
 /** Einmalige Events. */
 sealed interface SetEditorEvent {
