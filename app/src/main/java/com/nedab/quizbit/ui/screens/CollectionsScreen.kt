@@ -93,7 +93,7 @@ fun CollectionsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Sets in Sammlungen gruppieren – z. B. „Schule“ oder „Hobbys“.",
+                stringResource(R.string.collections_hint),
                 style = MaterialTheme.typography.bodyLarge,
             )
             when (val s = state) {

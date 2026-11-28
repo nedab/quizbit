@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
@@ -98,6 +99,25 @@ fun QuizNavHost() {
         )
         fun selectedFor(key: AppNavKey) =
             backStack.lastOrNull()?.let { last -> isTopLevel(last) && key::class.isInstance(last) } == true
+
+
+        /** Nav-Bar/Rail colors: active item = solid primary pill with onPrimary icon (WCAG contrast-checked), label always visible. */
+        @Composable
+        fun navItemColors() = androidx.compose.material3.NavigationBarItemDefaults.colors(
+            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+            selectedTextColor = MaterialTheme.colorScheme.primary,
+            indicatorColor = MaterialTheme.colorScheme.primary,
+            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        @Composable
+        fun railItemColors() = androidx.compose.material3.NavigationRailItemDefaults.colors(
+            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+            selectedTextColor = MaterialTheme.colorScheme.primary,
+            indicatorColor = MaterialTheme.colorScheme.primary,
+            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         @Composable
         fun content() {
@@ -234,6 +254,8 @@ fun QuizNavHost() {
                                 onClick = { navigateTop(key) },
                                 icon = { Icon(painterResource(iconRes), contentDescription = null) },
                                 label = { Text(stringResource(labelRes)) },
+                                alwaysShowLabel = true,
+                                colors = railItemColors(),
                             )
                         }
                     }
@@ -251,6 +273,8 @@ fun QuizNavHost() {
                                 onClick = { navigateTop(key) },
                                 icon = { Icon(painterResource(iconRes), contentDescription = null) },
                                 label = { Text(stringResource(labelRes)) },
+                                alwaysShowLabel = true,
+                                colors = navItemColors(),
                             )
                         }
                     }

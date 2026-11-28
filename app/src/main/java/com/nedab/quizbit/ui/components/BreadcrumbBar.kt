@@ -1,5 +1,8 @@
 package com.nedab.quizbit.ui.components
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -53,20 +56,25 @@ fun BreadcrumbBar(
     modifier: Modifier = Modifier,
 ) {
     if (backStack.size <= 1) return // start screen: no breadcrumbs needed
+    val scrollState = rememberScrollState()
+    // auto-scroll to the end so the CURRENT crumb is always visible (long set names would push it off-screen)
+    LaunchedEffect(backStack.lastOrNull()) {
+        scrollState.animateScrollTo(scrollState.maxValue)
+    }
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Row(
             modifier = Modifier
-                .horizontalScroll(rememberScrollState())
+                .horizontalScroll(scrollState)
                 .padding(horizontal = 12.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             backStack.forEachIndexed { index, key ->
                 if (index > 0) {
-                    // Trenner als Icon (statt text-„›“)
+                    // separator as icon (instead of text "›")
                     Icon(
                         painterResource(R.drawable.ic_chevron_right),
                         contentDescription = null,
@@ -81,6 +89,9 @@ fun BreadcrumbBar(
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 200.dp), // long names ellipsize instead of overflowing
                     )
                 } else {
                     val backCd = stringResource(R.string.back_to, label)
@@ -90,7 +101,13 @@ fun BreadcrumbBar(
                             .heightIn(min = 48.dp)
                             .semantics { contentDescription = backCd },
                     ) {
-                        Text(label, style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            label,
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.widthIn(max = 160.dp),
+                        )
                     }
                 }
             }

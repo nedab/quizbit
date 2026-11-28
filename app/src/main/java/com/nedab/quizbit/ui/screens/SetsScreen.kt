@@ -269,7 +269,7 @@ fun SetsScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (s.streak > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) { Icon(painterResource(R.drawable.ic_flame), contentDescription = null, tint = MaterialTheme.colorScheme.primary); Text(stringResource(R.string.streak_days, s.streak), style = MaterialTheme.typography.bodyMedium) }
                             Text(
-                                if (s.studiedToday) "Heute schon gelernt ✅" else "Heute noch nicht gelernt",
+                                if (s.studiedToday) stringResource(R.string.studied_today) else stringResource(R.string.not_studied_today),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                         }
