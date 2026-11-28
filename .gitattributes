@@ -1,0 +1,13 @@
+# GitHub Linguist: Doku, Generiertes und Lockfiles nicht als "Sprache" zählen,
+# damit das Sprach-Badge Kotlin zeigt (User-TODO 2026-11-28 "sprachenwirrwar").
+*.md linguist-documentation
+docs/** linguist-documentation
+*.tex linguist-documentation
+fdroid/** linguist-documentation
+*.png linguist-documentation
+*.svg linguist-documentation
+app/schemas/** linguist-generated
+gradle/verification-metadata.xml linguist-generated
+gradlew linguist-generated
+gradlew.bat linguist-generated
+*.lockfile linguist-generated
