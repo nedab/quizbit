@@ -235,6 +235,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     („Frühe Version – Nutzung auf eigene Gefahr“). versionName 0.9.0; v1.0.0 = erste stabile Version.
     Security-Audit vorher: keine Secrets im Repo, 2 optionale Permissions, R8, Dependency Verification, 72/72 Tests.
   - [ ] F-Droid-MR + Wiki-Push (nach erstem Web-Edit; Wiki-Staging deutsch)
+  - ⏸️ **F-Droid auf PAUSE (User 2026-11-28):** APK über GitHub-Releases reicht erstmal (v0.9.0). Unterlagen liegen bereit (`fdroid/`, `docs/f-droid.md`).
+  - [ ] **TODO (User 2026-11-28):** Popups checken – Konflikt-Popup beim Set-Import (gleicher Name) ist zu kurz.
+    Wahrscheinliche Ursache: Snackbars laufen mit `SnackbarDuration.Short` (4 s) → für Konflikt/Fehler `Long`/`Indefinite`
+    mit „OK“-Action. Alle Dialoge/Snackbars systematisch auf Ablesbarkeit prüfen (auch lange Texte).
   - Dependabot-PRs mergen, sobald CI grün
   - Tablet-Zweispaltig auf **echtem Gerät** visuell checken (Emulator-AVD klappt nicht zuverlässig)
   - Web-Port (Smartboard) liegt auf Eis – `docs/web-port.md`

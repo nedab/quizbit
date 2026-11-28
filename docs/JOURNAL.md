@@ -313,6 +313,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   (Alpha-Signal in Versionsnummer + Release-Notes + Über-Dialog „Nutzung auf eigene Gefahr“). Signierte APK
   auf https://github.com/nedab/quizbit/releases/tag/v0.9.0. versionName=0.9.0; v1.0.0 erst wenn stabil.
 
+- **2026-11-28 (Session-Ende):** TODOs fürs nächste Mal: (1) Konflikt-Popup beim Import zu kurz → alle Snackbars
+  auf Duration prüfen (Short→Long bei Fehler/Konflikt); (2) F-Droid auf Pause (GitHub-APK reicht, v0.9.0 live).
+  Rechtlich OK bestätigt: Fremdquellen-Hinweis auf GitHub ist Nutzerinformation, GPL-Quellcode am Tag, Disclaimer drin.
+  Feedback: GitHub-Issues am public Repo — kann ich auswerten/verarbeiten. Wiki-Staging: deutsch.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
