@@ -297,6 +297,11 @@
     <string name="warning_item">⚠ %1$s</string>
     <string name="welche_level_l_schen">Welche Level löschen?</string>
     <string name="welche_level_l_schen_2">Welche Level löschen?</string>
+    <string name="widget_desc">Віджет QuizBit для навчання</string>
+    <string name="widget_due">%1$d запитань до повторення</string>
+    <string name="widget_empty">Все освоєно — немає запитань! 🎉</string>
+    <string name="widget_learn">▶ Вчити зараз</string>
+    <string name="widget_streak">🔥 серія %1$d дн.</string>
     <string name="zuordnen">Zuordnen</string>
     <string name="zuordnen_2">Zuordnen</string>
     <string name="app_name">QuizBit</string>

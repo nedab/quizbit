@@ -226,6 +226,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - ✅ **i18n-Fix (2026-11-28):** Platzhalter-Strings waren `{name}` (Compose-only) → jetzt Android-korrekt
     `%1$s`-positional (inkl. `%%`-Escaping), damit `getString`/`stringResource`/`.format()` überall passen;
     Lint StringFormat* jetzt clean. 283 Keys in de/en/uk.
+  - ✅ **Verbreitung (2026-11-28):** Settings „Teilen & Links“ (Repo/Wiki kopieren, App weiterempfehlen via
+    ShareSheet, Link als QR); ✅ Share-Card trägt jetzt den App-Link unten; ✅ QR im Über-Dialog;
+    ✅ **Home-Screen-Widget** (`ui/widget/`, RemoteViews, kein neue Dependency): fällige Fragen (L0–L1, alle Sets)
+    + Streak, Tap öffnet App; aktualisiert bei App-Start (MainActivity.onResume) + 30-min-Refresh + Broadcast.
   - v1.0.0 Release (Tag → CI baut signiertes AAB/APK + GitHub Release), F-Droid-MR, Wiki-Push (nach erstem Web-Edit)
   - Dependabot-PRs mergen, sobald CI grün
   - Tablet-Zweispaltig auf **echtem Gerät** visuell checken (Emulator-AVD klappt nicht zuverlässig)

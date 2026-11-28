@@ -100,6 +100,14 @@ object ShareCardRenderer {
             canvas.drawText(setName.take(40), WIDTH / 2f, 880f, subPaint)
         }
 
+        // app link at the bottom – every shared card advertises the app (user request 2026-11-28)
+        val linkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = primary.value.toInt()
+            textSize = 34f
+            textAlign = Paint.Align.CENTER
+        }
+        canvas.drawText(AppLinks.REPO_URL.removePrefix("https://"), WIDTH / 2f, 990f, linkPaint)
+
         val dir = File(context.cacheDir, "share").apply { mkdirs() }
         val file = File(dir, "quizbit_result.png")
         file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }

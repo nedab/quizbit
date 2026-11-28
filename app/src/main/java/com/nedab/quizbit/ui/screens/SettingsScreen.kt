@@ -274,7 +274,12 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.quizbit_2)) },
         text = {
-            Text(stringResource(R.string.about_text, versionName, buildNr))
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.about_text, versionName, buildNr))
+                // QR of the repo link – scannable share, offline, no account (user request 2026-11-28)
+                QrCodeView(content = AppLinks.REPO_URL, modifier = Modifier.size(150.dp))
+                Text(AppLinks.REPO_URL, style = MaterialTheme.typography.bodySmall)
+            }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok_2)) }

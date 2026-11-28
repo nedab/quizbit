@@ -201,6 +201,10 @@ interface QuizDao {
     @Query("SELECT COALESCE(SUM(answeredCount), 0) FROM level_states")
     fun observeTotalAnswered(): Flow<Int>
 
+    /** Number of due questions across ALL sets (level L0–L1) – for the home-screen widget. */
+    @Query("SELECT COUNT(*) FROM level_states WHERE level IN (0, 1)")
+    suspend fun countDueQuestions(): Int
+
     /** Number of sets whose questions are ALL at L4 ("mastered") – badge "set mastered". */
     @Query(
         "SELECT COUNT(*) FROM (" +

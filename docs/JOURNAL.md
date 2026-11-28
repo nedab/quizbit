@@ -281,6 +281,12 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   mit WhatsApp & Co.), „Link als QR-Code“ (Dialog mit QrCodeView). Links als Konstanten in `ui/AppLinks.kt`
   (nicht lokalisiert). Emulator de-DE verifiziert. 72/72 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend, 2):** Widget + Verbreitung: Home-Screen-Widget (RemoteViews, `QuizBitWidgetProvider`,
+  DAO `countDueQuestions`, Update bei App-Resume + Broadcast, Manifest-Receiver) zeigt fällige Fragen + Streak;
+  Share-Card trägt unten den Repo-Link; Über-Dialog zeigt QR-Code des Repo-Links; Settings „Teilen & Links“
+  (kopieren/weiterempfehlen/QR). 300 Keys de/en/uk. 72/72 Tests, lint 0 Errors. Emulator de-DE verifiziert
+  (Provider registriert, Broadcast ohne Crash, About-QR sichtbar).
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

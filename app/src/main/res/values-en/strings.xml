@@ -297,6 +297,11 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="warning_item">⚠ %1$s</string>
     <string name="welche_level_l_schen">Welche Level löschen?</string>
     <string name="welche_level_l_schen_2">Welche Level löschen?</string>
+    <string name="widget_desc">QuizBit learning widget</string>
+    <string name="widget_due">%1$d due questions</string>
+    <string name="widget_empty">All mastered – nothing due! 🎉</string>
+    <string name="widget_learn">▶ Study now</string>
+    <string name="widget_streak">🔥 %1$d day streak</string>
     <string name="zuordnen">Zuordnen</string>
     <string name="zuordnen_2">Zuordnen</string>
     <string name="app_name">QuizBit</string>

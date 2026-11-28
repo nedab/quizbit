@@ -38,6 +38,19 @@
             </intent-filter>
         </receiver>
 
+        <!-- Home-Screen-Widget: Streak + fällige Fragen, Tap öffnet die App -->
+        <receiver
+            android:name=".ui.widget.QuizBitWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.nedab.quizbit.action.UPDATE_WIDGET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quizbit_widget_info" />
+        </receiver>
+
         <!-- FileProvider für exportierte Sets (cacheDir/export) – Teilen per ShareSheet -->
         <provider
             android:name="androidx.core.content.FileProvider"

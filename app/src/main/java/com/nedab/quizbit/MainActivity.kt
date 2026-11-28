@@ -9,7 +9,11 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nedab.quizbit.data.DarkMode
 import com.nedab.quizbit.data.SettingsRepository
+import androidx.lifecycle.lifecycleScope
 import com.nedab.quizbit.ui.QuizNavHost
+import com.nedab.quizbit.ui.widget.WidgetUpdater
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -23,6 +27,12 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var settingsRepository: SettingsRepository
+
+    override fun onResume() {
+        super.onResume()
+        // home-screen widget aktualisieren (Streak/fällige Fragen können sich geändert haben)
+        lifecycleScope.launch(Dispatchers.IO) { WidgetUpdater.update(applicationContext) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

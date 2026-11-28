@@ -297,6 +297,11 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="warning_item">⚠ %1$s</string>
     <string name="welche_level_l_schen">Welche Level löschen?</string>
     <string name="welche_level_l_schen_2">Welche Level löschen?</string>
+    <string name="widget_desc">QuizBit Lern-Widget</string>
+    <string name="widget_due">%1$d fällige Fragen</string>
+    <string name="widget_empty">Alles sitzt – keine fälligen Fragen! 🎉</string>
+    <string name="widget_learn">▶ Jetzt lernen</string>
+    <string name="widget_streak">🔥 %1$d Tage in Folge</string>
     <string name="zuordnen">Zuordnen</string>
     <string name="zuordnen_2">Zuordnen</string>
     <string name="app_name">QuizBit</string>
