@@ -338,6 +338,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Hinweis „Kreis antippen = richtige Antwort“; (2) Quiz shuffelt Optionen pro Runde (Question.shuffled,
   correctIndex-Remap, Test). 317 Keys de/en/uk, 73/73 Tests, lint 0 Errors.
 
+- **2026-11-28 (abend, 10):** Homescreen: „Beispielfragen laden …“ + „Text einfügen“ ins ⋮-Menü (mit Icons) verschoben –
+  Set-Karten sind jetzt direkt sichtbar. Share-Card: Set-Name + verdiente Badge-Icons + APK-Link (releases/latest).
+  Quiz shuffelt Optionen (Test fix: correctIndex dynamisch). 73/73 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

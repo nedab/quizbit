@@ -242,6 +242,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] **Editor-Hinweis + Shuffle (2026-11-28):** Set-Editor zeigt „Kreis antippen = richtige Antwort“;
     Quiz mischt die Optionen pro Runde (`Question.shuffled`, correctIndex remapped, 1 Test); Editor: „Frage
     hinzufügen“ gepinnt unten + imePadding (Tastatur schiebt Feld frei).
+  - [x] **Homescreen aufgeräumt (2026-11-28):** „Beispielfragen laden“ + „Text einfügen“ ins ⋮-Overflow-Menü verschoben
+    (mit Icons) → mehr Platz für die Set-Liste auf dem Start.
   - [ ] **TODO (User 2026-11-28, Homescreen):** Titel + untere Buttons fressen Platz, Sets in der Mitte kaum
     sichtbar, Mehrere-Sets nicht erkennbar. Idee: **Karussell (HorizontalPager) mit Set-Kacheln zum Swipen**
     oben, darunter kompakt „Alle Sets ansehen“. Alternativ: kompakterer Header + Sets als horizontale Kacheln.

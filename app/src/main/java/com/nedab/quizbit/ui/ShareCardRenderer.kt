@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import androidx.core.content.ContextCompat
 import com.nedab.quizbit.R
 import com.nedab.quizbit.ui.theme.DarkBackground
 import com.nedab.quizbit.ui.theme.DarkCard
@@ -34,7 +35,7 @@ object ShareCardRenderer {
      * [dark] picks the dark/light palette (caller passes the current theme mode).
      * @return the written file (for FileProvider + share sheet)
      */
-    fun render(context: Context, correct: Int, total: Int, streak: Int, setName: String, dark: Boolean): File {
+    fun render(context: Context, correct: Int, total: Int, streak: Int, setName: String, dark: Boolean, badgeIconRes: List<Int> = emptyList()): File {
         val bg = if (dark) DarkBackground else LightBackground
         val card = if (dark) DarkCard else LightCard
         val onSurface = if (dark) DarkOnSurface else LightOnSurface
@@ -100,13 +101,27 @@ object ShareCardRenderer {
             canvas.drawText(setName.take(40), WIDTH / 2f, 880f, subPaint)
         }
 
+        // earned badges as icons (language-neutral) above the link – spontaneous "schicke Badges" (user todo 2026-11-28)
+        if (badgeIconRes.isNotEmpty()) {
+            val iconSize = 64
+            val gap = 24
+            val totalW = badgeIconRes.size * iconSize + (badgeIconRes.size - 1) * gap
+            var x = (WIDTH - totalW) / 2f
+            badgeIconRes.take(5).forEach { resId ->
+                val d = ContextCompat.getDrawable(context, resId) ?: return@forEach
+                d.setBounds(x.toInt(), 920 - iconSize, (x + iconSize).toInt(), 920)
+                d.draw(canvas)
+                x += iconSize + gap
+            }
+        }
+
         // app link at the bottom – every shared card advertises the app (user request 2026-11-28)
         val linkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = primary.value.toInt()
             textSize = 34f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText(AppLinks.RELEASES_URL.removePrefix("https://"), WIDTH / 2f, 990f, linkPaint)
+        canvas.drawText(AppLinks.RELEASES_URL.removePrefix("https://"), WIDTH / 2f, 1000f, linkPaint)
 
         val dir = File(context.cacheDir, "share").apply { mkdirs() }
         val file = File(dir, "quizbit_result.png")

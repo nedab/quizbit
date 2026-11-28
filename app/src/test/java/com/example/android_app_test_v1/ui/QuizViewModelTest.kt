@@ -55,8 +55,8 @@ class QuizViewModelTest {
         vm.startRound("s1")
         advanceUntilIdle()
 
-        jetzt = 4_600L // 3,6 s später tippt der Nutzer die richtige Antwort
-        vm.answer(1)
+        jetzt = 4_600L // 3,6 s später tippt der Nutzer die richtige Antwort (Index nach Shuffle ermitteln)
+        vm.answer(vm.uiState.value.question!!.correctIndex)
         advanceUntilIdle()
 
         coVerify { repo.recordAnswer("q1", true, 3_600L) }
@@ -127,7 +127,7 @@ class QuizViewModelTest {
             vm.gradeSelf(correct = false, almost = true)
             advanceUntilIdle()
             state = awaitItem()
-            assertEquals(0, state.selected) // richtige Option wird angezeigt
+            assertEquals(state.question!!.correctIndex, state.selected) // richtige Option wird angezeigt (nach Shuffle)
             assertTrue(state.gradedAlmost)
             assertEquals(1, state.fastCount)
             assertEquals(1, state.correctCount) // fast zaehlt fürs Level

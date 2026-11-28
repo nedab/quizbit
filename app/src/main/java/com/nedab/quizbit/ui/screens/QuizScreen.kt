@@ -67,6 +67,7 @@ fun QuizScreen(
     setId: String,
     onlyDue: Boolean = false,
     selfCheck: Boolean = false,
+    setName: String = "", // nur für die Summary (Share-Card)
     onFinished: (correct: Int, total: Int, avgAnswerMs: Long, fast: Int) -> Unit,
     onQuit: () -> Unit,
     viewModel: QuizViewModel = hiltViewModel(),

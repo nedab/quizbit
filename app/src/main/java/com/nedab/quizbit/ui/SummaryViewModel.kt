@@ -3,6 +3,7 @@ package com.nedab.quizbit.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.QuizRepository
 import com.nedab.quizbit.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -12,21 +13,35 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** UiState of the summary screen: current streak (for the share card). */
-data class SummaryUiState(val streak: Int = 0)
+/** UiState of the summary screen: streak + earned badges (for the share card). */
+data class SummaryUiState(val streak: Int = 0, val earnedBadges: List<BadgeItem> = emptyList())
 
 /** ViewModel for the summary: exposes the learning streak (reactive, from the DataStore). */
 @HiltViewModel
 class SummaryViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
+    private val quizRepository: QuizRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(SummaryUiState())
     val uiState: StateFlow<SummaryUiState> = _uiState.asStateFlow()
 
     init {
+        // streak + badge stats combined (badges derived, nothing stored – same as settings screen)
         viewModelScope.launch(ioDispatcher) {
-            settingsRepository.streak.collect { streak -> _uiState.value = SummaryUiState(streak = streak) }
+            kotlinx.coroutines.flow.combine(
+                settingsRepository.streak,
+                quizRepository.observeSetsWithCounts(),
+                quizRepository.observeTotalAnswered(),
+                quizRepository.observeMasteredSetCount(),
+            ) { streak, sets, answered, mastered ->
+                SummaryUiState(
+                    streak = streak,
+                    earnedBadges = computeBadges(
+                        BadgeStats(setCount = sets.size, totalAnswered = answered, streak = streak, masteredSets = mastered)
+                    ).filter { it.earned },
+                )
+            }.collect { _uiState.value = it }
         }
     }
 }

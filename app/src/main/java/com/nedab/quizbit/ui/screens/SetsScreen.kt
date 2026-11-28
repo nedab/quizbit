@@ -213,6 +213,16 @@ fun SetsScreen(
                                 enabled = false,
                             )
                             DropdownMenuItem(
+                                text = { Text(stringResource(R.string.samples_load_btn)) },
+                                onClick = { menuOpen = false; showSamplesDialog = true },
+                                leadingIcon = { Icon(painterResource(R.drawable.ic_play), contentDescription = null) },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.paste_text)) },
+                                onClick = { menuOpen = false; showPasteDialog = true },
+                                leadingIcon = { Icon(painterResource(R.drawable.ic_clipboard), contentDescription = null) },
+                            )
+                            DropdownMenuItem(
                                 text = { Text(stringResource(R.string.settings)) },
                                 onClick = {
                                     menuOpen = false
@@ -314,16 +324,6 @@ fun SetsScreen(
                 text = stringResource(R.string.load_file),
                 onClick = { launcher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/json", "*/*")) },
                 icon = painterResource(R.drawable.ic_upload),
-            )
-            AppOutlinedButton(
-                text = stringResource(R.string.samples_load_btn),
-                onClick = { showSamplesDialog = true },
-                icon = painterResource(R.drawable.ic_play),
-            )
-            AppOutlinedButton(
-                text = stringResource(R.string.paste_text),
-                onClick = { showPasteDialog = true },
-                icon = painterResource(R.drawable.ic_clipboard),
             )
             AppOutlinedButton(
                 text = stringResource(R.string.all_sets_overview),

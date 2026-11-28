@@ -47,8 +47,8 @@ data class SetDetail(val setId: String, val setName: String = "") : AppNavKey
 
 /** Quiz round for a set; [onlyDue] = only due questions (L0–L1); [selfCheck] = self-grading mode (no options, reveal + rate yourself). */
 @Serializable
-data class Quiz(val setId: String, val onlyDue: Boolean = false, val selfCheck: Boolean = false) : AppNavKey
+data class Quiz(val setId: String, val onlyDue: Boolean = false, val selfCheck: Boolean = false, val setName: String = "") : AppNavKey
 
 /** Summary after a round (result directly in the key, incl. avg answer time of the round in ms and the count of "almost correct" self-graded answers). */
 @Serializable
-data class Summary(val setId: String, val correct: Int, val total: Int, val avgAnswerMs: Long = 0, val fast: Int = 0) : AppNavKey
+data class Summary(val setId: String, val correct: Int, val total: Int, val avgAnswerMs: Long = 0, val fast: Int = 0, val setName: String = "") : AppNavKey

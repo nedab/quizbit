@@ -46,6 +46,7 @@ fun SummaryScreen(
     total: Int,
     avgAnswerMs: Long = 0,
     fast: Int = 0,
+    setName: String = "",
     onAgain: () -> Unit,
     onBackToSets: () -> Unit,
     viewModel: SummaryViewModel = hiltViewModel(),
@@ -111,7 +112,7 @@ fun SummaryScreen(
                 text = stringResource(R.string.share_card),
                 onClick = {
                     scope.launch {
-                        val file = ShareCardRenderer.render(context, correct, total, uiState.streak, "", dark)
+                        val file = ShareCardRenderer.render(context, correct, total, uiState.streak, setName, dark, uiState.earnedBadges.map { it.iconRes })
                         val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
                         val intent = Intent(Intent.ACTION_SEND).apply {
                             type = "image/png"

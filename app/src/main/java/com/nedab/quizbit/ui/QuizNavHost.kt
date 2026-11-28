@@ -203,7 +203,7 @@ fun QuizNavHost() {
                                 SetDetailScreen(
                                     setId = key.setId,
                                     onBack = { backStack.removeLastOrNull() },
-                                    onStartQuiz = { onlyDue, selfCheck -> backStack.add(Quiz(key.setId, onlyDue, selfCheck)) },
+                                    onStartQuiz = { onlyDue, selfCheck -> backStack.add(Quiz(key.setId, onlyDue, selfCheck, key.setName)) },
                                     onShowQr = { setName -> backStack.add(QrShow(key.setId, setName)) },
                                     onShowLevels = { backStack.add(SetLevels(key.setId, key.setName)) },
                                 )
@@ -213,9 +213,10 @@ fun QuizNavHost() {
                                     setId = key.setId,
                                     onlyDue = key.onlyDue,
                                     selfCheck = key.selfCheck,
+                                    setName = key.setName,
                                     onFinished = { correct, total, avgAnswerMs, fast ->
                                         backStack.removeLastOrNull()
-                                        backStack.add(Summary(key.setId, correct, total, avgAnswerMs, fast))
+                                        backStack.add(Summary(key.setId, correct, total, avgAnswerMs, fast, key.setName))
                                     },
                                     onQuit = { backStack.removeLastOrNull() },
                                 )
@@ -227,9 +228,10 @@ fun QuizNavHost() {
                                     total = key.total,
                                     avgAnswerMs = key.avgAnswerMs,
                                     fast = key.fast,
+                                    setName = key.setName,
                                     onAgain = {
                                         backStack.removeLastOrNull()
-                                        backStack.add(Quiz(key.setId, onlyDue = false))
+                                        backStack.add(Quiz(key.setId, onlyDue = false, setName = key.setName))
                                     },
                                     onBackToSets = {
                                         while (backStack.isNotEmpty() && backStack.last() !is SetsList) {
