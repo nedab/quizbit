@@ -1,22 +1,16 @@
-<!-- QuizBit-Logo: weißes Q (Ring + Schwanz) mit Blitz als Punkt – auf Amber (ic_launcher_background) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Q-Ring (even-odd: Außenkreis minus Innenkreis), zentriert -->
-    <path
-        android:pathData="M54,22 A32,32 0 1 0 54,86 A32,32 0 1 0 54,22 Z M54,33 A21,21 0 1 1 54,75 A21,21 0 1 1 54,33 Z"
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd" />
-    <!-- Q-Schwanz unten rechts -->
-    <path
-        android:pathData="M70,70 L88,88"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="9"
-        android:strokeLineCap="round" />
-    <!-- Blitz als Punkt (statt Kreis) mittig im Q -->
-    <path
-        android:pathData="M56,38 L46,56 L53,56 L50,70 L60,52 L53,52 Z"
-        android:fillColor="#FFFFFFFF" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="10.8" android:translateY="10.8" android:scaleX="0.1789" android:scaleY="0.1789">
+        <path android:pathData="M256,256 m-170,0 a170,170 0 1,0 340,0 a170,170 0 1,0 -340,0"
+            android:fillColor="#FFFFFF"/>
+        <path android:pathData="M256,256 m-170,0 a170,170 0 1,0 340,0 a170,170 0 1,0 -340,0"
+            android:strokeColor="#0F766E" android:strokeWidth="10" android:fillColor="#00000000"/>
+        <path android:pathData="M256,256 m-140,0 a140,140 0 1,0 280,0 a140,140 0 1,0 -280,0"
+            android:strokeColor="#CBD5E1" android:strokeWidth="6" android:fillColor="#00000000"/>
+        <path android:pathData="M216,232 C210,194 238,168 266,168 C294,168 314,188 314,216 C314,240 298,252 285,264 C275,273 271,281 271,294"
+            android:strokeColor="#0F766E" android:strokeWidth="30" android:strokeLineCap="round" android:fillColor="#00000000"/>
+        <path android:pathData="M271,344 m-17,0 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0" android:fillColor="#0F766E"/>
+        <path android:pathData="M256,44 L268,78 L302,90 L268,102 L256,136 L244,102 L210,90 L244,78 Z" android:fillColor="#FFD93D"/>
+    </group>
 </vector>

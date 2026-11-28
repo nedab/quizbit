@@ -176,7 +176,6 @@ fun SetsScreen(
         topBar = {
             QuizTopAppBar(
                 title = stringResource(R.string.app_name),
-                large = true,
                 actions = {
                     IconButton(
                         onClick = onCollectionsClick,

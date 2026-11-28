@@ -28,7 +28,6 @@ import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
  *
  * @param title angezeigter Titel
  * @param onBack when gesetzt, erscheint links a back-Button (otherwise keiner, z. B. Start-Screen)
- * @param large true for the start screen (LargeTopAppBar with a big headline)
  * @param actions rechts in the Bar (z. B. ⋮-menu or Ordner-Icon for collections)
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +35,6 @@ import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
 fun QuizTopAppBar(
     title: String,
     onBack: (() -> Unit)? = null,
-    large: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     // same color config everywhere – centralized instead of copied in every screen
@@ -52,21 +50,12 @@ fun QuizTopAppBar(
             }
         }
     }
-    if (large) {
-        LargeTopAppBar(
-            title = { Text(title, style = MaterialTheme.typography.headlineMedium) },
-            navigationIcon = { navigationIcon?.invoke() },
-            colors = colors,
-            actions = actions,
-        )
-    } else {
-        TopAppBar(
-            title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-            navigationIcon = { navigationIcon?.invoke() },
-            colors = colors,
-            actions = actions,
-        )
-    }
+    TopAppBar(
+        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
+        navigationIcon = { navigationIcon?.invoke() },
+        colors = colors,
+        actions = actions,
+    )
 }
 
 // ---- Previews: light, dark, large system font ----

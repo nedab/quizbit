@@ -345,6 +345,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **2026-11-28 (abend, 11):** Version tiefer gestapelt (User: „v1 = präsentierfähig“): v0.9.0 → **v0.5.0**
   (versionName + Tag/Release neu als v0.5.0, v0.9.0 zurückgezogen); Alpha-Hinweis jetzt versionslos „0.x“.
 
+- **2026-11-28 (abend, 12):** Neues App-Icon (Kompass/Fragezeichen-Nadel, nutzerbereitgestelltes SVG → logo.svg,
+  adaptive-icon foreground/background + webp-Fallbacks + Share-Card zeichnet das Icon statt „Q“-Buchstaben).
+  Große LargeTopAppBar-Header überall entfernt (kompakte TopBar). v0.5.1 veröffentlicht (Security-Audit + Icon,
+  signierte APK, Notes repariert). 75/75 Tests, lint 0 Errors.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

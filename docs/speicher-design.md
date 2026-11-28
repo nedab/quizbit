@@ -248,6 +248,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     hinzufügen“ gepinnt unten + imePadding (Tastatur schiebt Feld frei).
   - [x] **Homescreen aufgeräumt (2026-11-28):** „Beispielfragen laden“ + „Text einfügen“ ins ⋮-Overflow-Menü verschoben
     (mit Icons) → mehr Platz für die Set-Liste auf dem Start.
+  - [x] **Große Titel-Header entfernt (2026-11-28):** überall kompakte TopAppBar (App-Name klein in der Bar) –
+    spart Platz auf Home + Set-Detail (User: „wer die App öffnet, kennt den Namen“).
   - [ ] **TODO (User 2026-11-28, Homescreen):** Titel + untere Buttons fressen Platz, Sets in der Mitte kaum
     sichtbar, Mehrere-Sets nicht erkennbar. Idee: **Karussell (HorizontalPager) mit Set-Kacheln zum Swipen**
     oben, darunter kompakt „Alle Sets ansehen“. Alternativ: kompakterer Header + Sets als horizontale Kacheln.
