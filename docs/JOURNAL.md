@@ -322,6 +322,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Nutzer wird erinnert/gefragt). Issue-Fixes haben Vorrang vor Optimierung – Reihenfolge: Issues → Features → Polish.
   In AGENTS.md + §8 verankert.
 
+- **2026-11-28 (abend, 6):** Dependabot-Batch: agp 9.5.3, hilt-nav-compose 1.4.0, dokka 2.3.0, zxing 3.5.4 auf main
+  (3767540) mit regenerierter verification-metadata (sha256) – PRs #7–#10 geschlossen. compose-bom 2026.11.01
+  braucht compileSdk 38 (nur 37 installiert) → PR #6 kommentiert, bleibt offen bis SDK-Update.
+  `.gitattributes` gegen GitHub-Sprachenwirrwar (docs/schemas/lockfiles = documentation/generated → Badge zeigt Kotlin).
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
