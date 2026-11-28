@@ -7,10 +7,11 @@
 - Ab jetzt: keine direkten Pushes auf main mehr (CI ist das Gate).
 
 ## Versioning & Releases
-- SemVer: bis 1.0 ist die App **0.x (aktuell v0.5.0 = early/alpha; v1 = präsentierfähig)**, danach `v1.0.0`, `v1.1.0`, … als Git-Tags. Tag-Push triggert den CI-Job `release-build`
-  (baut unsigned AAB/APK als Artefakte – CI hat keinen Keystore).
-- **GitHub Release mit der signierten APK wird lokal angelegt** (Keystore + `keystore.properties`
-  liegen nur lokal, gitignored): `./gradlew :app:assembleRelease` → `gh release create vX.Y.Z app-release.apk …`.
+- SemVer: bis 1.0 ist die App **0.x (aktuell v0.5.0 = early/alpha; v1 = präsentierfähig)**, danach `v1.0.0`, `v1.1.0`, …
+- **One-Command-Release:** `scripts/release.sh 0.6.0 "Notiz"` – setzt versionName, führt lokal den Green-Gate
+  (assembleDebug + tests + lint + signiertes assembleRelease) aus, committet, taggt `vX.Y.Z`, pusht main+Tag
+  (CI-Job `release-build` baut unsigned Artefakte) und legt das **GitHub Release mit der signierten APK** an.
+  Nie pushen ohne lokalen grünen Gate (Mail-Sturm-Regel).
 - Changelog automatisch aus Commit-Messages (conventional commits: `feat:`, `fix:`, `docs:`, `chore:`).
 
 ## CI-Gates (schon da + neu)
