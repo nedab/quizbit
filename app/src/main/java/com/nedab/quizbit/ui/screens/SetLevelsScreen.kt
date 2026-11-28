@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
@@ -45,7 +47,7 @@ fun SetLevelsScreen(
     LaunchedEffect(setId) { viewModel.load(setId, setName) }
 
     Scaffold(
-        topBar = { QuizTopAppBar(title = "Level: ${state.setName.ifBlank { setName }}", onBack = onBack) },
+        topBar = { QuizTopAppBar(title = stringResource(R.string.level_title, state.setName.ifBlank { setName }), onBack = onBack) },
     ) { innerPadding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
@@ -56,7 +58,7 @@ fun SetLevelsScreen(
                     val count = state.levelCounts[level] ?: 0
                     AssistChip(
                         onClick = { viewModel.selectLevel(level) },
-                        label = { Text("L$level: $count") },
+                        label = { Text(stringResource(R.string.level_chip, level, count)) },
                         colors = if (state.selectedLevel == level) {
                             androidx.compose.material3.AssistChipDefaults.assistChipColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
@@ -66,6 +68,40 @@ fun SetLevelsScreen(
                             androidx.compose.material3.AssistChipDefaults.assistChipColors()
                         },
                     )
+                }
+            }
+            // topic filter chips (thema field of the questions); null = all topics
+            if (state.themas.size > 1) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    AssistChip(
+                        onClick = { viewModel.selectThema(null) },
+                        label = { Text(stringResource(R.string.thema_all)) },
+                        colors = if (state.selectedThema == null) {
+                            androidx.compose.material3.AssistChipDefaults.assistChipColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                labelColor = MaterialTheme.colorScheme.onPrimary,
+                            )
+                        } else {
+                            androidx.compose.material3.AssistChipDefaults.assistChipColors()
+                        },
+                    )
+                    state.themas.forEach { thema ->
+                        AssistChip(
+                            onClick = { viewModel.selectThema(thema) },
+                            label = { Text(thema) },
+                            colors = if (state.selectedThema == thema) {
+                                androidx.compose.material3.AssistChipDefaults.assistChipColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    labelColor = MaterialTheme.colorScheme.onPrimary,
+                                )
+                            } else {
+                                androidx.compose.material3.AssistChipDefaults.assistChipColors()
+                            },
+                        )
+                    }
                 }
             }
             if (state.questions.isEmpty()) {
@@ -82,7 +118,7 @@ fun SetLevelsScreen(
                                 Text(q.text, style = MaterialTheme.typography.titleMedium)
                                 q.options.forEachIndexed { i, opt ->
                                     Text(
-                                        text = "${'A' + i}) $opt${if (i == q.correctIndex) "  ✓" else ""}",
+                                        text = stringResource(R.string.option_line, 'A' + i, opt, if (i == q.correctIndex) "  ✓" else ""),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = if (i == q.correctIndex) LocalExtendedColors.current.success else MaterialTheme.colorScheme.onSurface,
                                     )

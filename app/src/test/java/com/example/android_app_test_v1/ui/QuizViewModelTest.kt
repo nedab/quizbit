@@ -16,6 +16,9 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
@@ -45,7 +48,7 @@ class QuizViewModelTest {
         val clock: () -> Long = { jetzt } // feste Test-Uhr
         val repo = mockk<QuizRepository>(relaxed = true)
         val frage = Question(id = "q1", text = "2+2?", options = listOf("3", "4"), correctIndex = 1)
-        coEvery { repo.startRound("s1") } returns listOf(frage)
+        coEvery { repo.startRound("s1", any()) } returns listOf(frage)
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
         val vm = QuizViewModel(repo, testDispatcher, clock)
@@ -76,7 +79,7 @@ class QuizViewModelTest {
             Question(id = "q1", text = "2+2?", options = listOf("3", "4"), correctIndex = 1),
             Question(id = "q2", text = "3+3?", options = listOf("5", "6"), correctIndex = 1),
         )
-        coEvery { repo.startRound("s1") } returns fragen
+        coEvery { repo.startRound("s1", any()) } returns fragen
         coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
 
         val vm = QuizViewModel(repo, testDispatcher, clock)
@@ -98,5 +101,58 @@ class QuizViewModelTest {
             assertEquals(2_500L, state.avgAnswerMs)
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `self-check fast richtig zaehlt als richtig aber extra im fastCount`() = runTest(testDispatcher) {
+        var jetzt = 0L
+        val clock: () -> Long = { jetzt }
+        val repo = mockk<QuizRepository>(relaxed = true)
+        val frage = Question(id = "q1", text = "Hauptstadt?", options = listOf("Berlin", "Paris"), correctIndex = 0)
+        coEvery { repo.startRound("s1", any()) } returns listOf(frage)
+        coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
+
+        val vm = QuizViewModel(repo, testDispatcher, clock)
+        vm.startRound("s1", selfCheck = true)
+        advanceUntilIdle()
+
+        vm.uiState.test {
+            var state = awaitItem() // initial
+            assertTrue(state.selfCheck)
+            assertFalse(state.revealed)
+            vm.reveal()
+            state = awaitItem()
+            assertTrue(state.revealed)
+            assertNull(state.selected) // noch nicht bewertet
+            vm.gradeSelf(correct = false, almost = true)
+            advanceUntilIdle()
+            state = awaitItem()
+            assertEquals(0, state.selected) // richtige Option wird angezeigt
+            assertTrue(state.gradedAlmost)
+            assertEquals(1, state.fastCount)
+            assertEquals(1, state.correctCount) // fast zaehlt fürs Level
+            cancelAndIgnoreRemainingEvents()
+        }
+        coVerify { repo.recordAnswer("q1", true, any()) }
+    }
+
+    @Test
+    fun `self-check falsch setzt zurueck auf L0 im Repository`() = runTest(testDispatcher) {
+        val clock: () -> Long = { 0L }
+        val repo = mockk<QuizRepository>(relaxed = true)
+        val frage = Question(id = "q1", text = "2+2?", options = listOf("3", "4"), correctIndex = 1)
+        coEvery { repo.startRound("s1", any()) } returns listOf(frage)
+        coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
+
+        val vm = QuizViewModel(repo, testDispatcher, clock)
+        vm.startRound("s1", selfCheck = true)
+        advanceUntilIdle()
+        vm.reveal()
+        vm.gradeSelf(correct = false)
+        advanceUntilIdle()
+
+        coVerify { repo.recordAnswer("q1", false, any()) }
+        assertEquals(0, vm.uiState.value.correctCount)
+        assertEquals(0, vm.uiState.value.fastCount)
     }
 }

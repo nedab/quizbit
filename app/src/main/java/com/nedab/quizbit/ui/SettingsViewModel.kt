@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nedab.quizbit.data.DarkMode
 import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.QuizRepository
 import com.nedab.quizbit.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -17,6 +18,8 @@ import javax.inject.Inject
 data class SettingsUiState(
     val darkMode: DarkMode = DarkMode.SYSTEM,
     val reminderEnabled: Boolean = false,
+    val reminderHour: Int = 18,
+    val badges: List<BadgeItem> = emptyList(),
 )
 
 /**
@@ -27,6 +30,7 @@ data class SettingsUiState(
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
+    private val quizRepository: QuizRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
 
@@ -35,11 +39,22 @@ class SettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch(ioDispatcher) {
-            kotlinx.coroutines.flow.combine(
+            // settings + badge stats (badges are derived from the stats, nothing stored).
+            // kotlinx combine supports max 5 flows per call -> nested combine.
+            val settings = kotlinx.coroutines.flow.combine(
                 settingsRepository.darkMode,
                 settingsRepository.reminderEnabled,
-            ) { mode, reminder -> SettingsUiState(darkMode = mode, reminderEnabled = reminder) }
-                .collect { state -> _uiState.value = state }
+                settingsRepository.reminderHour,
+                settingsRepository.streak,
+            ) { mode, reminder, hour, streak -> SettingsUiState(darkMode = mode, reminderEnabled = reminder, reminderHour = hour).let { Triple(it, hour, streak) } }
+            val badgeStats = kotlinx.coroutines.flow.combine(
+                quizRepository.observeSetsWithCounts(),
+                quizRepository.observeTotalAnswered(),
+                quizRepository.observeMasteredSetCount(),
+            ) { sets, answered, mastered -> BadgeStats(setCount = sets.size, totalAnswered = answered, masteredSets = mastered) }
+            kotlinx.coroutines.flow.combine(settings, badgeStats) { (s, _, streak), stats ->
+                s.copy(badges = computeBadges(stats.copy(streak = streak)))
+            }.collect { state -> _uiState.value = state }
         }
     }
 
@@ -54,6 +69,13 @@ class SettingsViewModel @Inject constructor(
     fun setReminderEnabled(enabled: Boolean) {
         viewModelScope.launch(ioDispatcher) {
             settingsRepository.setReminderEnabled(enabled)
+        }
+    }
+
+    /** Changes the reminder hour (6–22) and reschedules the alarm. */
+    fun setReminderHour(hour: Int) {
+        viewModelScope.launch(ioDispatcher) {
+            settingsRepository.setReminderHour(hour)
         }
     }
 }

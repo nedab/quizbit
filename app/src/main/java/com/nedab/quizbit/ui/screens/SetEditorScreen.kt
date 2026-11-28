@@ -80,7 +80,7 @@ fun SetEditorScreen(
                 onBack = onBack,
                 actions = {
                     TextButton(onClick = { viewModel.save() }, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Speichern", color = MaterialTheme.colorScheme.onPrimary)
+                        Text(stringResource(R.string.save), color = MaterialTheme.colorScheme.onPrimary)
                     }
                 },
             )
@@ -102,9 +102,9 @@ fun SetEditorScreen(
             if (state.qrCodeCount > 0) {
                 Text(
                     text = if (state.qrCodeCount == 1) {
-                        "Als QR teilbar: 1 Code ✓"
+                        stringResource(R.string.qr_shareable_one)
                     } else {
-                        "Als QR teilbar: ${state.qrCodeCount} Codes – zu groß für 1 QR, besser Datei-Share (CSV/Markdown)"
+                        stringResource(R.string.qr_too_big, state.qrCodeCount)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (state.qrCodeCount == 1) LocalExtendedColors.current.success
@@ -121,7 +121,7 @@ fun SetEditorScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(stringResource(R.string.question_n, i + 1), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                             IconButton(onClick = { viewModel.removeQuestion(i) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                                Icon(painterResource(R.drawable.ic_delete), contentDescription = "Frage löschen",
+                                Icon(painterResource(R.drawable.ic_delete), contentDescription = stringResource(R.string.delete_question),
                                     tint = LocalExtendedColors.current.error)
                             }
                         }
@@ -150,7 +150,7 @@ fun SetEditorScreen(
                 }
             }
             AppButton(
-                text = "+ Frage hinzufügen",
+                text = stringResource(R.string.add_question),
                 onClick = { viewModel.addQuestion() },
                 icon = painterResource(R.drawable.ic_plus),
             )

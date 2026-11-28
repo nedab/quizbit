@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.screens
 
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -63,20 +65,24 @@ fun CollectionsScreen(
     var showCreateDialog by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<CollectionItemWithCount?>(null) }
 
-    // events als snackbar
+    // events as snackbars – format strings hoisted via stringResource (LaunchedEffect isn't @Composable)
+    val createdFmt = stringResource(R.string.created_fmt)
+    val existsFmt = stringResource(R.string.already_exists_fmt)
+    val deletedFmt = stringResource(R.string.collection_deleted)
+    val errorFmt = stringResource(R.string.error_fmt)
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
-                is CollectionsEvent.Created -> snackbar.showSnackbar("✅ Sammlung „${event.name}“ angelegt")
-                is CollectionsEvent.AlreadyExists -> snackbar.showSnackbar("❌ „${event.name}“ gibt es schon")
-                is CollectionsEvent.Deleted -> snackbar.showSnackbar("🗑️ „${event.name}“ gelöscht (Sets bleiben erhalten)")
-                is CollectionsEvent.Error -> snackbar.showSnackbar("❌ ${event.message}")
+                is CollectionsEvent.Created -> snackbar.showSnackbar(createdFmt.format(event.name))
+                is CollectionsEvent.AlreadyExists -> snackbar.showSnackbar(existsFmt.format(event.name))
+                is CollectionsEvent.Deleted -> snackbar.showSnackbar(deletedFmt.format(event.name))
+                is CollectionsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
             }
         }
     }
 
     Scaffold(
-        topBar = { QuizTopAppBar(title = "Sammlungen", onBack = onBack) },
+        topBar = { QuizTopAppBar(title = stringResource(R.string.collections_title), onBack = onBack) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { innerPadding ->
         Column(
@@ -91,11 +97,11 @@ fun CollectionsScreen(
                 style = MaterialTheme.typography.bodyLarge,
             )
             when (val s = state) {
-                is CollectionsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
+                is CollectionsUiState.Loading -> Text(stringResource(R.string.lade_2), style = MaterialTheme.typography.bodyLarge)
                 is CollectionsUiState.Error -> Text(stringResource(R.string.error_fmt, s.message), color = LocalExtendedColors.current.error)
                 is CollectionsUiState.Success -> {
                     if (s.collections.isEmpty()) {
-                        Text("Noch keine Sammlungen. Lege unten eine an.", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.empty_collections), style = MaterialTheme.typography.bodyLarge)
                     } else {
                         LazyColumn(
                             modifier = Modifier.weight(1f),
@@ -113,7 +119,7 @@ fun CollectionsScreen(
                 }
             }
             AppButton(
-                text = "➕ Neue Sammlung",
+                text = stringResource(R.string.new_collection_btn),
                 onClick = { showCreateDialog = true },
                 icon = painterResource(R.drawable.ic_plus),
             )
@@ -162,7 +168,7 @@ fun CollectionsScreen(
                         deleteTarget = null
                         viewModel.deleteCollection(target.id, target.name)
                     },
-                ) { Text("Löschen", color = LocalExtendedColors.current.error) }
+                ) { Text(stringResource(R.string.delete), color = LocalExtendedColors.current.error) }
             },
             dismissButton = {
                 TextButton(onClick = { deleteTarget = null }) { Text(stringResource(R.string.abbrechen_12)) }
@@ -182,7 +188,7 @@ private fun CollectionCard(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick, role = Role.Button),
         colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
         shape = MaterialTheme.shapes.large,
     ) {

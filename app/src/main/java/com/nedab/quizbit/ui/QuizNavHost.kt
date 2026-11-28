@@ -183,7 +183,7 @@ fun QuizNavHost() {
                                 SetDetailScreen(
                                     setId = key.setId,
                                     onBack = { backStack.removeLastOrNull() },
-                                    onStartQuiz = { onlyDue -> backStack.add(Quiz(key.setId, onlyDue)) },
+                                    onStartQuiz = { onlyDue, selfCheck -> backStack.add(Quiz(key.setId, onlyDue, selfCheck)) },
                                     onShowQr = { setName -> backStack.add(QrShow(key.setId, setName)) },
                                     onShowLevels = { backStack.add(SetLevels(key.setId, key.setName)) },
                                 )
@@ -192,9 +192,10 @@ fun QuizNavHost() {
                                 QuizScreen(
                                     setId = key.setId,
                                     onlyDue = key.onlyDue,
-                                    onFinished = { correct, total, avgAnswerMs ->
+                                    selfCheck = key.selfCheck,
+                                    onFinished = { correct, total, avgAnswerMs, fast ->
                                         backStack.removeLastOrNull()
-                                        backStack.add(Summary(key.setId, correct, total, avgAnswerMs))
+                                        backStack.add(Summary(key.setId, correct, total, avgAnswerMs, fast))
                                     },
                                     onQuit = { backStack.removeLastOrNull() },
                                 )
@@ -205,6 +206,7 @@ fun QuizNavHost() {
                                     correct = key.correct,
                                     total = key.total,
                                     avgAnswerMs = key.avgAnswerMs,
+                                    fast = key.fast,
                                     onAgain = {
                                         backStack.removeLastOrNull()
                                         backStack.add(Quiz(key.setId, onlyDue = false))

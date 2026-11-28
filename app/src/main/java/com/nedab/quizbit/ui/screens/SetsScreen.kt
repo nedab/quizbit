@@ -1,5 +1,6 @@
 package com.nedab.quizbit.ui.screens
 
+import androidx.compose.ui.semantics.Role
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -107,6 +108,13 @@ fun SetsScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
+    // format strings for snackbars (hoisted via stringResource; LaunchedEffect isn't @Composable)
+    val fileTooBigFmt = stringResource(R.string.file_too_big)
+    val fileUnreadableFmt = stringResource(R.string.file_unreadable)
+    val errorFmt = stringResource(R.string.error_fmt)
+    val importedFmt = stringResource(R.string.imported_fmt)
+    val importedWarningsFmt = stringResource(R.string.imported_warnings)
+    val deletedFmt = stringResource(R.string.deleted_fmt)
     var menuOpen by remember { mutableStateOf(false) }
     var conflict by remember { mutableStateOf<ConflictPending?>(null) }
     var pendingUri by remember { mutableStateOf<Uri?>(null) } // only remember it – reading happens on Dispatchers.IO
@@ -131,12 +139,12 @@ fun SetsScreen(
         // Grob-check in Bytes before dem Lesen (Bytes >= chars, also konservativ);
         // the char limit applies additionally in the parser.
         if (size > QuestionParser.MAX_CONTENT_CHARS) {
-            snackbar.showSnackbar("❌ „$name“ ist zu groß (max. 5 MB). Bitte kleinere Datei wählen.")
+            snackbar.showSnackbar(fileTooBigFmt.format(name))
             return@LaunchedEffect
         }
         val content = withContext(Dispatchers.IO) { dateiLesen(context, uri) }
         if (content == null) {
-            snackbar.showSnackbar("❌ „$name“ konnte nicht gelesen werden.")
+            snackbar.showSnackbar(fileUnreadableFmt.format(name))
             return@LaunchedEffect
         }
         val legacyBoxes = withContext(Dispatchers.IO) { LegacyMigration.readLegacyBoxes(context) }
@@ -144,7 +152,7 @@ fun SetsScreen(
         // erst preview zeigen – save passiert after „import" im dialog
         when (val parsed = QuestionParser.parse(content, name)) {
             is ParseResult.Success -> preview = PreviewData(content, name, parsed, legacyBoxes)
-            is ParseResult.Error -> snackbar.showSnackbar("❌ ${parsed.message}")
+            is ParseResult.Error -> snackbar.showSnackbar(errorFmt.format(parsed.message))
         }
     }
 
@@ -153,13 +161,13 @@ fun SetsScreen(
         viewModel.events.collect { event ->
             when (event) {
                 is SetsEvent.Imported -> snackbar.showSnackbar(
-                    "✅ „${event.setName}“ geladen – ${event.count} Fragen" +
-                        (if (event.warnings.isNotEmpty()) " (${event.warnings.size} Hinweis(e))" else "")
+                    importedFmt.format(event.setName, event.count) +
+                        (if (event.warnings.isNotEmpty()) importedWarningsFmt.format(event.warnings.size) else "")
                 )
                 is SetsEvent.Conflict -> conflict = ConflictPending(event.existingSetId, event.setName)
-                is SetsEvent.Invalid -> snackbar.showSnackbar("❌ ${event.message}")
-                is SetsEvent.Deleted -> snackbar.showSnackbar("🗑️ „${event.setName}“ gelöscht")
-                is SetsEvent.Error -> snackbar.showSnackbar("❌ ${event.message}")
+                is SetsEvent.Invalid -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is SetsEvent.Deleted -> snackbar.showSnackbar(deletedFmt.format(event.setName))
+                is SetsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
             }
         }
     }
@@ -167,7 +175,7 @@ fun SetsScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(
-                title = "QuizBit",
+                title = stringResource(R.string.app_name),
                 large = true,
                 actions = {
                     IconButton(
@@ -176,7 +184,7 @@ fun SetsScreen(
                     ) {
                         Icon(
                             painterResource(R.drawable.ic_folder_open),
-                            contentDescription = "Sammlungen öffnen",
+                            contentDescription = stringResource(R.string.collections_open),
                             tint = MaterialTheme.colorScheme.onPrimary,
                         )
                     }
@@ -188,7 +196,7 @@ fun SetsScreen(
                         ) {
                             Icon(
                                 Icons.Default.MoreVert,
-                                contentDescription = "Menü öffnen",
+                                contentDescription = stringResource(R.string.menu_open),
                                 tint = MaterialTheme.colorScheme.onPrimary,
                             )
                         }
@@ -225,9 +233,9 @@ fun SetsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Meine Sets", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.my_sets), style = MaterialTheme.typography.headlineSmall)
             when (val s = state) {
-                is SetsUiState.Loading -> Text("Lade …", style = MaterialTheme.typography.bodyLarge)
+                is SetsUiState.Loading -> Text(stringResource(R.string.lade_2), style = MaterialTheme.typography.bodyLarge)
                 is SetsUiState.Error -> Text(stringResource(R.string.error_fmt, s.message), color = LocalExtendedColors.current.error)
                 is SetsUiState.Success -> {
                     // Beispiel-Set-tiles (User-Todo 2026-11-28): nur Sets, the still not loaded sind
@@ -254,7 +262,7 @@ fun SetsScreen(
                     if (s.sets.isNotEmpty()) {
                         val first = s.sets.first()
                         AppButton(
-                            text = "▶ Heute lernen: ${first.name} (${first.questionCount} Fragen)",
+                            text = stringResource(R.string.today_learn_btn, first.name, first.questionCount),
                             onClick = { onQuickStart(first.id) },
                             icon = painterResource(R.drawable.ic_play),
                         )
@@ -303,27 +311,27 @@ fun SetsScreen(
             }
             Spacer(Modifier.height(8.dp))
             AppButton(
-                text = "CSV-/Markdown-Datei laden",
+                text = stringResource(R.string.load_file),
                 onClick = { launcher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/json", "*/*")) },
                 icon = painterResource(R.drawable.ic_upload),
             )
             AppOutlinedButton(
-                text = "▶ Beispielfragen laden …",
+                text = stringResource(R.string.samples_load_btn),
                 onClick = { showSamplesDialog = true },
                 icon = painterResource(R.drawable.ic_play),
             )
             AppOutlinedButton(
-                text = "Text einfügen (Markdown/CSV)",
+                text = stringResource(R.string.paste_text),
                 onClick = { showPasteDialog = true },
                 icon = painterResource(R.drawable.ic_clipboard),
             )
             AppOutlinedButton(
-                text = "Alle Sets ansehen (sortieren, bearbeiten)",
+                text = stringResource(R.string.all_sets_overview),
                 onClick = onSetsOverview,
                 icon = painterResource(R.drawable.ic_book),
             )
             AppOutlinedButton(
-                text = "QR-Code scannen (von anderem Gerät)",
+                text = stringResource(R.string.scan_qr),
                 onClick = onScanQr,
                 icon = painterResource(R.drawable.ic_qr),
             )
@@ -422,7 +430,7 @@ fun SetsScreen(
                         Text(stringResource(R.string.preview_more, p.parsed.questions.size - 3), style = MaterialTheme.typography.bodySmall)
                     }
                     p.parsed.warnings.take(5).forEach { w ->
-                        Text("⚠ $w", style = MaterialTheme.typography.bodySmall, color = LocalExtendedColors.current.error)
+                        Text(stringResource(R.string.warning_item, w), style = MaterialTheme.typography.bodySmall, color = LocalExtendedColors.current.error)
                     }
                     if (p.parsed.warnings.size > 5) {
                         Text(stringResource(R.string.preview_more_warnings, p.parsed.warnings.size - 5), style = MaterialTheme.typography.bodySmall)
@@ -483,7 +491,7 @@ private fun SampleTileCard(tile: SampleTile, onClick: () -> Unit) {
         modifier = Modifier
             .width(160.dp)
             .heightIn(min = 48.dp)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick, role = Role.Button),
         colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
         shape = MaterialTheme.shapes.large,
     ) {
@@ -517,7 +525,7 @@ private fun SetCard(set: SetItem, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clickable(onClick = onClick),
+            .clickable(onClick = onClick, role = Role.Button),
         colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
         shape = MaterialTheme.shapes.large,
     ) {

@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.components
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,7 +38,7 @@ fun StatistikCard(stats: SetStats?, modifier: Modifier = Modifier) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("Deine Statistik", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.stats_card_title), style = MaterialTheme.typography.titleMedium)
             if (stats == null || stats.answeredCount == 0) {
                 Text(
                     "Noch keine Antworten in diesem Set – starte ein Quiz!",
@@ -45,19 +47,20 @@ fun StatistikCard(stats: SetStats?, modifier: Modifier = Modifier) {
             } else {
                 val prozent = (stats.correctQuote * 100).toInt()
                 Text(
-                    "Antworten: ${stats.answeredCount} · Richtig: ${stats.correctCount} ($prozent %)",
+                    stringResource(R.string.stats_line, stats.answeredCount, stats.correctCount, prozent),
                     style = MaterialTheme.typography.bodyLarge,
                 )
+                val accuracyCd = stringResource(R.string.stats_progress_cd, prozent)
                 LinearProgressIndicator(
                     progress = { stats.correctQuote },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .semantics { contentDescription = "Richtigkeitsquote $prozent Prozent" },
+                        .semantics { contentDescription = accuracyCd },
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 )
                 Text(
-                    "Ø Antwortzeit: ${stats.avgAnswerMs / 1000.0} s",
+                    stringResource(R.string.stats_avg, stats.avgAnswerMs / 1000.0),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

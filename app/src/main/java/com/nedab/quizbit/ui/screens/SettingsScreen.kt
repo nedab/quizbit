@@ -1,5 +1,9 @@
 package com.nedab.quizbit.ui.screens
 
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.heightIn
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -16,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -57,7 +62,7 @@ fun SettingsScreen(
     var showAbout by remember { mutableStateOf(false) }
 
     Scaffold(
-        topBar = { QuizTopAppBar(title = "Menü / Einstellungen", onBack = onBack) },
+        topBar = { QuizTopAppBar(title = stringResource(R.string.settings), onBack = onBack) },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -67,7 +72,7 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text("Darstellung", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.appearance), style = MaterialTheme.typography.titleMedium)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 DarkMode.entries.forEach { mode ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -100,25 +105,62 @@ fun SettingsScreen(
                         }
                     },
                 )
-                Text("Tägliche Erinnerung um 18 Uhr 🕕", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.reminder_at, state.reminderHour), style = MaterialTheme.typography.bodyLarge)
+                val hourDecCd = stringResource(R.string.reminder_hour_dec)
+                val hourIncCd = stringResource(R.string.reminder_hour_inc)
+                TextButton(
+                    onClick = { viewModel.setReminderHour(state.reminderHour - 1) },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = hourDecCd },
+                ) { Text("−") }
+                TextButton(
+                    onClick = { viewModel.setReminderHour(state.reminderHour + 1) },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = hourIncCd },
+                ) { Text("+") }
             }
 
             Spacer(Modifier.height(8.dp))
             AppOutlinedButton(
-                text = "Sammlungen verwalten",
+                text = stringResource(R.string.manage_collections),
                 onClick = onCollectionsClick,
                 icon = painterResource(R.drawable.ic_folder_open),
             )
             AppOutlinedButton(
-                text = "Über & Lizenz",
+                text = stringResource(R.string.about_license),
                 onClick = { showAbout = true },
                 icon = painterResource(R.drawable.ic_info),
             )
 
+            // badges (derived from global stats; earned = full color, locked = dimmed)
+            Text(stringResource(R.string.badges_title), style = MaterialTheme.typography.titleMedium)
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                state.badges.forEach { badge ->
+                    androidx.compose.material3.SuggestionChip(
+                        onClick = { },
+                        enabled = false,
+                        icon = {
+                            Icon(
+                                painterResource(badge.iconRes),
+                                contentDescription = null,
+                                modifier = Modifier.alpha(if (badge.earned) 1f else 0.4f),
+                            )
+                        },
+                        label = {
+                            Text(
+                                stringResource(badge.titleRes),
+                                modifier = Modifier.alpha(if (badge.earned) 1f else 0.4f),
+                            )
+                        },
+                    )
+                }
+            }
+
             // version + build-Nr. direkt visible (User-Wunsch 2026-11-27: menu soll version/build zeigen)
             val (versionName, buildNr) = remember { packageVersion(context) }
             Text(
-                text = "Version $versionName · Build $buildNr",
+                text = stringResource(R.string.version_build, versionName, buildNr),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -131,10 +173,11 @@ fun SettingsScreen(
 }
 
 /** Anzeigetext eines DarkMode-Werts (UI-text stays here im Screen, not im Datenmodell). */
+@Composable
 private fun DarkMode.label(): String = when (this) {
-    DarkMode.SYSTEM -> "System folgen"
-    DarkMode.LIGHT -> "Hell"
-    DarkMode.DARK -> "Dunkel"
+    DarkMode.SYSTEM -> stringResource(R.string.system)
+    DarkMode.LIGHT -> stringResource(R.string.light)
+    DarkMode.DARK -> stringResource(R.string.dark)
 }
 
 /** Liest VersionName + build-Nr. (versionCode) from dem PackageManager. */
@@ -162,11 +205,7 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.quizbit_2)) },
         text = {
-            Text(
-                "Version $versionName · Build $buildNr\n\n" +
-                    "Offline-App: kein Konto, keine Werbung, keine Datenübertragung.\n\n" +
-                    "Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.",
-            )
+            Text(stringResource(R.string.about_text, versionName, buildNr))
         },
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok_2)) }

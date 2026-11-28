@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.components
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.Composable
@@ -29,7 +31,7 @@ fun QrCodeView(content: String, modifier: Modifier = Modifier, sizePx: Int = 512
             }
         }
     }
-    Image(bitmap = bitmap.asImageBitmap(), contentDescription = "QR-Code", modifier = modifier)
+    Image(bitmap = bitmap.asImageBitmap(), contentDescription = stringResource(R.string.qr_code_cd), modifier = modifier)
 }
 
 @Preview(name = "QrCodeView hell")

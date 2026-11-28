@@ -207,6 +207,31 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     `SetDetailViewModel.exportSet` schreibt nach `cacheDir/export/`, Teilen als Datei via FileProvider + ShareSheet
     (Manifest-Provider + `res/xml/file_paths.xml`). 3 Exporter-Tests (CSV-Roundtrip, Escaping, Markdown) – 41/41 Tests grün.
 - [x] **Phase 5 – ✅ Sicherheit & Release (2026-11-27):** R8 `minifyEnabled`+`shrinkResources` + `proguard-rules.pro` (Keep: Entities, NavKeys, Serializer); Signing über `keystore.properties` (gitignored, Keystore außerhalb Repo) → signiertes APK/AAB; Backup-Regeln (allowBackup + backup_rules) ✓; App-Name „QuizBit" ✓; CAMERA-Permission nur für QR-Scan. **Release verifiziert:** signierte `app-release.apk` (2,5 MB) + `app-release.aab` (5,4 MB) gebaut, auf Emulator crashfrei (Import→Quiz→Feedback ✓). Parser-Sicherheit (Limits, BOM, Injection, JSON-Depth) per Unit-Tests. **Gates:** CI `ci.yml` (debug: tests+lint+detekt; + `bundleRelease` unsigned) + `security.yml` (OSV → **0 CVEs in 164 Deps**; dependency-check nur mit NVD_API_KEY) + Dependency Verification (sha256, ~1200 Komponenten)
+- [ ] **Später / Verbesserungs-Parkplatz (User 2026-11-28: „merken für später"):**
+  - Parser-/VM-Fehlermeldungen lokalisieren: strukturierte `UserMessage(resId, args)` statt Strings im Parser
+    (Tests assertieren dann resIds); ViewModels bekommen `@ApplicationContext` für `getString(...)`
+  - Fuzzy-Bewertung nur für **numerische** Antworten (normalisiert „56“ = „56.0“); Freitext bleibt Selbst-Check
+  - ✅ **Selbst-Check-Modus (2026-11-28):** eigener Quiz-Modus (`Quiz.selfCheck`): Optionen erst nach
+    „Antwort aufdecken“ sichtbar, dann Selbst-Bewertung Richtig/Fast/Falsch. „Fast“ zählt fürs Level (+1),
+    wird aber getrennt als `fastCount` gezählt und auf der Summary shown. 2 VM-Tests.
+  - ✅ **Share-Card als Bild (2026-11-28):** `ui/ShareCardRenderer.kt` rendert Ergebnis-Karte (Canvas, kein
+    Compose, sprachneutral: Score als Zahl, Brand-Text, 🔥 Streak) nach `cacheDir/share/`, Teilen via
+    FileProvider (neuer `share`-Pfad in file_paths.xml) + ShareSheet. Summary-Button „Als Bild teilen“.
+  - ✅ **Themen-Filter (2026-11-28):** `thema`-Chips in der Level-Ansicht (DAO `observeThemasOfSet` +
+    gefilterte `getQuestionsInLevel(setId, level, thema)`), „Alle Themen“ + Chips pro Thema.
+  - ✅ **Badges (2026-11-28):** `ui/Badge.kt` – 5 Badges (Erstes Set, 7-Tage-Streak, 100 Antworten,
+    Set gemeistert, Sammler), rein abgeleitet aus globalen Stats (DAO `observeTotalAnswered` /
+    `observeMasteredSetCount` + Streak), nix gespeichert → kann nicht desyncen. Anzeige in Settings als Chips
+    (verdient = volle Farbe, locked = gedimmt). 4 Badge-Tests.
+  - ✅ **i18n-Fix (2026-11-28):** Platzhalter-Strings waren `{name}` (Compose-only) → jetzt Android-korrekt
+    `%1$s`-positional (inkl. `%%`-Escaping), damit `getString`/`stringResource`/`.format()` überall passen;
+    Lint StringFormat* jetzt clean. 283 Keys in de/en/uk.
+  - v1.0.0 Release (Tag → CI baut signiertes AAB/APK + GitHub Release), F-Droid-MR, Wiki-Push (nach erstem Web-Edit)
+  - Dependabot-PRs mergen, sobald CI grün
+  - Tablet-Zweispaltig auf **echtem Gerät** visuell checken (Emulator-AVD klappt nicht zuverlässig)
+  - Web-Port (Smartboard) liegt auf Eis – `docs/web-port.md`
+  - Anki-Import (.apkg/.txt) optional später; Audio-Fragen via SoundCraft später
+
 - [ ] **F-Droid-Vertrieb vorbereiten (User 2026-11-28; Kommentar: „Play Store kostet Geld“ – 25 $ einmalig,
   F-Droid gratis).** Unterlagen: `fdroid/metadata/com.nedab.quizbit.yml` + `docs/f-droid.md`. App bewusst
   **wenig Rechte** (Vertrauen!): nur CAMERA (QR-Scan, runtime, optional) + POST_NOTIFICATIONS (Erinnerung,

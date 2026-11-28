@@ -257,6 +257,19 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **Code-Kommentare/KDoc komplett auf Englisch** (UI-Texte bleiben de/en/uk via strings.xml – 244 keys);
   Regel in AGENTS.md. 65/65 Tests, lint 0 Errors, CI grün.
 
+- **2026-11-28 (nachmittag, User-Briefing):** Eingebaut werden: Selbst-Check-Modus (Variante A: richtig/fast/falsch),
+  Share-Card als Bild nach der Runde, Themen-Filter (Chips auf Basis von `thema`), Badges (abgeleitet aus Stats).
+  **Gemerkt für später (Parkplatz in §8):** Parser-Fehlermeldungen lokalisieren (UserMessage+resId), Fuzzy nur für
+  Zahlen, v1.0.0-Release + F-Droid + Wiki, Dependabot mergen, Tablet auf echtem Gerät checken, Anki-Import, Audio.
+
+- **2026-11-28 (nachmittag):** 4 User-Features eingebaut: Selbst-Check-Modus (reveal + richtig/fast/falsch,
+  fast zählt fürs Level aber extra getrackt), Share-Card als PNG (Canvas-Renderer, FileProvider+ShareSheet),
+  Themen-Filter-Chips in der Level-Ansicht, Badges in Settings (abgeleitet aus Stats, 5 Stück). Dazu i18n-Fix:
+  alle Platzhalter-Strings auf Android-`%1$s`-Format umgestellt (waren `{name}` → wurden von getString nicht
+  ersetzt). a11y: Kontrast-Fixes (Amber-700/Teal-700/Success Green-700 statt zu heller Töne), Role.Button auf
+  klickbaren Karten, alle contentDescription lokalisiert, Reminder-Uhrzeit jetzt einstellbar (−/+ in Settings).
+  72/72 Tests, lint 0 Errors. strings.xml: 283 Keys × de/en/uk.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

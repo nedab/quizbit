@@ -8,10 +8,10 @@ import androidx.compose.ui.graphics.Color
  */
 
 // ---- Primary palette light: design variant B "Warm Amber" (chosen 2026-11-28, see test-v1-figcraft/design-varianten) ----
-val LightPrimary = Color(0xFFD97706)           // Amber-600
+val LightPrimary = Color(0xFFB45309)           // Amber-700: 5.0:1 on white (WCAG AA for text), was 3.2:1
 val LightOnPrimary = Color(0xFFFFFFFF)
 val LightPrimaryContainer = Color(0xFFFDE68A)  // Amber-200
-val LightSecondary = Color(0xFF0D9488)         // Teal-Akzent (aus Variante B)
+val LightSecondary = Color(0xFF0F766E)         // Teal-700: ~5:1 on white
 val LightOnSecondary = Color(0xFFFFFFFF)
 val LightBackground = Color(0xFFFFFBEB)        // Amber-50
 val LightSurface = Color(0xFFFFFFFF)
@@ -30,7 +30,7 @@ val DarkOnSurface = Color(0xFFFAFAF9)
 val DarkCard = Color(0xFF292524)
 
 // ---- Semantisch: Erfolg/error (in beiden Modi kontrastreich) ----
-val SuccessLight = Color(0xFF16A34A)
+val SuccessLight = Color(0xFF15803D)            // Green-700: 5.0:1 on white (WCAG AA), was 3.3:1
 val SuccessDark = Color(0xFF4ADE80)
 val OnSuccess = Color(0xFFFFFFFF)
 val ErrorLight = Color(0xFFDC2626)

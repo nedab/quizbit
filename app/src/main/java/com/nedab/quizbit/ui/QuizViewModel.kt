@@ -34,6 +34,10 @@ data class QuizUiState(
     val finished: Boolean = false,
     val levelDistribution: Map<Int, Int> = emptyMap(), // L0..L4 -> Anzahl
     val error: String? = null,
+    val selfCheck: Boolean = false,   // self-grading mode: options hidden until [revealed]
+    val revealed: Boolean = false,    // self-check: correct answer shown
+    val gradedAlmost: Boolean = false, // self-check: last answer was "almost correct"
+    val fastCount: Int = 0,            // self-check: count of "almost" answers in this round
 ) {
     /** Ø answer time the bisherigen Runde in ms (0 when still no answer). */
     val avgAnswerMs: Long get() = if (answeredCount == 0) 0L else answeredTotalMs / answeredCount
@@ -76,8 +80,8 @@ class QuizViewModel @Inject constructor(
         }
     }
 
-    /** Startet a neue Runde for the Set [setId]; [onlyDue] = nur due questions (L0–L1). */
-    fun startRound(setId: String, onlyDue: Boolean = false) {
+    /** Starts a new round for set [setId]; [onlyDue] = only due questions (L0–L1); [selfCheck] = self-grading mode. */
+    fun startRound(setId: String, onlyDue: Boolean = false, selfCheck: Boolean = false) {
         activeSetId.value = setId
         viewModelScope.launch(ioDispatcher) {
             try {
@@ -94,6 +98,7 @@ class QuizViewModel @Inject constructor(
                     answeredTotalMs = 0,
                     finished = queue.isEmpty(),
                     levelDistribution = _uiState.value.levelDistribution,
+                    selfCheck = selfCheck,
                 )
             } catch (e: Exception) {
                 _uiState.value = QuizUiState(error = e.message ?: "Fehler beim Laden der Fragen")
@@ -118,6 +123,34 @@ class QuizViewModel @Inject constructor(
         )
     }
 
+    /** Self-check: reveal the correct answer (options stay hidden, user grades themselves). */
+    fun reveal() {
+        _uiState.update { it.copy(revealed = true) }
+    }
+
+    /**
+     * Self-check grading: [almost] = "almost correct" (counts as correct for the level,
+     * but is counted separately in [QuizUiState.fastCount]). [correct] = fully correct.
+     * Wrong -> back to L0, as usual.
+     */
+    fun gradeSelf(correct: Boolean, almost: Boolean = false) {
+        val state = _uiState.value
+        if (state.question == null || !state.revealed || state.selected != null) return
+        val effectiveCorrect = correct || almost
+        val durationMs = (clock() - questionShownAtMs).coerceAtLeast(0L)
+        viewModelScope.launch(ioDispatcher) {
+            repository.recordAnswer(state.question.id, effectiveCorrect, durationMs)
+        }
+        _uiState.value = state.copy(
+            selected = state.question.correctIndex, // show which option was correct
+            gradedAlmost = almost && !correct,
+            correctCount = state.correctCount + if (effectiveCorrect) 1 else 0,
+            fastCount = state.fastCount + if (almost && !correct) 1 else 0,
+            answeredCount = state.answeredCount + 1,
+            answeredTotalMs = state.answeredTotalMs + durationMs,
+        )
+    }
+
     /** Next question – or round finished. */
     fun next() {
         val state = _uiState.value
@@ -125,7 +158,7 @@ class QuizViewModel @Inject constructor(
         val nextIndex = state.index + 1
         questionShownAtMs = clock() // the next question is shown now
         _uiState.value = if (nextIndex < queue.size) {
-            state.copy(question = queue[nextIndex], index = nextIndex, selected = null)
+            state.copy(question = queue[nextIndex], index = nextIndex, selected = null, revealed = false, gradedAlmost = false)
         } else {
             state.copy(finished = true, selected = null)
         }

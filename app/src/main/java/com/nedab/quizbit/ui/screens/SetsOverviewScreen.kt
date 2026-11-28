@@ -1,5 +1,6 @@
 package com.nedab.quizbit.ui.screens
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -64,12 +65,12 @@ fun SetsOverviewScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(
-                title = "Alle Sets",
+                title = stringResource(R.string.all_sets),
                 onBack = onBack,
                 actions = {
                     Box {
                         IconButton(onClick = { sortMenuOpen = true }, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Icon(painterResource(R.drawable.ic_settings), contentDescription = "Sortieren")
+                            Icon(painterResource(R.drawable.ic_settings), contentDescription = stringResource(R.string.sort))
                         }
                         DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
                             SetsSortMode.entries.forEach { mode ->
@@ -89,12 +90,12 @@ fun SetsOverviewScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AppButton(
-                text = "Neues Set erstellen",
+                text = stringResource(R.string.new_set),
                 onClick = onNewSet,
                 icon = painterResource(R.drawable.ic_plus),
             )
             if (state.sets.isEmpty()) {
-                Text("Noch keine Sets. Erstelle eines oder lade eine Datei.", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.empty_sets_overview), style = MaterialTheme.typography.bodyLarge)
             } else {
                 Text(stringResource(R.string.sorted_by, state.sortMode.label()), style = MaterialTheme.typography.bodySmall)
                 LazyColumn(
@@ -114,7 +115,7 @@ fun SetsOverviewScreen(
 @Composable
 private fun OverviewSetCard(set: SetItem, onClick: () -> Unit, onEdit: () -> Unit) {
     Card(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onClick),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onClick, role = Role.Button),
         colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
         shape = MaterialTheme.shapes.large,
     ) {
@@ -134,17 +135,18 @@ private fun OverviewSetCard(set: SetItem, onClick: () -> Unit, onEdit: () -> Uni
                 Text(meta, style = MaterialTheme.typography.bodySmall)
             }
             IconButton(onClick = onEdit, modifier = Modifier.heightIn(min = 48.dp)) {
-                Icon(painterResource(R.drawable.ic_clipboard), contentDescription = "Set bearbeiten")
+                Icon(painterResource(R.drawable.ic_clipboard), contentDescription = stringResource(R.string.edit_set))
             }
         }
     }
 }
 
+@Composable
 private fun SetsSortMode.label(): String = when (this) {
-    SetsSortMode.NAME -> "Name A–Z"
-    SetsSortMode.CREATED -> "Erstellt (neueste zuerst)"
-    SetsSortMode.LAST_USED -> "Zuletzt genutzt"
+    SetsSortMode.NAME -> stringResource(R.string.sort_name)
+    SetsSortMode.CREATED -> stringResource(R.string.sort_created)
+    SetsSortMode.LAST_USED -> stringResource(R.string.sort_last_used)
 }
 
 private fun formatDate(millis: Long): String =
-    SimpleDateFormat("dd.MM.yyyy", Locale.GERMANY).format(Date(millis))
+    SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date(millis))

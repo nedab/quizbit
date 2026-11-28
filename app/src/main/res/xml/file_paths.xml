@@ -2,4 +2,5 @@
 <!-- FileProvider-Pfade: nur cacheDir/export (exportierte Sets) wird freigegeben. -->
 <paths>
     <cache-path name="export" path="export/" />
+    <cache-path name="share" path="share/" />
 </paths>

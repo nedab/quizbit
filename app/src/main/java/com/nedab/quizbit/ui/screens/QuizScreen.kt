@@ -1,6 +1,7 @@
 package com.nedab.quizbit.ui.screens
 
 import com.nedab.quizbit.R
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -46,6 +47,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nedab.quizbit.ui.QuizViewModel
 import com.nedab.quizbit.ui.components.AppButton
+import com.nedab.quizbit.ui.components.AppOutlinedButton
 import com.nedab.quizbit.ui.components.LevelChips
 import com.nedab.quizbit.ui.components.MathText
 import com.nedab.quizbit.ui.components.QuizTopAppBar
@@ -61,23 +63,25 @@ import com.nedab.quizbit.ui.theme.LocalExtendedColors
 fun QuizScreen(
     setId: String,
     onlyDue: Boolean = false,
-    onFinished: (correct: Int, total: Int, avgAnswerMs: Long) -> Unit,
+    selfCheck: Boolean = false,
+    onFinished: (correct: Int, total: Int, avgAnswerMs: Long, fast: Int) -> Unit,
     onQuit: () -> Unit,
     viewModel: QuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(setId, onlyDue) { viewModel.startRound(setId, onlyDue) }
+    LaunchedEffect(setId, onlyDue, selfCheck) { viewModel.startRound(setId, onlyDue, selfCheck) }
     LaunchedEffect(state.finished) {
-        if (state.finished && state.total > 0) onFinished(state.correctCount, state.total, state.avgAnswerMs)
+        if (state.finished && state.total > 0) onFinished(state.correctCount, state.total, state.avgAnswerMs, state.fastCount)
     }
 
     val extColors = LocalExtendedColors.current
     val question = state.question
 
     // feedback tint (green/red) with a quick fade – pure extra info (text/icon carry the meaning)
+    val gradedCorrect = state.selected != null && question != null && (state.selected == question.correctIndex || state.gradedAlmost)
     val tintTarget = when {
         question == null || state.selected == null -> Color.Transparent
-        state.selected == question.correctIndex -> extColors.success
+        gradedCorrect -> extColors.success
         else -> extColors.error
     }
     val tint by animateColorAsState(
@@ -89,7 +93,11 @@ fun QuizScreen(
     Scaffold(
         topBar = {
             QuizTopAppBar(
-                title = if (onlyDue) "Quiz – nur fällige (L0–L1)" else "Quiz",
+                title = when {
+                    selfCheck -> stringResource(R.string.quiz_title_selfcheck)
+                    onlyDue -> stringResource(R.string.quiz_title_due)
+                    else -> stringResource(R.string.quiz_title)
+                },
                 onBack = { onQuit() },
             )
         },
@@ -142,8 +150,19 @@ fun QuizScreen(
                     )
                 }
 
+                // self-check hint before the reveal
+                if (state.selfCheck && !state.revealed) {
+                    Text(stringResource(R.string.selfcheck_hint), style = MaterialTheme.typography.bodyMedium)
+                    AppButton(
+                        text = stringResource(R.string.selfcheck_reveal),
+                        onClick = { viewModel.reveal() },
+                        icon = painterResource(R.drawable.ic_book),
+                    )
+                }
+
                 // options: fixed height 56 dp + 12 dp spacing (6 dp padding top/bottom)
-                question.options.forEachIndexed { i, option ->
+                // self-check: options only visible after reveal (then disabled, correct one marked)
+                if (!state.selfCheck || state.revealed) question.options.forEachIndexed { i, option ->
                     val colors = when {
                         state.selected != null && i == question.correctIndex ->
                             ButtonDefaults.buttonColors(containerColor = extColors.success)
@@ -152,13 +171,13 @@ fun QuizScreen(
                         else -> ButtonDefaults.buttonColors()
                     }
                     Button(
-                        onClick = { viewModel.answer(i) },
+                        onClick = { if (!state.selfCheck) viewModel.answer(i) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp)
                             .padding(vertical = 6.dp),
                         colors = colors,
-                        enabled = state.selected == null,
+                        enabled = !state.selfCheck && state.selected == null,
                         shape = MaterialTheme.shapes.large,
                     ) {
                         Row(
@@ -186,14 +205,39 @@ fun QuizScreen(
                     }
                 }
 
+                // self-check: three grading buttons (only after reveal, before grading)
+                if (state.selfCheck && state.revealed && state.selected == null) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        AppOutlinedButton(
+                            text = stringResource(R.string.selfcheck_wrong),
+                            onClick = { viewModel.gradeSelf(correct = false) },
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = extColors.error),
+                        )
+                        AppOutlinedButton(
+                            text = stringResource(R.string.selfcheck_almost),
+                            onClick = { viewModel.gradeSelf(correct = false, almost = true) },
+                            modifier = Modifier.weight(1f),
+                        )
+                        AppButton(
+                            text = stringResource(R.string.selfcheck_correct),
+                            onClick = { viewModel.gradeSelf(correct = true) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+
                 // Fester Feedback-range (48 dp): no Springen; TalkBack liest Ergebnis before.
                 // MathText: $…$ in the richtigen answer wird als formula gerendert (not roh with $)
                 Box(modifier = Modifier.fillMaxWidth().height(48.dp)) {
                     if (state.selected != null) {
-                        val correct = state.selected == question.correctIndex
+                        val correct = state.selected == question.correctIndex || state.gradedAlmost
                         MathText(
-                            text = if (correct) "✅ Richtig! (Level +1)"
-                            else "❌ Falsch – richtig wäre: ${question.correctAnswer} (zurück auf L0)",
+                            text = when {
+                                state.gradedAlmost -> stringResource(R.string.feedback_almost, question.correctAnswer)
+                                correct -> stringResource(R.string.feedback_correct)
+                                else -> stringResource(R.string.feedback_wrong, question.correctAnswer)
+                            },
                             color = if (correct) extColors.success else extColors.error,
                             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                             maxLines = 2,

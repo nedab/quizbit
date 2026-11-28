@@ -1,0 +1,108 @@
+package com.nedab.quizbit.ui
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import com.nedab.quizbit.R
+import com.nedab.quizbit.ui.theme.DarkBackground
+import com.nedab.quizbit.ui.theme.DarkCard
+import com.nedab.quizbit.ui.theme.DarkOnSurface
+import com.nedab.quizbit.ui.theme.DarkPrimary
+import com.nedab.quizbit.ui.theme.LightBackground
+import com.nedab.quizbit.ui.theme.LightCard
+import com.nedab.quizbit.ui.theme.LightOnSurface
+import com.nedab.quizbit.ui.theme.LightPrimary
+import java.io.File
+
+/**
+ * Renders the share card (result after a round) as a PNG with [Canvas] – no Compose,
+ * no new dependency, works on every API level and is deterministic (good for tests).
+ *
+ * The card is language-neutral by design: score as numbers, app name as brand text,
+ * streak as flame + number (icons carry meaning, not baked-in words beyond the brand).
+ * Colors come from the theme constants (same palette as the app).
+ */
+object ShareCardRenderer {
+
+    private const val WIDTH = 1080
+    private const val HEIGHT = 1080
+
+    /**
+     * Renders the card and writes it to `cacheDir/share/quizbit_result.png`.
+     * [dark] picks the dark/light palette (caller passes the current theme mode).
+     * @return the written file (for FileProvider + share sheet)
+     */
+    fun render(context: Context, correct: Int, total: Int, streak: Int, setName: String, dark: Boolean): File {
+        val bg = if (dark) DarkBackground else LightBackground
+        val card = if (dark) DarkCard else LightCard
+        val onSurface = if (dark) DarkOnSurface else LightOnSurface
+        val primary = if (dark) DarkPrimary else LightPrimary
+
+        val bmp = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        canvas.drawColor(bg.value.toInt())
+
+        // card body
+        val cardPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = card.value.toInt() }
+        val margin = 60f
+        canvas.drawRoundRect(RectF(margin, margin, WIDTH - margin, HEIGHT - margin), 48f, 48f, cardPaint)
+
+        // logo badge: rounded square in primary + "Q" (text on the card is fine – the launcher icon stays text-free)
+        val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = primary.value.toInt() }
+        val badgeSize = 180f
+        val badgeLeft = (WIDTH - badgeSize) / 2f
+        canvas.drawRoundRect(RectF(badgeLeft, 140f, badgeLeft + badgeSize, 140f + badgeSize), 44f, 44f, badgePaint)
+        val qPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.WHITE
+            textSize = 110f
+            textAlign = Paint.Align.CENTER
+            typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
+        }
+        canvas.drawText("Q", WIDTH / 2f, 140f + badgeSize / 2f + 40f, qPaint)
+
+        // app name
+        val brandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = onSurface.value.toInt()
+            textSize = 56f
+            textAlign = Paint.Align.CENTER
+            typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
+        }
+        canvas.drawText(context.getString(R.string.app_name), WIDTH / 2f, 420f, brandPaint)
+
+        // big score
+        val scorePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = primary.value.toInt()
+            textSize = 150f
+            textAlign = Paint.Align.CENTER
+            typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
+        }
+        canvas.drawText("$correct / $total", WIDTH / 2f, 620f, scorePaint)
+
+        // score label (localized)
+        val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = onSurface.value.toInt()
+            textSize = 44f
+            textAlign = Paint.Align.CENTER
+        }
+        canvas.drawText(context.getString(R.string.correct_of, correct, total), WIDTH / 2f, 690f, labelPaint)
+
+        // streak + set name
+        val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = onSurface.value.toInt()
+            textSize = 48f
+            textAlign = Paint.Align.CENTER
+        }
+        val streakText = "🔥 " + context.getString(R.string.streak_days, streak)
+        canvas.drawText(streakText, WIDTH / 2f, 800f, subPaint)
+        if (setName.isNotBlank()) {
+            canvas.drawText(setName.take(40), WIDTH / 2f, 880f, subPaint)
+        }
+
+        val dir = File(context.cacheDir, "share").apply { mkdirs() }
+        val file = File(dir, "quizbit_result.png")
+        file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return file
+    }
+}

@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.components
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.animation.core.animateFloatAsState
@@ -111,8 +113,8 @@ private fun ButtonContent(text: String, icon: Painter?) {
 private fun AppButtonsPreview() {
     Androidapptestv1Theme {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            AppButton(text = "▶ Quiz starten", onClick = {})
-            AppOutlinedButton(text = "🗑️ Set löschen …", onClick = {})
+            AppButton(text = stringResource(R.string.start_quiz_btn), onClick = {})
+            AppOutlinedButton(text = stringResource(R.string.delete_set_btn), onClick = {})
         }
     }
 }

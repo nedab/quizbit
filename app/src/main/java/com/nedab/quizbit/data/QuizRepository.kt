@@ -188,8 +188,17 @@ class QuizRepository @Inject constructor(
     fun observeQuestionsInLevel(setId: String, level: Int): Flow<List<QuestionEntity>> =
         dao.observeQuestionsInLevel(setId, level)
 
-    suspend fun getQuestionsInLevel(setId: String, level: Int): List<QuestionEntity> =
-        dao.getQuestionsInLevel(setId, level)
+    suspend fun getQuestionsInLevel(setId: String, level: Int, thema: String? = null): List<QuestionEntity> =
+        dao.getQuestionsInLevel(setId, level, thema)
+
+    /** Distinct topics of a set (for the topic filter chips). */
+    fun observeThemasOfSet(setId: String): Flow<List<String>> = dao.observeThemasOfSet(setId)
+
+    /** Total answered questions across all sets (badge stats). */
+    fun observeTotalAnswered(): Flow<Int> = dao.observeTotalAnswered()
+
+    /** Number of fully mastered sets (all questions at L4, badge stats). */
+    fun observeMasteredSetCount(): Flow<Int> = dao.observeMasteredSetCount()
 
     /**
      * Replaces an existing set with the new import ("Replace" in the conflict dialog):

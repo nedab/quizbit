@@ -70,6 +70,9 @@ fun QrScanScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
+    val importedFmt = stringResource(R.string.imported_fmt)
+    val conflictFmt = stringResource(R.string.conflict_snackbar)
+    val errorFmt = stringResource(R.string.error_fmt)
     var hasPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
@@ -91,17 +94,17 @@ fun QrScanScreen(
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
-                is SetsEvent.Imported -> snackbar.showSnackbar("✅ „${event.setName}“ geladen – ${event.count} Fragen")
-                is SetsEvent.Conflict -> snackbar.showSnackbar("⚠ „${event.setName}“ gibt es schon – bitte Datei/QR mit anderem Namen oder Set löschen")
-                is SetsEvent.Invalid -> snackbar.showSnackbar("❌ ${event.message}")
+                is SetsEvent.Imported -> snackbar.showSnackbar(importedFmt.format(event.setName, event.count))
+                is SetsEvent.Conflict -> snackbar.showSnackbar(conflictFmt.format(event.setName))
+                is SetsEvent.Invalid -> snackbar.showSnackbar(errorFmt.format(event.message))
                 is SetsEvent.Deleted -> Unit
-                is SetsEvent.Error -> snackbar.showSnackbar("❌ ${event.message}")
+                is SetsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
             }
         }
     }
 
     Scaffold(
-        topBar = { QuizTopAppBar(title = "QR-Code scannen", onBack = onBack) },
+        topBar = { QuizTopAppBar(title = stringResource(R.string.qr_scan_title), onBack = onBack) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { innerPadding ->
         Column(
@@ -110,8 +113,8 @@ fun QrScanScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (!hasPermission) {
-                Text("Kamera-Berechtigung nötig, um QR-Codes zu scannen.", style = MaterialTheme.typography.bodyLarge)
-                AppButton(text = "Berechtigung erteilen", onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) })
+                Text(stringResource(R.string.camera_permission_needed), style = MaterialTheme.typography.bodyLarge)
+                AppButton(text = stringResource(R.string.grant_permission), onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) })
             } else {
                 val assembler = remember { QrTransfer.Assembler() }
                 var lastScan by remember { mutableStateOf(0L) }

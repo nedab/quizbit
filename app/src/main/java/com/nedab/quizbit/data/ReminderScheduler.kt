@@ -89,7 +89,7 @@ object ReminderScheduler {
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_bell)
                 .setContentTitle("Zeit zum Lernen! 🃏")
-                .setContentText("Öffne QuizBit und mach eine kurze Runde.")
+                .setContentText(context.getString(R.string.notification_text))
                 .setContentIntent(tapPending)
                 .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

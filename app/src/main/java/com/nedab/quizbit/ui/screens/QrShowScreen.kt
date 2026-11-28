@@ -57,7 +57,7 @@ fun QrShowScreen(
     }
 
     Scaffold(
-        topBar = { QuizTopAppBar(title = "QR-Code teilen", onBack = onBack) },
+        topBar = { QuizTopAppBar(title = stringResource(R.string.qr_show_title), onBack = onBack) },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -81,16 +81,16 @@ fun QrShowScreen(
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     if (state.chunks.size > 1) {
-                        Text("Nächster Code automatisch …", style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.next_code_auto), style = MaterialTheme.typography.bodySmall)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         AppOutlinedButton(
-                            text = "◀ Zurück",
+                            text = stringResource(R.string.qr_prev),
                             onClick = { index = (index - 1).coerceAtLeast(0) },
                             modifier = Modifier.weight(1f),
                         )
                         AppButton(
-                            text = "Weiter ▶",
+                            text = stringResource(R.string.qr_next),
                             onClick = { index = (index + 1).coerceAtMost(state.chunks.lastIndex) },
                             modifier = Modifier.weight(1f),
                         )

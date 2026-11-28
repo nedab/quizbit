@@ -1,5 +1,7 @@
 package com.nedab.quizbit.ui.components
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.AssistChip
@@ -27,7 +29,7 @@ fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier) {
             val count = levelCounts[level] ?: 0
             AssistChip(
                 onClick = {},
-                label = { Text("L$level: $count", style = MaterialTheme.typography.labelLarge) },
+                label = { Text(stringResource(R.string.level_chip, level, count), style = MaterialTheme.typography.labelLarge) },
                 colors = AssistChipDefaults.assistChipColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     labelColor = MaterialTheme.colorScheme.onPrimaryContainer,

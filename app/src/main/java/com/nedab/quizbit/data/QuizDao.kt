@@ -183,4 +183,31 @@ interface QuizDao {
             "WHERE q.setId = :setId AND ls.level = :level ORDER BY q.text"
     )
     suspend fun getQuestionsInLevel(setId: String, level: Int): List<QuestionEntity>
+
+    /** Distinct topics (thema) of a set – for the topic filter chips (level view). */
+    @Query("SELECT DISTINCT thema FROM questions WHERE setId = :setId ORDER BY thema")
+    fun observeThemasOfSet(setId: String): Flow<List<String>>
+
+    /** Questions of a set in a level, optionally filtered by topic ([thema] = null -> all topics). */
+    @Query(
+        "SELECT q.* FROM questions q JOIN level_states ls ON ls.questionId = q.id " +
+            "WHERE q.setId = :setId AND ls.level = :level AND (:thema IS NULL OR q.thema = :thema) ORDER BY q.text"
+    )
+    suspend fun getQuestionsInLevel(setId: String, level: Int, thema: String?): List<QuestionEntity>
+
+    // ------------------------------------------------------------- Badges (global stats)
+
+    /** Total answered questions across all sets – badge "100 answers". */
+    @Query("SELECT COALESCE(SUM(answeredCount), 0) FROM level_states")
+    fun observeTotalAnswered(): Flow<Int>
+
+    /** Number of sets whose questions are ALL at L4 ("mastered") – badge "set mastered". */
+    @Query(
+        "SELECT COUNT(*) FROM (" +
+            "  SELECT q.setId AS sid, COUNT(*) AS total, SUM(CASE WHEN ls.level = 4 THEN 1 ELSE 0 END) AS l4 " +
+            "  FROM questions q JOIN level_states ls ON ls.questionId = q.id " +
+            "  GROUP BY q.setId HAVING total > 0 AND l4 = total" +
+            ")"
+    )
+    fun observeMasteredSetCount(): Flow<Int>
 }

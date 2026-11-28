@@ -2,6 +2,7 @@ package com.nedab.quizbit.ui
 
 import app.cash.turbine.test
 import com.nedab.quizbit.data.DarkMode
+import com.nedab.quizbit.data.QuizRepository
 import com.nedab.quizbit.data.SettingsRepository
 import io.mockk.coVerify
 import io.mockk.every
@@ -43,12 +44,22 @@ class SettingsViewModelTest {
         val repo = mockk<SettingsRepository>()
         every { repo.darkMode } returns flowOf(DarkMode.DARK)
         every { repo.reminderEnabled } returns flowOf(false)
+        every { repo.reminderHour } returns flowOf(20)
+        every { repo.streak } returns flowOf(3)
+        val quizRepo = mockk<QuizRepository>()
+        every { quizRepo.observeSetsWithCounts() } returns flowOf(emptyList())
+        every { quizRepo.observeTotalAnswered() } returns flowOf(0)
+        every { quizRepo.observeMasteredSetCount() } returns flowOf(0)
 
-        val vm = SettingsViewModel(repo, testDispatcher)
+        val vm = SettingsViewModel(repo, quizRepo, testDispatcher)
 
         vm.uiState.test {
-            assertEquals(SettingsUiState(darkMode = DarkMode.SYSTEM), awaitItem()) // Initialwert
-            assertEquals(SettingsUiState(darkMode = DarkMode.DARK), awaitItem())   // kommt aus dem DataStore-Flow
+            val initial = awaitItem() // Initialwert
+            assertEquals(DarkMode.SYSTEM, initial.darkMode)
+            val fromStore = awaitItem() // kommt aus dem DataStore-Flow
+            assertEquals(DarkMode.DARK, fromStore.darkMode)
+            assertEquals(20, fromStore.reminderHour)
+            assertEquals(5, fromStore.badges.size) // alle Badges vorhanden, noch keins verdient
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -58,11 +69,36 @@ class SettingsViewModelTest {
         val repo = mockk<SettingsRepository>(relaxed = true)
         every { repo.darkMode } returns flowOf(DarkMode.SYSTEM)
         every { repo.reminderEnabled } returns flowOf(false)
+        every { repo.reminderHour } returns flowOf(18)
+        every { repo.streak } returns flowOf(0)
+        val quizRepo = mockk<QuizRepository>(relaxed = true)
+        every { quizRepo.observeSetsWithCounts() } returns flowOf(emptyList())
+        every { quizRepo.observeTotalAnswered() } returns flowOf(0)
+        every { quizRepo.observeMasteredSetCount() } returns flowOf(0)
 
-        val vm = SettingsViewModel(repo, testDispatcher)
+        val vm = SettingsViewModel(repo, quizRepo, testDispatcher)
         vm.setDarkMode(DarkMode.LIGHT)
         advanceUntilIdle()
 
         coVerify { repo.setDarkMode(DarkMode.LIGHT) }
+    }
+
+    @Test
+    fun `setReminderHour schreibt die Uhrzeit ins Repository`() = runTest(testDispatcher) {
+        val repo = mockk<SettingsRepository>(relaxed = true)
+        every { repo.darkMode } returns flowOf(DarkMode.SYSTEM)
+        every { repo.reminderEnabled } returns flowOf(true)
+        every { repo.reminderHour } returns flowOf(18)
+        every { repo.streak } returns flowOf(0)
+        val quizRepo = mockk<QuizRepository>(relaxed = true)
+        every { quizRepo.observeSetsWithCounts() } returns flowOf(emptyList())
+        every { quizRepo.observeTotalAnswered() } returns flowOf(0)
+        every { quizRepo.observeMasteredSetCount() } returns flowOf(0)
+
+        val vm = SettingsViewModel(repo, quizRepo, testDispatcher)
+        vm.setReminderHour(20)
+        advanceUntilIdle()
+
+        coVerify { repo.setReminderHour(20) }
     }
 }

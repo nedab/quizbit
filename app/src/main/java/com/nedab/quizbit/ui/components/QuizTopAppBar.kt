@@ -1,5 +1,6 @@
 package com.nedab.quizbit.ui.components
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,7 +48,7 @@ fun QuizTopAppBar(
     val navigationIcon: (@Composable () -> Unit)? = onBack?.let { back ->
         {
             IconButton(onClick = back, modifier = Modifier.heightIn(min = 48.dp)) {
-                Icon(painterResource(R.drawable.ic_close), contentDescription = "Zurück")
+                Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.back))
             }
         }
     }

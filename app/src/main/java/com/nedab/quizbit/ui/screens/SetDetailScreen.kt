@@ -61,7 +61,7 @@ import kotlinx.coroutines.launch
 fun SetDetailScreen(
     setId: String,
     onBack: () -> Unit,
-    onStartQuiz: (onlyDue: Boolean) -> Unit,
+    onStartQuiz: (onlyDue: Boolean, selfCheck: Boolean) -> Unit,
     onShowQr: (setName: String) -> Unit,
     onShowLevels: () -> Unit,
     viewModel: SetDetailViewModel = hiltViewModel(),
@@ -99,7 +99,7 @@ fun SetDetailScreen(
         ) {
             Text(stringResource(R.string.questions_loaded, state.questionCount), style = MaterialTheme.typography.headlineSmall)
 
-            Text("Level-Verteilung:", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.level_distribution), style = MaterialTheme.typography.titleMedium)
             LevelChips(state.levelCounts)
 
             // stats: accuracy + Ø answer time (measured im Quiz)
@@ -115,7 +115,7 @@ fun SetDetailScreen(
             // Make it visible: a finished set (all L4) no longer counts toward the streak (anti-farming)
             if (state.allMastered) {
                 Text(
-                    "✅ Alle Fragen sitzen (L4) – dieses Set zählt nicht mehr zum Streak 🔥",
+                    stringResource(R.string.all_mastered) + " 🔥",
                     style = MaterialTheme.typography.bodyMedium,
                     color = LocalExtendedColors.current.success,
                 )
@@ -123,26 +123,33 @@ fun SetDetailScreen(
 
             Spacer(Modifier.height(8.dp))
             AppButton(
-                text = "Quiz starten (alle Fragen)",
-                onClick = { onStartQuiz(false) },
+                text = stringResource(R.string.start_quiz_all),
+                onClick = { onStartQuiz(false, false) },
                 icon = painterResource(R.drawable.ic_play),
+                enabled = state.questionCount > 0,
+            )
+            // self-check: no options, reveal answer and grade yourself (honest learning without pressure)
+            AppOutlinedButton(
+                text = stringResource(R.string.selfcheck_start),
+                onClick = { onStartQuiz(false, true) },
+                icon = painterResource(R.drawable.ic_check),
                 enabled = state.questionCount > 0,
             )
             // "Only due questions": only L0–L1 (new/less-learned) – faster flow in daily use
             val dueCount = (0..1).sumOf { state.levelCounts[it] ?: 0 }
             AppOutlinedButton(
-                text = "Nur fällige Fragen (L0–L1: $dueCount)",
-                onClick = { onStartQuiz(true) },
+                text = stringResource(R.string.start_quiz_due, dueCount),
+                onClick = { onStartQuiz(true, false) },
                 icon = painterResource(R.drawable.ic_flame),
                 enabled = dueCount > 0,
             )
             AppOutlinedButton(
-                text = "Level & Fragen ansehen (L0–L4)",
+                text = stringResource(R.string.levels_questions),
                 onClick = onShowLevels,
                 icon = painterResource(R.drawable.ic_book),
             )
             AppOutlinedButton(
-                text = "Sammlung zuordnen …",
+                text = stringResource(R.string.assign_collection),
                 onClick = {
                     selectedCollectionId = state.currentCollectionId
                     showCollectionPicker = true
@@ -150,12 +157,12 @@ fun SetDetailScreen(
                 icon = painterResource(R.drawable.ic_folder_open),
             )
             AppOutlinedButton(
-                text = "Set exportieren/teilen …",
+                text = stringResource(R.string.export_share),
                 onClick = { showExportDialog = true },
                 icon = painterResource(R.drawable.ic_share_variant),
             )
             AppOutlinedButton(
-                text = "Set löschen …",
+                text = stringResource(R.string.delete_set),
                 onClick = { showDeleteChoice = true },
                 icon = painterResource(R.drawable.ic_delete),
                 colors = ButtonDefaults.outlinedButtonColors(
@@ -265,7 +272,7 @@ fun SetDetailScreen(
                     scope.launch {
                         if (viewModel.deleteWholeSet()) onBack()
                     }
-                }) { Text("Ganzes Set löschen", color = LocalExtendedColors.current.error) }
+                }) { Text(stringResource(R.string.delete_whole_set), color = LocalExtendedColors.current.error) }
             },
             dismissButton = {
                 Column {
@@ -310,7 +317,7 @@ fun SetDetailScreen(
                             if (n >= state.questionCount) onBack() // set is empty -> back
                         }
                     },
-                ) { Text("Ausgewählte löschen", color = LocalExtendedColors.current.error) }
+                ) { Text(stringResource(R.string.level_picker_delete), color = LocalExtendedColors.current.error) }
             },
             dismissButton = { TextButton(onClick = { showLevelPicker = false }) { Text(stringResource(R.string.abbrechen_8)) } },
         )

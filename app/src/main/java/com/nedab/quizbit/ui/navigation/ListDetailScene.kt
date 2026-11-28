@@ -4,6 +4,8 @@ package com.nedab.quizbit.ui.navigation
 // (github.com/android/nav3-recipes, ListDetailScene.kt – Apache-2.0, © 2025 The Android Open Source Project,
 //  siehe CREDITS.md). Angepasst: eigenes Package, Detail-Placeholder, Dp-Schwelle statt WindowSizeClass.
 
+import com.nedab.quizbit.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -118,7 +120,7 @@ fun <T : Any> rememberListDetailSceneStrategy(
 /** Placeholder text for the empty detail pane. */
 @Composable
 fun DetailPlaceholderText() {
-    Text("Set links wählen", style = MaterialTheme.typography.bodyLarge)
+    Text(stringResource(R.string.set_pick_hint), style = MaterialTheme.typography.bodyLarge)
 }
 
 /** Width in dp (for the threshold) – from BoxWithConstraints. */
