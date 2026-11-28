@@ -204,6 +204,16 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 
 ## 2026-11-28 (Session 4 – Autonomie bis 60 $ Budget, User)
 
+- **CI-Mail-Sturm gefixt:** CI ist wieder grün (letzte Runs success) – Ursachen: security.yml hatte `secrets` in
+  job-level `if` (GitHub-Validierungsfehler) → jetzt über env; verification-metadata.xml fehlten BOM-Checksums →
+  mit `--refresh-dependencies --write-verification-metadata sha256` über alle Tasks neu gebaut + lokal mit frischem
+  GRADLE_USER_HOME simuliert. Regel (in AGENTS.md): nie pushen ohne lokale CI-Simulation.
+- **Tabler-Icons (MIT):** 11 fehlende UI-Icons als Vector-Drawables, Emojis in interaktiven Buttons ersetzt,
+  CREDITS + `assets/licenses/Tabler-Icons-LICENSE.txt` (Nutzungsrecht MIT dokumentiert).
+- **Design-Varianten zur Auswahl:** `../test-v1-figcraft/design-varianten/` (Page + preview.png): A Indigo (aktuell),
+  B Warm Amber, C Dunkel Minimal – Paletten in README, Umsetzung in theme/Color.kt nach Auswahl.
+
+
 - **Autonomie-Vereinbarung** (in AGENTS.md verankert): eigenständig an der App arbeiten bis ~60 $ Session-Budget.
   Token-Budget ist serverseitig – keine JSON möglich; Regeln bleiben: Push nur bei Meilenstein nach Rückfrage,
   Installationen immer erst fragen, CI grün halten (nie pushen ohne lokale CI-Simulation).
