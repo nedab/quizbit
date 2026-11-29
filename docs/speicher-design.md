@@ -317,6 +317,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Punkten, Prozent + **Zeitstempel (Datum+Uhrzeit) als Authentizitäts-Beweis**. ShareCardRenderer entfernt (toter Code).
   - [x] **Manuelle Update-Prüfung (2026-11-29, lokal):** Menü unten bei Version: „🔄 Nach Updates suchen“ – nur auf Knopfdruck
     (nie automatisch), vergleicht versionName mit neuestem GitHub-Release-Tag, zeigt Ergebnis + Release-Link. Online-Zustimmung nötig.
+  - [x] **Weiterempfehlen mit Icon (2026-11-29, lokal):** teilt das App-Icon als PNG + Text mit Link darunter (nicht nur Link).
+    Breadcrumb rutscht nicht mehr unter die Statusleiste (statusBarsPadding, User-Bug 2026-11-29).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

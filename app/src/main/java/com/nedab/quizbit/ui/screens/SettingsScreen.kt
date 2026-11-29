@@ -174,11 +174,21 @@ fun SettingsScreen(
             AppOutlinedButton(
                 text = stringResource(R.string.recommend_app),
                 onClick = {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, recommendText)
+                    scope.launch {
+                        // App-Icon als Bild + Text mit Link darunter (User 2026-11-29)
+                        val icon = android.graphics.BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher)
+                        val dir = java.io.File(context.cacheDir, "share").apply { mkdirs() }
+                        val iconFile = java.io.File(dir, "quizbit-icon.png")
+                        iconFile.outputStream().use { icon.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+                        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", iconFile)
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "image/png"
+                            putExtra(Intent.EXTRA_STREAM, uri)
+                            putExtra(Intent.EXTRA_TEXT, recommendText) // Text mit Link unter dem Bild
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(Intent.createChooser(intent, recommendTitle))
                     }
-                    context.startActivity(Intent.createChooser(intent, recommendTitle))
                 },
                 icon = painterResource(R.drawable.ic_share_variant),
             )
