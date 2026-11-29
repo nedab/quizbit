@@ -53,6 +53,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="back">Zurück</string>
     <string name="back_to">Zurück zu %1$s</string>
     <string name="back_to_sets">Zurück zu meinen Sets</string>
+    <string name="back_to_sources">Quellen</string>
     <string name="badge_100">100 Antworten</string>
     <string name="badge_100_desc">100 Fragen beantwortet</string>
     <string name="badge_collector">Sammler</string>
@@ -79,6 +80,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="cat_natur">Naturwissenschaften</string>
     <string name="cat_sonstiges">Sonstiges</string>
     <string name="cat_sprachen">Sprachen</string>
+    <string name="categories">Kategorien</string>
     <string name="choose_levels">Welche Level löschen?</string>
     <string name="code_x_of_y">Code %1$s von %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -120,6 +122,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="delete_set_confirm">„%1$s“ wirklich entfernen? Das kann nicht rückgängig gemacht werden.</string>
     <string name="delete_whole_set">Ganzes Set löschen</string>
     <string name="deleted_fmt">🗑️ „%1$s“ gelöscht</string>
+    <string name="download">Herunterladen</string>
     <string name="edit_set">Set bearbeiten</string>
     <string name="edit_set_title">Set bearbeiten</string>
     <string name="editor_correct_hint">Erste Option (A ✓) ist die richtige Antwort – wird im Quiz gemischt</string>
@@ -174,6 +177,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="markdown_frage_x_oder_csv_2">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="men_einstellungen">⚙️ Menü / Einstellungen</string>
     <string name="menu_open">Menü öffnen</string>
+    <string name="more_questions">🌐 Mehr Fragen …</string>
     <string name="my_sets">Meine Sets</string>
     <string name="name_z_b_schule">Name (z. B. „Schule“)</string>
     <string name="name_z_b_schule_2">Name (z. B. „Schule“)</string>
@@ -195,6 +199,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="nur_bestimmte_level_2">Nur bestimmte Level …</string>
     <string name="ok">OK</string>
     <string name="ok_2">OK</string>
+    <string name="online_already">Schon in der App</string>
     <string name="online_consent_body">Nur auf deinen Wunsch lädt QuizBit eine Liste von Fragen-Sets von GitHub (nedab/quizbit-sets) und das gewählte Set als CSV. Sonst bleibt die App komplett offline. Du kannst das jederzeit in den Einstellungen wieder abschalten.</string>
     <string name="online_consent_ok">Verstanden – Liste laden</string>
     <string name="online_consent_title">Fragen-Sets aus dem Internet laden?</string>
@@ -258,6 +263,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="reminder_at">Tägliche Erinnerung um %1$s Uhr 🕕</string>
     <string name="reminder_hour_dec">Eine Stunde früher</string>
     <string name="reminder_hour_inc">Eine Stunde später</string>
+    <string name="remove_source">Quelle entfernen</string>
     <string name="replace">Ersetzen</string>
     <string name="round_done">Runde beendet! 🎉</string>
     <string name="round_size">Rundengröße</string>
@@ -320,6 +326,12 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="sort_last_used">Zuletzt genutzt</string>
     <string name="sort_name">Name A–Z</string>
     <string name="sorted_by">Sortiert: %1$s</string>
+    <string name="source_add">＋ Eigene Quelle hinzufügen</string>
+    <string name="source_added">✅ Quelle hinzugefügt</string>
+    <string name="source_invalid">Ungültige URL – https://raw.githubusercontent.com/… erwartet</string>
+    <string name="source_removed">✅ Quelle entfernt</string>
+    <string name="source_url_hint">Raw-Basis-URL eines GitHub-Repos, z. B. https://raw.githubusercontent.com/USER/REPO/main/</string>
+    <string name="sources">Quellen</string>
     <string name="start_quiz_all">Quiz starten (alle Fragen)</string>
     <string name="start_quiz_btn">▶ Quiz starten</string>
     <string name="start_quiz_due">Nur fällige Fragen (L0–L1: %1$s)</string>

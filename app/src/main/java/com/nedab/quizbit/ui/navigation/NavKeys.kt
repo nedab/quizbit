@@ -17,6 +17,10 @@ data class SetsList(val collectionId: String? = null, val collectionName: String
 @Serializable
 data object Collections : AppNavKey
 
+/** "More questions …" screen: sources (GitHub) → categories → sets → download. */
+@Serializable
+data object MoreQuestions : AppNavKey
+
 /** Menu/settings screen (dark mode, collections, about & license). */
 @Serializable
 data object Settings : AppNavKey

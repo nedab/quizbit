@@ -76,8 +76,15 @@ object RemoteSets {
         }
     }
 
-    /** URL of a set's CSV file inside the community repo. */
-    fun setUrl(file: String) = RAW_BASE + file
+    /** URL of a set's CSV file inside a source. */
+    fun setUrl(base: String, file: String) = base.trimEnd('/') + "/" + file
+
+    /** Validates a custom source URL (must be a raw.githubusercontent.com base). */
+    fun isValidSourceUrl(url: String): Boolean =
+        url.startsWith("https://raw.githubusercontent.com/") && !url.contains("..")
+
+    /** Index URL for a source base. */
+    fun indexUrl(base: String) = base.trimEnd('/') + "/sets/index.json"
 }
 
 /** Build version without depending on generated BuildConfig in this file. */

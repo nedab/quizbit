@@ -53,6 +53,7 @@
     <string name="back">Назад</string>
     <string name="back_to">Zurück zu %1$s</string>
     <string name="back_to_sets">Назад до моїх наборів</string>
+    <string name="back_to_sources">Джерела</string>
     <string name="badge_100">100 відповідей</string>
     <string name="badge_100_desc">Відповіли на 100 запитань</string>
     <string name="badge_collector">Колекціонер</string>
@@ -79,6 +80,7 @@
     <string name="cat_natur">Природничі науки</string>
     <string name="cat_sonstiges">Інше</string>
     <string name="cat_sprachen">Мови</string>
+    <string name="categories">Категорії</string>
     <string name="choose_levels">Які рівні видалити?</string>
     <string name="code_x_of_y">Код %1$s з %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -120,6 +122,7 @@
     <string name="delete_set_confirm">Дійсно видалити «%1$s»? Це не можна скасувати.</string>
     <string name="delete_whole_set">Видалити весь набір</string>
     <string name="deleted_fmt">🗑️ «%1$s» видалено</string>
+    <string name="download">Завантажити</string>
     <string name="edit_set">Редагувати набір</string>
     <string name="edit_set_title">Редагувати набір</string>
     <string name="editor_correct_hint">Перша опція (A ✓) — правильна відповідь — у вікторині перемішується</string>
@@ -174,6 +177,7 @@
     <string name="markdown_frage_x_oder_csv_2">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="men_einstellungen">⚙️ Menü / Einstellungen</string>
     <string name="menu_open">Відкрити меню</string>
+    <string name="more_questions">🌐 Більше запитань …</string>
     <string name="my_sets">Мої набори</string>
     <string name="name_z_b_schule">Name (z. B. „Schule“)</string>
     <string name="name_z_b_schule_2">Name (z. B. „Schule“)</string>
@@ -195,6 +199,7 @@
     <string name="nur_bestimmte_level_2">Nur bestimmte Level …</string>
     <string name="ok">OK</string>
     <string name="ok_2">OK</string>
+    <string name="online_already">Вже в додатку</string>
     <string name="online_consent_body">Лише з вашої згоди QuizBit завантажує список наборів із GitHub (nedab/quizbit-sets) та вибраний набір як CSV. Інакше додаток повністю офлайн. Можна вимкнути будь-коли в налаштуваннях.</string>
     <string name="online_consent_ok">Зрозуміло — завантажити список</string>
     <string name="online_consent_title">Завантажувати набори з інтернету?</string>
@@ -258,6 +263,7 @@
     <string name="reminder_at">Щоденне нагадування о %1$s:00 🕕</string>
     <string name="reminder_hour_dec">На годину раніше</string>
     <string name="reminder_hour_inc">На годину пізніше</string>
+    <string name="remove_source">Видалити джерело</string>
     <string name="replace">Замінити</string>
     <string name="round_done">Раунд завершено! 🎉</string>
     <string name="round_size">Розмір раунду</string>
@@ -320,6 +326,12 @@
     <string name="sort_last_used">Останні використані</string>
     <string name="sort_name">За назвою А–Я</string>
     <string name="sorted_by">Сортування: %1$s</string>
+    <string name="source_add">＋ Додати своє джерело</string>
+    <string name="source_added">✅ Джерело додано</string>
+    <string name="source_invalid">Невірна URL — очікується https://raw.githubusercontent.com/…</string>
+    <string name="source_removed">✅ Джерело видалено</string>
+    <string name="source_url_hint">Raw-базова URL GitHub-репозиторію, напр. https://raw.githubusercontent.com/USER/REPO/main/</string>
+    <string name="sources">Джерела</string>
     <string name="start_quiz_all">Почати вікторину (всі запитання)</string>
     <string name="start_quiz_btn">▶ Почати вікторину</string>
     <string name="start_quiz_due">Лише due-запитання (L0–L1: %1$s)</string>

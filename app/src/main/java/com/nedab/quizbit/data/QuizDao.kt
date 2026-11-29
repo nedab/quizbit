@@ -214,4 +214,27 @@ interface QuizDao {
             ")"
     )
     fun observeMasteredSetCount(): Flow<Int>
+
+    // ------------------------------------------------------------- Gäste / Rangliste
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProfile(profile: ProfileEntity)
+
+    @Query("DELETE FROM profiles WHERE id = :profileId") // scores cascade
+    suspend fun deleteProfile(profileId: String)
+
+    @Query("SELECT * FROM profiles ORDER BY createdAt")
+    fun observeProfiles(): Flow<List<ProfileEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRoundScore(score: RoundScoreEntity)
+
+    /** Arcade leaderboard: points = sum of correct answers, sorted desc. */
+    @Query(
+        "SELECT p.id AS profileId, p.name AS name, " +
+            "COALESCE(SUM(s.correct), 0) AS points, COUNT(s.id) AS rounds " +
+            "FROM profiles p LEFT JOIN round_scores s ON s.profileId = p.id " +
+            "GROUP BY p.id ORDER BY points DESC, p.createdAt ASC"
+    )
+    fun observeLeaderboard(): Flow<List<LeaderboardRow>>
 }

@@ -53,6 +53,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="back">Back</string>
     <string name="back_to">Zurück zu %1$s</string>
     <string name="back_to_sets">Back to my sets</string>
+    <string name="back_to_sources">Sources</string>
     <string name="badge_100">100 answers</string>
     <string name="badge_100_desc">Answered 100 questions</string>
     <string name="badge_collector">Collector</string>
@@ -79,6 +80,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="cat_natur">Science</string>
     <string name="cat_sonstiges">Other</string>
     <string name="cat_sprachen">Languages</string>
+    <string name="categories">Categories</string>
     <string name="choose_levels">Delete which levels?</string>
     <string name="code_x_of_y">Code %1$s of %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -120,6 +122,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="delete_set_confirm">Really delete &quot;%1$s&quot;? This cannot be undone.</string>
     <string name="delete_whole_set">Delete whole set</string>
     <string name="deleted_fmt">🗑️ &quot;%1$s&quot; deleted</string>
+    <string name="download">Download</string>
     <string name="edit_set">Edit set</string>
     <string name="edit_set_title">Edit set</string>
     <string name="editor_correct_hint">First option (A ✓) is the correct answer – gets shuffled in the quiz</string>
@@ -174,6 +177,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="markdown_frage_x_oder_csv_2">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="men_einstellungen">⚙️ Menü / Einstellungen</string>
     <string name="menu_open">Open menu</string>
+    <string name="more_questions">🌐 More questions …</string>
     <string name="my_sets">My sets</string>
     <string name="name_z_b_schule">Name (z. B. „Schule“)</string>
     <string name="name_z_b_schule_2">Name (z. B. „Schule“)</string>
@@ -195,6 +199,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="nur_bestimmte_level_2">Nur bestimmte Level …</string>
     <string name="ok">OK</string>
     <string name="ok_2">OK</string>
+    <string name="online_already">Already in app</string>
     <string name="online_consent_body">Only with your consent does QuizBit load a list of question sets from GitHub (nedab/quizbit-sets) and the chosen set as CSV. Otherwise the app stays fully offline. You can turn this off anytime in settings.</string>
     <string name="online_consent_ok">Got it – load list</string>
     <string name="online_consent_title">Load question sets from the internet?</string>
@@ -258,6 +263,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="reminder_at">Daily reminder at %1$s:00 🕕</string>
     <string name="reminder_hour_dec">One hour earlier</string>
     <string name="reminder_hour_inc">One hour later</string>
+    <string name="remove_source">Remove source</string>
     <string name="replace">Replace</string>
     <string name="round_done">Round finished! 🎉</string>
     <string name="round_size">Round size</string>
@@ -320,6 +326,12 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="sort_last_used">Last used</string>
     <string name="sort_name">Name A–Z</string>
     <string name="sorted_by">Sorted by: %1$s</string>
+    <string name="source_add">＋ Add custom source</string>
+    <string name="source_added">✅ Source added</string>
+    <string name="source_invalid">Invalid URL – expected https://raw.githubusercontent.com/…</string>
+    <string name="source_removed">✅ Source removed</string>
+    <string name="source_url_hint">Raw base URL of a GitHub repo, e.g. https://raw.githubusercontent.com/USER/REPO/main/</string>
+    <string name="sources">Sources</string>
     <string name="start_quiz_all">Start quiz (all questions)</string>
     <string name="start_quiz_btn">▶ Start quiz</string>
     <string name="start_quiz_due">Only due questions (L0–L1: %1$s)</string>

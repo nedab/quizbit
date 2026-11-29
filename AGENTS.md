@@ -315,6 +315,10 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
 - **Issue-Fixes haben Vorrang vor Optimierungen/neuen Features** (User 2026-11-28: „Fixen von Issues ist wichtiger als Optimierung“).
 - Reihenfolge also: 1) Issues/PRs checken & melden, 2) offene Issues fixen, 3) dann Features/Optimierung aus §8.
 
+## Push/Release nur nach Rückfrage (verbindlich – User 2026-11-29)
+- **Vorerst keine Pushes**: Verbesserungen werden lokal gesammelt; Push nur auf ausdrückliche Rückfrage des Nutzers.
+- **Release (v0.5.x) erst nach den Verbesserungen und nur nach Rückfrage** – `scripts/release.sh` nur nach OK.
+
 ## Git-Workflow (abgesprochen)
 
 - Lokale Commits jederzeit OK (lokale Sicherung).

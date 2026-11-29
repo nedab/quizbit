@@ -48,6 +48,8 @@ class SettingsRepository @Inject constructor(
     private val KEY_COLOR_SCHEME = androidx.datastore.preferences.core.stringPreferencesKey("color_scheme")
     private val KEY_ONLINE_SETS_CONSENT = androidx.datastore.preferences.core.booleanPreferencesKey("online_sets_consent")
     private val KEY_ROUND_SIZE = androidx.datastore.preferences.core.intPreferencesKey("round_size")
+    private val KEY_CUSTOM_SOURCES = androidx.datastore.preferences.core.stringSetPreferencesKey("custom_sources")
+    private val KEY_ACTIVE_PROFILE = androidx.datastore.preferences.core.stringPreferencesKey("active_profile")
         private val KEY_SAMPLES_LOADED = androidx.datastore.preferences.core.booleanPreferencesKey("samples_loaded")
 
         /** Key for "today"/"yesterday" (year+day) – java.time needs API 26+, so Calendar. */
@@ -103,6 +105,26 @@ class SettingsRepository @Inject constructor(
     /** Sets the round size (persisted). */
     suspend fun setRoundSize(size: Int) {
         dataStore.edit { it[KEY_ROUND_SIZE] = size.coerceIn(ROUND_SIZE_OPTIONS.min(), ROUND_SIZE_OPTIONS.max()) }
+    }
+
+    /** Active guest profile id (null = none selected yet). */
+    val activeProfileId: Flow<String?> = dataStore.data.map { prefs -> prefs[KEY_ACTIVE_PROFILE] }
+
+    /** Sets the active guest profile. */
+    suspend fun setActiveProfile(id: String?) {
+        dataStore.edit { it[KEY_ACTIVE_PROFILE] = id }
+    }
+
+    /** Custom "more questions" sources (raw base URLs of quizbit-sets-like repos). */
+    val customSources: Flow<List<String>> = dataStore.data.map { prefs -> (prefs[KEY_CUSTOM_SOURCES] ?: emptySet()).toList().sorted() }
+
+    /** Adds/removes a custom source. */
+    suspend fun setCustomSource(url: String, add: Boolean) {
+        dataStore.edit { prefs ->
+            val cur = (prefs[KEY_CUSTOM_SOURCES] ?: emptySet()).toMutableSet()
+            if (add) cur.add(url) else cur.remove(url)
+            prefs[KEY_CUSTOM_SOURCES] = cur
+        }
     }
 
     /** Consent for loading the community set list from GitHub (default: false – app stays offline). */

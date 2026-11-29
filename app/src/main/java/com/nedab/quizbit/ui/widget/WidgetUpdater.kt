@@ -12,6 +12,7 @@ import com.nedab.quizbit.MainActivity
 import com.nedab.quizbit.R
 import com.nedab.quizbit.data.MIGRATION_1_2
 import com.nedab.quizbit.data.MIGRATION_2_3
+import com.nedab.quizbit.data.MIGRATION_3_4
 import com.nedab.quizbit.data.QuizDatabase
 import com.nedab.quizbit.data.SettingsRepository
 import com.nedab.quizbit.data.settingsDataStore
@@ -33,7 +34,7 @@ object WidgetUpdater {
     suspend fun update(context: Context) {
         val appContext = context.applicationContext
         val db = Room.databaseBuilder(appContext, QuizDatabase::class.java, "quiz.db")
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
             .build()
         val due = try {
             db.quizDao().countDueQuestions()

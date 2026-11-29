@@ -114,3 +114,44 @@ data class SetWithCount(
     val questionCount: Int,
     val lastUsedAt: Long = 0,            // MAX(level_states.lastAnsweredAt) – 0 = never played
 )
+
+/**
+ * A guest profile ("Gast-Konto") – local only, deletable. Shares the question sets with everyone
+ * but keeps its own game state (round scores → leaderboard). User feature 2026-11-29.
+ */
+@Entity(tableName = "profiles")
+data class ProfileEntity(
+    @PrimaryKey val id: String, // UUID
+    val name: String,
+    val createdAt: Long,
+)
+
+/** One finished quiz round of a profile – the points for the arcade leaderboard. */
+@Entity(
+    tableName = "round_scores",
+    foreignKeys = [
+        ForeignKey(
+            entity = ProfileEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["profileId"],
+            onDelete = ForeignKey.CASCADE, // deleting a guest deletes its scores
+        ),
+    ],
+    indices = [Index("profileId")],
+)
+data class RoundScoreEntity(
+    @PrimaryKey val id: String, // UUID
+    val profileId: String,
+    val setName: String,
+    val correct: Int,
+    val total: Int,
+    val at: Long,
+)
+
+/** One leaderboard row: profile + points (sum of correct answers) + rounds played. */
+data class LeaderboardRow(
+    val profileId: String,
+    val name: String,
+    val points: Int,
+    val rounds: Int,
+)

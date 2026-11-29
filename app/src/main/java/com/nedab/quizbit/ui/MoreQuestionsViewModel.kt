@@ -1,0 +1,115 @@
+package com.nedab.quizbit.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.nedab.quizbit.data.IoDispatcher
+import com.nedab.quizbit.data.ImportOutcome
+import com.nedab.quizbit.data.QuizRepository
+import com.nedab.quizbit.data.RemoteSets
+import com.nedab.quizbit.data.RemoteSets.RemoteSet
+import com.nedab.quizbit.data.SettingsRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** A source of online sets: our community repo or a custom GitHub raw base URL. */
+data class Source(val name: String, val baseUrl: String, val custom: Boolean)
+
+/** UiState of the "More questions …" screen: sources → categories → sets navigation. */
+data class MoreQuestionsUiState(
+    val sources: List<Source> = emptyList(),
+    val selectedSource: Source? = null,
+    val sets: List<RemoteSet> = emptyList(),   // sets of the selected source
+    val selectedCategory: String? = null,
+    val loading: Boolean = false,
+    val error: String? = null,
+    val message: String? = null,                // snackbar message (import result)
+)
+
+/**
+ * ViewModel for the "Mehr Fragen …" screen: lists sources (community repo + custom),
+ * loads a source's index, groups sets by category, downloads + imports a set.
+ */
+@HiltViewModel
+class MoreQuestionsViewModel @Inject constructor(
+    private val settingsRepository: SettingsRepository,
+    private val quizRepository: QuizRepository,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(MoreQuestionsUiState())
+    val uiState: StateFlow<MoreQuestionsUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch(ioDispatcher) {
+            settingsRepository.customSources.collect { customs ->
+                _uiState.update {
+                    it.copy(sources = listOf(
+                        Source("QuizBit Community (GitHub)", RemoteSets.RAW_BASE, custom = false),
+                    ) + customs.map { url -> Source(url.removePrefix("https://raw.githubusercontent.com/"), url, custom = true) })
+                }
+            }
+        }
+    }
+
+    /** Loads the index of [source] and selects it. */
+    fun selectSource(source: Source) {
+        _uiState.update { it.copy(selectedSource = source, selectedCategory = null, loading = true, error = null) }
+        viewModelScope.launch(ioDispatcher) {
+            try {
+                val json = RemoteSets.fetchText(RemoteSets.indexUrl(source.baseUrl), RemoteSets.MAX_INDEX_BYTES)
+                _uiState.update { it.copy(sets = RemoteSets.parseIndex(json), loading = false) }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(loading = false, error = e.message ?: "error") }
+            }
+        }
+    }
+
+    /** Categories of the current source's sets. */
+    fun categories(): List<String> = _uiState.value.sets.map { it.category }.distinct().sorted()
+
+    /** Sets of the current source, optionally filtered by category. */
+    fun setsOf(category: String?): List<RemoteSet> =
+        _uiState.value.sets.filter { category == null || it.category == category }
+
+    fun selectCategory(category: String?) {
+        _uiState.update { it.copy(selectedCategory = category) }
+    }
+
+    /** Adds a custom source after URL validation. Returns false on invalid URL. */
+    fun addCustomSource(url: String): Boolean {
+        val u = url.trim()
+        if (!RemoteSets.isValidSourceUrl(u)) return false
+        viewModelScope.launch(ioDispatcher) { settingsRepository.setCustomSource(u, add = true) }
+        return true
+    }
+
+    fun removeSource(source: Source) {
+        viewModelScope.launch(ioDispatcher) { settingsRepository.setCustomSource(source.baseUrl, add = false) }
+    }
+
+    /** Downloads one set's CSV and imports it. [onDone] gets a result tag for the snackbar. */
+    fun importSet(source: Source, set: RemoteSet, onDone: (String) -> Unit) {
+        viewModelScope.launch(ioDispatcher) {
+            try {
+                val csv = RemoteSets.fetchText(RemoteSets.setUrl(source.baseUrl, set.file), RemoteSets.MAX_SET_BYTES)
+                when (val result = quizRepository.importText(csv, set.file.substringAfterLast('/'))) {
+                    is ImportOutcome.Imported -> onDone("ok:${result.questionCount}")
+                    is ImportOutcome.Conflict -> onDone("exists")
+                    else -> onDone("error")
+                }
+            } catch (e: Exception) {
+                onDone("error")
+            }
+        }
+    }
+
+    fun consumeMessage() { _uiState.update { it.copy(message = null) } }
+}

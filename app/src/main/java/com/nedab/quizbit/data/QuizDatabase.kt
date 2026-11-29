@@ -20,8 +20,10 @@ import androidx.room.TypeConverters
         QuestionEntity::class,
         LevelStateEntity::class,
         CollectionEntity::class,
+        ProfileEntity::class,
+        RoundScoreEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
