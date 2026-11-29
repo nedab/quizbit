@@ -290,6 +290,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
       (`docs/assets/icon-1024.png`) + Social Preview (`docs/assets/og-image.png`). Vorbereitet, UI-Schritt für dich.
   - [x] **Suche im Repo-Browser (2026-11-29, lokal):** „Mehr Fragen …“ hat Suchfeld (filtert Name/Sprache/Kategorie über alle Sets
     der Quelle, flache Trefferliste). Level-Balken im Quiz jetzt kompakt (36 dp), damit „Weiter“ ohne Scrollen sichtbar bleibt.
+  - [x] **Suche eigene Sets + Karussell begrenzt (2026-11-29, lokal):** „Alle Sets ansehen“ hat Suchfeld (Name/Sammlung);
+    Home-Karussell zeigt nur Top 5 (zuletzt genutzt zuerst), Rest über Übersicht.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

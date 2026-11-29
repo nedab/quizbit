@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -61,6 +62,7 @@ fun SetsOverviewScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var sortMenuOpen by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") } // Suche in den eigenen Sets (User 2026-11-29)
 
     Scaffold(
         topBar = {
@@ -94,15 +96,28 @@ fun SetsOverviewScreen(
                 onClick = onNewSet,
                 icon = painterResource(R.drawable.ic_plus),
             )
+            // Suchfeld über alle eigenen Sets (Name + Sammlung)
+            OutlinedTextField(
+                value = query,
+                onValueChange = { query = it },
+                label = { Text(stringResource(R.string.search_sets)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            val visible = if (query.isBlank()) state.sets else state.sets.filter {
+                it.name.contains(query, ignoreCase = true) || (it.collectionName ?: "").contains(query, ignoreCase = true)
+            }
             if (state.sets.isEmpty()) {
                 Text(stringResource(R.string.empty_sets_overview), style = MaterialTheme.typography.bodyLarge)
+            } else if (visible.isEmpty()) {
+                Text(stringResource(R.string.search_none), style = MaterialTheme.typography.bodyLarge)
             } else {
                 Text(stringResource(R.string.sorted_by, state.sortMode.label()), style = MaterialTheme.typography.bodySmall)
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(state.sets, key = { it.id }) { set ->
+                    items(visible, key = { it.id }) { set ->
                         OverviewSetCard(set = set, onClick = { onSetClick(set) }, onEdit = { onEditSet(set.id) })
                     }
                 }

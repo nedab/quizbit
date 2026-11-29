@@ -311,15 +311,19 @@ fun SetsScreen(
                         )
                     } else {
                         // Karussell: Sets als swipable Kacheln (HorizontalPager) – Home bleibt kompakt (User 2026-11-29)
-                        val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { s.sets.size })
+                        // Karussell begrenzt auf Top 5 (zuletzt genutzt zuerst) – Rest über „Alle Sets ansehen“ (User 2026-11-29)
+                        val carouselSets = s.sets.sortedWith(
+                            compareByDescending<SetItem> { it.lastUsedAt }.thenBy { it.name.lowercase() }
+                        ).take(5)
+                        val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { carouselSets.size })
                         androidx.compose.foundation.pager.HorizontalPager(
                             state = pagerState,
                             modifier = Modifier.weight(1f).fillMaxWidth(),
                         ) { page ->
                             // Kachel füllt die ganze Karussell-Seite (nicht nur Button-Größe)
                             SetCard(
-                                set = s.sets[page],
-                                onClick = { onSetClick(s.sets[page]) },
+                                set = carouselSets[page],
+                                onClick = { onSetClick(carouselSets[page]) },
                                 modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
                                 big = true,
                             )
@@ -329,7 +333,7 @@ fun SetsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.Center,
                         ) {
-                            repeat(s.sets.size) { page ->
+                            repeat(carouselSets.size) { page ->
                                 Box(
                                     modifier = Modifier
                                         .padding(4.dp)
