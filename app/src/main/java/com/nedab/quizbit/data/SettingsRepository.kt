@@ -112,7 +112,9 @@ class SettingsRepository @Inject constructor(
 
     /** Sets the active guest profile. */
     suspend fun setActiveProfile(id: String?) {
-        dataStore.edit { it[KEY_ACTIVE_PROFILE] = id }
+        dataStore.edit { prefs ->
+            if (id == null) prefs.remove(KEY_ACTIVE_PROFILE) else prefs[KEY_ACTIVE_PROFILE] = id
+        }
     }
 
     /** Custom "more questions" sources (raw base URLs of quizbit-sets-like repos). */

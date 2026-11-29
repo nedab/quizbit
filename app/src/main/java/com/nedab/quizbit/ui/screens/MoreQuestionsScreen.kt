@@ -59,11 +59,12 @@ fun MoreQuestionsScreen(
     val scope = rememberCoroutineScope()
     var showAddSource by remember { mutableStateOf(false) }
 
-    // snackbar messages from imports
+    // snackbar strings hoisted (callbacks are not @Composable)
     val loadedFmt = stringResource(R.string.online_loaded)
-    LaunchedEffect(Unit) {
-        // events would be cleaner; here we poll the one-shot message via import callback below
-    }
+    val existsFmt = stringResource(R.string.online_exists)
+    val onlineError = stringResource(R.string.online_error)
+    val sourceAdded = stringResource(R.string.source_added)
+    val sourcesLabel = stringResource(R.string.sources)
 
     Scaffold(
         topBar = { QuizTopAppBar(title = stringResource(R.string.more_questions), onBack = onBack) },
@@ -94,8 +95,8 @@ fun MoreQuestionsScreen(
                                     scope.launch {
                                         snackbar.showSnackbar(
                                             when (result) {
-                                                "exists" -> stringResource(R.string.online_exists, set.name)
-                                                "error" -> stringResource(R.string.online_error)
+                                                "exists" -> existsFmt.format(set.name)
+                                                "error" -> onlineError
                                                 else -> loadedFmt.format(set.name, result.removePrefix("ok:").toInt())
                                             }
                                         )
@@ -107,13 +108,10 @@ fun MoreQuestionsScreen(
                 }
                 // level 1: categories of the selected source
                 state.selectedSource != null -> {
-                    TextButton(onClick = {
-                        viewModel.selectCategory(null)
-                        // back to sources: clear selection
-                    }) { Text("‹ " + stringResource(R.string.sources)) }
-                    // "back to sources" also clears source:
+                    val src = state.selectedSource!!
+                    TextButton(onClick = { viewModel.backToSources() }) { Text("‹ $sourcesLabel") }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(state.selectedSource.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Text(src.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     }
                     if (state.loading) {
                         Text(stringResource(R.string.online_loading))
@@ -199,7 +197,7 @@ fun MoreQuestionsScreen(
                 TextButton(onClick = {
                     if (viewModel.addCustomSource(url)) {
                         showAddSource = false
-                        scope.launch { snackbar.showSnackbar(stringResource(R.string.source_added)) }
+                        scope.launch { snackbar.showSnackbar(sourceAdded) }
                     } else {
                         invalid = true
                     }

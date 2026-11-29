@@ -29,6 +29,8 @@
 Offline app: no account, no ads. Data transfer only on your request (loading sets from GitHub).
 
 License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
+    <string name="active_guest">Active guest: %1$s</string>
+    <string name="add_guest">＋ Add guest</string>
     <string name="add_question">+ Add question</string>
     <string name="again">Practice again</string>
     <string name="all_mastered">✅ All questions mastered (L4) – no streak from this set</string>
@@ -115,6 +117,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="delete_collection_cd">Sammlung „%1$s“ löschen</string>
     <string name="delete_collection_text">&quot;%1$s&quot; will be deleted. The %2$s assigned sets remain.</string>
     <string name="delete_collection_title">Delete collection?</string>
+    <string name="delete_guest_cd">Delete guest %1$s</string>
     <string name="delete_question">Delete question</string>
     <string name="delete_selected">Delete selected</string>
     <string name="delete_set">Delete set …</string>
@@ -146,6 +149,11 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="fragetext">Fragetext</string>
     <string name="fragetext_2">Fragetext</string>
     <string name="grant_permission">Grant permission</string>
+    <string name="guest_delete_confirm">Delete guest “%1$s”? All their points are deleted too.</string>
+    <string name="guest_deleted">🗑️ Guest deleted</string>
+    <string name="guest_name_hint">Name (e.g. „Anna“)</string>
+    <string name="guests_hint">Local on this device – parents and kids compete.</string>
+    <string name="guests_title">Guests &amp; leaderboard</string>
     <string name="import_preview_title">Import preview</string>
     <string name="import_vorschau">Import preview</string>
     <string name="import_vorschau_2">Import preview</string>
@@ -159,6 +167,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>
     <string name="lade_2">Lade …</string>
+    <string name="leaderboard">Leaderboard (arcade)</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Level distribution:</string>
     <string name="level_new_suffix"> (new)</string>
@@ -191,6 +200,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="next">Next ➜</string>
     <string name="next_code_auto">Next code automatically …</string>
     <string name="no_collection">No collection</string>
+    <string name="no_guest">No active guest – points go to “You”.</string>
     <string name="no_questions_in_level">No questions in L%1$s.</string>
     <string name="not_studied_today">Not learned today yet</string>
     <string name="notification_text">Open QuizBit and do a short round.</string>
@@ -224,11 +234,13 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="paste_hint">Markdown (`## question`, `- [x]`) or CSV</string>
     <string name="paste_text">Paste text (Markdown/CSV)</string>
     <string name="paste_title">Paste text</string>
+    <string name="points">%1$d points</string>
     <string name="preview">Preview</string>
     <string name="preview_more">… and %1$s more</string>
     <string name="preview_more_warnings">… and %1$s more warnings</string>
     <string name="preview_q_item">• %1$s (%2$s options)</string>
     <string name="preview_questions">%1$s questions recognized</string>
+    <string name="profile_empty">No guests yet – add one below.</string>
     <string name="qr_code_cd">QR code</string>
     <string name="qr_codes_count">As QR code(s) – %1$s×</string>
     <string name="qr_import_title">QR import preview</string>
@@ -269,6 +281,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="round_size">Round size</string>
     <string name="round_size_hint">Choose how many questions a round has – to estimate the time.</string>
     <string name="round_size_option">%1$d questions</string>
+    <string name="rounds">%1$d rounds</string>
     <string name="s_">    </string>
     <string name="s__3">        </string>
     <string name="s__5"> </string>
@@ -343,6 +356,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="streak_days">%1$d day streak</string>
     <string name="studied_today">Already learned today ✅</string>
     <string name="summary_title">Results</string>
+    <string name="switch_guest">Switch</string>
     <string name="system">Follow system</string>
     <string name="template_copied">✅ Template copied – save as .csv on your PC and fill in</string>
     <string name="text_einf_gen">Text einfügen</string>

@@ -121,7 +121,7 @@ class SettingsViewModel @Inject constructor(
     fun importOnlineSet(set: RemoteSet, onResult: (String) -> Unit) {
         viewModelScope.launch(ioDispatcher) {
             try {
-                val csv = RemoteSets.fetchText(RemoteSets.setUrl(set.file), RemoteSets.MAX_SET_BYTES)
+                val csv = RemoteSets.fetchText(RemoteSets.setUrl(RemoteSets.RAW_BASE, set.file), RemoteSets.MAX_SET_BYTES)
                 when (val result = quizRepository.importText(csv, set.file.substringAfterLast('/'))) {
                     is com.nedab.quizbit.data.ImportOutcome.Imported -> onResult("ok\n${result.setName}\n${result.questionCount}")
                     is com.nedab.quizbit.data.ImportOutcome.Conflict -> onResult("exists\n${set.name}")

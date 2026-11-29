@@ -73,7 +73,7 @@ fun QuizScreen(
     viewModel: QuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(setId, onlyDue, selfCheck) { viewModel.startRound(setId, onlyDue, selfCheck) }
+    LaunchedEffect(setId, onlyDue, selfCheck) { viewModel.startRound(setId, onlyDue, selfCheck, setName) }
     LaunchedEffect(state.finished) {
         if (state.finished && state.total > 0) onFinished(state.correctCount, state.total, state.avgAnswerMs, state.fastCount)
     }

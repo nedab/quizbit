@@ -72,6 +72,8 @@ import com.nedab.quizbit.ui.components.QuizTopAppBar
 fun SettingsScreen(
     onBack: () -> Unit,
     onCollectionsClick: () -> Unit,
+    onMoreQuestions: () -> Unit = {},
+    onProfiles: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -221,14 +223,21 @@ fun SettingsScreen(
                 icon = painterResource(R.drawable.ic_clipboard),
             )
 
-            // community sets online (GitHub) – only after explicit consent, otherwise the app stays offline
+            // community sets online (GitHub) – only after explicit consent, otherwise the app stays offline.
+            // Opens the proper "Mehr Fragen …" screen (sources → categories → sets).
             AppOutlinedButton(
-                text = stringResource(R.string.online_sets),
+                text = stringResource(R.string.more_questions),
                 onClick = {
-                    if (state.onlineSetsConsent) { showOnlineSets = true; viewModel.loadOnlineSets() }
+                    if (state.onlineSetsConsent) onMoreQuestions()
                     else showOnlineConsent = true
                 },
-                icon = painterResource(R.drawable.ic_upload),
+                icon = painterResource(R.drawable.ic_language),
+            )
+            // guests + arcade leaderboard (local, deletable – parents vs. kids)
+            AppOutlinedButton(
+                text = stringResource(R.string.guests_title),
+                onClick = onProfiles,
+                icon = painterResource(R.drawable.ic_trophy),
             )
 
             // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
@@ -375,98 +384,11 @@ fun SettingsScreen(
                 TextButton(onClick = {
                     viewModel.setOnlineSetsConsent(true)
                     showOnlineConsent = false
-                    showOnlineSets = true
-                    viewModel.loadOnlineSets()
+                    onMoreQuestions()
                 }) { Text(stringResource(R.string.online_consent_ok)) }
             },
             dismissButton = {
                 TextButton(onClick = { showOnlineConsent = false }) { Text(stringResource(R.string.abbrechen)) }
-            },
-        )
-    }
-
-    // dialog: scrollable list of community sets, grouped by category (loaded from GitHub after consent)
-    if (showOnlineSets) {
-        val onlineErrorFmt = stringResource(R.string.error_fmt)
-        val loadedFmt = stringResource(R.string.online_loaded)
-        val existsFmt = stringResource(R.string.online_exists)
-        AlertDialog(
-            onDismissRequest = { showOnlineSets = false },
-            title = { Text(stringResource(R.string.online_sets)) },
-            text = {
-                when {
-                    state.onlineLoading -> Text(stringResource(R.string.online_loading))
-                    state.onlineError != null -> Text(onlineErrorFmt.format(state.onlineError!!))
-                    state.onlineSets.isEmpty() -> Text(stringResource(R.string.online_empty))
-                    else -> {
-                        val catLabel: @Composable (String) -> String = { slug ->
-                            when (slug) {
-                                "allgemein" -> stringResource(R.string.cat_allgemein)
-                                "mathe" -> stringResource(R.string.cat_mathe)
-                                "geografie" -> stringResource(R.string.cat_geografie)
-                                "geschichte" -> stringResource(R.string.cat_geschichte)
-                                "natur" -> stringResource(R.string.cat_natur)
-                                "sprachen" -> stringResource(R.string.cat_sprachen)
-                                "alltag" -> stringResource(R.string.cat_alltag)
-                                "daz" -> stringResource(R.string.cat_daz)
-                                "chemie" -> stringResource(R.string.cat_chemie)
-                                else -> stringResource(R.string.cat_sonstiges)
-                            }
-                        }
-                        androidx.compose.foundation.lazy.LazyColumn(
-                            modifier = Modifier.heightIn(max = 480.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            val grouped = state.onlineSets.groupBy { it.category }
-                            grouped.toSortedMap().forEach { (cat, sets) ->
-                                item { Text(catLabel(cat), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-                                items(sets, key = { it.file }) { set ->
-                                    androidx.compose.material3.Card(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        colors = androidx.compose.material3.CardDefaults.cardColors(
-                                            containerColor = LocalExtendedColors.current.card,
-                                        ),
-                                        onClick = {
-                                            viewModel.importOnlineSet(set) { result ->
-                                                scope.launch {
-                                                    when {
-                                                        result.startsWith("ok\n") -> {
-                                                            val parts = result.removePrefix("ok\n").split("\n")
-                                                            snackbar.showSnackbar(loadedFmt.format(parts[0], parts[1].toInt()))
-                                                            viewModel.loadOnlineSets() // Liste aktualisieren (User-BUG 2026-11-28)
-                                                        }
-                                                        result.startsWith("exists\n") ->
-                                                            snackbar.showSnackbar(existsFmt.format(result.removePrefix("exists\n")))
-                                                        else -> snackbar.showSnackbar(onlineErrorFmt.format(result.removePrefix("error\n")))
-                                                    }
-                                                }
-                                            }
-                                        },
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(12.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        ) {
-                                            Column(modifier = Modifier.weight(1f)) {
-                                                Text(set.name, style = MaterialTheme.typography.bodyLarge)
-                                                Text(
-                                                    "${set.lang} · " + stringResource(R.string.online_questions, set.questions) + " · " + stringResource(R.string.online_qr, set.qr),
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                            Icon(painterResource(R.drawable.ic_upload), contentDescription = null)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showOnlineSets = false }) { Text(stringResource(R.string.ok)) }
             },
         )
     }

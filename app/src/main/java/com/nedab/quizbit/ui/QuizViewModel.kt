@@ -62,6 +62,7 @@ class QuizViewModel @Inject constructor(
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
     private var queue: List<Question> = emptyList()
+    private var currentSetName: String = ""
 
     /** Zeitstempel (ms, monotonic), wann the current question shown wurde – for the answer time. */
     private var questionShownAtMs = 0L
@@ -84,8 +85,9 @@ class QuizViewModel @Inject constructor(
     }
 
     /** Starts a new round for set [setId]; [onlyDue] = only due questions (L0–L1); [selfCheck] = self-grading mode. */
-    fun startRound(setId: String, onlyDue: Boolean = false, selfCheck: Boolean = false) {
+    fun startRound(setId: String, onlyDue: Boolean = false, selfCheck: Boolean = false, setName: String = "") {
         activeSetId.value = setId
+        currentSetName = setName
         viewModelScope.launch(ioDispatcher) {
             try {
                 // options shuffeln, damit die richtige Antwort nicht immer an derselben Stelle steht
@@ -156,6 +158,15 @@ class QuizViewModel @Inject constructor(
         )
     }
 
+    /** Round finished → save as leaderboard points for the active guest (local only). */
+    private fun onRoundFinished() {
+        val state = _uiState.value
+        if (!state.finished || state.total == 0) return
+        viewModelScope.launch(ioDispatcher) {
+            repository.recordRoundScore(currentSetName.ifBlank { "Quiz" }, state.correctCount, state.total)
+        }
+    }
+
     /** Next question – or round finished. */
     fun next() {
         val state = _uiState.value
@@ -165,6 +176,7 @@ class QuizViewModel @Inject constructor(
         _uiState.value = if (nextIndex < queue.size) {
             state.copy(question = queue[nextIndex], index = nextIndex, selected = null, revealed = false, gradedAlmost = false)
         } else {
+            onRoundFinished()
             state.copy(finished = true, selected = null)
         }
     }

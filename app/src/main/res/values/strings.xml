@@ -29,6 +29,8 @@
 Offline-App: kein Konto, keine Werbung. Datenübertragung nur auf deinen Wunsch (Fragen-Sets von GitHub laden).
 
 Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.</string>
+    <string name="active_guest">Aktiver Gast: %1$s</string>
+    <string name="add_guest">＋ Gast hinzufügen</string>
     <string name="add_question">+ Frage hinzufügen</string>
     <string name="again">Nochmal üben</string>
     <string name="all_mastered">✅ Alle Fragen sitzen (L4) – dieses Set zählt nicht mehr zum Streak</string>
@@ -115,6 +117,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="delete_collection_cd">Sammlung „%1$s“ löschen</string>
     <string name="delete_collection_text">„%1$s“ wird gelöscht. Die %2$s zugeordneten Sets bleiben erhalten und landen wieder in „Alle Sets“.</string>
     <string name="delete_collection_title">Sammlung löschen?</string>
+    <string name="delete_guest_cd">Gast %1$s löschen</string>
     <string name="delete_question">Frage löschen</string>
     <string name="delete_selected">Ausgewählte löschen</string>
     <string name="delete_set">Set löschen …</string>
@@ -146,6 +149,11 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="fragetext">Fragetext</string>
     <string name="fragetext_2">Fragetext</string>
     <string name="grant_permission">Berechtigung erteilen</string>
+    <string name="guest_delete_confirm">Gast „%1$s“ wirklich löschen? Alle Punkte des Gasts werden mitgelöscht.</string>
+    <string name="guest_deleted">🗑️ Gast gelöscht</string>
+    <string name="guest_name_hint">Name (z. B. „Anna“)</string>
+    <string name="guests_hint">Lokal auf diesem Gerät – Eltern und Kinder lernen um die Wette.</string>
+    <string name="guests_title">Gäste &amp; Rangliste</string>
     <string name="import_preview_title">Import-Vorschau</string>
     <string name="import_vorschau">Import-Vorschau</string>
     <string name="import_vorschau_2">Import-Vorschau</string>
@@ -159,6 +167,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>
     <string name="lade_2">Lade …</string>
+    <string name="leaderboard">Rangliste (Arcade)</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Level-Verteilung:</string>
     <string name="level_new_suffix"> (neu)</string>
@@ -191,6 +200,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="next">Weiter ➜</string>
     <string name="next_code_auto">Nächster Code automatisch …</string>
     <string name="no_collection">Keine Sammlung</string>
+    <string name="no_guest">Kein Gast aktiv – alle Punkte gehen an „Du“.</string>
     <string name="no_questions_in_level">Keine Fragen in L%1$s.</string>
     <string name="not_studied_today">Heute noch nicht gelernt</string>
     <string name="notification_text">Öffne QuizBit und mach eine kurze Runde.</string>
@@ -224,11 +234,13 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="paste_hint">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="paste_text">Text einfügen (Markdown/CSV)</string>
     <string name="paste_title">Text einfügen</string>
+    <string name="points">%1$d Punkte</string>
     <string name="preview">Vorschau</string>
     <string name="preview_more">… und %1$s weitere</string>
     <string name="preview_more_warnings">… und %1$s weitere Hinweise</string>
     <string name="preview_q_item">• %1$s (%2$s Optionen)</string>
     <string name="preview_questions">%1$s Fragen erkannt</string>
+    <string name="profile_empty">Noch keine Gäste – lege unten einen an.</string>
     <string name="qr_code_cd">QR-Code</string>
     <string name="qr_codes_count">Als QR-Code(s) – %1$s×</string>
     <string name="qr_import_title">QR-Import-Vorschau</string>
@@ -269,6 +281,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="round_size">Rundengröße</string>
     <string name="round_size_hint">Wähle, wie viele Fragen eine Runde hat – zum Abschätzen der Zeit.</string>
     <string name="round_size_option">%1$d Fragen</string>
+    <string name="rounds">%1$d Runden</string>
     <string name="s_">    </string>
     <string name="s__3">        </string>
     <string name="s__5"> </string>
@@ -343,6 +356,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="streak_days">%1$d Tage in Folge</string>
     <string name="studied_today">Heute schon gelernt ✅</string>
     <string name="summary_title">Auswertung</string>
+    <string name="switch_guest">Wechseln</string>
     <string name="system">System folgen</string>
     <string name="template_copied">✅ Vorlage kopiert – am PC als .csv speichern und ausfüllen</string>
     <string name="text_einf_gen">Text einfügen</string>

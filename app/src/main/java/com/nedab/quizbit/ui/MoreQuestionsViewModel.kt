@@ -79,6 +79,11 @@ class MoreQuestionsViewModel @Inject constructor(
     fun setsOf(category: String?): List<RemoteSet> =
         _uiState.value.sets.filter { category == null || it.category == category }
 
+    /** Back to the source list. */
+    fun backToSources() {
+        _uiState.update { it.copy(selectedSource = null, selectedCategory = null, sets = emptyList(), error = null) }
+    }
+
     fun selectCategory(category: String?) {
         _uiState.update { it.copy(selectedCategory = category) }
     }

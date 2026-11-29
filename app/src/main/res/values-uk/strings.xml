@@ -29,6 +29,8 @@
 Офлайн-застосунок: без облікового запису, реклами чи передачі даних.
 
 Ліцензія: GNU GPL-3.0 – код, LICENSE і CREDITS.md у репозиторії.</string>
+    <string name="active_guest">Активний гість: %1$s</string>
+    <string name="add_guest">＋ Додати гостя</string>
     <string name="add_question">+ Додати запитання</string>
     <string name="again">Ще раз</string>
     <string name="all_mastered">✅ Усі запитання на L4 – цей набір більше не дає серії</string>
@@ -115,6 +117,7 @@
     <string name="delete_collection_cd">Sammlung „%1$s“ löschen</string>
     <string name="delete_collection_text">«%1$s» буде видалено. %2$s призначених наборів залишаться й перейдуть у «Всі набори».</string>
     <string name="delete_collection_title">Видалити колекцію?</string>
+    <string name="delete_guest_cd">Видалити гостя %1$s</string>
     <string name="delete_question">Видалити запитання</string>
     <string name="delete_selected">Видалити вибране</string>
     <string name="delete_set">Видалити набір …</string>
@@ -146,6 +149,11 @@
     <string name="fragetext">Fragetext</string>
     <string name="fragetext_2">Fragetext</string>
     <string name="grant_permission">Надати дозвіл</string>
+    <string name="guest_delete_confirm">Видалити гостя «%1$s»? Усі його бали теж видаляться.</string>
+    <string name="guest_deleted">🗑️ Гостя видалено</string>
+    <string name="guest_name_hint">Ім’я (напр. «Ганна»)</string>
+    <string name="guests_hint">Локально на цьому пристрої — батьки й діти змагаються.</string>
+    <string name="guests_title">Гості й рейтинг</string>
     <string name="import_preview_title">Перегляд імпорту</string>
     <string name="import_vorschau">Import-Vorschau</string>
     <string name="import_vorschau_2">Import-Vorschau</string>
@@ -159,6 +167,7 @@
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>
     <string name="lade_2">Lade …</string>
+    <string name="leaderboard">Таблиця rekордів (arcade)</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Розподіл рівнів:</string>
     <string name="level_new_suffix"> (нові)</string>
@@ -191,6 +200,7 @@
     <string name="next">Далі ➜</string>
     <string name="next_code_auto">Наступний код автоматично …</string>
     <string name="no_collection">Без колекції</string>
+    <string name="no_guest">Немає активного гостя — бали йдуть вам.</string>
     <string name="no_questions_in_level">Немає запитань у L%1$s.</string>
     <string name="not_studied_today">Сьогодні ще не вчили</string>
     <string name="notification_text">Відкрий QuizBit і пройди короткий раунд.</string>
@@ -224,11 +234,13 @@
     <string name="paste_hint">Markdown (`## запитання`, `- [x]`) або CSV</string>
     <string name="paste_text">Вставити текст (Markdown/CSV)</string>
     <string name="paste_title">Вставити текст</string>
+    <string name="points">%1$d балів</string>
     <string name="preview">Перегляд</string>
     <string name="preview_more">… і ще %1$s</string>
     <string name="preview_more_warnings">… і ще %1$s зауважень</string>
     <string name="preview_q_item">• %1$s (%2$s варіантів)</string>
     <string name="preview_questions">Розпізнано запитань: %1$s</string>
+    <string name="profile_empty">Гостей ще немає — додайте нижче.</string>
     <string name="qr_code_cd">QR-код</string>
     <string name="qr_codes_count">Як QR-код(и) – %1$s×</string>
     <string name="qr_import_title">Перегляд QR-імпорту</string>
@@ -269,6 +281,7 @@
     <string name="round_size">Розмір раунду</string>
     <string name="round_size_hint">Виберіть, скільки запитань у раунді — щоб оцінити час.</string>
     <string name="round_size_option">%1$d запитань</string>
+    <string name="rounds">%1$d раундів</string>
     <string name="s_">    </string>
     <string name="s__3">        </string>
     <string name="s__5"> </string>
@@ -343,6 +356,7 @@
     <string name="streak_days">Серія %1$d дн.</string>
     <string name="studied_today">Сьогодні вже вчили ✅</string>
     <string name="summary_title">Результати</string>
+    <string name="switch_guest">Змінити</string>
     <string name="system">Як у системі</string>
     <string name="template_copied">✅ Шаблон скопійовано — збережіть як .csv на ПК</string>
     <string name="text_einf_gen">Text einfügen</string>

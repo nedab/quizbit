@@ -40,6 +40,8 @@ import com.nedab.quizbit.ui.navigation.SetEditor
 import com.nedab.quizbit.ui.navigation.SetLevels
 import com.nedab.quizbit.ui.navigation.SetsList
 import com.nedab.quizbit.ui.navigation.SetsOverview
+import com.nedab.quizbit.ui.navigation.MoreQuestions
+import com.nedab.quizbit.ui.navigation.Profiles
 import com.nedab.quizbit.ui.navigation.Settings
 import com.nedab.quizbit.ui.navigation.Summary
 import com.nedab.quizbit.ui.navigation.detailPaneMetadata
@@ -54,6 +56,8 @@ import com.nedab.quizbit.ui.screens.SetDetailScreen
 import com.nedab.quizbit.ui.screens.SetEditorScreen
 import com.nedab.quizbit.ui.screens.SetLevelsScreen
 import com.nedab.quizbit.ui.screens.SetsOverviewScreen
+import com.nedab.quizbit.ui.screens.MoreQuestionsScreen
+import com.nedab.quizbit.ui.screens.ProfilesScreen
 import com.nedab.quizbit.ui.screens.SetsScreen
 import com.nedab.quizbit.ui.screens.SettingsScreen
 import com.nedab.quizbit.ui.screens.SummaryScreen
@@ -188,7 +192,15 @@ fun QuizNavHost() {
                                 SettingsScreen(
                                     onBack = { backStack.removeLastOrNull() },
                                     onCollectionsClick = { backStack.add(Collections) },
+                                    onMoreQuestions = { backStack.add(MoreQuestions) },
+                                    onProfiles = { backStack.add(Profiles) },
                                 )
+                            }
+                            entry<MoreQuestions> {
+                                MoreQuestionsScreen(onBack = { backStack.removeLastOrNull() })
+                            }
+                            entry<Profiles> {
+                                ProfilesScreen(onBack = { backStack.removeLastOrNull() })
                             }
                             entry<Collections> {
                                 CollectionsScreen(

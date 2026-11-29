@@ -281,4 +281,40 @@ class QuizRepository @Inject constructor(
 
     /** Deletes a collection; assigned sets remain (their collectionId is set to null). */
     suspend fun deleteCollectionCascade(collectionId: String) = dao.deleteCollectionCascade(collectionId)
+
+    // ------------------------------------------------------------- Gäste / Rangliste (2026-11-29)
+
+    /** All guest profiles (reactive). */
+    fun observeProfiles(): Flow<List<ProfileEntity>> = dao.observeProfiles()
+
+    /** Creates a guest profile and returns it. */
+    suspend fun addProfile(name: String): ProfileEntity {
+        val p = ProfileEntity(id = UUID.randomUUID().toString(), name = name.trim(), createdAt = System.currentTimeMillis())
+        dao.insertProfile(p)
+        return p
+    }
+
+    /** Deletes a guest profile (its round scores cascade). */
+    suspend fun deleteProfile(profileId: String) {
+        dao.deleteProfile(profileId)
+        if (settingsRepository.activeProfileId.first() == profileId) settingsRepository.setActiveProfile(null)
+    }
+
+    /** Arcade leaderboard (points = correct answers), sorted desc. */
+    fun observeLeaderboard(): Flow<List<LeaderboardRow>> = dao.observeLeaderboard()
+
+    /** Records a finished round for the active profile (leaderboard points). */
+    suspend fun recordRoundScore(setName: String, correct: Int, total: Int) {
+        val profileId = settingsRepository.activeProfileId.first() ?: return
+        dao.insertRoundScore(
+            RoundScoreEntity(
+                id = UUID.randomUUID().toString(),
+                profileId = profileId,
+                setName = setName,
+                correct = correct,
+                total = total,
+                at = System.currentTimeMillis(),
+            )
+        )
+    }
 }

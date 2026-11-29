@@ -21,6 +21,10 @@ data object Collections : AppNavKey
 @Serializable
 data object MoreQuestions : AppNavKey
 
+/** Guests (local profiles) + arcade leaderboard. */
+@Serializable
+data object Profiles : AppNavKey
+
 /** Menu/settings screen (dark mode, collections, about & license). */
 @Serializable
 data object Settings : AppNavKey

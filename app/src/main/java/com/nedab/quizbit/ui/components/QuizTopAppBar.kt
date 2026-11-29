@@ -51,7 +51,7 @@ fun QuizTopAppBar(
         }
     }
     TopAppBar(
-        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
+        title = { Text(title, style = MaterialTheme.typography.titleMedium) },
         navigationIcon = { navigationIcon?.invoke() },
         colors = colors,
         actions = actions,

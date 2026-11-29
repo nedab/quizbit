@@ -272,9 +272,13 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] **Icons an Standards (2026-11-28):** Bearbeiten = Stift (ic_pencil), Zurück = Pfeil (ic_arrow_left).
   - [x] **Editor vereinfacht (2026-11-28):** keine Radio-Buttons mehr – erste Option (A ✓) ist die Lösung,
     Optionen werden im Quiz eh gemischt. Share-Card neu: immer hell, weiße Karte, großer Pokal, Score, Streak, Badges, Link.
-  - [ ] **Feature (User 2026-11-28):** Gast-/Profil-Modus – gespeicherte „Spielstände“ (Sets+Fortschritt) pro Gast, löschbar.
-  - [ ] **Feature:** „Mehr Fragen …“-Screen (eigene Activity statt Popup): unsere GitHub-Quelle + eigene GitHub-Quellen
-    eintragbar (URL), Kategorien als eigene Screens (nicht nur Dialog), Download mit Fortschritt.
+  - [x] **Gäste + Arcade-Rangliste (2026-11-29, lokal, ungepusht):** Room v4 (`profiles` + `round_scores`),
+    Menü „Gäste & Rangliste“ (hinzufügen/umschalten/löschen mit Confirm), Rangliste mit 🥇🥈🥉 + Punkten/Runden,
+    Punkte = richtige Antworten pro Runde des aktiven Gasts (QuizViewModel speichert beim Rundenende).
+    2 Ranglisten-Tests. Titel in der TopBar jetzt klein (titleMedium) – Home bleibt schlank.
+  - [x] **„Mehr Fragen …“-Screen (2026-11-29, lokal, ungepusht):** eigener Screen (Quellen → Kategorien → Sets →
+    Download), unsere GitHub-Quelle + eigene raw-GitHub-Quellen (URL validiert, DataStore, entfernbar),
+    Zustimmung vor erstem Laden. Alter Popup-Dialog entfernt.
   - [ ] **Bug-Report nur über GitHub-Issues (User 2026-11-29: Nebenprojekt, keine Mails/Support an den Nutzer!):**
     In-App „Bug melden“ → Link auf `github.com/nedab/quizbit/issues/new` (oder Vorlage in Zwischenablage ohne Empfänger).
     Nie mailto an den Maintainer. Agents wertet Issues aus.
