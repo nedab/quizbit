@@ -99,7 +99,71 @@ fun SettingsScreen(
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+        ) {            // community sets online (GitHub) – only after explicit consent, otherwise the app stays offline.
+            // Opens the proper "Mehr Fragen …" screen (sources → categories → sets).
+            AppOutlinedButton(
+                text = stringResource(R.string.more_questions),
+                onClick = {
+                    if (state.onlineSetsConsent) onMoreQuestions()
+                    else showOnlineConsent = true
+                },
+                icon = painterResource(R.drawable.ic_language),
+            )
+
+            // guests + arcade leaderboard (local, deletable – parents vs. kids)
+            AppOutlinedButton(
+                text = stringResource(R.string.guests_title),
+                onClick = onProfiles,
+                icon = painterResource(R.drawable.ic_trophy),
+            )
+
+            // CSV template help: what a CSV file looks like when created on a PC + copy template
+            AppOutlinedButton(
+                text = stringResource(R.string.csv_help),
+                onClick = { showCsvHelp = true },
+                icon = painterResource(R.drawable.ic_clipboard),
+            )
+
+            // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
+            Text(stringResource(R.string.share_section), style = MaterialTheme.typography.titleMedium)
+            AppOutlinedButton(
+                text = stringResource(R.string.copy_repo),
+                onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(AppLinks.REPO_URL))
+                    scope.launch { snackbar.showSnackbar(linkCopiedMsg) }
+                },
+                icon = painterResource(R.drawable.ic_clipboard),
+            )
+            AppOutlinedButton(
+                text = stringResource(R.string.copy_wiki),
+                onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(AppLinks.WIKI_URL))
+                    scope.launch { snackbar.showSnackbar(linkCopiedMsg) }
+                },
+                icon = painterResource(R.drawable.ic_book),
+            )
+            val recommendText = stringResource(R.string.share_app_text, AppLinks.RELEASES_URL)
+            val recommendTitle = stringResource(R.string.recommend_title)
+            AppOutlinedButton(
+                text = stringResource(R.string.recommend_app),
+                onClick = {
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, recommendText)
+                    }
+                    context.startActivity(Intent.createChooser(intent, recommendTitle))
+                },
+                icon = painterResource(R.drawable.ic_share_variant),
+            )
+            AppOutlinedButton(
+                text = stringResource(R.string.link_qr),
+                onClick = { showLinkQr = true },
+                icon = painterResource(R.drawable.ic_qr),
+            )
+
+
+            // ---- Design & Einstellungen (seltener genutzt) ----
+
             Text(stringResource(R.string.appearance), style = MaterialTheme.typography.titleMedium)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 DarkMode.entries.forEach { mode ->
@@ -216,67 +280,6 @@ fun SettingsScreen(
                 icon = painterResource(R.drawable.ic_info),
             )
 
-            // CSV template help: what a CSV file looks like when created on a PC + copy template
-            AppOutlinedButton(
-                text = stringResource(R.string.csv_help),
-                onClick = { showCsvHelp = true },
-                icon = painterResource(R.drawable.ic_clipboard),
-            )
-
-            // community sets online (GitHub) – only after explicit consent, otherwise the app stays offline.
-            // Opens the proper "Mehr Fragen …" screen (sources → categories → sets).
-            AppOutlinedButton(
-                text = stringResource(R.string.more_questions),
-                onClick = {
-                    if (state.onlineSetsConsent) onMoreQuestions()
-                    else showOnlineConsent = true
-                },
-                icon = painterResource(R.drawable.ic_language),
-            )
-            // guests + arcade leaderboard (local, deletable – parents vs. kids)
-            AppOutlinedButton(
-                text = stringResource(R.string.guests_title),
-                onClick = onProfiles,
-                icon = painterResource(R.drawable.ic_trophy),
-            )
-
-            // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
-            Text(stringResource(R.string.share_section), style = MaterialTheme.typography.titleMedium)
-            AppOutlinedButton(
-                text = stringResource(R.string.copy_repo),
-                onClick = {
-                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(AppLinks.REPO_URL))
-                    scope.launch { snackbar.showSnackbar(linkCopiedMsg) }
-                },
-                icon = painterResource(R.drawable.ic_clipboard),
-            )
-            AppOutlinedButton(
-                text = stringResource(R.string.copy_wiki),
-                onClick = {
-                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(AppLinks.WIKI_URL))
-                    scope.launch { snackbar.showSnackbar(linkCopiedMsg) }
-                },
-                icon = painterResource(R.drawable.ic_book),
-            )
-            val recommendText = stringResource(R.string.share_app_text, AppLinks.RELEASES_URL)
-            val recommendTitle = stringResource(R.string.recommend_title)
-            AppOutlinedButton(
-                text = stringResource(R.string.recommend_app),
-                onClick = {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, recommendText)
-                    }
-                    context.startActivity(Intent.createChooser(intent, recommendTitle))
-                },
-                icon = painterResource(R.drawable.ic_share_variant),
-            )
-            AppOutlinedButton(
-                text = stringResource(R.string.link_qr),
-                onClick = { showLinkQr = true },
-                icon = painterResource(R.drawable.ic_qr),
-            )
-
             // badges (derived from global stats; earned = full color, locked = dimmed)
             Text(stringResource(R.string.badges_title), style = MaterialTheme.typography.titleMedium)
             androidx.compose.foundation.layout.FlowRow(
@@ -317,6 +320,7 @@ fun SettingsScreen(
     if (showAbout) {
         AboutDialog(onDismiss = { showAbout = false })
     }
+
 
     // dialog: CSV format help with copyable template (assets/vorlage.csv) – for creating sets on a PC
     if (showCsvHelp) {

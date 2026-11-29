@@ -292,6 +292,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     der Quelle, flache Trefferliste). Level-Balken im Quiz jetzt kompakt (36 dp), damit „Weiter“ ohne Scrollen sichtbar bleibt.
   - [x] **Suche eigene Sets + Karussell begrenzt (2026-11-29, lokal):** „Alle Sets ansehen“ hat Suchfeld (Name/Sammlung);
     Home-Karussell zeigt nur Top 5 (zuletzt genutzt zuerst), Rest über Übersicht.
+  - [x] **Menü umsortiert (2026-11-29, lokal):** häufig genutzt oben – Mehr Fragen …, Gäste & Rangliste, CSV-Vorlage, Teilen & Links;
+    Design unten (Darstellung, Farbe, Rundengröße, Erinnerung, Badges, Über, Version).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün
