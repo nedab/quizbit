@@ -280,8 +280,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] **„Mehr Fragen …“-Screen (2026-11-29, lokal, ungepusht):** eigener Screen (Quellen → Kategorien → Sets →
     Download), unsere GitHub-Quelle + eigene raw-GitHub-Quellen (URL validiert, DataStore, entfernbar),
     Zustimmung vor erstem Laden. **Geordnetes Nachladen** ganzer Quellen mit Fortschritt („3/8“); einzelner Download
-    pro Set bleibt möglich (Browse!). quizbit-sets: 37 Sets in 12 Kategorien (AFu N/E, EN/FR Subthemen, Chemie, Physik,
-    Bio, Geschichte, Mathe, Alltag, DaZ) – gepusht & validiert. Emulator-Smoke OK (Index lädt von GitHub).
+    pro Set bleibt möglich (Browse!). Set-Liste zeigt jetzt „N Sets“ + pro Set „de · 10 Fragen · QR: n“ (QR-Anzahl als
+    Anzeige, Bugfix: breiter Button hatte den Namen buchstabenweise umgebrochen → IconButton). quizbit-sets: 37 Sets in
+    12 Kategorien – AFu N/E jetzt je 20 Fragen, Doku: Sets sollen ≥10, ideal 20–30 Fragen haben. Ge pusht & validiert.
   - [ ] **Bug-Report nur über GitHub-Issues (User 2026-11-29: Nebenprojekt, keine Mails/Support an den Nutzer!):**
     In-App „Bug melden“ → Link auf `github.com/nedab/quizbit/issues/new` (oder Vorlage in Zwischenablage ohne Empfänger).
     Nie mailto an den Maintainer. Agents wertet Issues aus.

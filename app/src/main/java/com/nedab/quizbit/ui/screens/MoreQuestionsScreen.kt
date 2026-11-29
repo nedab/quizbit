@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -281,11 +282,16 @@ private fun SetList(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        AppOutlinedButton(
-                            text = stringResource(R.string.download),
+                        // IconButton statt breitem Button – sonst frisst er die Zeilenbreite des Set-Namens (User-Bug 2026-11-29)
+                        IconButton(
                             onClick = { onDownload(set) },
-                            icon = painterResource(R.drawable.ic_upload),
-                        )
+                            modifier = Modifier.height(48.dp),
+                        ) {
+                            Icon(
+                                painterResource(R.drawable.ic_upload),
+                                contentDescription = stringResource(R.string.download) + ": " + set.name,
+                            )
+                        }
                     }
                 }
             }
