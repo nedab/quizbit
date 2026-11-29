@@ -376,6 +376,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   mehrzeilige CSV-Zellen (Excel-Style), kaputte/leere/Binary/HTML-Dateien und fiese Set-Namen (../, 500 Zeichen, 6000 Optionen)
   liefern saubere Fehler/Warnungen – 3 neue Robustheits-Tests, 94/94 grün. Kein Over-Engineering mehr.
 
+- **2026-11-29 (Ende):** v0.5.6 released (signierte APK, CI grün). Push f69d6d6. Lokal clean. 94/94 Tests, lint 0 Errors,
+  437 Keys de/en/uk. Sets-Repo: 67 Sets im Schema. Nächste Session: issues/PRs zuerst (AGELTS-Regel).
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
