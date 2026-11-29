@@ -234,8 +234,7 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     mit signierter APK (apksigner verify OK, CN=nedab) + Alpha-Hinweis in Release-Notes UND im Über-Dialog der App
     („Frühe Version – Nutzung auf eigene Gefahr“). versionName 0.5.0; v1.0.0 = präsentierfähig/stabil.
     Security-Audit vorher: keine Secrets im Repo, 2 optionale Permissions, R8, Dependency Verification, 72/72 Tests.
-  - [ ] F-Droid-MR + Wiki-Push (nach erstem Web-Edit; Wiki-Staging deutsch)
-  - ⏸️ **F-Droid auf PAUSE (User 2026-11-28):** APK über GitHub-Releases reicht erstmal (v0.5.0). Unterlagen liegen bereit (`fdroid/`, `docs/f-droid.md`).
+  - [ ] Wiki-Push (nach erstem Web-Edit; Wiki-Staging deutsch) – F-Droid ist gestrichen (User 2026-11-29: Pause heißt Pause, nicht abarbeiten)
   - [x] **Security-Audit + Härtung (2026-11-28, v0.5.1):** `docs/security-audit.md` – Import-Pfad voll abgedeckt
     (SAF, Größen-/Zeilen-/Feld-/Options-Limits, CSV-Injection, JSON-Tiefe 64, BOM, IO-Dispatcher). NEU: QR-Assembler-Caps
     (Chunk 4.096 hex, Sequenz ≤ 512, Inflate-Cap 8 MB gegen Zip-Bomb) + Editor-Feld-Caps + 2 Tests. Kein WebView/JS/SQL-Injection/

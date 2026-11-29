@@ -364,6 +364,9 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Icons standardisiert (Stift/Pfeil), Editor ohne Radio-Buttons (A = Lösung), Share-Card hell mit Pokal.
   Geparkt: Gast-Profile, „Mehr Fragen…“-Quellen-Screen, Bug-Report ohne Konto. 81/81 Tests, lint 0 Errors. 342 Keys de/en/uk.
 
+- **2026-11-29:** F-Droid-Eintrag aus §8 entfernt (User: Pause heißt Pause – nicht aus Versehen abarbeiten).
+  Bugfix-Reihenfolge bestätigt: Bugs zuerst.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
