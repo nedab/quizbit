@@ -23,7 +23,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nedab.quizbit.R
+import com.nedab.quizbit.data.RemoteSets.RemoteSet
 import com.nedab.quizbit.ui.MoreQuestionsViewModel
 import com.nedab.quizbit.ui.components.AppOutlinedButton
 import com.nedab.quizbit.ui.components.QuizTopAppBar
@@ -46,7 +46,8 @@ import kotlinx.coroutines.launch
 /**
  * "Mehr Fragen …" screen (proper screen, not a popup – user request 2026-11-29):
  * sources (our GitHub community repo + custom GitHub raw sources) → categories → sets → download.
- * Everything is read-only browsing + explicit download; index/set fetches are capped + timeouted.
+ * Supports ordered bulk download of a whole source/category with progress ("3/8").
+ * Index/set fetches are capped + timeouted; path safety in the parser.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,12 +60,14 @@ fun MoreQuestionsScreen(
     val scope = rememberCoroutineScope()
     var showAddSource by remember { mutableStateOf(false) }
 
-    // snackbar strings hoisted (callbacks are not @Composable)
+    // strings hoisted (callbacks are not @Composable)
     val loadedFmt = stringResource(R.string.online_loaded)
     val existsFmt = stringResource(R.string.online_exists)
     val onlineError = stringResource(R.string.online_error)
     val sourceAdded = stringResource(R.string.source_added)
     val sourcesLabel = stringResource(R.string.sources)
+    val loadingText = stringResource(R.string.online_loading)
+    val errorFmt = stringResource(R.string.error_fmt)
 
     Scaffold(
         topBar = { QuizTopAppBar(title = stringResource(R.string.more_questions), onBack = onBack) },
@@ -75,20 +78,19 @@ fun MoreQuestionsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             when {
-                // level 2: sets of a category
+                // level 2: sets of one category
                 state.selectedSource != null && state.selectedCategory != null -> {
+                    val cat = state.selectedCategory!!
                     TextButton(onClick = { viewModel.selectCategory(null) }) {
                         Text("‹ " + stringResource(R.string.categories))
                     }
-                    Text(
-                        categoryLabel(state.selectedCategory!!),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    Text(categoryLabel(cat), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     SetList(
-                        sets = viewModel.setsOf(state.selectedCategory),
+                        sets = viewModel.setsOf(cat),
                         loading = state.loading,
                         error = state.error,
+                        errorFmt = errorFmt,
+                        loadingText = loadingText,
                         onDownload = { set ->
                             state.selectedSource?.let { src ->
                                 viewModel.importSet(src, set) { result ->
@@ -110,20 +112,37 @@ fun MoreQuestionsScreen(
                 state.selectedSource != null -> {
                     val src = state.selectedSource!!
                     TextButton(onClick = { viewModel.backToSources() }) { Text("‹ $sourcesLabel") }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(src.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    }
-                    if (state.loading) {
-                        Text(stringResource(R.string.online_loading))
-                    } else if (state.error != null) {
-                        Text(stringResource(R.string.error_fmt, state.error!!), color = LocalExtendedColors.current.error)
-                    } else {
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(viewModel.categories()) { cat ->
-                                CategoryCard(
-                                    label = categoryLabel(cat),
-                                    count = viewModel.setsOf(cat).size,
-                                    onClick = { viewModel.selectCategory(cat) },
+                    Text(src.name, style = MaterialTheme.typography.titleMedium)
+                    when {
+                        state.loading -> Text(loadingText)
+                        state.error != null -> Text(errorFmt.format(state.error!!), color = LocalExtendedColors.current.error)
+                        else -> {
+                            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                items(viewModel.categories()) { c ->
+                                    CategoryCard(
+                                        label = categoryLabel(c),
+                                        count = viewModel.setsOf(c).size,
+                                        onClick = { viewModel.selectCategory(c) },
+                                    )
+                                }
+                            }
+                            // ordered bulk download of the whole source (index order), with progress
+                            when {
+                                state.downloadProgress != null -> {
+                                    val p = state.downloadProgress!!.split("/")
+                                    Text(stringResource(R.string.loading_progress, p[0].toInt(), p[1].toInt()))
+                                }
+                                state.downloadDone != null -> {
+                                    val p = state.downloadDone!!.split("/")
+                                    Text(
+                                        stringResource(R.string.load_category_done, p[0].toInt(), p[1].toInt()),
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                                else -> AppOutlinedButton(
+                                    text = stringResource(R.string.load_category) + " (${viewModel.setsOf(null).size})",
+                                    onClick = { viewModel.loadCategoryOrdered(src, null) },
+                                    icon = painterResource(R.drawable.ic_upload),
                                 )
                             }
                         }
@@ -131,7 +150,7 @@ fun MoreQuestionsScreen(
                 }
                 // level 0: sources
                 else -> {
-                    Text(stringResource(R.string.sources), style = MaterialTheme.typography.titleMedium)
+                    Text(sourcesLabel, style = MaterialTheme.typography.titleMedium)
                     LazyColumn(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -150,16 +169,17 @@ fun MoreQuestionsScreen(
                                     Icon(painterResource(R.drawable.ic_language), contentDescription = null)
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(source.name, style = MaterialTheme.typography.bodyLarge)
-                                        if (source.custom) {
-                                            Text(source.baseUrl, style = MaterialTheme.typography.bodySmall)
-                                        }
+                                        if (source.custom) Text(source.baseUrl, style = MaterialTheme.typography.bodySmall)
                                     }
                                     if (source.custom) {
                                         IconButton(
                                             onClick = { viewModel.removeSource(source) },
                                             modifier = Modifier.heightIn(min = 48.dp),
                                         ) {
-                                            Icon(painterResource(R.drawable.ic_delete), contentDescription = stringResource(R.string.remove_source))
+                                            Icon(
+                                                painterResource(R.drawable.ic_delete),
+                                                contentDescription = stringResource(R.string.remove_source),
+                                            )
                                         }
                                     }
                                 }
@@ -223,7 +243,7 @@ private fun CategoryCard(label: String, count: Int, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.online_questions, count), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.cat_sets, count), style = MaterialTheme.typography.bodySmall)
             Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
         }
     }
@@ -231,54 +251,49 @@ private fun CategoryCard(label: String, count: Int, onClick: () -> Unit) {
 
 @Composable
 private fun SetList(
-    sets: List<com.nedab.quizbit.data.RemoteSets.RemoteSet>,
+    sets: List<RemoteSet>,
     loading: Boolean,
     error: String?,
-    onDownload: (com.nedab.quizbit.data.RemoteSets.RemoteSet) -> Unit,
+    errorFmt: String,
+    loadingText: String,
+    onDownload: (RemoteSet) -> Unit,
 ) {
-    if (loading) {
-        Text(stringResource(R.string.online_loading))
-        return
-    }
-    if (error != null) {
-        Text(stringResource(R.string.error_fmt, error), color = LocalExtendedColors.current.error)
-        return
-    }
-    if (sets.isEmpty()) {
-        Text(stringResource(R.string.online_empty))
-        return
-    }
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(sets, key = { it.file }) { set ->
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    when {
+        loading -> Text(loadingText)
+        error != null -> Text(errorFmt.format(error), color = LocalExtendedColors.current.error)
+        sets.isEmpty() -> Text(stringResource(R.string.online_empty))
+        else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(sets, key = { it.file }) { set ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(set.name, style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            "${set.lang} · " + stringResource(R.string.online_questions, set.questions) + " · " + stringResource(R.string.online_qr, set.qr),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(set.name, style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                "${set.lang} · " + stringResource(R.string.online_questions, set.questions) + " · " + stringResource(R.string.online_qr, set.qr),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        AppOutlinedButton(
+                            text = stringResource(R.string.download),
+                            onClick = { onDownload(set) },
+                            icon = painterResource(R.drawable.ic_upload),
                         )
                     }
-                    AppOutlinedButton(
-                        text = stringResource(R.string.download),
-                        onClick = { onDownload(set) },
-                        icon = painterResource(R.drawable.ic_upload),
-                    )
                 }
             }
         }
     }
 }
 
-/** Localized category label (slug → string res, fallback = slug). */
+/** Localized category label (slug → string res, fallback = other). */
 @Composable
 private fun categoryLabel(slug: String): String = when (slug) {
     "allgemein" -> stringResource(R.string.cat_allgemein)
@@ -290,5 +305,8 @@ private fun categoryLabel(slug: String): String = when (slug) {
     "alltag" -> stringResource(R.string.cat_alltag)
     "daz" -> stringResource(R.string.cat_daz)
     "chemie" -> stringResource(R.string.cat_chemie)
+    "amateurfunk" -> stringResource(R.string.cat_amateurfunk)
+    "physik" -> stringResource(R.string.cat_physik)
+    "biologie" -> stringResource(R.string.cat_biologie)
     else -> stringResource(R.string.cat_sonstiges)
 }

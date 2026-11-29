@@ -29,6 +29,8 @@ data class MoreQuestionsUiState(
     val sets: List<RemoteSet> = emptyList(),   // sets of the selected source
     val selectedCategory: String? = null,
     val loading: Boolean = false,
+    val downloadProgress: String? = null,   // "3/8" while an ordered category download runs
+    val downloadDone: String? = null,
     val error: String? = null,
     val message: String? = null,                // snackbar message (import result)
 )
@@ -116,5 +118,30 @@ class MoreQuestionsViewModel @Inject constructor(
         }
     }
 
-    fun consumeMessage() { _uiState.update { it.copy(message = null) } }
+    /**
+     * Ordered download: loads all sets of a category one after another (in index order),
+     * reporting progress ("3/8"). Existing sets are skipped (conflict). User request 2026-11-29.
+     */
+    fun loadCategoryOrdered(source: Source, category: String? = null) {
+        val sets = setsOf(category) // null = alle Sets der Quelle
+        if (sets.isEmpty()) return
+        viewModelScope.launch(ioDispatcher) {
+            var ok = 0
+            var exists = 0
+            sets.forEachIndexed { i, set ->
+                _uiState.update { it.copy(downloadProgress = "${i + 1}/${sets.size}") }
+                try {
+                    val csv = RemoteSets.fetchText(RemoteSets.setUrl(source.baseUrl, set.file), RemoteSets.MAX_SET_BYTES)
+                    when (quizRepository.importText(csv, set.file.substringAfterLast('/'))) {
+                        is ImportOutcome.Imported -> ok++
+                        is ImportOutcome.Conflict -> exists++
+                        else -> {}
+                    }
+                } catch (_: Exception) { /* ein Set fehlschlägt nicht die ganze Kategorie */ }
+            }
+            _uiState.update { it.copy(downloadProgress = null, downloadDone = "$ok/$exists") }
+        }
+    }
+
+    fun consumeMessage() { _uiState.update { it.copy(message = null, downloadDone = null) } }
 }

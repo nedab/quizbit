@@ -279,7 +279,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     (`roundScore`, 3 Tests) – eine Rangliste für ALLE Sets. Rangliste zeigt Punkte, Runden, beste Quote. Titel in der TopBar jetzt klein (titleMedium) – Home bleibt schlank.
   - [x] **„Mehr Fragen …“-Screen (2026-11-29, lokal, ungepusht):** eigener Screen (Quellen → Kategorien → Sets →
     Download), unsere GitHub-Quelle + eigene raw-GitHub-Quellen (URL validiert, DataStore, entfernbar),
-    Zustimmung vor erstem Laden. Alter Popup-Dialog entfernt.
+    Zustimmung vor erstem Laden. **Geordnetes Nachladen** ganzer Quellen mit Fortschritt („3/8“); einzelner Download
+    pro Set bleibt möglich (Browse!). quizbit-sets: 37 Sets in 12 Kategorien (AFu N/E, EN/FR Subthemen, Chemie, Physik,
+    Bio, Geschichte, Mathe, Alltag, DaZ) – gepusht & validiert. Emulator-Smoke OK (Index lädt von GitHub).
   - [ ] **Bug-Report nur über GitHub-Issues (User 2026-11-29: Nebenprojekt, keine Mails/Support an den Nutzer!):**
     In-App „Bug melden“ → Link auf `github.com/nedab/quizbit/issues/new` (oder Vorlage in Zwischenablage ohne Empfänger).
     Nie mailto an den Maintainer. Agents wertet Issues aus.
