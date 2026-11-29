@@ -28,6 +28,7 @@ data class MoreQuestionsUiState(
     val selectedSource: Source? = null,
     val sets: List<RemoteSet> = emptyList(),   // sets of the selected source
     val selectedCategory: String? = null,
+    val selectedLang: String? = null, // Sprachwahl oben (Oberkategorie Sprache, User 2026-11-29)
     val loading: Boolean = false,
     val indexStand: String? = null, // "lastModified|fetchedAtMs" of the current source
     val downloadProgress: String? = null,   // "3/8" while an ordered category download runs
@@ -83,9 +84,15 @@ class MoreQuestionsViewModel @Inject constructor(
     /** Categories of the current source's sets. */
     fun categories(): List<String> = _uiState.value.sets.map { it.category }.distinct().sorted()
 
-    /** Sets of the current source, optionally filtered by category. */
+    /** Sets of the current source, filtered by category AND language. */
     fun setsOf(category: String?): List<RemoteSet> =
-        _uiState.value.sets.filter { category == null || it.category == category }
+        _uiState.value.sets.filter { (category == null || it.category == category) && (selectedLang.value == null || it.lang == selectedLang.value) }
+
+    /** Languages present in the current source. */
+    fun langs(): List<String> = _uiState.value.sets.map { it.lang }.distinct().sorted()
+
+    fun selectLang(lang: String?) { selectedLang.value = lang }
+    private val selectedLang = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     /** Back to the source list. */
     fun backToSources() {

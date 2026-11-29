@@ -2,6 +2,10 @@
 
 *Für Nutzer:innen – in einfacher Sprache.*
 
+## Fragen-Sets online (GitHub)
+
+Sets liegen im Community-Repo [nedab/quizbit-sets](https://github.com/nedab/quizbit-sets). Dateinamen-Schema: `thema__q<qr>__v<version>__<niveau>.csv` (z. B. `dsgvo__q2__v2__b1.csv`). Pro Set zeigt die App: Name, Sprache, Fragenzahl, QR-Anzahl, Version, Niveau (Detailansicht per Info-Icon). Eigene Sets per PR (CONTRIBUTING.md).
+
 ## Was ist das?
 
 Eine kostenlose App zum Lernen mit Fragen-Sets. Du lädst Fragen (z. B. als CSV-Datei),

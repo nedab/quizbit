@@ -308,6 +308,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] **Stand-Datum + Editor-Löschen (2026-11-29, lokal):** „Mehr Fragen …“ zeigt pro Quelle den Index-Stand (HTTP Last-Modified,
     lokal gecacht: „Stand: 29.11.2026 16:51“); Set-Editor hat Löschen-Button (mit Confirm) direkt in der TopBar.
     Sets-Repo: ALLE 67 Sets jetzt im Schema `thema__qN__vV__level.csv` (Fairness-geänderte = v2), gepusht `3138bbc`.
+  - [x] **Sprache als Oberkategorie + Set-Detailansicht (2026-11-29, lokal):** „Mehr Fragen …“ hat Sprach-Chips oben (ALLE/DE/EN/…),
+    Filter wirkt auf Kategorien + Suche; Info-Icon pro Set → Detail-Dialog (Name, Sprache, Kategorie, Fragen, QR, **Version, Niveau**, Datei –
+    lesbar aus dem Namensschema). Namensschema in README(sets), CONTRIBUTING + Handbuch (de/en) dokumentiert.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

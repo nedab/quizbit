@@ -200,6 +200,7 @@
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>
     <string name="lade_2">Lade …</string>
+    <string name="lang_all">Усі мови</string>
     <string name="leaderboard">Таблиця rekордів (arcade)</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Розподіл рівнів:</string>
@@ -362,14 +363,19 @@
     <string name="selfcheck_reveal">Показати відповідь</string>
     <string name="selfcheck_start">🃏 Практика самоперевірки</string>
     <string name="selfcheck_wrong">❌ Неправильно</string>
+    <string name="set_category">Категорія: %1$s</string>
     <string name="set_count_fmt">%1$s набор(ів)</string>
+    <string name="set_detail_title">Деталі набору</string>
     <string name="set_existiert_schon">Set existiert schon</string>
     <string name="set_existiert_schon_2">Set existiert schon</string>
     <string name="set_exportieren">Set exportieren</string>
     <string name="set_exportieren_2">Set exportieren</string>
     <string name="set_fallback">Набір</string>
+    <string name="set_file">Файл: %1$s</string>
     <string name="set_l_schen">Set löschen?</string>
     <string name="set_l_schen_2">Set löschen?</string>
+    <string name="set_lang">Мова: %1$s</string>
+    <string name="set_level">Рівень %1$s</string>
     <string name="set_name">Назва набору</string>
     <string name="set_name_2">Set-Name</string>
     <string name="set_name_3">Set-Name</string>
@@ -377,6 +383,9 @@
     <string name="set_name_5">Set-Name</string>
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Оберіть набір ліворуч</string>
+    <string name="set_qr">QR-кодів: %1$d</string>
+    <string name="set_questions">Запитань: %1$d</string>
+    <string name="set_version">Версія %1$d</string>
     <string name="settings">Меню / Налаштування</string>
     <string name="share_app_text">QuizBit – безкоштовний офлайн-додаток карток без акаунта й реклами. Підписаний APK тут: %1$s</string>
     <string name="share_card">Поділитися як зображення</string>

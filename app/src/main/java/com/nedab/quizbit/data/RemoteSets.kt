@@ -27,6 +27,8 @@ object RemoteSets {
         val lang: String,
         val questions: Int,
         val qr: Int,
+        val version: Int = 1,
+        val level: String? = null,
     )
 
     /**
@@ -48,6 +50,8 @@ object RemoteSets {
                 lang = m["lang"]?.toString() ?: "?",
                 questions = (m["questions"] as? Number)?.toInt() ?: 0,
                 qr = (m["qr"] as? Number)?.toInt() ?: 1,
+                version = (m["version"] as? Number)?.toInt() ?: 1,
+                level = m["level"]?.toString(),
             )
         }
     }

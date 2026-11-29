@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -66,6 +68,7 @@ fun MoreQuestionsScreen(
     val scope = rememberCoroutineScope()
     var showAddSource by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") } // Suche im Repo-Browser (User 2026-11-29)
+    var detailSet by remember { mutableStateOf<RemoteSet?>(null) } // Detailansicht pro Set (Info-Icon)
 
     // strings hoisted (callbacks are not @Composable)
     val loadedFmt = stringResource(R.string.online_loaded)
@@ -75,6 +78,22 @@ fun MoreQuestionsScreen(
     val sourcesLabel = stringResource(R.string.sources)
     val loadingText = stringResource(R.string.online_loading)
     val errorFmt = stringResource(R.string.error_fmt)
+    // Download eines Sets (wird von SetList UND Detail-Dialog genutzt)
+    val download: (RemoteSet) -> Unit = { set ->
+        state.selectedSource?.let { src ->
+            viewModel.importSet(src, set) { result ->
+                scope.launch {
+                    snackbar.showSnackbar(
+                        when (result) {
+                            "exists" -> existsFmt.format(set.name)
+                            "error" -> onlineError
+                            else -> loadedFmt.format(set.name, result.removePrefix("ok:").toInt())
+                        }
+                    )
+                }
+            }
+        }
+    }
 
     Scaffold(
         topBar = { QuizTopAppBar(title = stringResource(R.string.more_questions), onBack = onBack) },
@@ -98,21 +117,8 @@ fun MoreQuestionsScreen(
                         error = state.error,
                         errorFmt = errorFmt,
                         loadingText = loadingText,
-                        onDownload = { set ->
-                            state.selectedSource?.let { src ->
-                                viewModel.importSet(src, set) { result ->
-                                    scope.launch {
-                                        snackbar.showSnackbar(
-                                            when (result) {
-                                                "exists" -> existsFmt.format(set.name)
-                                                "error" -> onlineError
-                                                else -> loadedFmt.format(set.name, result.removePrefix("ok:").toInt())
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                        },
+                        onDownload = download,
+                                onShowDetail = { detailSet = it },
                     )
                 }
                 // level 1: categories of the selected source
@@ -127,6 +133,26 @@ fun MoreQuestionsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    // Sprachwahl als Oberkategorie (User 2026-11-29): oben über den Kategorien
+                    if (viewModel.langs().size > 1) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            androidx.compose.material3.FilterChip(
+                                selected = state.selectedLang == null,
+                                onClick = { viewModel.selectLang(null) },
+                                label = { Text(stringResource(R.string.lang_all)) },
+                            )
+                            viewModel.langs().forEach { lang ->
+                                androidx.compose.material3.FilterChip(
+                                    selected = state.selectedLang == lang,
+                                    onClick = { viewModel.selectLang(lang) },
+                                    label = { Text(lang.uppercase()) },
+                                )
+                            }
+                        }
+                    }
                     // Suchfeld: filtert alle Sets der Quelle (Name/Sprache), dann flache Liste
                     OutlinedTextField(
                         value = query,
@@ -244,6 +270,34 @@ fun MoreQuestionsScreen(
         }
     }
 
+    // Detailansicht eines Sets (Namensschema lesbar: Version/Niveau/QR/Fragen/Datei)
+    if (detailSet != null) {
+        val set = detailSet!!
+        AlertDialog(
+            onDismissRequest = { detailSet = null },
+            title = { Text(stringResource(R.string.set_detail_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(set.name, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.set_lang, set.lang))
+                    Text(stringResource(R.string.set_category, set.category))
+                    Text(stringResource(R.string.set_questions, set.questions))
+                    Text(stringResource(R.string.set_qr, set.qr))
+                    Text(stringResource(R.string.set_version, set.version))
+                    if (set.level != null) Text(stringResource(R.string.set_level, set.level))
+                    Text(stringResource(R.string.set_file, set.file), style = MaterialTheme.typography.bodySmall)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    detailSet = null
+                    download(set)
+                }) { Text(stringResource(R.string.download)) }
+            },
+            dismissButton = { TextButton(onClick = { detailSet = null }) { Text(stringResource(R.string.abbrechen)) } },
+        )
+    }
+
     // dialog: add custom source (URL validated in the VM)
     if (showAddSource) {
         var url by remember { mutableStateOf("") }
@@ -305,6 +359,7 @@ private fun SetList(
     errorFmt: String,
     loadingText: String,
     onDownload: (RemoteSet) -> Unit,
+    onShowDetail: (RemoteSet) -> Unit = {},
 ) {
     when {
         loading -> Text(loadingText)
@@ -330,7 +385,14 @@ private fun SetList(
                             )
                         }
                         // IconButton statt breitem Button – sonst frisst er die Zeilenbreite des Set-Namens (User-Bug 2026-11-29)
-                        // Icon mit abgehobenem Hintergrund (primaryContainer-Kreis) – gut sichtbar gegen die Kartenfarbe
+                        // Info-Icon: Detailansicht (Name, Version, Niveau, QR, Fragen, Datei – aus dem Namensschema lesbar)
+                        IconButton(
+                            onClick = { onShowDetail(set) },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                        ) {
+                            Icon(painterResource(R.drawable.ic_info), contentDescription = stringResource(R.string.set_detail_title))
+                        }
+                        // Download-Icon mit abgehobenem Hintergrund (primaryContainer-Kreis)
                         Box(
                             modifier = Modifier
                                 .size(48.dp)

@@ -200,6 +200,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>
     <string name="lade_2">Lade …</string>
+    <string name="lang_all">All languages</string>
     <string name="leaderboard">Leaderboard (arcade)</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Level distribution:</string>
@@ -362,14 +363,19 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="selfcheck_reveal">Reveal answer</string>
     <string name="selfcheck_start">🃏 Practice self-check</string>
     <string name="selfcheck_wrong">❌ Wrong</string>
+    <string name="set_category">Category: %1$s</string>
     <string name="set_count_fmt">%1$s set(s)</string>
+    <string name="set_detail_title">Set details</string>
     <string name="set_existiert_schon">Set existiert schon</string>
     <string name="set_existiert_schon_2">Set existiert schon</string>
     <string name="set_exportieren">Set exportieren</string>
     <string name="set_exportieren_2">Set exportieren</string>
     <string name="set_fallback">Set</string>
+    <string name="set_file">File: %1$s</string>
     <string name="set_l_schen">Set löschen?</string>
     <string name="set_l_schen_2">Set löschen?</string>
+    <string name="set_lang">Language: %1$s</string>
+    <string name="set_level">Level %1$s</string>
     <string name="set_name">Set name</string>
     <string name="set_name_2">Set-Name</string>
     <string name="set_name_3">Set-Name</string>
@@ -377,6 +383,9 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="set_name_5">Set-Name</string>
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Pick a set on the left</string>
+    <string name="set_qr">QR codes: %1$d</string>
+    <string name="set_questions">Questions: %1$d</string>
+    <string name="set_version">Version %1$d</string>
     <string name="settings">Menu / Settings</string>
     <string name="share_app_text">QuizBit – free offline flashcard app, no account, no ads. Signed APK here: %1$s</string>
     <string name="share_card">Share as image</string>

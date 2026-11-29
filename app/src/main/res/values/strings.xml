@@ -200,6 +200,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>
     <string name="lade_2">Lade …</string>
+    <string name="lang_all">Alle Sprachen</string>
     <string name="leaderboard">Rangliste (Arcade)</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Level-Verteilung:</string>
@@ -362,14 +363,19 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="selfcheck_reveal">Antwort aufdecken</string>
     <string name="selfcheck_start">🃏 Selbst-Check üben</string>
     <string name="selfcheck_wrong">❌ Falsch</string>
+    <string name="set_category">Kategorie: %1$s</string>
     <string name="set_count_fmt">%1$s Set(s)</string>
+    <string name="set_detail_title">Set-Details</string>
     <string name="set_existiert_schon">Set existiert schon</string>
     <string name="set_existiert_schon_2">Set existiert schon</string>
     <string name="set_exportieren">Set exportieren</string>
     <string name="set_exportieren_2">Set exportieren</string>
     <string name="set_fallback">Set</string>
+    <string name="set_file">Datei: %1$s</string>
     <string name="set_l_schen">Set löschen?</string>
     <string name="set_l_schen_2">Set löschen?</string>
+    <string name="set_lang">Sprache: %1$s</string>
+    <string name="set_level">Niveau %1$s</string>
     <string name="set_name">Set-Name</string>
     <string name="set_name_2">Set-Name</string>
     <string name="set_name_3">Set-Name</string>
@@ -377,6 +383,9 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="set_name_5">Set-Name</string>
     <string name="set_name_6">Set-Name</string>
     <string name="set_pick_hint">Set links wählen</string>
+    <string name="set_qr">QR-Codes: %1$d</string>
+    <string name="set_questions">Fragen: %1$d</string>
+    <string name="set_version">Version %1$d</string>
     <string name="settings">Menü / Einstellungen</string>
     <string name="share_app_text">QuizBit – kostenlose Offline-Lernkarten-App ohne Konto und Werbung. APK (signiert) gibt es hier: %1$s</string>
     <string name="share_card">Als Bild teilen</string>
