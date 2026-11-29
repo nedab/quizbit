@@ -303,6 +303,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Alle 67 Sets per Skript fair gemacht (Distraktoren = echte gleichlange Alternativen + Shuffle); `check_fairness.py` als CI-Gate
     + Regel in CONTRIBUTING. App: Statistik jetzt **Liniendiagramm** (eine Linie pro Gast, eigene Farben, Achsen beschriftet);
     Tablet zweispaltig ab 700 dp (Breite voll genutzt).
+  - [x] **Icon & Tablet (2026-11-29, lokal):** Download-Symbol = Tabler „download“ (Pfeil in Ablage) mit abgehobenem Kreis-Hintergrund
+    (primaryContainer) in der Set-Liste; Tablet-Hochformat nutzt volle Breite bis 700 dp (statt hart bei 600 gedeckelt).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

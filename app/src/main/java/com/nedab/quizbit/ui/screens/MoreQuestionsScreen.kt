@@ -1,5 +1,9 @@
 package com.nedab.quizbit.ui.screens
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -318,13 +323,18 @@ private fun SetList(
                             )
                         }
                         // IconButton statt breitem Button – sonst frisst er die Zeilenbreite des Set-Namens (User-Bug 2026-11-29)
-                        IconButton(
-                            onClick = { onDownload(set) },
-                            modifier = Modifier.height(48.dp),
+                        // Icon mit abgehobenem Hintergrund (primaryContainer-Kreis) – gut sichtbar gegen die Kartenfarbe
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .background(MaterialTheme.colorScheme.primaryContainer, androidx.compose.foundation.shape.CircleShape)
+                                .clickable(role = androidx.compose.ui.semantics.Role.Button) { onDownload(set) },
+                            contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 painterResource(R.drawable.ic_download),
                                 contentDescription = stringResource(R.string.download) + ": " + set.name,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
                         }
                     }

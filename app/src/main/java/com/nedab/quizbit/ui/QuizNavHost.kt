@@ -79,6 +79,7 @@ fun QuizNavHost() {
     // Master-Detail: zweispaltig ab 840 dp; darunter zentriert max 600 dp
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val wide = maxWidth.value >= LIST_DETAIL_MIN_WIDTH_DP
+        val contentMaxDp = minOf(maxWidth, 700.dp) // volle Breite bis 700 dp (Tablet-Hochformat)
         val listDetailStrategy: androidx.navigation3.scene.SceneStrategy<NavKey> =
             rememberListDetailSceneStrategy<NavKey>(
                 isWide = wide,
@@ -139,7 +140,7 @@ fun QuizNavHost() {
                         modifier = if (wide) {
                             Modifier.fillMaxSize()
                         } else {
-                            Modifier.align(Alignment.TopCenter).widthIn(max = 600.dp).fillMaxHeight()
+                            Modifier.align(Alignment.TopCenter).widthIn(max = contentMaxDp).fillMaxHeight()
                         },
                         backStack = backStack,
                         sceneStrategies = listOf(listDetailStrategy),
