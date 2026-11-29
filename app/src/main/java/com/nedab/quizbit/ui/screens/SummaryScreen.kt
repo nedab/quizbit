@@ -15,6 +15,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -111,22 +116,47 @@ fun SummaryScreen(
             )
             // share card as PNG image (Canvas-rendered, offline, via FileProvider + share sheet)
             val shareCardTitle = stringResource(R.string.share_card_title)
-            AppOutlinedButton(
-                text = stringResource(R.string.share_card),
-                onClick = {
-                    scope.launch {
-                        val file = ShareCardRenderer.render(context, correct, total, uiState.streak, setName, dark, uiState.earnedBadges.map { it.iconRes })
-                        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-                        val intent = Intent(Intent.ACTION_SEND).apply {
-                            type = "image/png"
-                            putExtra(Intent.EXTRA_STREAM, uri)
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                        context.startActivity(Intent.createChooser(intent, shareCardTitle))
+            // optional selfie on the card (fair-style frame) – user request 2026-11-29
+            var photo by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+            val pickPhoto = rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.GetContent()
+            ) { uri ->
+                if (uri != null) {
+                    runCatching {
+                        val raw = android.graphics.BitmapFactory.decodeStream(context.contentResolver.openInputStream(uri))
+                        // downscale to max 900 px (card is 1080) to keep the PNG small
+                        val scale = 900f / maxOf(raw.width, raw.height)
+                        photo = android.graphics.Bitmap.createScaledBitmap(
+                            raw, (raw.width * scale).toInt().coerceAtLeast(1), (raw.height * scale).toInt().coerceAtLeast(1), true,
+                        )
                     }
-                },
-                icon = painterResource(R.drawable.ic_share_variant),
-            )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AppOutlinedButton(
+                    text = stringResource(R.string.share_card),
+                    onClick = {
+                        scope.launch {
+                            val file = ShareCardRenderer.render(context, correct, total, uiState.streak, setName, dark, uiState.earnedBadges.map { it.iconRes }, photo)
+                            val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                            val intent = Intent(Intent.ACTION_SEND).apply {
+                                type = "image/png"
+                                putExtra(Intent.EXTRA_STREAM, uri)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                            context.startActivity(Intent.createChooser(intent, shareCardTitle))
+                        }
+                    },
+                    icon = painterResource(R.drawable.ic_share_variant),
+                    modifier = Modifier.weight(1f),
+                )
+                AppOutlinedButton(
+                    text = if (photo == null) stringResource(R.string.share_with_photo) else stringResource(R.string.photo_pick),
+                    onClick = { pickPhoto.launch("image/*") },
+                    icon = painterResource(R.drawable.ic_upload),
+                    modifier = Modifier.weight(1f),
+                )
+            }
             AppOutlinedButton(
                 text = stringResource(R.string.back_to_sets),
                 onClick = onBackToSets,

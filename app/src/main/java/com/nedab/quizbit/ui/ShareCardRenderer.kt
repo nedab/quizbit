@@ -37,7 +37,7 @@ object ShareCardRenderer {
      * and print (user feedback 2026-11-28: dark variant looked bad). [dark] is kept for API compat.
      * @return the written file (for FileProvider + share sheet)
      */
-    fun render(context: Context, correct: Int, total: Int, streak: Int, setName: String, dark: Boolean, badgeIconRes: List<Int> = emptyList()): File {
+    fun render(context: Context, correct: Int, total: Int, streak: Int, setName: String, dark: Boolean, badgeIconRes: List<Int> = emptyList(), photo: android.graphics.Bitmap? = null): File {
         val bg = LightBackground
         val card = Color.White
         val onSurface = LightOnSurface
@@ -72,7 +72,20 @@ object ShareCardRenderer {
             textAlign = Paint.Align.CENTER
             typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
         }
-        canvas.drawText(context.getString(R.string.app_name), WIDTH / 2f, 420f, brandPaint)
+        // optional selfie in a white fair-style frame (user request 2026-11-29)
+        var textOffset = 0f
+        if (photo != null) {
+            val frame = RectF(110f, 250f, WIDTH - 110f, 700f)
+            val framePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE }
+            canvas.drawRoundRect(frame, 28f, 28f, framePaint)
+            val src = android.graphics.Bitmap.createScaledBitmap(photo, 900, 900, true)
+            val shader = android.graphics.BitmapShader(src, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
+            val photoPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
+            val inner = RectF(frame.left + 14f, frame.top + 14f, frame.right - 14f, frame.bottom - 14f)
+            canvas.drawRoundRect(inner, 20f, 20f, photoPaint)
+            textOffset = 500f
+        }
+        canvas.drawText(context.getString(R.string.app_name), WIDTH / 2f, 420f + textOffset, brandPaint)
 
         // big score
         val scorePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -81,7 +94,7 @@ object ShareCardRenderer {
             textAlign = Paint.Align.CENTER
             typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
         }
-        canvas.drawText("$correct / $total", WIDTH / 2f, 620f, scorePaint)
+        canvas.drawText("$correct / $total", WIDTH / 2f, 620f + textOffset, scorePaint)
 
         // score label (localized)
         val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -89,7 +102,7 @@ object ShareCardRenderer {
             textSize = 44f
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText(context.getString(R.string.correct_of, correct, total), WIDTH / 2f, 690f, labelPaint)
+        canvas.drawText(context.getString(R.string.correct_of, correct, total), WIDTH / 2f, 690f + textOffset, labelPaint)
 
         // streak + set name
         val subPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -98,9 +111,9 @@ object ShareCardRenderer {
             textAlign = Paint.Align.CENTER
         }
         val streakText = "🔥 " + context.getString(R.string.streak_days, streak)
-        canvas.drawText(streakText, WIDTH / 2f, 800f, subPaint)
+        canvas.drawText(streakText, WIDTH / 2f, 800f + textOffset, subPaint)
         if (setName.isNotBlank()) {
-            canvas.drawText(setName.take(40), WIDTH / 2f, 880f, subPaint)
+            canvas.drawText(setName.take(40), WIDTH / 2f, 880f + textOffset * 0.35f, subPaint)
         }
 
         // earned badges as icons (language-neutral) above the link – spontaneous "schicke Badges" (user todo 2026-11-28)

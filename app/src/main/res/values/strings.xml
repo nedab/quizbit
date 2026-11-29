@@ -92,8 +92,11 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="cat_biologie">Biologie</string>
     <string name="cat_chemie">Chemie</string>
     <string name="cat_daz">Deutsch als Fremdsprache (DaZ)</string>
+    <string name="cat_englisch">Englisch</string>
+    <string name="cat_franzoesisch">Französisch</string>
     <string name="cat_geografie">Geografie</string>
     <string name="cat_geschichte">Geschichte</string>
+    <string name="cat_hobbys">Hobbys</string>
     <string name="cat_mathe">Mathe</string>
     <string name="cat_natur">Naturwissenschaften</string>
     <string name="cat_physik">Physik</string>
@@ -256,6 +259,8 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="paste_hint">Markdown (`## Frage`, `- [x]`) oder CSV</string>
     <string name="paste_text">Text einfügen (Markdown/CSV)</string>
     <string name="paste_title">Text einfügen</string>
+    <string name="photo_none">Kein Foto</string>
+    <string name="photo_pick">Foto wählen (Selfie)</string>
     <string name="points">%1$d Punkte</string>
     <string name="preview">Vorschau</string>
     <string name="preview_more">… und %1$s weitere</string>
@@ -357,6 +362,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="share_set">Set teilen</string>
     <string name="share_template">Als Datei teilen (Mail, Drive …)</string>
     <string name="share_template_title">CSV-Vorlage teilen</string>
+    <string name="share_with_photo">📷 Mit Foto teilen</string>
     <string name="sort">Sortieren</string>
     <string name="sort_created">Erstellt (neueste zuerst)</string>
     <string name="sort_last_used">Zuletzt genutzt</string>

@@ -301,7 +301,9 @@ private fun SetList(
 
 /** Localized category label (slug → string res, fallback = other). */
 @Composable
-private fun categoryLabel(slug: String): String = when (slug) {
+private fun categoryLabel(slug: String): String {
+    val last = slug.substringAfterLast('/') // Unterkategorien: "sprachen/englisch" -> "englisch"
+    return when (last) {
     "allgemein" -> stringResource(R.string.cat_allgemein)
     "mathe" -> stringResource(R.string.cat_mathe)
     "geografie" -> stringResource(R.string.cat_geografie)
@@ -314,5 +316,9 @@ private fun categoryLabel(slug: String): String = when (slug) {
     "amateurfunk" -> stringResource(R.string.cat_amateurfunk)
     "physik" -> stringResource(R.string.cat_physik)
     "biologie" -> stringResource(R.string.cat_biologie)
+    "hobbys" -> stringResource(R.string.cat_hobbys)
+    "englisch" -> stringResource(R.string.cat_englisch)
+    "franzoesisch" -> stringResource(R.string.cat_franzoesisch)
     else -> stringResource(R.string.cat_sonstiges)
+    }
 }

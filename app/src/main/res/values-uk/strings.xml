@@ -92,8 +92,11 @@
     <string name="cat_biologie">Біологія</string>
     <string name="cat_chemie">Хімія</string>
     <string name="cat_daz">Німецька як іноземна (DaZ)</string>
+    <string name="cat_englisch">Англійська</string>
+    <string name="cat_franzoesisch">Французька</string>
     <string name="cat_geografie">Географія</string>
     <string name="cat_geschichte">Історія</string>
+    <string name="cat_hobbys">Хобі</string>
     <string name="cat_mathe">Математика</string>
     <string name="cat_natur">Природничі науки</string>
     <string name="cat_physik">Фізика</string>
@@ -256,6 +259,8 @@
     <string name="paste_hint">Markdown (`## запитання`, `- [x]`) або CSV</string>
     <string name="paste_text">Вставити текст (Markdown/CSV)</string>
     <string name="paste_title">Вставити текст</string>
+    <string name="photo_none">Без фото</string>
+    <string name="photo_pick">Вибрати фото (селфі)</string>
     <string name="points">%1$d балів</string>
     <string name="preview">Перегляд</string>
     <string name="preview_more">… і ще %1$s</string>
@@ -357,6 +362,7 @@
     <string name="share_set">Поділитися набором</string>
     <string name="share_template">Поділитися файлом (пошта, Drive …)</string>
     <string name="share_template_title">Поділитися CSV-шаблоном</string>
+    <string name="share_with_photo">📷 Поділитися з фото</string>
     <string name="sort">Сортування</string>
     <string name="sort_created">За датою створення</string>
     <string name="sort_last_used">Останні використані</string>

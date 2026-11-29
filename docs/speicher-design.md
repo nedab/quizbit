@@ -282,7 +282,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Zustimmung vor erstem Laden. **Geordnetes Nachladen** ganzer Quellen mit Fortschritt („3/8“); einzelner Download
     pro Set bleibt möglich (Browse!). Set-Liste zeigt jetzt „N Sets“ + pro Set „de · 10 Fragen · QR: n“ (QR-Anzahl als
     Anzeige, Bugfix: breiter Button hatte den Namen buchstabenweise umgebrochen → IconButton). quizbit-sets: 37 Sets in
-    12 Kategorien – AFu N/E jetzt je 20 Fragen, Doku: Sets sollen ≥10, ideal 20–30 Fragen haben. Ge pusht & validiert.
+    12 Kategorien – AFu N/E je 20 Fragen, Sets sollen ≥10, ideal 20–30 Fragen haben. 2026-11-29: 43 Sets, Unterkategorien
+    (sprachen/englisch, sprachen/franzoesisch, hobbys mit 6 Sets: Fußball/Gaming/Musik/Kochen/Autos/Reisen), CONTRIBUTING.md
+    mit Anleitung „Sets teilen“ (ich pflege das Repo). App zeigt Unterkategorie als Label. Set-Namen ohne Sprachpräfix.
+    Level-Chips jetzt vertikale Balken (Höhe ∝ Fragenanzahl). Share-Card mit optionalem Selfie im Rahmen.
   - [ ] **Bug-Report nur über GitHub-Issues (User 2026-11-29: Nebenprojekt, keine Mails/Support an den Nutzer!):**
     In-App „Bug melden“ → Link auf `github.com/nedab/quizbit/issues/new` (oder Vorlage in Zwischenablage ohne Empfänger).
     Nie mailto an den Maintainer. Agents wertet Issues aus.

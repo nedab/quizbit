@@ -92,8 +92,11 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="cat_biologie">Biology</string>
     <string name="cat_chemie">Chemistry</string>
     <string name="cat_daz">German as a foreign language (DaZ)</string>
+    <string name="cat_englisch">English</string>
+    <string name="cat_franzoesisch">French</string>
     <string name="cat_geografie">Geography</string>
     <string name="cat_geschichte">History</string>
+    <string name="cat_hobbys">Hobbies</string>
     <string name="cat_mathe">Math</string>
     <string name="cat_natur">Science</string>
     <string name="cat_physik">Physics</string>
@@ -256,6 +259,8 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="paste_hint">Markdown (`## question`, `- [x]`) or CSV</string>
     <string name="paste_text">Paste text (Markdown/CSV)</string>
     <string name="paste_title">Paste text</string>
+    <string name="photo_none">No photo</string>
+    <string name="photo_pick">Pick photo (selfie)</string>
     <string name="points">%1$d points</string>
     <string name="preview">Preview</string>
     <string name="preview_more">… and %1$s more</string>
@@ -357,6 +362,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="share_set">Share set</string>
     <string name="share_template">Share as file (mail, Drive …)</string>
     <string name="share_template_title">Share CSV template</string>
+    <string name="share_with_photo">📷 Share with photo</string>
     <string name="sort">Sort</string>
     <string name="sort_created">Created (newest first)</string>
     <string name="sort_last_used">Last used</string>

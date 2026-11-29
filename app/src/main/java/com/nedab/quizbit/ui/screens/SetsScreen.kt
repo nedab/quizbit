@@ -316,7 +316,13 @@ fun SetsScreen(
                             state = pagerState,
                             modifier = Modifier.weight(1f).fillMaxWidth(),
                         ) { page ->
-                            SetCard(set = s.sets[page], onClick = { onSetClick(s.sets[page]) }, modifier = Modifier.fillMaxWidth())
+                            // Kachel füllt die ganze Karussell-Seite (nicht nur Button-Größe)
+                            SetCard(
+                                set = s.sets[page],
+                                onClick = { onSetClick(s.sets[page]) },
+                                modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+                                big = true,
+                            )
                         }
                         // Seitenindikator (Dots)
                         Row(
@@ -546,7 +552,7 @@ private fun dateiLesen(context: Context, uri: Uri): String? =
 
 /** Eine Set-Karte in the Liste (touch target mind. 48 dp). */
 @Composable
-private fun SetCard(set: SetItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun SetCard(set: SetItem, onClick: () -> Unit, modifier: Modifier = Modifier, big: Boolean = false) {
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -555,18 +561,43 @@ private fun SetCard(set: SetItem, onClick: () -> Unit, modifier: Modifier = Modi
         colors = CardDefaults.cardColors(containerColor = LocalExtendedColors.current.card),
         shape = MaterialTheme.shapes.large,
     ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Icon(painterResource(R.drawable.ic_folder_open), contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary)
-            Column(modifier = Modifier.weight(1f)) {
-                Text(set.name, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.questions_count_fmt, set.questionCount), style = MaterialTheme.typography.bodyMedium)
+        if (big) {
+            // Karussell-Kachel: füllt die ganze Seite, große Schrift (User 2026-11-29)
+            Column(
+                modifier = Modifier.fillMaxSize().padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_folder_open),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(64.dp),
+                )
+                Text(set.name, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 12.dp))
+                Text(
+                    stringResource(R.string.questions_count_fmt, set.questionCount),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 set.collectionName?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall)
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        } else {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(painterResource(R.drawable.ic_folder_open), contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(set.name, style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.questions_count_fmt, set.questionCount), style = MaterialTheme.typography.bodyMedium)
+                    set.collectionName?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
         }
