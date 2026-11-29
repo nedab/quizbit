@@ -372,6 +372,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Offen: Wiki-Push (erst Web-Edit), Tablet auf echtem Gerät, compose-bom (compileSdk 38), Repo-Avatar per Web-UI,
   optionale Teilwertung ist drin, Benachrichtigungen default AUS. Nächste Session: GitHub issues/PRs zuerst (Regel in AGENTS.md).
 
+- **2026-11-29 (abend):** Import-Robustheit gezielt (User: keine Crashes, Warnung reicht): Parser akzeptiert jetzt echte
+  mehrzeilige CSV-Zellen (Excel-Style), kaputte/leere/Binary/HTML-Dateien und fiese Set-Namen (../, 500 Zeichen, 6000 Optionen)
+  liefern saubere Fehler/Warnungen – 3 neue Robustheits-Tests, 94/94 grün. Kein Over-Engineering mehr.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

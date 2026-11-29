@@ -177,7 +177,18 @@ object QuestionParser {
     // ------------------------------------------------------------------ CSV
 
     private fun parseCsv(content: String, fileName: String): ParseResult {
-        val lines = content.lines().map { it.trimEnd() }.filter { it.isNotBlank() }
+        // Mehrzeilige Zellen (Anführungszeichen nicht geschlossen) wieder zusammenfügen –
+        // Excel & Co. erlauben Zeilenumbrüche innerhalb von "…" (Robustheit 2026-11-29)
+        val rawLines = content.lines().map { it.trimEnd() }
+        val lines = mutableListOf<String>()
+        var buf: String? = null
+        for (ln in rawLines) {
+            if (ln.isBlank() && buf == null) continue
+            buf = if (buf == null) ln else buf + "\n" + ln
+            if (buf.count { it == '"' } % 2 == 0) { lines.add(buf!!); buf = null }
+        }
+        if (buf != null) lines.add(buf) // unbalanciert am Ende -> als letzter Versuch mitnehmen
+        lines.removeAll { it.isBlank() }
         if (lines.isEmpty()) return ParseResult.Error("Die Datei ist leer.")
         if (lines.size > MAX_LINES) return ParseResult.Error("Die Datei hat zu viele Zeilen (max. $MAX_LINES).")
 

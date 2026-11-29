@@ -170,4 +170,37 @@ class QuestionParserTest {
         val ok = "Set;Frage;Opt1|Opt2;Antwort\n" + "\"S\";\"2+2?\";\"3|4\";4"
         assertTrue(QuestionParser.parse(ok, "ok.csv") is ParseResult.Success)
     }
+
+    @Test
+    fun `robustheit leere und kaputte dateien crashen nicht`() {
+        assertTrue(QuestionParser.parse("", "x.csv") is ParseResult.Error)
+        assertTrue(QuestionParser.parse("   \n  ", "x.csv") is ParseResult.Error)
+        assertTrue(QuestionParser.parse("Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort\n", "x.csv") is ParseResult.Error) // nur Header
+        assertTrue(QuestionParser.parse("a;b;c", "x.txt") is ParseResult.Error)
+        // JSON kaputt
+        assertTrue(QuestionParser.parse("{\"questions\": [", "x.json") is ParseResult.Error)
+    }
+
+    @Test
+    fun `robustheit fiese set-namen und felder crashen nicht`() {
+        val evilName = "../../etc/passwd" + "x".repeat(500)
+        val csv = "Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort\n" +
+            "\"$evilName\";\"T\";\"F?\";\"a|b|c\";a"
+        val r = QuestionParser.parse(csv, "bösartig.csv")
+        assertTrue(r is ParseResult.Success)
+        val setName = (r as ParseResult.Success).setName
+        assertTrue(setName.length <= QuestionParser.MAX_FIELD_CHARS) // Feld-Cap greift auch beim Namen
+    }
+
+    @Test
+    fun `robustheit zu viele optionen und zeilenumbrueche in feldern`() {
+        val manyOpts = (1..6000).joinToString("|") { "o$it" }
+        val csv = "Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort\n\"S\";\"T\";\"F?\";\"$manyOpts\";o1"
+        val r = QuestionParser.parse(csv, "x.csv")
+        assertTrue(r is ParseResult.Success)
+        assertTrue((r as ParseResult.Success).questions[0].options.size <= QuestionParser.MAX_OPTIONS)
+        // Newlines/Quotes im Feld
+        val csv2 = "Set;Thema;Frage;Opt1|Opt2|Opt3;Richtige Antwort\n\"S\";\"T\";\"F\nmit\";\"a\"|\"b\"|\"c\";b" // echtes mehrzeiliges Feld (Excel-Style)
+        assertTrue(QuestionParser.parse(csv2, "x.csv") is ParseResult.Success)
+    }
 }
