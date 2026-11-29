@@ -320,6 +320,7 @@ private fun categoryLabel(slug: String): String {
     "berufsschule" -> stringResource(R.string.cat_berufsschule)
     "informatik" -> stringResource(R.string.cat_informatik)
     "recht" -> stringResource(R.string.cat_recht)
+    "feuerwehr" -> stringResource(R.string.cat_feuerwehr)
     "englisch" -> stringResource(R.string.cat_englisch)
     "franzoesisch" -> stringResource(R.string.cat_franzoesisch)
     else -> stringResource(R.string.cat_sonstiges)
