@@ -60,6 +60,7 @@ fun MoreQuestionsScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var showAddSource by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") } // Suche im Repo-Browser (User 2026-11-29)
 
     // strings hoisted (callbacks are not @Composable)
     val loadedFmt = stringResource(R.string.online_loaded)
@@ -114,9 +115,43 @@ fun MoreQuestionsScreen(
                     val src = state.selectedSource!!
                     TextButton(onClick = { viewModel.backToSources() }) { Text("‹ $sourcesLabel") }
                     Text(src.name, style = MaterialTheme.typography.titleMedium)
+                    // Suchfeld: filtert alle Sets der Quelle (Name/Sprache), dann flache Liste
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        label = { Text(stringResource(R.string.search_sets)) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_settings), contentDescription = null) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    val filtered = if (query.isBlank()) null else viewModel.setsOf(null).filter {
+                        it.name.contains(query, ignoreCase = true) || it.lang.contains(query, ignoreCase = true) || it.category.contains(query, ignoreCase = true)
+                    }
                     when {
                         state.loading -> Text(loadingText)
                         state.error != null -> Text(errorFmt.format(state.error!!), color = LocalExtendedColors.current.error)
+                        filtered != null -> {
+                            if (filtered.isEmpty()) Text(stringResource(R.string.search_none))
+                            else SetList(
+                                sets = filtered,
+                                loading = false, error = null, errorFmt = errorFmt, loadingText = loadingText,
+                                onDownload = { set ->
+                                    state.selectedSource?.let { src0 ->
+                                        viewModel.importSet(src0, set) { result ->
+                                            scope.launch {
+                                                snackbar.showSnackbar(
+                                                    when (result) {
+                                                        "exists" -> existsFmt.format(set.name)
+                                                        "error" -> onlineError
+                                                        else -> loadedFmt.format(set.name, result.removePrefix("ok:").toInt())
+                                                    }
+                                                )
+                                            }
+                                        }
+                                    }
+                                },
+                            )
+                        }
                         else -> {
                             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 items(viewModel.categories()) { c ->

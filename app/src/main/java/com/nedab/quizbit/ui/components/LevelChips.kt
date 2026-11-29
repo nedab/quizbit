@@ -29,8 +29,9 @@ import com.nedab.quizbit.ui.theme.Androidapptestv1Theme
  * @param levelCounts Map level (0..4) → count questions in diesem level
  */
 @Composable
-fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier) {
+fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier, compact: Boolean = false) {
     val maxCount = (0 until LEVEL_COUNT).maxOf { levelCounts[it] ?: 0 }.coerceAtLeast(1)
+    val maxBar = if (compact) 36.dp else 64.dp // kompakt im Quiz, damit der Weiter-Button oben bleibt (User 2026-11-29)
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -38,7 +39,7 @@ fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier) {
     ) {
         for (level in 0 until LEVEL_COUNT) {
             val count = levelCounts[level] ?: 0
-            val barHeight = if (count == 0) 6.dp else (8 + count.toFloat() / maxCount * 56).dp
+            val barHeight = if (count == 0) 4.dp else (6 + count.toFloat() / maxCount * (if (compact) 30 else 56)).dp
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 // Balken: gefüllt in Primary, leer = dezentes track
                 Box(
@@ -50,14 +51,14 @@ fun LevelChips(levelCounts: Map<Int, Int>, modifier: Modifier = Modifier) {
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
-                            .height(64.dp)
+                            .height(maxBar)
                             .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small),
                     )
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
-                            .height(barHeight)
+                            .height(barHeight.coerceAtMost(maxBar))
                             .background(MaterialTheme.colorScheme.primary, MaterialTheme.shapes.small),
                     )
                 }

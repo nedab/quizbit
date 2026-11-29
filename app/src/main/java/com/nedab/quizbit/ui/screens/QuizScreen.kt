@@ -145,7 +145,7 @@ fun QuizScreen(
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     strokeCap = StrokeCap.Round,
                 )
-                LevelChips(state.levelDistribution)
+                LevelChips(state.levelDistribution, compact = true) // kompakt: Weiter-Button bleibt sichtbar (User 2026-11-29)
 
                 // question card: fixed height 150 dp, long text scrolls INSIDE (layout never shifts between questions)
                 Card(

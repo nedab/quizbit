@@ -334,6 +334,8 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="scan_qr">QR-Code scannen (von anderem Gerät)</string>
     <string name="scoring_hint">Punkte = %%%%%% richtige (0–100, egal wie groß das Set) + Zeitbonus (bis 20, je schneller).</string>
     <string name="scroll_more_cd">Frage ist länger – nach unten scrollen</string>
+    <string name="search_none">Keine Sets gefunden.</string>
+    <string name="search_sets">Sets durchsuchen …</string>
     <string name="selected_cd">ausgewählt</string>
     <string name="selfcheck_almost">🤏 Fast richtig</string>
     <string name="selfcheck_correct">✅ Richtig</string>

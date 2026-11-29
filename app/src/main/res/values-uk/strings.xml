@@ -334,6 +334,8 @@
     <string name="scan_qr">Сканувати QR-код (з іншого пристрою)</string>
     <string name="scoring_hint">Бали = %%%%%% правильних (0–100, незалежно від розміру набору) + бонус за швидкість (до 20).</string>
     <string name="scroll_more_cd">Запитання довше — гортайте вниз</string>
+    <string name="search_none">Наборів не знайдено.</string>
+    <string name="search_sets">Пошук наборів …</string>
     <string name="selected_cd">вибрано</string>
     <string name="selfcheck_almost">🤏 Майже правильно</string>
     <string name="selfcheck_correct">✅ Правильно</string>
