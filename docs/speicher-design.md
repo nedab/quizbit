@@ -275,10 +275,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [ ] **Feature (User 2026-11-28):** Gast-/Profil-Modus – gespeicherte „Spielstände“ (Sets+Fortschritt) pro Gast, löschbar.
   - [ ] **Feature:** „Mehr Fragen …“-Screen (eigene Activity statt Popup): unsere GitHub-Quelle + eigene GitHub-Quellen
     eintragbar (URL), Kategorien als eigene Screens (nicht nur Dialog), Download mit Fortschritt.
-  - [ ] **Feature Bug-Report ohne Konto (User 2026-11-29: keine Mails an uns!):** GitHub-Issues brauchen einen Account →
-    in-app „Bug melden“ füllt Vorlage vor (Version, Gerät, Schritte) → **Zwischenablage + ShareSheet OHNE voreingestellten
-    Empfänger** (kein mailto an uns!). Nutzer entscheidet selbst, wohin es geht. Optionaler Link zu GitHub-Issues für
-    Account-Inhaber.
+  - [ ] **Bug-Report nur über GitHub-Issues (User 2026-11-29: Nebenprojekt, keine Mails/Support an den Nutzer!):**
+    In-App „Bug melden“ → Link auf `github.com/nedab/quizbit/issues/new` (oder Vorlage in Zwischenablage ohne Empfänger).
+    Nie mailto an den Maintainer. Agents wertet Issues aus.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

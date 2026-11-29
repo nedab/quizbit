@@ -304,6 +304,11 @@ Zielgruppe: **Jugendliche UND ältere Nutzer:innen** → besonders wichtig: Barr
   tmp/ nur Scratch, nie Secrets; Keystore nie committen.
 - Offene Punkte stehen in `docs/speicher-design.md` §8 (wachsender Plan).
 
+## Nebenprojekt-Regel (verbindlich – User 2026-11-29)
+- QuizBit ist ein **Nebenprojekt** – **keine Mails, keine Support-Anfragen, keine Benachrichtigungen an den Nutzer**.
+- Bugs/Feedback laufen **ausschließlich über GitHub-Issues** (`nedab/quizbit`), die ich (Agent) auswerte.
+- In-App „Bug melden“ verweist daher auf GitHub Issues (bzw. Vorlage ohne Empfänger) – nie mailto an den Nutzer.
+
 ## Session-Start: GitHub ZUERST (verbindlich – User 2026-11-28)
 
 - Zu **Beginn jeder Session** zuerst `gh issue list` + `gh pr list --repo nedab/quizbit` checken und dem Nutzer melden.
