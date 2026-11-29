@@ -135,7 +135,7 @@ private fun OverviewSetCard(set: SetItem, onClick: () -> Unit, onEdit: () -> Uni
                 Text(meta, style = MaterialTheme.typography.bodySmall)
             }
             IconButton(onClick = onEdit, modifier = Modifier.heightIn(min = 48.dp)) {
-                Icon(painterResource(R.drawable.ic_clipboard), contentDescription = stringResource(R.string.edit_set))
+                Icon(painterResource(R.drawable.ic_pencil), contentDescription = stringResource(R.string.edit_set))
             }
         }
     }

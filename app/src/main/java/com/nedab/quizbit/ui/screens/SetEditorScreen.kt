@@ -17,7 +17,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -150,26 +149,21 @@ fun SetEditorScreen(
                             label = { Text(stringResource(R.string.fragetext_2)) },
                             modifier = Modifier.fillMaxWidth(),
                         )
-                        // hint: the radio circle marks the correct answer (user todo 2026-11-28)
+                        // hint: FIRST option is the correct answer – options get shuffled in the quiz anyway
+                        // (user request 2026-11-28: radio buttons confused, removed)
                         Text(
                             stringResource(R.string.editor_correct_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.secondary,
                         )
                         q.options.forEachIndexed { j, opt ->
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                RadioButton(
-                                    selected = q.correctIndex == j,
-                                    onClick = { viewModel.setCorrect(i, j) },
-                                )
-                                OutlinedTextField(
-                                    value = opt,
-                                    onValueChange = { viewModel.updateOption(i, j, it) },
-                                    label = { Text(stringResource(R.string.option_x, 'A' + j)) },
-                                    singleLine = true,
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
+                            OutlinedTextField(
+                                value = opt,
+                                onValueChange = { viewModel.updateOption(i, j, it) },
+                                label = { Text(stringResource(R.string.option_x, 'A' + j) + if (j == 0) " ✓" else "") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
                         }
                     }
                 }

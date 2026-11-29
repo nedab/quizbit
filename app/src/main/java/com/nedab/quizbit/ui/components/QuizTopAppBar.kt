@@ -46,7 +46,7 @@ fun QuizTopAppBar(
     val navigationIcon: (@Composable () -> Unit)? = onBack?.let { back ->
         {
             IconButton(onClick = back, modifier = Modifier.heightIn(min = 48.dp)) {
-                Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.back))
+                Icon(painterResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
         }
     }

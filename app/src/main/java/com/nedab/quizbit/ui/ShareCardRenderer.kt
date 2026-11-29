@@ -3,6 +3,7 @@ package com.nedab.quizbit.ui
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.ui.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import androidx.core.content.ContextCompat
@@ -32,14 +33,15 @@ object ShareCardRenderer {
 
     /**
      * Renders the card and writes it to `cacheDir/share/quizbit_result.png`.
-     * [dark] picks the dark/light palette (caller passes the current theme mode).
+     * Always light design (white card on amber bg) – reads well everywhere, incl. dark-mode chats
+     * and print (user feedback 2026-11-28: dark variant looked bad). [dark] is kept for API compat.
      * @return the written file (for FileProvider + share sheet)
      */
     fun render(context: Context, correct: Int, total: Int, streak: Int, setName: String, dark: Boolean, badgeIconRes: List<Int> = emptyList()): File {
-        val bg = if (dark) DarkBackground else LightBackground
-        val card = if (dark) DarkCard else LightCard
-        val onSurface = if (dark) DarkOnSurface else LightOnSurface
-        val primary = if (dark) DarkPrimary else LightPrimary
+        val bg = LightBackground
+        val card = Color.White
+        val onSurface = LightOnSurface
+        val primary = LightPrimary
 
         val bmp = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)

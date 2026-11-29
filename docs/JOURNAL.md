@@ -360,6 +360,10 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
   Popup-Dauern, Homescreen-Karussell, Level-Balken, Selfie-Share-Card, Wiki-Push, Tablet-Check, compose-bom
   (braucht compileSdk 38). Session-Start-Regel aktiv: GitHub issues/PRs zuerst, Issues vor Features.
 
+- **2026-11-29:** Import-Härtung (Binary/HTML-Ablehnung + Test), Online-Import-Crash gefixt (Separator-Bug),
+  Icons standardisiert (Stift/Pfeil), Editor ohne Radio-Buttons (A = Lösung), Share-Card hell mit Pokal.
+  Geparkt: Gast-Profile, „Mehr Fragen…“-Quellen-Screen, Bug-Report ohne Konto. 81/81 Tests, lint 0 Errors. 342 Keys de/en/uk.
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),

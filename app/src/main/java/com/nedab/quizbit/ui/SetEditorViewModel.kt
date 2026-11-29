@@ -42,7 +42,7 @@ data class SetEditorUiState(
             val gueltig = questions.mapNotNull { q ->
                 val opts = q.options.map { it.trim() }.filter { it.isNotBlank() }
                 if (q.text.isBlank() || opts.size < 2) null
-                else ParsedQuestion(q.text.trim().take(QuestionParser.MAX_FIELD_CHARS), opts.map { it.trim().take(QuestionParser.MAX_FIELD_CHARS) }.take(3), q.correctIndex.coerceIn(0, opts.size - 1))
+                else ParsedQuestion(q.text.trim().take(QuestionParser.MAX_FIELD_CHARS), opts.map { it.trim().take(QuestionParser.MAX_FIELD_CHARS) }.take(3), 0) // erste Option = richtig (User 2026-11-28)
             }
             if (gueltig.isEmpty()) return 0
             return QrTransfer.encode(SetExporter.exportCsvParsed(name.ifBlank { "Set" }, gueltig)).size
@@ -108,7 +108,6 @@ class SetEditorViewModel @Inject constructor(
         it.copy(options = it.options.toMutableList().apply { set(optionIndex, value) })
     }
 
-    fun setCorrect(index: Int, optionIndex: Int) = update(index) { it.copy(correctIndex = optionIndex) }
 
     private inline fun update(index: Int, block: (EditorQuestion) -> EditorQuestion) {
         _uiState.value = _uiState.value.copy(

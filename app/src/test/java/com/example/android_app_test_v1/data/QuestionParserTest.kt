@@ -154,4 +154,20 @@ class QuestionParserTest {
         val liste = listOf("a\"b", "zeile\numbruch", "\\slash")
         assertEquals(liste, SimpleJson.jsonToList(SimpleJson.listToJson(liste)))
     }
+
+    @Test
+    fun `falsche dateitypen werden sauber abgelehnt`() {
+        // Binär
+        val binary = "Set;Frage\n" + "a" + Char(0) + "b" + "x".repeat(100)
+        assertTrue(QuestionParser.parse(binary, "x.csv") is ParseResult.Error)
+        // HTML
+        val html = "<html><body><h1>Hallo</h1></body></html>"
+        val r = QuestionParser.parse(html, "seite.html")
+        assertTrue(r is ParseResult.Error)
+        // SVG
+        assertTrue(QuestionParser.parse("<svg><rect/></svg>", "icon.svg") is ParseResult.Error)
+        // valide CSV geht trotzdem
+        val ok = "Set;Frage;Opt1|Opt2;Antwort\n" + "\"S\";\"2+2?\";\"3|4\";4"
+        assertTrue(QuestionParser.parse(ok, "ok.csv") is ParseResult.Success)
+    }
 }

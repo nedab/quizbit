@@ -266,6 +266,17 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Verdacht: `importOnlineSet` in SettingsViewModel → Snackbar-Launch im Dialog-Kontext oder State-Update nach
     Dialog-Dismiss; außerdem Liste wird nach Import nicht neu geladen. Reproduzieren: Settings → Online-Sets →
     „English: Irregular Verbs“ laden.
+  - [x] **Import resistenter (2026-11-28):** Binary (NUL/�-Anteil) + HTML/SVG/XML/Doctype werden vor dem Parsen
+    mit Klartext-Fehler abgelehnt + Test. Crash beim Online-Set-Import gefixt (Set-Name mit „:“ splittete den
+    Result-String → NumberFormatException; jetzt \n-Separator + Liste lädt nach Import neu).
+  - [x] **Icons an Standards (2026-11-28):** Bearbeiten = Stift (ic_pencil), Zurück = Pfeil (ic_arrow_left).
+  - [x] **Editor vereinfacht (2026-11-28):** keine Radio-Buttons mehr – erste Option (A ✓) ist die Lösung,
+    Optionen werden im Quiz eh gemischt. Share-Card neu: immer hell, weiße Karte, großer Pokal, Score, Streak, Badges, Link.
+  - [ ] **Feature (User 2026-11-28):** Gast-/Profil-Modus – gespeicherte „Spielstände“ (Sets+Fortschritt) pro Gast, löschbar.
+  - [ ] **Feature:** „Mehr Fragen …“-Screen (eigene Activity statt Popup): unsere GitHub-Quelle + eigene GitHub-Quellen
+    eintragbar (URL), Kategorien als eigene Screens (nicht nur Dialog), Download mit Fortschritt.
+  - [ ] **Feature Bug-Report ohne Konto:** GitHub-Issues brauchen einen Account → in-app „Bug melden“ mit vorausgefüllter
+    Vorlage (ShareSheet/Mail) + optionaler Issue-URL. (Antwort an User: GitHub selbst braucht Konto.)
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

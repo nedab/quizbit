@@ -45,10 +45,25 @@ object QuestionParser {
     /** Min answer options per question. */
     const val MIN_OPTIONS = 2
 
-    /** Parses [content]; [fileName] only decides the extension, the content decides the format. */
+    /**
+     * Parses [content]; [fileName] only decides the extension, the content decides the format.
+     * Hardened against wrong file types (user request 2026-11-28): binary content (NUL bytes /
+     * many replacement chars) and HTML/XML/script content are rejected with a clear message
+     * BEFORE any parsing – the file is never interpreted as code, only read as text.
+     */
     fun parse(content: String, fileName: String = ""): ParseResult {
         if (content.length > MAX_CONTENT_CHARS)
             return ParseResult.Error("Die Datei ist zu groß (max. ${MAX_CONTENT_CHARS / 1_000_000} MB). Bitte kleinere Datei wählen.")
+        // wrong file type guards (before any format detection) – user request 2026-11-28:
+        if (content.contains('\u0000') || content.count { it == '\uFFFD' } > content.length / 100) {
+            return ParseResult.Error("Das ist keine Textdatei (CSV/Markdown/JSON) – bitte eine Textdatei exportieren.")
+        }
+        val head = content.trimStart().take(512).lowercase()
+        if (head.startsWith("<!doctype html") || head.startsWith("<html") || head.startsWith("<?xml") ||
+            head.startsWith("<script") || head.startsWith("<svg")
+        ) {
+            return ParseResult.Error("HTML/SVG/XML sind keine Fragen-Dateien – bitte CSV oder Markdown verwenden.")
+        }
         // Strip UTF-8 BOM at the start of the file – trim() doesn't remove it (U+FEFF > U+0020),
         // otherwise the first header row isn't recognized (known bug 2026-11-21).
         val c = content.removePrefix("\uFEFF").trim()

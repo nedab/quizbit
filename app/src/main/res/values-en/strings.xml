@@ -103,7 +103,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
 
 Columns: Set; Topic; Question; Opt1|Opt2|Opt3 (separated by |); Correct answer (text or number 1–3).
 
-Header row is detected. Math with $…$ (e.g. $\\frac{1}{2}$) renders in the app. &quot;*&quot; is the multiplication sign. Chemical formulas: $H_2O$ renders as H₂O, reactions e.g. $H_2 + Cl_2 \\rightarrow 2 HCl$.
+Header row is detected. Math with $…$ (e.g. $\\\\frac{1}{2}$) renders in the app. &quot;*&quot; is the multiplication sign. Chemical formulas: $H_2O$ renders as H₂O, reactions e.g. $H_2 + Cl_2 \\\\rightarrow 2 HCl$.
 
 In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="csv_help_title">What a CSV file looks like</string>
@@ -122,7 +122,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="deleted_fmt">🗑️ &quot;%1$s&quot; deleted</string>
     <string name="edit_set">Edit set</string>
     <string name="edit_set_title">Edit set</string>
-    <string name="editor_correct_hint">Tap the circle = correct answer</string>
+    <string name="editor_correct_hint">First option (A ✓) is the correct answer – gets shuffled in the quiz</string>
     <string name="empty_collections">No collections yet. Create one below.</string>
     <string name="empty_sets_home">No sets yet. Load a CSV file or use the sample questions.</string>
     <string name="empty_sets_overview">No sets yet. Create one or load a file.</string>

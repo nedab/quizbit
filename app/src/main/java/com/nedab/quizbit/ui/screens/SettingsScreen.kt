@@ -430,13 +430,14 @@ fun SettingsScreen(
                                             viewModel.importOnlineSet(set) { result ->
                                                 scope.launch {
                                                     when {
-                                                        result.startsWith("ok:") -> {
-                                                            val parts = result.removePrefix("ok:").split(":")
+                                                        result.startsWith("ok\n") -> {
+                                                            val parts = result.removePrefix("ok\n").split("\n")
                                                             snackbar.showSnackbar(loadedFmt.format(parts[0], parts[1].toInt()))
+                                                            viewModel.loadOnlineSets() // Liste aktualisieren (User-BUG 2026-11-28)
                                                         }
-                                                        result.startsWith("exists:") ->
-                                                            snackbar.showSnackbar(existsFmt.format(result.removePrefix("exists:")))
-                                                        else -> snackbar.showSnackbar(onlineErrorFmt.format(result.removePrefix("error:")))
+                                                        result.startsWith("exists\n") ->
+                                                            snackbar.showSnackbar(existsFmt.format(result.removePrefix("exists\n")))
+                                                        else -> snackbar.showSnackbar(onlineErrorFmt.format(result.removePrefix("error\n")))
                                                     }
                                                 }
                                             }
