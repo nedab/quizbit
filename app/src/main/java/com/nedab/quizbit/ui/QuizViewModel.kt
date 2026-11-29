@@ -163,7 +163,7 @@ class QuizViewModel @Inject constructor(
         val state = _uiState.value
         if (!state.finished || state.total == 0) return
         viewModelScope.launch(ioDispatcher) {
-            repository.recordRoundScore(currentSetName.ifBlank { "Quiz" }, state.correctCount, state.total)
+            repository.recordRoundScore(currentSetName.ifBlank { "Quiz" }, state.correctCount, state.total, state.avgAnswerMs)
         }
     }
 

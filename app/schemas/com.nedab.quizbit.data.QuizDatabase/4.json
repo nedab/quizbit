@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 4,
-    "identityHash": "539c1de5e8f14cd067714ecfaf8b5a10",
+    "identityHash": "5267ff9e4caf794890def9b710cf14c1",
     "entities": [
       {
         "tableName": "sets",
@@ -256,7 +256,7 @@
       },
       {
         "tableName": "round_scores",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `setName` TEXT NOT NULL, `correct` INTEGER NOT NULL, `total` INTEGER NOT NULL, `at` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `profileId` TEXT NOT NULL, `setName` TEXT NOT NULL, `correct` INTEGER NOT NULL, `total` INTEGER NOT NULL, `avgAnswerMs` INTEGER NOT NULL, `at` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`profileId`) REFERENCES `profiles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -285,6 +285,12 @@
           {
             "fieldPath": "total",
             "columnName": "total",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "avgAnswerMs",
+            "columnName": "avgAnswerMs",
             "affinity": "INTEGER",
             "notNull": true
           },
@@ -329,7 +335,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '539c1de5e8f14cd067714ecfaf8b5a10')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5267ff9e4caf794890def9b710cf14c1')"
     ]
   }
 }

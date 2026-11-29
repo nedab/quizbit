@@ -69,6 +69,7 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="badges_title">Abzeichen</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
+    <string name="best_pct">Beste Quote: %1$d %%</string>
     <string name="camera_active">Kamera aktiv – QR-Code vor die Kamera halten</string>
     <string name="camera_permission_needed">Kamera-Berechtigung nötig, um QR-Codes zu scannen.</string>
     <string name="cancel">Abbrechen</string>
@@ -301,6 +302,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="save">Speichern</string>
     <string name="saved_fmt">✅ „%1$s“ gespeichert – %2$s Fragen</string>
     <string name="scan_qr">QR-Code scannen (von anderem Gerät)</string>
+    <string name="scoring_hint">Punkte = % richtige (0–100, egal wie groß das Set) + Zeitbonus (bis 20, je schneller).</string>
     <string name="scroll_more_cd">Frage ist länger – nach unten scrollen</string>
     <string name="selected_cd">ausgewählt</string>
     <string name="selfcheck_almost">🤏 Fast richtig</string>

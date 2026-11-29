@@ -232,7 +232,9 @@ interface QuizDao {
     /** Arcade leaderboard: points = sum of correct answers, sorted desc. */
     @Query(
         "SELECT p.id AS profileId, p.name AS name, " +
-            "COALESCE(SUM(s.correct), 0) AS points, COUNT(s.id) AS rounds " +
+            "COALESCE(SUM(CAST(s.correct AS REAL) * 100 / s.total + (20 - MIN(s.avgAnswerMs / 1000.0, 20) * 2)), 0) AS points, " +
+            "COUNT(s.id) AS rounds, " +
+            "COALESCE(MAX(CAST(s.correct AS REAL) * 100 / s.total), 0) AS bestPct " +
             "FROM profiles p LEFT JOIN round_scores s ON s.profileId = p.id " +
             "GROUP BY p.id ORDER BY points DESC, p.createdAt ASC"
     )

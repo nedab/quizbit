@@ -10,10 +10,10 @@ class LeaderboardTest {
     @Test
     fun `top 3 bekommen Medaillen`() {
         val rows = listOf(
-            LeaderboardRow("a", "Anna", 30, 5),
-            LeaderboardRow("b", "Ben", 20, 4),
-            LeaderboardRow("c", "Clara", 10, 2),
-            LeaderboardRow("d", "Dan", 5, 1),
+            LeaderboardRow("a", "Anna", 30, 5, 100),
+            LeaderboardRow("b", "Ben", 20, 4, 80),
+            LeaderboardRow("c", "Clara", 10, 2, 70),
+            LeaderboardRow("d", "Dan", 5, 1, 50),
         )
         val ranked = rankLeaderboard(rows)
         assertEquals("🥇", ranked[0].medal)
@@ -25,9 +25,9 @@ class LeaderboardTest {
     @Test
     fun `gleichstand teilt sich den rang`() {
         val rows = listOf(
-            LeaderboardRow("a", "Anna", 20, 3),
-            LeaderboardRow("b", "Ben", 20, 3),
-            LeaderboardRow("c", "Clara", 10, 1),
+            LeaderboardRow("a", "Anna", 20, 3, 90),
+            LeaderboardRow("b", "Ben", 20, 3, 90),
+            LeaderboardRow("c", "Clara", 10, 1, 60),
         )
         val ranked = rankLeaderboard(rows)
         assertEquals(1, ranked[0].rank)

@@ -145,13 +145,15 @@ data class RoundScoreEntity(
     val setName: String,
     val correct: Int,
     val total: Int,
+    val avgAnswerMs: Long,   // für den Zeitbonus (User 2026-11-29)
     val at: Long,
 )
 
-/** One leaderboard row: profile + points (sum of correct answers) + rounds played. */
+/** One leaderboard row: profile + points (sum of round scores) + rounds + best accuracy %. */
 data class LeaderboardRow(
     val profileId: String,
     val name: String,
     val points: Int,
     val rounds: Int,
+    val bestPct: Int,
 )

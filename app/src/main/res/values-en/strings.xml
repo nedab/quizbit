@@ -69,6 +69,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="badges_title">Badges</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
+    <string name="best_pct">Best accuracy: %1$d%%</string>
     <string name="camera_active">Camera active – hold a QR code in front of it</string>
     <string name="camera_permission_needed">Camera permission needed to scan QR codes.</string>
     <string name="cancel">Cancel</string>
@@ -301,6 +302,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="save">Save</string>
     <string name="saved_fmt">✅ &quot;%1$s&quot; saved – %2$s questions</string>
     <string name="scan_qr">Scan QR code (from another device)</string>
+    <string name="scoring_hint">Points = % correct (0–100, no matter the set size) + speed bonus (up to 20, the faster the better).</string>
     <string name="scroll_more_cd">Question continues – scroll down</string>
     <string name="selected_cd">selected</string>
     <string name="selfcheck_almost">🤏 Almost right</string>

@@ -106,6 +106,7 @@ fun ProfilesScreen(
 
             // arcade leaderboard
             Text(stringResource(R.string.leaderboard), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.scoring_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (state.leaderboard.isEmpty()) {
                 Text(stringResource(R.string.profile_empty))
             } else {
@@ -128,7 +129,7 @@ fun ProfilesScreen(
                                 Column(modifier = Modifier.weight(3f)) {
                                     Text(entry.row.name, style = MaterialTheme.typography.bodyLarge)
                                     Text(
-                                        stringResource(R.string.points, entry.row.points) + " · " + stringResource(R.string.rounds, entry.row.rounds),
+                                        stringResource(R.string.points, entry.row.points) + " · " + stringResource(R.string.rounds, entry.row.rounds) + " · " + stringResource(R.string.best_pct, entry.row.bestPct),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

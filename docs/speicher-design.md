@@ -275,8 +275,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Optionen werden im Quiz eh gemischt. Share-Card neu: immer hell, weiße Karte, großer Pokal, Score, Streak, Badges, Link.
   - [x] **Gäste + Arcade-Rangliste (2026-11-29, lokal, ungepusht):** Room v4 (`profiles` + `round_scores`),
     Menü „Gäste & Rangliste“ (hinzufügen/umschalten/löschen mit Confirm), Rangliste mit 🥇🥈🥉 + Punkten/Runden,
-    Punkte = richtige Antworten pro Runde des aktiven Gasts (QuizViewModel speichert beim Rundenende).
-    2 Ranglisten-Tests. Titel in der TopBar jetzt klein (titleMedium) – Home bleibt schlank.
+    Punkte pro Runde = **Genauigkeit % (0–100, setgrößen-unabhängig) + Zeitbonus (0–20, schneller = mehr)**
+    (`roundScore`, 3 Tests) – eine Rangliste für ALLE Sets. Rangliste zeigt Punkte, Runden, beste Quote. Titel in der TopBar jetzt klein (titleMedium) – Home bleibt schlank.
   - [x] **„Mehr Fragen …“-Screen (2026-11-29, lokal, ungepusht):** eigener Screen (Quellen → Kategorien → Sets →
     Download), unsere GitHub-Quelle + eigene raw-GitHub-Quellen (URL validiert, DataStore, entfernbar),
     Zustimmung vor erstem Laden. Alter Popup-Dialog entfernt.

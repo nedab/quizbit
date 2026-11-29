@@ -304,7 +304,7 @@ class QuizRepository @Inject constructor(
     fun observeLeaderboard(): Flow<List<LeaderboardRow>> = dao.observeLeaderboard()
 
     /** Records a finished round for the active profile (leaderboard points). */
-    suspend fun recordRoundScore(setName: String, correct: Int, total: Int) {
+    suspend fun recordRoundScore(setName: String, correct: Int, total: Int, avgAnswerMs: Long = 0) {
         val profileId = settingsRepository.activeProfileId.first() ?: return
         dao.insertRoundScore(
             RoundScoreEntity(
@@ -313,6 +313,7 @@ class QuizRepository @Inject constructor(
                 setName = setName,
                 correct = correct,
                 total = total,
+                avgAnswerMs = avgAnswerMs,
                 at = System.currentTimeMillis(),
             )
         )

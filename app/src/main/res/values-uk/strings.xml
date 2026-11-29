@@ -69,6 +69,7 @@
     <string name="badges_title">Нагороди</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
+    <string name="best_pct">Найкраща точність: %1$d%%</string>
     <string name="camera_active">Камера активна – наведіть QR-код</string>
     <string name="camera_permission_needed">Потрібен дозвіл на камеру, щоб сканувати QR-коди.</string>
     <string name="cancel">Скасувати</string>
@@ -301,6 +302,7 @@
     <string name="save">Зберегти</string>
     <string name="saved_fmt">✅ «%1$s» збережено – %2$s запитань</string>
     <string name="scan_qr">Сканувати QR-код (з іншого пристрою)</string>
+    <string name="scoring_hint">Бали = % правильних (0–100, незалежно від розміру набору) + бонус за швидкість (до 20).</string>
     <string name="scroll_more_cd">Запитання довше — гортайте вниз</string>
     <string name="selected_cd">вибрано</string>
     <string name="selfcheck_almost">🤏 Майже правильно</string>
