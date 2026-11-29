@@ -189,7 +189,7 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] **Flow/Streak (2026-11-27):** „Heute lernen"-Direkteinstieg + 🔥 Streak auf Start-Screen +
     Button-Press-Animation. Anti-Farming: Streak zählt nur bei Fragen unter L4; Set-Detail zeigt
     „alle L4 → zählt nicht mehr zum Streak“. Tests: 54/54 grün.
-  - [ ] **Feature: Transfer auf anderes Gerät (AirDrop-ähnlich) – Stufenplan (User-Idee 2026-11-27, Recherche siehe JOURNAL):**
+  - [x] **Transfer aufs andere Gerät (Stufenplan):** Stufe 0 (Datei-Share) + Stufe 1 (QR) fertig; Stufe 2 (LAN) verworfen.
     - [x] **Stufe 0 – fertig:** Export als CSV/MD-Datei via ShareSheet → Quick Share (Nearby Share), WhatsApp,
       E-Mail … erscheint automatisch im System-ShareSheet, **keine Permissions nötig**; Empfänger lädt per SAF
       oder „Text einfügen“. Nearby Connections API (play-services-nearby) ist proprietär → gegen GPL-Regel, nein.
@@ -257,16 +257,11 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Timeouts + Size-Caps, Path-Safety im Parser, 3 Tests. Separates Repo verlinkt (READMEs + Repo-Metadata).
   - [x] **Rundengröße wählbar (2026-11-28):** 5/10/20 Fragen als Segment-Chips in Settings (Shading = aktiv),
     persistiert; `startRound(size)` + Rotation füllt kleine Sets auf Rundengröße (2 Tests).
-  - [ ] **TODO Design (User 2026-11-28):** Level-Chips als vertikaler Statusbalken (Höhe ~ Fragenanzahl);
-    Share-Card als Jahrmarkt-Rahmen mit Selfie-Ausschnitt (motivierend).
+  - [x] **Design (2026-11-29, lokal):** Level-Chips als vertikale Balken (Höhe ∝ Anzahl); Share-Card mit Selfie-Rahmen.
   - [x] **BUG Rundenende (User 2026-11-29):** „Zur Auswertung“ nach letzter Frage – Logik per Test abgesichert
     (endet exakt nach letzter Frage, Doppel-Tap schadet nicht via `finished`-Guard).
   - [x] **BUG Online-Import-Crash** gefixt (Separator-Bug, siehe oben).
-  - [ ] **BUG (User 2026-11-28, nicht sofort fixen):** Nach dem Laden eines Online-Sets (z. B. „Irregular Verbs"
-    aus quizbit-sets) stürzt die App ab oder minimiert sich – erwartet: Liste bleibt offen/aktualisiert + Snackbar.
-    Verdacht: `importOnlineSet` in SettingsViewModel → Snackbar-Launch im Dialog-Kontext oder State-Update nach
-    Dialog-Dismiss; außerdem Liste wird nach Import nicht neu geladen. Reproduzieren: Settings → Online-Sets →
-    „English: Irregular Verbs“ laden.
+  - [x] **BUG Online-Import-Crash (2026-11-29 gefixt):** Separator-Bug (Set-Name mit „:“) + Liste lädt nach Import neu.
   - [x] **Import resistenter (2026-11-28):** Binary (NUL/�-Anteil) + HTML/SVG/XML/Doctype werden vor dem Parsen
     mit Klartext-Fehler abgelehnt + Test. Crash beim Online-Set-Import gefixt (Set-Name mit „:“ splittete den
     Result-String → NumberFormatException; jetzt \n-Separator + Liste lädt nach Import neu).
@@ -286,9 +281,7 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     (sprachen/englisch, sprachen/franzoesisch, hobbys mit 6 Sets: Fußball/Gaming/Musik/Kochen/Autos/Reisen), CONTRIBUTING.md
     mit Anleitung „Sets teilen“ (ich pflege das Repo). App zeigt Unterkategorie als Label. Set-Namen ohne Sprachpräfix.
     Level-Chips jetzt vertikale Balken (Höhe ∝ Fragenanzahl). Share-Card mit optionalem Selfie im Rahmen.
-  - [ ] **Bug-Report nur über GitHub-Issues (User 2026-11-29: Nebenprojekt, keine Mails/Support an den Nutzer!):**
-    In-App „Bug melden“ → Link auf `github.com/nedab/quizbit/issues/new` (oder Vorlage in Zwischenablage ohne Empfänger).
-    Nie mailto an den Maintainer. Agents wertet Issues aus.
+  - [x] **Bug-Report (2026-11-29, lokal):** Über-Dialog → GitHub-Issues-Link + kopierbare Vorlage (nie mailto).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün
