@@ -8,6 +8,7 @@ import com.nedab.quizbit.data.QuizRepository
 import com.nedab.quizbit.data.RemoteSets
 import com.nedab.quizbit.data.RemoteSets.RemoteSet
 import com.nedab.quizbit.data.SettingsRepository
+import com.nedab.quizbit.data.SimpleJson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,6 +32,7 @@ data class SettingsUiState(
     val onlineSets: List<RemoteSet> = emptyList(), // null = nicht geladen
     val onlineLoading: Boolean = false,
     val onlineError: String? = null,
+    val updateState: String? = null, // null | checking | latest:vX | new:vX | error
 )
 
 /**
@@ -93,6 +95,28 @@ class SettingsViewModel @Inject constructor(
             settingsRepository.setReminderEnabled(enabled)
         }
     }
+
+    /**
+     * Manuelle Update-Prüfung (nur auf Knopfdruck, nie automatisch!): vergleicht die lokale
+     * versionName mit dem neuesten GitHub-Release-Tag. Ergebnis in [updateState].
+     */
+    fun checkForUpdates(currentVersion: String) {
+        viewModelScope.launch(ioDispatcher) {
+            _uiState.update { it.copy(updateState = "checking") }
+            try {
+                val json = RemoteSets.fetchText(
+                    "https://api.github.com/repos/nedab/quizbit/releases/latest", 64 * 1024,
+                )
+                val root = SimpleJson.parse(json) as? Map<*, *> ?: error("bad json")
+                val tag = root["tag_name"]?.toString()?.removePrefix("v") ?: error("no tag")
+                _uiState.update { it.copy(updateState = if (tag == currentVersion) "latest:$tag" else if (tag > currentVersion) "new:$tag" else "latest:$tag") }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(updateState = "error") }
+            }
+        }
+    }
+
+    fun consumeUpdateState() { _uiState.update { it.copy(updateState = null) } }
 
     /** Exportiert ALLE Sets als ZIP in den Cache (Backup/Weitergabe). */
     suspend fun exportAllBackup(context: android.content.Context): java.io.File =

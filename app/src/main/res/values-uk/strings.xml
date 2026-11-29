@@ -111,6 +111,7 @@
     <string name="cat_sources">Усі категорії</string>
     <string name="cat_sprachen">Мови</string>
     <string name="categories">Категорії</string>
+    <string name="check_updates">🔄 Перевірити оновлення</string>
     <string name="choose_levels">Які рівні видалити?</string>
     <string name="code_x_of_y">Код %1$s з %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -434,6 +435,11 @@
     <string name="to_summary">До результатів ➜</string>
     <string name="today_learn">Вчити сьогодні: %1$s (%2$s запитань)</string>
     <string name="today_learn_btn">▶ Вчити сьогодні: %1$s (%2$s запитань)</string>
+    <string name="update_available">🆕 Доступна нова версія %1$s! (у вас %2$s) — завантаження: GitHub releases</string>
+    <string name="update_checking">Перевірка …</string>
+    <string name="update_error">Помилка перевірки (офлайн?).</string>
+    <string name="update_latest">✅ У вас остання версія (%1$s).</string>
+    <string name="update_open">📥 Відкрити реліз</string>
     <string name="version_build">Версія %1$s · збірка %2$s</string>
     <string name="vorschau">Vorschau</string>
     <string name="vorschau_2">Vorschau</string>

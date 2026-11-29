@@ -315,6 +315,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Sprachpräfix, Fairness-Shuffle; SampleSets.kt + QR-Tests aktualisiert. 94/94 grün.
   - [x] **Ergebnis-Teilen vereinfacht (2026-11-29, lokal):** kein PNG/Selfie mehr (war buggy) – nur Text-Share mit 🏆-Icon,
     Punkten, Prozent + **Zeitstempel (Datum+Uhrzeit) als Authentizitäts-Beweis**. ShareCardRenderer entfernt (toter Code).
+  - [x] **Manuelle Update-Prüfung (2026-11-29, lokal):** Menü unten bei Version: „🔄 Nach Updates suchen“ – nur auf Knopfdruck
+    (nie automatisch), vergleicht versionName mit neuestem GitHub-Release-Tag, zeigt Ergebnis + Release-Link. Online-Zustimmung nötig.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

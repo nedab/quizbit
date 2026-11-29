@@ -79,6 +79,7 @@ fun SettingsScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val currentVersionName = remember { packageVersion(context).first }
     var showAbout by remember { mutableStateOf(false) }
     var showLinkQr by remember { mutableStateOf(false) }
     var showCsvHelp by remember { mutableStateOf(false) }
@@ -330,6 +331,36 @@ fun SettingsScreen(
                             )
                         },
                     )
+                }
+            }
+
+            // manuelle Update-Prüfung (nie automatisch; braucht die Online-Zustimmung von „Mehr Fragen …“)
+            AppOutlinedButton(
+                text = stringResource(R.string.check_updates),
+                onClick = {
+                    if (state.onlineSetsConsent) viewModel.checkForUpdates(currentVersionName)
+                    else showOnlineConsent = true // gleiche Zustimmung wie für Online-Sets
+                },
+                icon = painterResource(R.drawable.ic_language),
+            )
+            when (val us = state.updateState) {
+                "checking" -> Text(stringResource(R.string.update_checking), style = MaterialTheme.typography.bodySmall)
+                "error" -> Text(stringResource(R.string.update_error), style = MaterialTheme.typography.bodySmall, color = LocalExtendedColors.current.error)
+                null -> {}
+                else -> {
+                    val tag = us.substringAfter(':')
+                    if (us.startsWith("new")) {
+                        Text(stringResource(R.string.update_available, tag, currentVersionName), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        TextButton(onClick = {
+                            runCatching {
+                                context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                    android.net.Uri.parse("https://github.com/nedab/quizbit/releases/latest")))
+                            }
+                            viewModel.consumeUpdateState()
+                        }) { Text(stringResource(R.string.update_open)) }
+                    } else {
+                        Text(stringResource(R.string.update_latest, tag), style = MaterialTheme.typography.bodySmall, color = LocalExtendedColors.current.success)
+                    }
                 }
             }
 

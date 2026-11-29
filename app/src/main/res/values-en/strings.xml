@@ -111,6 +111,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="cat_sources">All categories</string>
     <string name="cat_sprachen">Languages</string>
     <string name="categories">Categories</string>
+    <string name="check_updates">🔄 Check for updates</string>
     <string name="choose_levels">Delete which levels?</string>
     <string name="code_x_of_y">Code %1$s of %2$s</string>
     <string name="collection_badge">%1$s</string>
@@ -434,6 +435,11 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="to_summary">To results ➜</string>
     <string name="today_learn">Learn today: %1$s (%2$s questions)</string>
     <string name="today_learn_btn">▶ Learn today: %1$s (%2$s questions)</string>
+    <string name="update_available">🆕 New version %1$s available! (you have %2$s) – download: GitHub releases</string>
+    <string name="update_checking">Checking …</string>
+    <string name="update_error">Update check failed (offline?).</string>
+    <string name="update_latest">✅ You have the latest version (%1$s).</string>
+    <string name="update_open">📥 Open release</string>
     <string name="version_build">Version %1$s · Build %2$s</string>
     <string name="vorschau">Vorschau</string>
     <string name="vorschau_2">Vorschau</string>
