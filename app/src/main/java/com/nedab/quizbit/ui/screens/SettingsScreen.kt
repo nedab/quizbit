@@ -176,7 +176,7 @@ fun SettingsScreen(
                 onClick = {
                     scope.launch {
                         // App-Icon als Bild + Text mit Link darunter (User 2026-11-29)
-                        val icon = android.graphics.BitmapFactory.decodeResource(context.resources, R.mipmap.ic_launcher)
+                        val icon = android.graphics.BitmapFactory.decodeResource(context.resources, R.drawable.ic_share_icon) // 1024px für WhatsApp-Status u. a.
                         val dir = java.io.File(context.cacheDir, "share").apply { mkdirs() }
                         val iconFile = java.io.File(dir, "quizbit-icon.png")
                         iconFile.outputStream().use { icon.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
