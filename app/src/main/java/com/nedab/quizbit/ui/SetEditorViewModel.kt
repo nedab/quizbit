@@ -116,6 +116,13 @@ class SetEditorViewModel @Inject constructor(
     }
 
     /** Saves the set. Invalid questions (empty text / < 2 options) are discarded with a note. */
+    /** Löscht das Set komplett (nur beim Bearbeiten); true = gelöscht. */
+    suspend fun deleteWholeSet(): Boolean {
+        val id = _uiState.value.setId ?: return false
+        repository.deleteSet(id)
+        return true
+    }
+
     fun save() {
         val state = _uiState.value
         viewModelScope.launch(ioDispatcher) {

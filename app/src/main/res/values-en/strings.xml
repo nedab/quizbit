@@ -151,12 +151,14 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="delete_set">Delete set …</string>
     <string name="delete_set_btn">🗑️ Delete set …</string>
     <string name="delete_set_confirm">Really delete &quot;%1$s&quot;? This cannot be undone.</string>
+    <string name="delete_set_editor">🗑️ Delete set</string>
     <string name="delete_whole_set">Delete whole set</string>
     <string name="deleted_fmt">🗑️ &quot;%1$s&quot; deleted</string>
     <string name="download">Download</string>
     <string name="edit_set">Edit set</string>
     <string name="edit_set_title">Edit set</string>
     <string name="editor_correct_hint">First option (A ✓) is the correct answer – gets shuffled in the quiz</string>
+    <string name="editor_delete_confirm">Really delete set “%1$s”? This cannot be undone.</string>
     <string name="empty_collections">No collections yet. Create one below.</string>
     <string name="empty_sets_home">No sets yet. Load a CSV file or use the sample questions.</string>
     <string name="empty_sets_overview">No sets yet. Create one or load a file.</string>
@@ -191,6 +193,9 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="importieren_2">Importieren</string>
     <string name="importieren_3">Import</string>
     <string name="importieren_4">Import</string>
+    <string name="index_refreshed">Updated: %1$s</string>
+    <string name="index_stand">As of: %1$s</string>
+    <string name="index_stand_unknown">unknown</string>
     <string name="keine_sammlung">Keine Sammlung</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>

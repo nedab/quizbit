@@ -120,6 +120,13 @@ fun MoreQuestionsScreen(
                     val src = state.selectedSource!!
                     TextButton(onClick = { viewModel.backToSources() }) { Text("‹ $sourcesLabel") }
                     Text(src.name, style = MaterialTheme.typography.titleMedium)
+                    // Stand des Index (Datum) – lohnt sich eine erneute Suche?
+                    val stand = state.indexStand
+                    Text(
+                        stringResource(R.string.index_stand, formatStand(stand)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     // Suchfeld: filtert alle Sets der Quelle (Name/Sprache), dann flache Liste
                     OutlinedTextField(
                         value = query,
@@ -370,4 +377,12 @@ private fun categoryLabel(slug: String): String {
     "franzoesisch" -> stringResource(R.string.cat_franzoesisch)
     else -> stringResource(R.string.cat_sonstiges)
     }
+}
+
+/** "lastModified|fetchedAtMs" -> menschenlesbares Datum (oder "unbekannt"). */
+private fun formatStand(stand: String?): String {
+    if (stand.isNullOrBlank()) return "unbekannt"
+    val fetchedAt = stand.substringAfter('|').toLongOrNull() ?: return stand.substringBefore('|')
+    val d = java.util.Date(fetchedAt)
+    return java.text.SimpleDateFormat("dd.MM.yyyy HH:mm", java.util.Locale.getDefault()).format(d)
 }

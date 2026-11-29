@@ -151,12 +151,14 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="delete_set">Set löschen …</string>
     <string name="delete_set_btn">🗑️ Set löschen …</string>
     <string name="delete_set_confirm">„%1$s“ wirklich entfernen? Das kann nicht rückgängig gemacht werden.</string>
+    <string name="delete_set_editor">🗑️ Set löschen</string>
     <string name="delete_whole_set">Ganzes Set löschen</string>
     <string name="deleted_fmt">🗑️ „%1$s“ gelöscht</string>
     <string name="download">Herunterladen</string>
     <string name="edit_set">Set bearbeiten</string>
     <string name="edit_set_title">Set bearbeiten</string>
     <string name="editor_correct_hint">Erste Option (A ✓) ist die richtige Antwort – wird im Quiz gemischt</string>
+    <string name="editor_delete_confirm">Set „%1$s“ wirklich löschen? Das kann nicht rückgängig gemacht werden.</string>
     <string name="empty_collections">Noch keine Sammlungen. Lege unten eine an.</string>
     <string name="empty_sets_home">Noch keine Sets. Lade eine CSV-Datei oder nimm die Beispielfragen.</string>
     <string name="empty_sets_overview">Noch keine Sets. Erstelle eines oder lade eine Datei.</string>
@@ -191,6 +193,9 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="importieren_2">Importieren</string>
     <string name="importieren_3">Importieren</string>
     <string name="importieren_4">Importieren</string>
+    <string name="index_refreshed">Aktualisiert: %1$s</string>
+    <string name="index_stand">Stand: %1$s</string>
+    <string name="index_stand_unknown">unbekannt</string>
     <string name="keine_sammlung">Keine Sammlung</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>

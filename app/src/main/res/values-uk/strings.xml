@@ -151,12 +151,14 @@
     <string name="delete_set">Видалити набір …</string>
     <string name="delete_set_btn">🗑️ Видалити набір …</string>
     <string name="delete_set_confirm">Дійсно видалити «%1$s»? Це не можна скасувати.</string>
+    <string name="delete_set_editor">🗑️ Видалити набір</string>
     <string name="delete_whole_set">Видалити весь набір</string>
     <string name="deleted_fmt">🗑️ «%1$s» видалено</string>
     <string name="download">Завантажити</string>
     <string name="edit_set">Редагувати набір</string>
     <string name="edit_set_title">Редагувати набір</string>
     <string name="editor_correct_hint">Перша опція (A ✓) — правильна відповідь — у вікторині перемішується</string>
+    <string name="editor_delete_confirm">Видалити набір «%1$s»? Це не можна скасувати.</string>
     <string name="empty_collections">Ще немає колекцій. Створіть одну нижче.</string>
     <string name="empty_sets_home">Ще немає наборів. Завантаж CSV-файл або скористайся прикладами.</string>
     <string name="empty_sets_overview">Ще немає наборів. Створіть один або завантажте файл.</string>
@@ -191,6 +193,9 @@
     <string name="importieren_2">Importieren</string>
     <string name="importieren_3">Importieren</string>
     <string name="importieren_4">Importieren</string>
+    <string name="index_refreshed">Оновлено: %1$s</string>
+    <string name="index_stand">Стан: %1$s</string>
+    <string name="index_stand_unknown">невідомо</string>
     <string name="keine_sammlung">Keine Sammlung</string>
     <string name="keine_sammlung_2">Keine Sammlung</string>
     <string name="lade">Lade …</string>

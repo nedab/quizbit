@@ -34,6 +34,12 @@ object SimpleJson {
         return v.filterIsInstance<String>()
     }
 
+    /** Serializes a string map as a JSON object (correct escaping). */
+    fun writeMap(map: Map<String, Any>): String {
+        fun esc(v: String) = v.replace("\\", "\\\\").replace("\"", "\\\"")
+        return map.entries.joinToString(",", "{", "}") { (k, v) -> "\"${esc(k)}\":${if (v is Number || v is Boolean) v else "\"${esc(v.toString())}\""}" }
+    }
+
     private fun escape(s: String): String = buildString(s.length + 2) {
         append('"')
         for (c in s) {

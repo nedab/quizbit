@@ -22,6 +22,9 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,6 +65,7 @@ fun SetEditorScreen(
     val okLabel = stringResource(R.string.ok)
     val errorFmt = stringResource(R.string.error_fmt)
 
+    var showDelete by remember { mutableStateOf(false) }
     LaunchedEffect(setId) { viewModel.load(setId) }
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
@@ -81,6 +85,12 @@ fun SetEditorScreen(
                 title = if (setId == null) stringResource(R.string.new_set_editor) else stringResource(R.string.edit_set_title),
                 onBack = onBack,
                 actions = {
+                    if (setId != null) {
+                        // Löschen direkt im Editor möglich (User 2026-11-29: nicht nur ganz unten im Set-Detail)
+                        IconButton(onClick = { showDelete = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Icon(painterResource(R.drawable.ic_delete), contentDescription = stringResource(R.string.delete_set_editor), tint = MaterialTheme.colorScheme.onPrimary)
+                        }
+                    }
                     TextButton(onClick = { viewModel.save() }, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.save), color = MaterialTheme.colorScheme.onPrimary)
                     }
@@ -170,5 +180,25 @@ fun SetEditorScreen(
                 }
             }
         }
+    }
+
+    // Sicherheitsabfrage vor dem Löschen (nur beim Bearbeiten eines vorhandenen Sets)
+    if (showDelete && setId != null) {
+        AlertDialog(
+            onDismissRequest = { showDelete = false },
+            title = { Text(stringResource(R.string.delete_set_editor)) },
+            text = { Text(stringResource(R.string.editor_delete_confirm, state.name.ifBlank { "?" })) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDelete = false
+                    scope.launch {
+                        if (viewModel.deleteWholeSet()) onBack()
+                    }
+                }) { Text(stringResource(R.string.delete), color = LocalExtendedColors.current.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDelete = false }) { Text(stringResource(R.string.abbrechen)) }
+            },
+        )
     }
 }

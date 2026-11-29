@@ -51,6 +51,7 @@ class SettingsRepository @Inject constructor(
     private val KEY_CUSTOM_SOURCES = androidx.datastore.preferences.core.stringSetPreferencesKey("custom_sources")
     private val KEY_ACTIVE_PROFILE = androidx.datastore.preferences.core.stringPreferencesKey("active_profile")
     private val KEY_ROUND_PROGRESS = androidx.datastore.preferences.core.stringPreferencesKey("round_progress")
+    private val KEY_INDEX_STAND = androidx.datastore.preferences.core.stringPreferencesKey("index_stand") // JSON: {baseUrl: "lastModified|fetchedAt"}
         private val KEY_SAMPLES_LOADED = androidx.datastore.preferences.core.booleanPreferencesKey("samples_loaded")
 
         /** Key for "today"/"yesterday" (year+day) – java.time needs API 26+, so Calendar. */
@@ -106,6 +107,26 @@ class SettingsRepository @Inject constructor(
     /** Sets the round size (persisted). */
     suspend fun setRoundSize(size: Int) {
         dataStore.edit { it[KEY_ROUND_SIZE] = size.coerceIn(ROUND_SIZE_OPTIONS.min(), ROUND_SIZE_OPTIONS.max()) }
+    }
+
+    /** Index stand per source baseUrl: JSON map baseUrl -> "lastModified|fetchedAtMs". */
+    val indexStand: Flow<Map<String, String>> = dataStore.data.map { prefs ->
+        (prefs[KEY_INDEX_STAND] ?: "{}").let { json ->
+            runCatching {
+                val m = com.nedab.quizbit.data.SimpleJson.parse(json) as? Map<*, *> ?: emptyMap<String, Any>()
+                m.entries.associate { (k, v) -> k.toString() to v.toString() }
+            }.getOrElse { emptyMap() }
+        }
+    }
+
+    /** Stores the index stand for a source (lastModified header + fetch time). */
+    suspend fun setIndexStand(baseUrl: String, lastModified: String?, fetchedAtMs: Long) {
+        dataStore.edit { prefs ->
+            val cur = prefs[KEY_INDEX_STAND] ?: "{}"
+            val m = runCatching { com.nedab.quizbit.data.SimpleJson.parse(cur) as? MutableMap<String, Any> }.getOrNull() ?: mutableMapOf()
+            m[baseUrl] = "${lastModified ?: "?"}|$fetchedAtMs"
+            prefs[KEY_INDEX_STAND] = com.nedab.quizbit.data.SimpleJson.writeMap(m)
+        }
     }
 
     /** Saved (paused) round progress as JSON, or null. Resume across days; scoring only on finish (User 2026-11-29). */

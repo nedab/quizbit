@@ -29,6 +29,7 @@ data class MoreQuestionsUiState(
     val sets: List<RemoteSet> = emptyList(),   // sets of the selected source
     val selectedCategory: String? = null,
     val loading: Boolean = false,
+    val indexStand: String? = null, // "lastModified|fetchedAtMs" of the current source
     val downloadProgress: String? = null,   // "3/8" while an ordered category download runs
     val downloadDone: String? = null,
     val error: String? = null,
@@ -61,13 +62,18 @@ class MoreQuestionsViewModel @Inject constructor(
         }
     }
 
-    /** Loads the index of [source] and selects it. */
+    /** Loads the index of [source] and selects it; also restores the known "Stand" (date) from the DataStore. */
     fun selectSource(source: Source) {
         _uiState.update { it.copy(selectedSource = source, selectedCategory = null, loading = true, error = null) }
         viewModelScope.launch(ioDispatcher) {
+            val stand = settingsRepository.indexStand.first()[source.baseUrl]
+            _uiState.update { it.copy(indexStand = stand) }
+        }
+        viewModelScope.launch(ioDispatcher) {
             try {
-                val json = RemoteSets.fetchText(RemoteSets.indexUrl(source.baseUrl), RemoteSets.MAX_INDEX_BYTES)
-                _uiState.update { it.copy(sets = RemoteSets.parseIndex(json), loading = false) }
+                val fetched = RemoteSets.fetchIndex(RemoteSets.indexUrl(source.baseUrl))
+                settingsRepository.setIndexStand(source.baseUrl, fetched.lastModified, System.currentTimeMillis())
+                _uiState.update { it.copy(sets = RemoteSets.parseIndex(fetched.body), loading = false) }
             } catch (e: Exception) {
                 _uiState.update { it.copy(loading = false, error = e.message ?: "error") }
             }

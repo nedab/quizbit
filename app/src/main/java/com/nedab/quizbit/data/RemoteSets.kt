@@ -52,6 +52,21 @@ object RemoteSets {
         }
     }
 
+    /** Result of an index fetch: body + HTTP Last-Modified (for the "Stand" display). */
+    data class IndexFetch(val body: String, val lastModified: String?)
+
+    /** Fetches the index and returns body + Last-Modified header (null if absent). */
+    @Throws(Exception::class)
+    fun fetchIndex(url: String): IndexFetch {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 10_000
+            readTimeout = 15_000
+            setRequestProperty("User-Agent", "QuizBit/${BuildConfigSafe.version}")
+        }
+        val lastMod = conn.getHeaderField("Last-Modified")
+        return IndexFetch(fetchText(url, MAX_INDEX_BYTES), lastMod)
+    }
+
     /** Fetches [url] as UTF-8 text with timeouts and a byte cap. Throws on any failure. */
     @Throws(Exception::class)
     fun fetchText(url: String, maxBytes: Int): String {

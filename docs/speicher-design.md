@@ -305,6 +305,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Tablet zweispaltig ab 700 dp (Breite voll genutzt).
   - [x] **Icon & Tablet (2026-11-29, lokal):** Download-Symbol = Tabler „download“ (Pfeil in Ablage) mit abgehobenem Kreis-Hintergrund
     (primaryContainer) in der Set-Liste; Tablet-Hochformat nutzt volle Breite bis 700 dp (statt hart bei 600 gedeckelt).
+  - [x] **Stand-Datum + Editor-Löschen (2026-11-29, lokal):** „Mehr Fragen …“ zeigt pro Quelle den Index-Stand (HTTP Last-Modified,
+    lokal gecacht: „Stand: 29.11.2026 16:51“); Set-Editor hat Löschen-Button (mit Confirm) direkt in der TopBar.
+    Sets-Repo: ALLE 67 Sets jetzt im Schema `thema__qN__vV__level.csv` (Fairness-geänderte = v2), gepusht `3138bbc`.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün
