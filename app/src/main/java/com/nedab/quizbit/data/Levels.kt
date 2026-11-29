@@ -11,7 +11,7 @@ package com.nedab.quizbit.data
 const val LEVEL_COUNT = 5
 
 /** Selectable round sizes (settings) – rounds always fill up to this size (rotation). */
-val ROUND_SIZE_OPTIONS = listOf(5, 10, 20)
+val ROUND_SIZE_OPTIONS = listOf(3, 5, 10, 20) // 3 = Mikro-Runde (User 2026-11-29)
 
 /** How many questions a round (session) contains (microlearning: short). */
 const val ROUND_SIZE = 10

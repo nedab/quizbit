@@ -61,7 +61,7 @@ import kotlinx.coroutines.launch
 fun SetDetailScreen(
     setId: String,
     onBack: () -> Unit,
-    onStartQuiz: (onlyDue: Boolean, selfCheck: Boolean) -> Unit,
+    onStartQuiz: (onlyDue: Boolean, selfCheck: Boolean, wrongOnly: Boolean) -> Unit,
     onShowQr: (setName: String) -> Unit,
     onShowLevels: () -> Unit,
     viewModel: SetDetailViewModel = hiltViewModel(),
@@ -124,14 +124,14 @@ fun SetDetailScreen(
             Spacer(Modifier.height(8.dp))
             AppButton(
                 text = stringResource(R.string.start_quiz_all),
-                onClick = { onStartQuiz(false, false) },
+                onClick = { onStartQuiz(false, false, false) },
                 icon = painterResource(R.drawable.ic_play),
                 enabled = state.questionCount > 0,
             )
             // self-check: no options, reveal answer and grade yourself (honest learning without pressure)
             AppOutlinedButton(
                 text = stringResource(R.string.selfcheck_start),
-                onClick = { onStartQuiz(false, true) },
+                onClick = { onStartQuiz(false, true, false) },
                 icon = painterResource(R.drawable.ic_check),
                 enabled = state.questionCount > 0,
             )
@@ -139,10 +139,19 @@ fun SetDetailScreen(
             val dueCount = (0..1).sumOf { state.levelCounts[it] ?: 0 }
             AppOutlinedButton(
                 text = stringResource(R.string.start_quiz_due, dueCount),
-                onClick = { onStartQuiz(true, false) },
+                onClick = { onStartQuiz(true, false, false) },
                 icon = painterResource(R.drawable.ic_flame),
                 enabled = dueCount > 0,
             )
+            // Fehler wiederholen: nur Fragen, die zuletzt falsch beantwortet wurden
+            if (state.wrongCount > 0) {
+                AppOutlinedButton(
+                    text = stringResource(R.string.wrong_repeat, state.wrongCount),
+                    onClick = { onStartQuiz(false, false, true) },
+                    icon = painterResource(R.drawable.ic_delete),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalExtendedColors.current.error),
+                )
+            }
             AppOutlinedButton(
                 text = stringResource(R.string.levels_questions),
                 onClick = onShowLevels,

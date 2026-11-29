@@ -294,6 +294,11 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Home-Karussell zeigt nur Top 5 (zuletzt genutzt zuerst), Rest über Übersicht.
   - [x] **Menü umsortiert (2026-11-29, lokal):** häufig genutzt oben – Mehr Fragen …, Gäste & Rangliste, CSV-Vorlage, Teilen & Links;
     Design unten (Darstellung, Farbe, Rundengröße, Erinnerung, Badges, Über, Version).
+  - [x] **Lokale Optimierungen (2026-11-29, lokal, ungepusht):** Statistik-Screen (Antworten-pro-Tag-Balken via Canvas,
+    global + pro Gast aus round_scores, 2 Tests); „Fehler wiederholen“ pro Set (lastCorrect=false); Rundengröße um 3 Fragen;
+    Quiz-Timer (⏱ Anzeige); **Backup ALLER Sets als ZIP** (Teilen & Links → ShareSheet) + ZIP-Import (SAF, alle Einträge durch
+    gehärteten Parser, Duplikate gezählt); Teilwertung beim Abbruch („Beenden & werten“, Test: Abbruch ohne Wertung);
+    Runden-Pause/Fortsetzen über Tage (DataStore, Wertung nur bei Abschluss); Download-Icon Pfeil ↓; Menü umsortiert.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

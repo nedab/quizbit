@@ -31,6 +31,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
@@ -68,12 +72,19 @@ fun QuizScreen(
     onlyDue: Boolean = false,
     selfCheck: Boolean = false,
     setName: String = "", // nur für die Summary (Share-Card)
+    wrongOnly: Boolean = false,
     onFinished: (correct: Int, total: Int, avgAnswerMs: Long, fast: Int) -> Unit,
     onQuit: () -> Unit,
     viewModel: QuizViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(setId, onlyDue, selfCheck) { viewModel.startRound(setId, onlyDue, selfCheck, setName) }
+    val savedRound by viewModel.savedRoundFor(setId, onlyDue, selfCheck).collectAsStateWithLifecycle(initialValue = null)
+    var showResume by remember { mutableStateOf(false) }
+    var showQuit by remember { mutableStateOf(false) }
+    LaunchedEffect(setId, onlyDue, selfCheck) {
+        if (savedRound != null) showResume = true
+        else viewModel.startRound(setId, onlyDue, selfCheck, setName, wrongOnly = wrongOnly)
+    }
     LaunchedEffect(state.finished) {
         if (state.finished && state.total > 0) onFinished(state.correctCount, state.total, state.avgAnswerMs, state.fastCount)
     }
@@ -94,6 +105,47 @@ fun QuizScreen(
         label = "feedback_tint",
     )
 
+    // Dialog: Runde pausieren (keine Wertung) ODER jetzt beenden & teilwerten
+    if (showQuit) {
+        AlertDialog(
+            onDismissRequest = { showQuit = false; onQuit() },
+            title = { Text(stringResource(R.string.quiz_quit_title)) },
+            text = { Text(stringResource(R.string.quiz_quit_text, state.answeredCount, state.total, state.correctCount)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showQuit = false
+                    viewModel.finishEarly() // Teilwertung
+                    onFinished(state.correctCount, state.answeredCount, state.avgAnswerMs, state.fastCount)
+                }) { Text(stringResource(R.string.quit_finish)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showQuit = false; onQuit() }) { Text(stringResource(R.string.quit_pause)) } // Pause: Fortschritt bleibt gespeichert
+            },
+        )
+    }
+
+    // Dialog: gespeicherte Runde fortsetzen oder neu starten (Pause über Tage; Wertung erst bei Abschluss)
+    if (showResume && savedRound != null) {
+        val r = savedRound!!
+        AlertDialog(
+            onDismissRequest = { showResume = false; onQuit() },
+            title = { Text(stringResource(R.string.resume_title)) },
+            text = { Text(stringResource(R.string.resume_text, r.setName, r.index + 1, r.queueIds.size)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showResume = false
+                    viewModel.startRound(setId, onlyDue, selfCheck, setName, resume = true)
+                }) { Text(stringResource(R.string.resume_continue)) }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    showResume = false
+                    viewModel.startRound(setId, onlyDue, selfCheck, setName, resume = false) // löscht alten Stand beim Neuanfang
+                }) { Text(stringResource(R.string.resume_new)) }
+            },
+        )
+    }
+
     Scaffold(
         topBar = {
             QuizTopAppBar(
@@ -102,7 +154,7 @@ fun QuizScreen(
                     onlyDue -> stringResource(R.string.quiz_title_due)
                     else -> stringResource(R.string.quiz_title)
                 } + (if (setName.isNotBlank()) " – $setName" else ""), // Set-Name im Titel (User 2026-11-29)
-                onBack = { onQuit() },
+                onBack = { if (state.answeredCount > 0 && !state.finished) showQuit = true else onQuit() }, // X = Pause/Beenden-Dialog
             )
         },
     ) { innerPadding ->
@@ -134,7 +186,10 @@ fun QuizScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                Text(stringResource(R.string.quiz_progress, state.index + 1, state.total), style = MaterialTheme.typography.titleMedium)
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(stringResource(R.string.quiz_progress, state.index + 1, state.total), style = MaterialTheme.typography.titleMedium)
+                    QuizTimer() // ⏱ elapsed of the current round (display only)
+                }
                 val progressCd = stringResource(R.string.quiz_progress_cd, state.index + 1, state.total)
                 LinearProgressIndicator(
                     progress = { (state.index + if (state.selected != null) 1 else 0).toFloat() / state.total.coerceAtLeast(1) },
@@ -287,4 +342,24 @@ fun QuizScreen(
             }
         }
     }
+}
+
+/** Elapsed time of the current round (updates every second; display only, no scoring impact). */
+@Composable
+private fun QuizTimer() {
+    var elapsedSec by remember { mutableStateOf(0) }
+    LaunchedEffect(Unit) {
+        val start = System.currentTimeMillis()
+        while (true) {
+            kotlinx.coroutines.delay(1000)
+            elapsedSec = ((System.currentTimeMillis() - start) / 1000).toInt()
+        }
+    }
+    val mm = elapsedSec / 60
+    val ss = elapsedSec % 60
+    Text(
+        stringResource(R.string.quiz_elapsed, "%02d:%02d".format(mm, ss)),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }

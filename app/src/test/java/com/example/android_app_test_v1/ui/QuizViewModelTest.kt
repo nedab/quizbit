@@ -200,4 +200,37 @@ class QuizViewModelTest {
         vm.next() // Doppel-Tap schadet nicht
         assertTrue(vm.uiState.value.finished)
     }
+
+    @Test
+    fun `abgebrochene runde wird NICHT gewertet (kein recordRoundScore)`() = runTest(testDispatcher) {
+        val clock: () -> Long = { 0L }
+        val repo = mockk<QuizRepository>(relaxed = true)
+        val settings = mockk<com.nedab.quizbit.data.SettingsRepository>(relaxed = true)
+        every { settings.roundSize } returns flowOf(10)
+        every { settings.roundProgress } returns kotlinx.coroutines.flow.flowOf(null)
+        coEvery { repo.startRound("s1", any(), any()) } returns listOf(
+            Question(id = "q1", text = "a?", options = listOf("1", "2"), correctIndex = 0),
+            Question(id = "q2", text = "b?", options = listOf("1", "2"), correctIndex = 1),
+        )
+        coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
+
+        val vm = QuizViewModel(repo, settings, testDispatcher, clock)
+        vm.startRound("s1")
+        advanceUntilIdle()
+        vm.answer(0)          // eine Frage beantwortet …
+        advanceUntilIdle()
+        // … und dann ABGEBROCHEN (kein next() bis zum Ende, kein finished) -> keine Wertung
+        coVerify(exactly = 0) { repo.recordRoundScore(any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `savedRound json roundtrip`() {
+        val r = SavedRound("s1", "Set: Mit Quote\"", false, true, listOf("a", "b"), 3, 2, 4, 9000)
+        val back = SavedRound.fromJson(r.toJson())!!
+        assertEquals(r.setId, back.setId)
+        assertEquals(r.setName, back.setName)
+        assertEquals(r.queueIds, back.queueIds)
+        assertEquals(r.index, back.index)
+        assertEquals(r.totalMs, back.totalMs)
+    }
 }

@@ -94,6 +94,10 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    /** Exportiert ALLE Sets als ZIP in den Cache (Backup/Weitergabe). */
+    suspend fun exportAllBackup(context: android.content.Context): java.io.File =
+        quizRepository.exportAllBackup(context)
+
     /** Sets the round size in questions (persisted). */
     fun setRoundSize(size: Int) {
         viewModelScope.launch(ioDispatcher) { settingsRepository.setRoundSize(size) }

@@ -178,7 +178,7 @@ fun MoreQuestionsScreen(
                                 else -> AppOutlinedButton(
                                     text = stringResource(R.string.load_category) + " (${viewModel.setsOf(null).size})",
                                     onClick = { viewModel.loadCategoryOrdered(src, null) },
-                                    icon = painterResource(R.drawable.ic_upload),
+                                    icon = painterResource(R.drawable.ic_download),
                                 )
                             }
                         }
@@ -323,7 +323,7 @@ private fun SetList(
                             modifier = Modifier.height(48.dp),
                         ) {
                             Icon(
-                                painterResource(R.drawable.ic_upload),
+                                painterResource(R.drawable.ic_download),
                                 contentDescription = stringResource(R.string.download) + ": " + set.name,
                             )
                         }

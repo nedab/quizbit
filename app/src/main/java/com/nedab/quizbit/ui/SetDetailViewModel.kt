@@ -31,7 +31,8 @@ data class SetDetailUiState(
     val currentCollectionId: String? = null,      // aktuell zugeordnete Sammlung
     val stats: SetStats? = null,                  // Statistik-Card (Quote + Ø Antwortzeit)
     val qrCodeCount: Int = 0,                     // „als QR teilbar: N Code(s)“
-    val allMastered: Boolean = false,             // all questions at L4 -> set no longer counts toward the streak
+    val allMastered: Boolean = false,
+    val wrongCount: Int = 0,             // falsch beantwortete Fragen (für „Fehler wiederholen“)             // all questions at L4 -> set no longer counts toward the streak
     val error: String? = null,
 )
 
@@ -69,7 +70,8 @@ class SetDetailViewModel @Inject constructor(
                     repository.observeLevelDistribution(setId),
                     repository.observeCollectionsWithCounts(),
                     repository.observeSetStats(setId),
-                ) { sets, counts: List<LevelCount>, collections: List<CollectionWithCount>, stats: SetStats ->
+                    repository.observeWrongCount(setId),
+                ) { sets, counts: List<LevelCount>, collections: List<CollectionWithCount>, stats: SetStats, wrong: Int ->
                     val set = sets.firstOrNull { it.id == setId }
                     val questionCount = set?.questionCount ?: 0
                     val dist = counts.associate { it.level to it.count }
@@ -82,6 +84,7 @@ class SetDetailViewModel @Inject constructor(
                         stats = stats,
                         // alle questions auf L4 -> Set ist „fertig" and farmt keinen streak mehr
                         allMastered = questionCount > 0 && (dist[MAX_LEVEL] ?: 0) >= questionCount,
+                        wrongCount = wrong,
                     )
                 }.collect { state -> _uiState.value = state }
             } catch (e: Exception) {

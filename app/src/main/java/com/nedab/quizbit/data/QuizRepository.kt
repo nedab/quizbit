@@ -81,10 +81,12 @@ class QuizRepository @Inject constructor(
      * Builds the next round for a set: questions from low levels first (random within a level),
      * max [ROUND_SIZE] questions. [onlyDue] = true -> only "due" questions (L0..[DUE_MAX_LEVEL]), else all.
      */
-    suspend fun startRound(setId: String, onlyDue: Boolean = false, size: Int = ROUND_SIZE): List<Question> {
+    suspend fun startRound(setId: String, onlyDue: Boolean = false, size: Int = ROUND_SIZE, wrongOnly: Boolean = false): List<Question> {
         val entities = dao.getQuestionsOfSet(setId)
         // low levels first (L0..L4), shuffled within a level; "onlyDue" keeps L0..L1
-        val ordered = entities
+        var pool = entities
+        if (wrongOnly) pool = dao.observeWrongQuestions(setId).first().ifEmpty { emptyList() }
+        val ordered = pool
             .map { it to (dao.getLevelState(it.id)?.level?.coerceIn(0, MAX_LEVEL) ?: NEW_LEVEL) }
             .filter { !onlyDue || it.second <= DUE_MAX_LEVEL }
             .groupBy { it.second }
@@ -194,6 +196,15 @@ class QuizRepository @Inject constructor(
         dao.observeLevelDistribution(setId)
 
     /** Questions of a set in a given level (level view) – reactive and one-shot. */
+    /** Questions by ids (restores a paused round queue). */
+    suspend fun getQuestionsByIds(ids: List<String>): List<QuestionEntity> = dao.getQuestionsByIds(ids)
+
+    /** Wrong-last-answered questions of a set (Fehler wiederholen). */
+    fun observeWrongQuestions(setId: String): Flow<List<QuestionEntity>> = dao.observeWrongQuestions(setId)
+
+    /** Count of wrong-last-answered questions in a set (button label). */
+    fun observeWrongCount(setId: String): Flow<Int> = dao.observeWrongCount(setId)
+
     fun observeQuestionsInLevel(setId: String, level: Int): Flow<List<QuestionEntity>> =
         dao.observeQuestionsInLevel(setId, level)
 
@@ -205,6 +216,18 @@ class QuizRepository @Inject constructor(
 
     /** Total answered questions across all sets (badge stats). */
     fun observeTotalAnswered(): Flow<Int> = dao.observeTotalAnswered()
+
+    /** Per-guest answer timestamps (round scores). */
+    fun observeProfileTimestamps(profileId: String): Flow<List<Long>> = dao.observeProfileTimestamps(profileId)
+
+    /** Per-guest stats (rounds/correct/avg time). */
+    fun observeProfileStats(profileId: String): Flow<SetStats> = dao.observeProfileStats(profileId)
+
+    /** All answer timestamps (for the per-day stats chart). */
+    fun observeAnswerTimestamps(): Flow<List<Long>> = dao.observeAnswerTimestamps()
+
+    /** Global stats across all sets (accuracy + avg answer time) – one-shot. */
+    suspend fun globalStats(): SetStats = dao.globalStats()
 
     /** Number of fully mastered sets (all questions at L4, badge stats). */
     fun observeMasteredSetCount(): Flow<Int> = dao.observeMasteredSetCount()
@@ -317,5 +340,14 @@ class QuizRepository @Inject constructor(
                 at = System.currentTimeMillis(),
             )
         )
+    }
+
+    /** Exportiert ALLE Sets als eine ZIP in den Cache (Backup/Weitergabe via ShareSheet). */
+    suspend fun exportAllBackup(context: android.content.Context): java.io.File {
+        val sets = dao.observeSetsWithCounts().first()
+        val pairs = sets.mapNotNull { swc ->
+            dao.getSet(swc.id)?.let { it to dao.getQuestionsOfSet(swc.id) }
+        }
+        return Backup.exportAllZip(context, pairs)
     }
 }

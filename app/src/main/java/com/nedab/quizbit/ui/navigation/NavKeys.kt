@@ -21,6 +21,10 @@ data object Collections : AppNavKey
 @Serializable
 data object MoreQuestions : AppNavKey
 
+/** Statistics screen (answers per day chart + totals). */
+@Serializable
+data object Stats : AppNavKey
+
 /** Guests (local profiles) + arcade leaderboard. */
 @Serializable
 data object Profiles : AppNavKey
@@ -55,7 +59,7 @@ data class SetDetail(val setId: String, val setName: String = "") : AppNavKey
 
 /** Quiz round for a set; [onlyDue] = only due questions (L0–L1); [selfCheck] = self-grading mode (no options, reveal + rate yourself). */
 @Serializable
-data class Quiz(val setId: String, val onlyDue: Boolean = false, val selfCheck: Boolean = false, val setName: String = "") : AppNavKey
+data class Quiz(val setId: String, val onlyDue: Boolean = false, val selfCheck: Boolean = false, val setName: String = "", val wrongOnly: Boolean = false) : AppNavKey
 
 /** Summary after a round (result directly in the key, incl. avg answer time of the round in ms and the count of "almost correct" self-graded answers). */
 @Serializable

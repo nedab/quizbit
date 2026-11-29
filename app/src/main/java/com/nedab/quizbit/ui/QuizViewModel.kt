@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
@@ -37,12 +38,50 @@ data class QuizUiState(
     val levelDistribution: Map<Int, Int> = emptyMap(), // L0..L4 -> Anzahl
     val error: String? = null,
     val selfCheck: Boolean = false,   // self-grading mode: options hidden until [revealed]
+    val onlyDueSaved: Boolean = false, // für saveProgress (Rundenmodus)
     val revealed: Boolean = false,    // self-check: correct answer shown
     val gradedAlmost: Boolean = false, // self-check: last answer was "almost correct"
     val fastCount: Int = 0,            // self-check: count of "almost" answers in this round
 ) {
     /** Ø answer time the bisherigen Runde in ms (0 when still no answer). */
     val avgAnswerMs: Long get() = if (answeredCount == 0) 0L else answeredTotalMs / answeredCount
+}
+
+/** Paused round progress (persisted in DataStore) – resume across days; scoring only on completion. */
+data class SavedRound(
+    val setId: String,
+    val setName: String,
+    val onlyDue: Boolean,
+    val selfCheck: Boolean,
+    val queueIds: List<String>,
+    val index: Int,
+    val correct: Int,
+    val answered: Int,
+    val totalMs: Long,
+) {
+    fun toJson(): String {
+        fun esc(v: String) = v.replace("\\", "\\\\").replace("\"", "\\\"")
+        val ids = queueIds.joinToString(",") { "\"" + esc(it) + "\"" }
+        return """{"setId":"${esc(setId)}","setName":"${esc(setName)}","onlyDue":$onlyDue,"selfCheck":$selfCheck,"queueIds":[$ids],"index":$index,"correct":$correct,"answered":$answered,"totalMs":$totalMs}"""
+    }
+
+    companion object {
+        fun fromJson(json: String): SavedRound? {
+            val m = runCatching { com.nedab.quizbit.data.SimpleJson.parse(json) as? Map<*, *> }.getOrNull() ?: return null
+            val ids = (m["queueIds"] as? List<*>)?.mapNotNull { it?.toString() } ?: return null
+            return SavedRound(
+                setId = m["setId"]?.toString() ?: return null,
+                setName = m["setName"]?.toString() ?: "",
+                onlyDue = m["onlyDue"] == true,
+                selfCheck = m["selfCheck"] == true,
+                queueIds = ids,
+                index = (m["index"] as? Number)?.toInt() ?: 0,
+                correct = (m["correct"] as? Number)?.toInt() ?: 0,
+                answered = (m["answered"] as? Number)?.toInt() ?: 0,
+                totalMs = (m["totalMs"] as? Number)?.toLong() ?: 0L,
+            )
+        }
+    }
 }
 
 /**
@@ -63,6 +102,7 @@ class QuizViewModel @Inject constructor(
 
     private var queue: List<Question> = emptyList()
     private var currentSetName: String = ""
+    private var currentWrongOnly: Boolean = false
 
     /** Zeitstempel (ms, monotonic), wann the current question shown wurde – for the answer time. */
     private var questionShownAtMs = 0L
@@ -84,15 +124,49 @@ class QuizViewModel @Inject constructor(
         }
     }
 
-    /** Starts a new round for set [setId]; [onlyDue] = only due questions (L0–L1); [selfCheck] = self-grading mode. */
-    fun startRound(setId: String, onlyDue: Boolean = false, selfCheck: Boolean = false, setName: String = "") {
+    /** Saved (paused) round for [setId] if present – for the resume dialog. */
+    fun savedRoundFor(setId: String, onlyDue: Boolean, selfCheck: Boolean) =
+        settingsRepository.roundProgress.map { json ->
+            json?.let { SavedRound.fromJson(it) }?.takeIf { it.setId == setId && it.onlyDue == onlyDue && it.selfCheck == selfCheck }
+        }
+
+    /** Starts a round for [setId]; [resume] restores a paused round (queue+counters) if one was saved for this set. */
+    fun startRound(setId: String, onlyDue: Boolean = false, selfCheck: Boolean = false, setName: String = "", resume: Boolean = false, wrongOnly: Boolean = false) {
+        currentWrongOnly = wrongOnly
         activeSetId.value = setId
         currentSetName = setName
         viewModelScope.launch(ioDispatcher) {
+            val saved = if (resume) settingsRepository.roundProgress.first()?.let { SavedRound.fromJson(it) } else null
+            if (saved != null && saved.setId == setId && saved.onlyDue == onlyDue && saved.selfCheck == selfCheck) {
+                // resume: queue aus gespeicherten IDs wiederherstellen (Reihenfolge!), Zähler übernehmen
+                val byId = repository.getQuestionsByIds(saved.queueIds).associateBy { it.id }
+                queue = saved.queueIds.mapNotNull { byId[it] }.map { com.nedab.quizbit.model.Question(id = it.id, text = it.text, options = it.options, correctIndex = it.correctIndex) }
+                if (queue.isEmpty()) { startFresh(setId, onlyDue, selfCheck); return@launch }
+                questionShownAtMs = clock()
+                _uiState.value = QuizUiState(
+                    question = queue.getOrNull(saved.index.coerceIn(0, queue.size - 1)),
+                    index = saved.index.coerceIn(0, queue.size - 1),
+                    total = queue.size,
+                    selected = null,
+                    correctCount = saved.correct,
+                    answeredCount = saved.answered,
+                    answeredTotalMs = saved.totalMs,
+                    finished = false,
+                    levelDistribution = _uiState.value.levelDistribution,
+                    selfCheck = selfCheck,
+                    onlyDueSaved = onlyDue,
+                )
+                return@launch
+            }
+            startFresh(setId, onlyDue, selfCheck)
+        }
+    }
+
+    private suspend fun startFresh(setId: String, onlyDue: Boolean, selfCheck: Boolean) {
             try {
                 // options shuffeln, damit die richtige Antwort nicht immer an derselben Stelle steht
                 val size = settingsRepository.roundSize.first()
-                queue = repository.startRound(setId, onlyDue, size).map { it.shuffled() }
+                queue = repository.startRound(setId, onlyDue, size, wrongOnly = currentWrongOnly).map { it.shuffled() }
                 questionShownAtMs = clock()
                 // levelDistribution behalten wir from dem laufenden collector (Chips sollen not flackern)
                 _uiState.value = QuizUiState(
@@ -106,12 +180,12 @@ class QuizViewModel @Inject constructor(
                     finished = queue.isEmpty(),
                     levelDistribution = _uiState.value.levelDistribution,
                     selfCheck = selfCheck,
+                    onlyDueSaved = onlyDue,
                 )
             } catch (e: Exception) {
                 _uiState.value = QuizUiState(error = e.message ?: "Fehler beim Laden der Fragen")
             }
         }
-    }
 
     /** answer [index] auf the current question aufzeichnen – inkl. answer time in ms. */
     fun answer(index: Int) {
@@ -128,6 +202,7 @@ class QuizViewModel @Inject constructor(
             answeredCount = state.answeredCount + 1,
             answeredTotalMs = state.answeredTotalMs + durationMs,
         )
+        saveProgress()
     }
 
     /** Self-check: reveal the correct answer (options stay hidden, user grades themselves). */
@@ -158,13 +233,50 @@ class QuizViewModel @Inject constructor(
         )
     }
 
-    /** Round finished → save as leaderboard points for the active guest (local only). */
+    /** Round finished → leaderboard points for the active guest + Fortschritt löschen (Wertung nur bei Abschluss). */
     private fun onRoundFinished() {
         val state = _uiState.value
         if (!state.finished || state.total == 0) return
         viewModelScope.launch(ioDispatcher) {
             repository.recordRoundScore(currentSetName.ifBlank { "Quiz" }, state.correctCount, state.total, state.avgAnswerMs)
+            settingsRepository.setRoundProgress(null) // abgeschlossen -> kein gespeicherter Stand mehr
         }
+    }
+
+    /** Speichert den Zwischenstand (Pause über Tage möglich; Abbruch beeinflusst keine Wertung). */
+    private fun saveProgress() {
+        val state = _uiState.value
+        if (state.finished || state.total == 0) return
+        val saved = SavedRound(
+            setId = activeSetId.value ?: return,
+            setName = currentSetName,
+            onlyDue = state.onlyDueSaved,
+            selfCheck = state.selfCheck,
+            queueIds = queue.map { it.id },
+            index = state.index,
+            correct = state.correctCount,
+            answered = state.answeredCount,
+            totalMs = state.answeredTotalMs,
+        )
+        viewModelScope.launch(ioDispatcher) { settingsRepository.setRoundProgress(saved.toJson()) }
+    }
+
+    /**
+     * Abbruch MIT Teilwertung (User 2026-11-29): beantwortetet Fragen werden anteilig gewertet
+     * (Richtigkeit + Ø Zeit), Fortschritt wird gelöscht, Runde gilt als beendet.
+     */
+    fun finishEarly() {
+        val state = _uiState.value
+        if (state.finished) return
+        if (state.answeredCount > 0) {
+            viewModelScope.launch(ioDispatcher) {
+                repository.recordRoundScore(currentSetName.ifBlank { "Quiz" }, state.correctCount, state.answeredCount, state.avgAnswerMs)
+                settingsRepository.setRoundProgress(null)
+            }
+        } else {
+            viewModelScope.launch(ioDispatcher) { settingsRepository.setRoundProgress(null) }
+        }
+        _uiState.value = state.copy(finished = true, selected = null)
     }
 
     /** Next question – or round finished. */
@@ -179,5 +291,6 @@ class QuizViewModel @Inject constructor(
             onRoundFinished()
             state.copy(finished = true, selected = null)
         }
+        saveProgress()
     }
 }

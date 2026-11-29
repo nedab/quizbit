@@ -43,6 +43,7 @@ import com.nedab.quizbit.ui.navigation.SetsOverview
 import com.nedab.quizbit.ui.navigation.MoreQuestions
 import com.nedab.quizbit.ui.navigation.Profiles
 import com.nedab.quizbit.ui.navigation.Settings
+import com.nedab.quizbit.ui.navigation.Stats
 import com.nedab.quizbit.ui.navigation.Summary
 import com.nedab.quizbit.ui.navigation.detailPaneMetadata
 import com.nedab.quizbit.ui.navigation.listPaneMetadata
@@ -59,6 +60,7 @@ import com.nedab.quizbit.ui.screens.SetsOverviewScreen
 import com.nedab.quizbit.ui.screens.MoreQuestionsScreen
 import com.nedab.quizbit.ui.screens.ProfilesScreen
 import com.nedab.quizbit.ui.screens.SetsScreen
+import com.nedab.quizbit.ui.screens.StatsScreen
 import com.nedab.quizbit.ui.screens.SettingsScreen
 import com.nedab.quizbit.ui.screens.SummaryScreen
 
@@ -194,6 +196,7 @@ fun QuizNavHost() {
                                     onCollectionsClick = { backStack.add(Collections) },
                                     onMoreQuestions = { backStack.add(MoreQuestions) },
                                     onProfiles = { backStack.add(Profiles) },
+                                    onStats = { backStack.add(Stats) },
                                 )
                             }
                             entry<MoreQuestions> {
@@ -201,6 +204,9 @@ fun QuizNavHost() {
                             }
                             entry<Profiles> {
                                 ProfilesScreen(onBack = { backStack.removeLastOrNull() })
+                            }
+                            entry<Stats> {
+                                StatsScreen(onBack = { backStack.removeLastOrNull() })
                             }
                             entry<Collections> {
                                 CollectionsScreen(
@@ -215,7 +221,7 @@ fun QuizNavHost() {
                                 SetDetailScreen(
                                     setId = key.setId,
                                     onBack = { backStack.removeLastOrNull() },
-                                    onStartQuiz = { onlyDue, selfCheck -> backStack.add(Quiz(key.setId, onlyDue, selfCheck, key.setName)) },
+                                    onStartQuiz = { onlyDue, selfCheck, wrongOnly -> backStack.add(Quiz(key.setId, onlyDue, selfCheck, key.setName, wrongOnly)) },
                                     onShowQr = { setName -> backStack.add(QrShow(key.setId, setName)) },
                                     onShowLevels = { backStack.add(SetLevels(key.setId, key.setName)) },
                                 )
@@ -225,6 +231,7 @@ fun QuizNavHost() {
                                     setId = key.setId,
                                     onlyDue = key.onlyDue,
                                     selfCheck = key.selfCheck,
+                                    wrongOnly = key.wrongOnly,
                                     setName = key.setName,
                                     onFinished = { correct, total, avgAnswerMs, fast ->
                                         backStack.removeLastOrNull()

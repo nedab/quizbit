@@ -167,6 +167,10 @@ interface QuizDao {
         }
     }
 
+    /** Questions by id list (to restore a paused round's queue in order). */
+    @Query("SELECT * FROM questions WHERE id IN (:ids)")
+    suspend fun getQuestionsByIds(ids: List<String>): List<QuestionEntity>
+
     /** All questions of a set as a list (one-shot, e.g. for starting a round). */
     @Query("SELECT * FROM questions WHERE setId = :setId")
     suspend fun getQuestionsOfSet(setId: String): List<QuestionEntity>
@@ -184,6 +188,20 @@ interface QuizDao {
     )
     suspend fun getQuestionsInLevel(setId: String, level: Int): List<QuestionEntity>
 
+    /** Questions of a set answered WRONG last time (lastCorrect = false) – for "Fehler wiederholen". */
+    @Query(
+        "SELECT q.* FROM questions q JOIN level_states ls ON ls.questionId = q.id " +
+            "WHERE q.setId = :setId AND ls.lastCorrect = 0"
+    )
+    fun observeWrongQuestions(setId: String): Flow<List<QuestionEntity>>
+
+    /** Count of wrong-last-answered questions in a set (for the button label). */
+    @Query(
+        "SELECT COUNT(*) FROM questions q JOIN level_states ls ON ls.questionId = q.id " +
+            "WHERE q.setId = :setId AND ls.lastCorrect = 0"
+    )
+    fun observeWrongCount(setId: String): Flow<Int>
+
     /** Distinct topics (thema) of a set – for the topic filter chips (level view). */
     @Query("SELECT DISTINCT thema FROM questions WHERE setId = :setId ORDER BY thema")
     fun observeThemasOfSet(setId: String): Flow<List<String>>
@@ -200,6 +218,31 @@ interface QuizDao {
     /** Total answered questions across all sets – badge "100 answers". */
     @Query("SELECT COALESCE(SUM(answeredCount), 0) FROM level_states")
     fun observeTotalAnswered(): Flow<Int>
+
+    /** All answer timestamps (ms) – for the per-day stats chart. */
+    @Query("SELECT lastAnsweredAt FROM level_states WHERE lastAnsweredAt > 0")
+    fun observeAnswerTimestamps(): Flow<List<Long>>
+
+    /** Global stats across ALL sets (accuracy, avg time) – one-shot for the stats screen. */
+    @Query(
+        "SELECT COALESCE(SUM(answeredCount), 0) AS answeredCount, " +
+            "COALESCE(SUM(correctCount), 0) AS correctCount, " +
+            "COALESCE(SUM(totalAnswerTimeMs), 0) AS totalAnswerTimeMs, " +
+            "0 AS questionCount FROM level_states"
+    )
+    suspend fun globalStats(): SetStats
+
+    /** Per-guest answer timestamps (round_scores.at) – stats screen per guest. */
+    @Query("SELECT at FROM round_scores WHERE profileId = :profileId")
+    fun observeProfileTimestamps(profileId: String): Flow<List<Long>>
+
+    /** Per-guest totals: rounds, correct, avg time (ms). */
+    @Query(
+        "SELECT COUNT(*) AS answeredCount, COALESCE(SUM(correct), 0) AS correctCount, " +
+            "COALESCE(SUM(total), 0) AS questionCount, COALESCE(SUM(avgAnswerMs), 0) AS totalAnswerTimeMs " +
+            "FROM round_scores WHERE profileId = :profileId"
+    )
+    fun observeProfileStats(profileId: String): Flow<SetStats>
 
     /** Number of due questions across ALL sets (level L0–L1) – for the home-screen widget. */
     @Query("SELECT COUNT(*) FROM level_states WHERE level IN (0, 1)")

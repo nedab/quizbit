@@ -74,6 +74,7 @@ fun SettingsScreen(
     onCollectionsClick: () -> Unit,
     onMoreQuestions: () -> Unit = {},
     onProfiles: () -> Unit = {},
+    onStats: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -110,6 +111,12 @@ fun SettingsScreen(
                 icon = painterResource(R.drawable.ic_language),
             )
 
+            // statistics (per day chart, per guest) – AnkiDroid-style, our own
+            AppOutlinedButton(
+                text = stringResource(R.string.stats_title),
+                onClick = onStats,
+                icon = painterResource(R.drawable.ic_book),
+            )
             // guests + arcade leaderboard (local, deletable – parents vs. kids)
             AppOutlinedButton(
                 text = stringResource(R.string.guests_title),
@@ -122,6 +129,25 @@ fun SettingsScreen(
                 text = stringResource(R.string.csv_help),
                 onClick = { showCsvHelp = true },
                 icon = painterResource(R.drawable.ic_clipboard),
+            )
+
+            // backup ALL sets as one ZIP (share via WhatsApp/mail/Drive – restore on another device)
+            val backupTitle = stringResource(R.string.backup_share_title)
+            AppOutlinedButton(
+                text = stringResource(R.string.backup_all),
+                onClick = {
+                    scope.launch {
+                        val file = viewModel.exportAllBackup(context)
+                        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                        val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                            type = "application/zip"
+                            putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(android.content.Intent.createChooser(intent, backupTitle))
+                    }
+                },
+                icon = painterResource(R.drawable.ic_download),
             )
 
             // share & links: copy repo/wiki link, recommend the app (share sheet), link as QR code
