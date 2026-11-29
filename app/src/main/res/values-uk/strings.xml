@@ -302,7 +302,7 @@
     <string name="save">Зберегти</string>
     <string name="saved_fmt">✅ «%1$s» збережено – %2$s запитань</string>
     <string name="scan_qr">Сканувати QR-код (з іншого пристрою)</string>
-    <string name="scoring_hint">Бали = % правильних (0–100, незалежно від розміру набору) + бонус за швидкість (до 20).</string>
+    <string name="scoring_hint">Бали = %%%%%% правильних (0–100, незалежно від розміру набору) + бонус за швидкість (до 20).</string>
     <string name="scroll_more_cd">Запитання довше — гортайте вниз</string>
     <string name="selected_cd">вибрано</string>
     <string name="selfcheck_almost">🤏 Майже правильно</string>
