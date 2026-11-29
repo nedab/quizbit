@@ -11,3 +11,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # compose-bom 2026.11+ braucht compileSdk 38 (lokal/CI nur 37) -> bis SDK-Update ignorieren (Mail-Sturm vermeiden)
+      - dependency-name: "androidx.compose:compose-bom"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
