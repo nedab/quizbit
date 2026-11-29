@@ -367,6 +367,11 @@ Technische Fakten stehen im Code + in den Git-Commits – hier steht das „Waru
 - **2026-11-29:** F-Droid-Eintrag aus §8 entfernt (User: Pause heißt Pause – nicht aus Versehen abarbeiten).
   Bugfix-Reihenfolge bestätigt: Bugs zuerst.
 
+- **2026-11-29 (Pause, Session-Ende):** v0.5.5 released (signierte APK, CI grün). Lokal alles gepusht, Tree clean.
+  Stand: 91/91 Tests, lint 0 Errors, 417 Keys de/en/uk; quizbit-sets: 67 Sets in 17 Kategorien (Schema thema__qN__vV__level.csv).
+  Offen: Wiki-Push (erst Web-Edit), Tablet auf echtem Gerät, compose-bom (compileSdk 38), Repo-Avatar per Web-UI,
+  optionale Teilwertung ist drin, Benachrichtigungen default AUS. Nächste Session: GitHub issues/PRs zuerst (Regel in AGENTS.md).
+
 ## Session-Update 2026-11-28 (mittag, 2)
 
 - **Design-Variante B „Warm Amber" ausgewählt (User) und fest eingebaut:** Color.kt Amber-Palette (light+dark),
