@@ -311,6 +311,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
   - [x] **Sprache als Oberkategorie + Set-Detailansicht (2026-11-29, lokal):** „Mehr Fragen …“ hat Sprach-Chips oben (ALLE/DE/EN/…),
     Filter wirkt auf Kategorien + Suche; Info-Icon pro Set → Detail-Dialog (Name, Sprache, Kategorie, Fragen, QR, **Version, Niveau**, Datei –
     lesbar aus dem Namensschema). Namensschema in README(sets), CONTRIBUTING + Handbuch (de/en) dokumentiert.
+  - [x] **Beispiel-Sets auf Schema (2026-11-29, lokal):** assets/beispiele/* jetzt `thema__qN__v1__niveau.csv`, Namen ohne
+    Sprachpräfix, Fairness-Shuffle; SampleSets.kt + QR-Tests aktualisiert. 94/94 grün.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

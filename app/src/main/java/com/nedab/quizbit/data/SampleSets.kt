@@ -19,19 +19,19 @@ data class SampleDef(
 object SampleSets {
 
     /** File name (without path) of the "Allgemeinwissen" sample set. */
-    const val ALLGEMEINWISSEN = "beispiele/allgemeinwissen.csv"
+    const val ALLGEMEINWISSEN = "beispiele/allgemeinwissen__q2__v1__a2.csv"
 
     /** File name of the "Mathe LaTeX" sample set (with $…$ formulas). */
-    const val MATHE_LATEX = "beispiele/mathe-latex.csv"
+    const val MATHE_LATEX = "beispiele/mathe__q2__v1__a2.csv"
 
     /** Sample set geography: North Sea (German secondary school, fits in 1 QR code). */
-    const val ERDKUNDE_NORDSEE = "beispiele/erdkunde-nordsee.csv"
+    const val ERDKUNDE_NORDSEE = "beispiele/geografie-nordsee__q1__v1__a2.csv"
 
     /** Sample set chemistry: petroleum (German secondary school, fits in 1 QR code). */
-    const val CHEMIE_ERDOEL = "beispiele/chemie-erdoel.csv"
+    const val CHEMIE_ERDOEL = "beispiele/chemie-erdoel__q1__v1__b1.csv"
 
     /** Sample set French grade 7: asking for directions (2 QR codes). */
-    const val FRANZOESISCH_WEG = "beispiele/franzoesisch-weg.csv"
+    const val FRANZOESISCH_WEG = "beispiele/franzoesisch-weg__q2__v1__a1.csv"
 
     /** All sample sets (for the sample-questions dialog). */
     val ALL = listOf(ALLGEMEINWISSEN, MATHE_LATEX, ERDKUNDE_NORDSEE, CHEMIE_ERDOEL, FRANZOESISCH_WEG)
