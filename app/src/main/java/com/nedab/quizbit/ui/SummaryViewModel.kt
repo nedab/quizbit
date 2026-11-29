@@ -26,6 +26,11 @@ class SummaryViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(SummaryUiState())
     val uiState: StateFlow<SummaryUiState> = _uiState.asStateFlow()
 
+    /** Aktueller Zeitstempel (Datum + Uhrzeit) als String – für den Authentizitäts-Beweis beim Teilen. */
+    fun nowStamp(): String =
+        java.text.SimpleDateFormat("dd.MM.yyyy, HH:mm", java.util.Locale.getDefault())
+            .format(java.util.Date(System.currentTimeMillis())) + " Uhr"
+
     init {
         // streak + badge stats combined (badges derived, nothing stored – same as settings screen)
         viewModelScope.launch(ioDispatcher) {

@@ -391,7 +391,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="share_card">Share as image</string>
     <string name="share_card_title">Share result card</string>
     <string name="share_result">Share result</string>
-    <string name="share_result_text">QuizBit: %1$s of %2$s correct! 🎉 (App: QuizBit)</string>
+    <string name="share_result_text">🏆 QuizBit: %1$d of %2$d correct (%3$d%%) – %4$s</string>
     <string name="share_section">Share &amp; links</string>
     <string name="share_set">Share set</string>
     <string name="share_template">Share as file (mail, Drive …)</string>

@@ -391,7 +391,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="share_card">Als Bild teilen</string>
     <string name="share_card_title">Ergebnis-Karte teilen</string>
     <string name="share_result">Ergebnis teilen</string>
-    <string name="share_result_text">QuizBit: %1$s von %2$s richtig! 🎉 (App: QuizBit)</string>
+    <string name="share_result_text">🏆 QuizBit: %1$d von %2$d richtig (%3$d %%) – %4$s</string>
     <string name="share_section">Teilen &amp; Links</string>
     <string name="share_set">Set teilen</string>
     <string name="share_template">Als Datei teilen (Mail, Drive …)</string>

@@ -391,7 +391,7 @@
     <string name="share_card">Поділитися як зображення</string>
     <string name="share_card_title">Поділитися карткою результату</string>
     <string name="share_result">Поділитися результатом</string>
-    <string name="share_result_text">QuizBit: правильно %1$s із %2$s! 🎉 (додаток QuizBit)</string>
+    <string name="share_result_text">🏆 QuizBit: правильно %1$d з %2$d (%3$d%%) — %4$s</string>
     <string name="share_section">Поділитися й посилання</string>
     <string name="share_set">Поділитися набором</string>
     <string name="share_template">Поділитися файлом (пошта, Drive …)</string>
