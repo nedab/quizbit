@@ -59,6 +59,7 @@ fun SetEditorScreen(
     val scope = rememberCoroutineScope()
     // format strings hoisted (LaunchedEffect is not @Composable)
     val savedFmt = stringResource(R.string.saved_fmt)
+    val okLabel = stringResource(R.string.ok)
     val errorFmt = stringResource(R.string.error_fmt)
 
     LaunchedEffect(setId) { viewModel.load(setId) }
@@ -69,7 +70,7 @@ fun SetEditorScreen(
                     snackbar.showSnackbar(savedFmt.format(event.setName, event.count))
                     onSaved()
                 }
-                is SetEditorEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is SetEditorEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
             }
         }
     }

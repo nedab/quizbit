@@ -70,6 +70,19 @@
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
     <string name="best_pct">Найкраща точність: %1$d%%</string>
+    <string name="bug_report">🐛 Повідомити про помилку (GitHub issue)</string>
+    <string name="bug_report_hint">Відкриває GitHub issues у браузері або копіює шаблон.</string>
+    <string name="bug_template">QuizBit v%1$s (build %2$d, Android %3$d)
+
+**Що сталося?**
+
+**Кроки для відтворення:**
+1. 
+
+**Очікувалося:**
+
+**Скриншот/лог (якщо є):**</string>
+    <string name="bug_template_copied">✅ Шаблон скопійовано — напр. вставте як GitHub issue</string>
     <string name="camera_active">Камера активна – наведіть QR-код</string>
     <string name="camera_permission_needed">Потрібен дозвіл на камеру, щоб сканувати QR-коди.</string>
     <string name="cancel">Скасувати</string>

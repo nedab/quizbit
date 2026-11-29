@@ -112,6 +112,7 @@ fun SetsScreen(
     val snackbar = remember { SnackbarHostState() }
     // format strings for snackbars (hoisted via stringResource; LaunchedEffect isn't @Composable)
     val fileTooBigFmt = stringResource(R.string.file_too_big)
+    val okLabel = stringResource(R.string.ok)
     val fileUnreadableFmt = stringResource(R.string.file_unreadable)
     val errorFmt = stringResource(R.string.error_fmt)
     val importedFmt = stringResource(R.string.imported_fmt)
@@ -141,12 +142,12 @@ fun SetsScreen(
         // Grob-check in Bytes before dem Lesen (Bytes >= chars, also konservativ);
         // the char limit applies additionally in the parser.
         if (size > QuestionParser.MAX_CONTENT_CHARS) {
-            snackbar.showSnackbar(fileTooBigFmt.format(name))
+            snackbar.showSnackbar(fileTooBigFmt.format(name), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
             return@LaunchedEffect
         }
         val content = withContext(Dispatchers.IO) { dateiLesen(context, uri) }
         if (content == null) {
-            snackbar.showSnackbar(fileUnreadableFmt.format(name))
+            snackbar.showSnackbar(fileUnreadableFmt.format(name), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
             return@LaunchedEffect
         }
         val legacyBoxes = withContext(Dispatchers.IO) { LegacyMigration.readLegacyBoxes(context) }
@@ -154,7 +155,7 @@ fun SetsScreen(
         // erst preview zeigen – save passiert after „import" im dialog
         when (val parsed = QuestionParser.parse(content, name)) {
             is ParseResult.Success -> preview = PreviewData(content, name, parsed, legacyBoxes)
-            is ParseResult.Error -> snackbar.showSnackbar(errorFmt.format(parsed.message))
+            is ParseResult.Error -> snackbar.showSnackbar(errorFmt.format(parsed.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
         }
     }
 
@@ -167,9 +168,9 @@ fun SetsScreen(
                         (if (event.warnings.isNotEmpty()) importedWarningsFmt.format(event.warnings.size) else "")
                 )
                 is SetsEvent.Conflict -> conflict = ConflictPending(event.existingSetId, event.setName)
-                is SetsEvent.Invalid -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is SetsEvent.Invalid -> snackbar.showSnackbar(errorFmt.format(event.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
                 is SetsEvent.Deleted -> snackbar.showSnackbar(deletedFmt.format(event.setName))
-                is SetsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is SetsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
             }
         }
     }

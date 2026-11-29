@@ -67,6 +67,7 @@ fun CollectionsScreen(
 
     // events as snackbars – format strings hoisted via stringResource (LaunchedEffect isn't @Composable)
     val createdFmt = stringResource(R.string.created_fmt)
+    val okLabel = stringResource(R.string.ok)
     val existsFmt = stringResource(R.string.already_exists_fmt)
     val deletedFmt = stringResource(R.string.collection_deleted)
     val errorFmt = stringResource(R.string.error_fmt)
@@ -76,7 +77,7 @@ fun CollectionsScreen(
                 is CollectionsEvent.Created -> snackbar.showSnackbar(createdFmt.format(event.name))
                 is CollectionsEvent.AlreadyExists -> snackbar.showSnackbar(existsFmt.format(event.name))
                 is CollectionsEvent.Deleted -> snackbar.showSnackbar(deletedFmt.format(event.name))
-                is CollectionsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is CollectionsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
             }
         }
     }

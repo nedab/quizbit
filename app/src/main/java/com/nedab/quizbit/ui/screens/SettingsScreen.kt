@@ -461,5 +461,27 @@ private fun AboutDialog(onDismiss: () -> Unit) {
         confirmButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok_2)) }
         },
+        dismissButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                // Bug-Report: GitHub-Issues im Browser (kein App-Konto nötig, nie mailto – Nebenprojekt-Regel)
+                TextButton(onClick = {
+                    val intent = android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://github.com/nedab/quizbit/issues/new"),
+                    )
+                    runCatching { context.startActivity(intent) }
+                    onDismiss()
+                }) { Text(stringResource(R.string.bug_report)) }
+                // Vorlage in die Zwischenablage (ohne Empfänger – Nutzer entscheidet, wohin damit; Nebenprojekt-Regel: nie mailto)
+                val tmpl = stringResource(R.string.bug_template, versionName, buildNr, android.os.Build.VERSION.SDK_INT)
+                val tmplCopied = stringResource(R.string.bug_template_copied)
+                val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+                var copied by remember { mutableStateOf(false) }
+                TextButton(onClick = {
+                    clipboard.setText(androidx.compose.ui.text.AnnotatedString(tmpl))
+                    copied = true
+                }) { Text(if (copied) tmplCopied else stringResource(R.string.copy_template)) }
+            }
+        },
     )
 }

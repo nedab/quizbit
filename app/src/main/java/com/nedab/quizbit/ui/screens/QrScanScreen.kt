@@ -71,6 +71,7 @@ fun QrScanScreen(
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     val importedFmt = stringResource(R.string.imported_fmt)
+    val okLabel = stringResource(R.string.ok)
     val conflictFmt = stringResource(R.string.conflict_snackbar)
     val errorFmt = stringResource(R.string.error_fmt)
     var hasPermission by remember {
@@ -95,10 +96,10 @@ fun QrScanScreen(
         viewModel.events.collect { event ->
             when (event) {
                 is SetsEvent.Imported -> snackbar.showSnackbar(importedFmt.format(event.setName, event.count))
-                is SetsEvent.Conflict -> snackbar.showSnackbar(conflictFmt.format(event.setName))
-                is SetsEvent.Invalid -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is SetsEvent.Conflict -> snackbar.showSnackbar(conflictFmt.format(event.setName), duration = androidx.compose.material3.SnackbarDuration.Indefinite, actionLabel = okLabel)
+                is SetsEvent.Invalid -> snackbar.showSnackbar(errorFmt.format(event.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
                 is SetsEvent.Deleted -> Unit
-                is SetsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message))
+                is SetsEvent.Error -> snackbar.showSnackbar(errorFmt.format(event.message), duration = androidx.compose.material3.SnackbarDuration.Long, actionLabel = okLabel)
             }
         }
     }

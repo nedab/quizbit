@@ -70,6 +70,19 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
     <string name="best_pct">Beste Quote: %1$d %%</string>
+    <string name="bug_report">🐛 Bug melden (GitHub-Issue)</string>
+    <string name="bug_report_hint">Öffnet GitHub-Issues im Browser (da kannst du ohne App-Konto melden, wenn du einen GitHub-Account hast) oder kopiert eine Vorlage.</string>
+    <string name="bug_template">QuizBit v%1$s (Build %2$d, Android %3$d)
+
+**Was ist passiert?**
+
+**Schritte zur Reproduktion:**
+1. 
+
+**Erwartet:**
+
+**Screen/Log (falls vorhanden):**</string>
+    <string name="bug_template_copied">✅ Vorlage kopiert – z. B. als GitHub-Issue einfügen</string>
     <string name="camera_active">Kamera aktiv – QR-Code vor die Kamera halten</string>
     <string name="camera_permission_needed">Kamera-Berechtigung nötig, um QR-Codes zu scannen.</string>
     <string name="cancel">Abbrechen</string>

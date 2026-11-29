@@ -70,6 +70,19 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="beispielfragen">Beispielfragen</string>
     <string name="beispielfragen_2">Beispielfragen</string>
     <string name="best_pct">Best accuracy: %1$d%%</string>
+    <string name="bug_report">🐛 Report a bug (GitHub issue)</string>
+    <string name="bug_report_hint">Opens GitHub issues in the browser (no app account needed if you have a GitHub account) or copies a template.</string>
+    <string name="bug_template">QuizBit v%1$s (build %2$d, Android %3$d)
+
+**What happened?**
+
+**Steps to reproduce:**
+1. 
+
+**Expected:**
+
+**Screenshot/log (if any):**</string>
+    <string name="bug_template_copied">✅ Template copied – paste it e.g. as a GitHub issue</string>
     <string name="camera_active">Camera active – hold a QR code in front of it</string>
     <string name="camera_permission_needed">Camera permission needed to scan QR codes.</string>
     <string name="cancel">Cancel</string>
