@@ -285,8 +285,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Programmier-Grundlagen, Linux, DSGVO.
     Level-Chips jetzt vertikale Balken (Höhe ∝ Fragenanzahl). Share-Card mit optionalem Selfie im Rahmen.
   - [x] **Bug-Report (2026-11-29, lokal):** Über-Dialog → GitHub-Issues-Link + kopierbare Vorlage (nie mailto).
-  - [ ] **TODO (User 2026-11-29):** App-Icon auch als GitHub-Repo-Avatar/Social-Preview (PNG liegt in docs/assets/icon-*.png;
-    Avatar-Upload nur per Web-UI, Social-Preview via Settings) + beim Teilen in der App das App-Icon statt Pokal auf der Share-Card.
+  - [x] **App-Icon beim Teilen (2026-11-29):** Share-Card zeichnet jetzt das App-Icon (ic_launcher) statt Pokal.
+    - [ ] **Repo-Avatar/Social-Preview:** nur per Web-UI möglich (API 404): Repo → Settings → Avatar hochladen
+      (`docs/assets/icon-1024.png`) + Social Preview (`docs/assets/og-image.png`). Vorbereitet, UI-Schritt für dich.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

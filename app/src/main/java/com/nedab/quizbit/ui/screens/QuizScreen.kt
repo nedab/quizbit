@@ -123,10 +123,17 @@ fun QuizScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // scrollbarer Inhalt (Frage/Optionen) – der Weiter-Button bleibt unten gepinnt und ist
+                // immer sichtbar, ohne zu scrollen (User-BUG 2026-11-29, „Layout darf nicht wegscrollen“)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                 Text(stringResource(R.string.quiz_progress, state.index + 1, state.total), style = MaterialTheme.typography.titleMedium)
                 val progressCd = stringResource(R.string.quiz_progress_cd, state.index + 1, state.total)
                 LinearProgressIndicator(
@@ -269,6 +276,8 @@ fun QuizScreen(
                     }
                 }
 
+                } // Ende scrollbarer Inhalt
+                // gepinnter Aktions-Button – immer sichtbar
                 if (state.selected != null) {
                     AppButton(
                         text = if (state.index + 1 < state.total) "Weiter ➜" else "Zur Auswertung ➜",
