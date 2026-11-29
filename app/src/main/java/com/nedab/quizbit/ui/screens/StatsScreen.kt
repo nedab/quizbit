@@ -54,9 +54,14 @@ fun StatsScreen(
                 color = MaterialTheme.colorScheme.primary,
             )
 
-            // bar chart: answers per day (own Canvas renderer – no chart dependency)
+            // Liniendiagramm: Antworten pro Tag, eine Linie pro Gast (eigene Farbe), Achsen beschriftet
             Text(stringResource(R.string.stats_last_14_days), style = MaterialTheme.typography.titleSmall)
-            DayBarChart(bars = state.bars, modifier = Modifier.fillMaxWidth().height(160.dp))
+            StatsLineChart(
+                series = state.series,
+                dayLabels = state.dayLabels,
+                yMax = state.yMax,
+                modifier = Modifier.fillMaxWidth().height(220.dp),
+            )
 
             // totals
             val pct = if (state.totalAnswered > 0) (state.totalCorrect * 100 / state.totalAnswered) else 0
@@ -68,29 +73,65 @@ fun StatsScreen(
     }
 }
 
-/** Simple bar chart drawn with Canvas (no external chart lib; theme colors only). */
+/**
+ * Multi-line chart drawn with Canvas (no chart lib): x = days (labeled), y = answers (grid + labels),
+ * one colored line per series (guest). Theme colors only.
+ */
 @Composable
-private fun DayBarChart(bars: List<com.nedab.quizbit.ui.DayBar>, modifier: Modifier = Modifier) {
-    val primary = MaterialTheme.colorScheme.primary
+private fun StatsLineChart(
+    series: List<com.nedab.quizbit.ui.StatsSeries>,
+    dayLabels: List<String>,
+    yMax: Int,
+    modifier: Modifier = Modifier,
+) {
+    val palette = listOf(
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.secondary,
+        MaterialTheme.colorScheme.tertiary,
+        MaterialTheme.colorScheme.error,
+        MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+    )
     val onSurface = MaterialTheme.colorScheme.onSurfaceVariant
     Canvas(modifier = modifier) {
-        if (bars.isEmpty()) return@Canvas
-        val max = bars.maxOf { it.count }.coerceAtLeast(1)
-        val barW = size.width / bars.size
-        val textPaint = Paint().apply {
-            color = onSurface.value.toInt()
-            textSize = 24f
-            textAlign = Paint.Align.CENTER
+        if (series.isEmpty() || dayLabels.isEmpty()) return@Canvas
+        val padL = 56f; val padB = 34f; val padT = 12f; val padR = 12f
+        val w = size.width - padL - padR
+        val h = size.height - padT - padB
+        val text = Paint().apply { color = onSurface.value.toInt(); textSize = 22f }
+        val textRight = Paint().apply { color = onSurface.value.toInt(); textSize = 22f; textAlign = Paint.Align.RIGHT }
+        for (g in 0..4) {
+            val v = yMax * g / 4f
+            val y = padT + h - (v / yMax) * h
+            drawLine(onSurface.copy(alpha = 0.25f), Offset(padL, y), Offset(padL + w, y), 1f)
+            drawContext.canvas.nativeCanvas.drawText("${v.toInt()}", padL - 6f, y + 7f, textRight)
         }
-        bars.forEachIndexed { i, bar ->
-            val h = if (bar.count == 0) 2f else (bar.count.toFloat() / max) * (size.height - 40f)
-            val x = i * barW + barW * 0.15f
-            drawRect(
-                color = primary,
-                topLeft = Offset(x, size.height - 30f - h),
-                size = androidx.compose.ui.geometry.Size(barW * 0.7f, h),
-            )
-            drawContext.canvas.nativeCanvas.drawText(bar.label, (i + 0.5f) * barW, size.height - 6f, textPaint)
+        val stepX = w / (dayLabels.size - 1).coerceAtLeast(1)
+        dayLabels.forEachIndexed { i, label ->
+            if (i % 3 == 0 || i == dayLabels.size - 1) {
+                drawContext.canvas.nativeCanvas.drawText(label, padL + i * stepX, size.height - 8f, text.apply { textAlign = Paint.Align.CENTER })
+            }
+        }
+        drawLine(onSurface, Offset(padL, padT), Offset(padL, padT + h), 2f)
+        drawLine(onSurface, Offset(padL, padT + h), Offset(padL + w, padT + h), 2f)
+        series.forEach { sr ->
+            val color = palette[sr.colorIndex % palette.size]
+            if (sr.counts.isEmpty()) return@forEach
+            val path = androidx.compose.ui.graphics.Path()
+            sr.counts.forEachIndexed { i, c ->
+                val x = padL + i * stepX
+                val y = padT + h - (c.toFloat() / yMax) * h
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            drawPath(path, color, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 5f))
+        }
+        var lx = padL + w
+        series.forEach { sr ->
+            val color = palette[sr.colorIndex % palette.size]
+            val tw = text.measureText(sr.label)
+            lx -= tw + 34f
+            drawCircle(color, 9f, Offset(lx + 8f, padT + 8f))
+            drawContext.canvas.nativeCanvas.drawText(sr.label, lx + 24f, padT + 15f, text)
+            lx -= 16f
         }
     }
 }

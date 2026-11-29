@@ -30,7 +30,7 @@ import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
 
 /** Two-pane from this width on (tablet). */
-const val LIST_DETAIL_MIN_WIDTH_DP = 840f
+const val LIST_DETAIL_MIN_WIDTH_DP = 700f // ab 700 dp zweispaltig – Tablets (~800 dp) nutzen die Breite voll aus (User 2026-11-29)
 
 /**
  * Szene with Liste links (40 %) and Detail rechts (60 %) – auf breiten Screens (≥ [LIST_DETAIL_MIN_WIDTH_DP] dp).

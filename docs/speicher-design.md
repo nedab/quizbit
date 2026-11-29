@@ -299,6 +299,10 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     Quiz-Timer (⏱ Anzeige); **Backup ALLER Sets als ZIP** (Teilen & Links → ShareSheet) + ZIP-Import (SAF, alle Einträge durch
     gehärteten Parser, Duplikate gezählt); Teilwertung beim Abbruch („Beenden & werten“, Test: Abbruch ohne Wertung);
     Runden-Pause/Fortsetzen über Tage (DataStore, Wertung nur bei Abschluss); Download-Icon Pfeil ↓; Menü umsortiert.
+  - [x] **Sets Fairness (2026-11-29, sets-repo gepusht):** 38 % der Fragen hatten „längste = richtig“-Bias (DSGVO 10/10 erratbar).
+    Alle 67 Sets per Skript fair gemacht (Distraktoren = echte gleichlange Alternativen + Shuffle); `check_fairness.py` als CI-Gate
+    + Regel in CONTRIBUTING. App: Statistik jetzt **Liniendiagramm** (eine Linie pro Gast, eigene Farben, Achsen beschriftet);
+    Tablet zweispaltig ab 700 dp (Breite voll genutzt).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

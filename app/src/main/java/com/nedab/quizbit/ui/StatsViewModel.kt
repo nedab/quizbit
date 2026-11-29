@@ -16,8 +16,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** UiState of the statistics screen: per-day bars + totals + streak. */
+/** One chart line: label + per-day counts. */
+data class StatsSeries(val label: String, val colorIndex: Int, val counts: List<Int>)
+
 data class StatsUiState(
-    val bars: List<DayBar> = emptyList(),
+    val series: List<StatsSeries> = emptyList(), // global + one per guest
+    val dayLabels: List<String> = emptyList(),
+    val yMax: Int = 1,
     val totalAnswered: Int = 0,
     val totalCorrect: Int = 0,
     val avgAnswerMs: Long = 0,
@@ -37,51 +42,49 @@ class StatsViewModel @Inject constructor(
     val uiState: StateFlow<StatsUiState> = _uiState.asStateFlow()
 
     init {
-        // global stats + active guest (profiles) – guest stats come from round_scores
+        // global + per-guest series (round_scores per profile) – one line per guest, own color
         viewModelScope.launch(ioDispatcher) {
             combine(
-                settingsRepository.activeProfileId,
+                quizRepository.observeAnswerTimestamps(),          // global
                 quizRepository.observeProfiles(),
-            ) { activeId, profiles -> activeId to profiles.firstOrNull { it.id == activeId }?.name }
-                .collect { (activeId, guestName) -> _guest.value = Pair(activeId, guestName) }
-        }
-        viewModelScope.launch(ioDispatcher) {
-            combine(
-                quizRepository.observeAnswerTimestamps(),
-                quizRepository.observeTotalAnswered(),
+                settingsRepository.activeProfileId,
                 settingsRepository.streak,
-                _guest,
-            ) { ts, answered, streak, guest -> Quad2(ts, answered, streak, guest) }
+            ) { ts, profiles, activeId, streak -> Quad3(ts, profiles, activeId, streak) }
                 .collect { q ->
-                    val ts = q.a; val answered = q.b; val streak = q.c; val (activeId, _) = q.d
-                    val guestName = _guest.value.second
-                    if (activeId != null) {
-                        // per-guest: bars + totals from round_scores
-                        val gTs = quizRepository.observeProfileTimestamps(activeId).first()
-                        val gStats = quizRepository.observeProfileStats(activeId).first()
-                        _uiState.value = StatsUiState(
-                            bars = answersPerDay(gTs, days = 14),
-                            totalAnswered = gStats.answeredCount,
-                            totalCorrect = gStats.correctCount,
-                            avgAnswerMs = if (gStats.answeredCount > 0) gStats.totalAnswerTimeMs / gStats.answeredCount else 0,
-                            streak = streak,
-                            guestName = guestName,
+                    val globalBars = answersPerDay(q.a, days = 14)
+                    val series = mutableListOf(
+                        StatsSeries(
+                            label = "Alle",
+                            colorIndex = 0,
+                            counts = globalBars.map { it.count },
                         )
-                    } else {
-                        val stats = quizRepository.globalStats()
-                        _uiState.value = StatsUiState(
-                            bars = answersPerDay(ts, days = 14),
-                            totalAnswered = answered,
-                            totalCorrect = stats.correctCount,
-                            avgAnswerMs = if (stats.answeredCount > 0) stats.totalAnswerTimeMs / stats.answeredCount else 0,
-                            streak = streak,
-                            guestName = null,
+                    )
+                    q.b.forEachIndexed { i, p ->
+                        val pts = quizRepository.observeProfileTimestamps(p.id).first()
+                        series.add(
+                            StatsSeries(
+                                label = p.name + (if (p.id == q.c) " (aktiv)" else ""),
+                                colorIndex = i + 1,
+                                counts = answersPerDay(pts, days = 14).map { it.count },
+                            )
                         )
                     }
+                    val stats = if (q.c != null) quizRepository.observeProfileStats(q.c).first() else quizRepository.globalStats()
+                    _uiState.value = StatsUiState(
+                        series = series,
+                        dayLabels = globalBars.map { it.label },
+                        yMax = (series.flatMap { it.counts }.maxOrNull() ?: 1).coerceAtLeast(1),
+                        totalAnswered = stats.answeredCount,
+                        totalCorrect = stats.correctCount,
+                        avgAnswerMs = if (stats.answeredCount > 0) stats.totalAnswerTimeMs / stats.answeredCount else 0,
+                        streak = q.d,
+                        guestName = q.b.firstOrNull { it.id == q.c }?.name,
+                    )
                 }
         }
     }
 
+    private data class Quad3<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
     private val _guest = MutableStateFlow<Pair<String?, String?>>(null to null)
 
     private data class Quad2<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
