@@ -176,4 +176,28 @@ class QuizViewModelTest {
         // … und correctIndex zeigt weiter auf "4"
         assertEquals("4", shown.correctAnswer)
     }
+
+    @Test
+    fun `runde endet zuverlaessig nach der letzten Frage (kein Endlos-Loop)`() = runTest(testDispatcher) {
+        val clock: () -> Long = { 0L }
+        val repo = mockk<QuizRepository>(relaxed = true)
+        val fragen = (1..10).map { Question(id = "q$it", text = "F$it?", options = listOf("a", "b"), correctIndex = 0) }
+        coEvery { repo.startRound("s1", any(), any()) } returns fragen
+        coEvery { repo.observeLevelDistribution(any()) } returns flowOf(emptyList())
+
+        val vm = QuizViewModel(repo, mockk<SettingsRepository>(relaxed = true).also { every { it.roundSize } returns flowOf(10) }, testDispatcher, clock)
+        vm.startRound("s1")
+        advanceUntilIdle()
+        assertEquals(10, vm.uiState.value.total)
+
+        repeat(10) { i ->
+            assertFalse("Loop bei Frage ${i + 1}", vm.uiState.value.finished)
+            vm.answer(vm.uiState.value.question!!.correctIndex) // richtig beantworten
+            vm.next()
+            advanceUntilIdle()
+        }
+        assertTrue("Runde muss nach Frage 10 beendet sein", vm.uiState.value.finished)
+        vm.next() // Doppel-Tap schadet nicht
+        assertTrue(vm.uiState.value.finished)
+    }
 }

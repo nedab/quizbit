@@ -170,7 +170,7 @@ class QuizViewModel @Inject constructor(
     /** Next question – or round finished. */
     fun next() {
         val state = _uiState.value
-        if (state.selected == null) return
+        if (state.selected == null || state.finished) return // idempotent: Doppel-Tap nach "Zur Auswertung" schadet nicht
         val nextIndex = state.index + 1
         questionShownAtMs = clock() // the next question is shown now
         _uiState.value = if (nextIndex < queue.size) {

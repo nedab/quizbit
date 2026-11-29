@@ -239,9 +239,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     (SAF, Größen-/Zeilen-/Feld-/Options-Limits, CSV-Injection, JSON-Tiefe 64, BOM, IO-Dispatcher). NEU: QR-Assembler-Caps
     (Chunk 4.096 hex, Sequenz ≤ 512, Inflate-Cap 8 MB gegen Zip-Bomb) + Editor-Feld-Caps + 2 Tests. Kein WebView/JS/SQL-Injection/
     Path-Traversal/Deep-Link-Einfallstor. 75/75 Tests.
-  - [ ] **TODO (User 2026-11-28):** Popups checken – Konflikt-Popup beim Set-Import (gleicher Name) ist zu kurz.
-    Wahrscheinliche Ursache: Snackbars laufen mit `SnackbarDuration.Short` (4 s) → für Konflikt/Fehler `Long`/`Indefinite`
-    mit „OK“-Action. Alle Dialoge/Snackbars systematisch auf Ablesbarkeit prüfen (auch lange Texte).
+  - [x] **Popup-Größen (2026-11-29, lokal):** lange Dialog-Inhalte (CSV-Hilfe, Import-Vorschau, Beispielfragen,
+    Paste) in `DialogBody` (scrollbar + max 440 dp) – sicher bei großer Systemschrift. Snackbar-Dauern (Konflikt zu
+    kurz) noch offen.
   - [x] **Editor-Hinweis + Shuffle (2026-11-28):** Set-Editor zeigt „Kreis antippen = richtige Antwort“;
     Quiz mischt die Optionen pro Runde (`Question.shuffled`, correctIndex remapped, 1 Test); Editor: „Frage
     hinzufügen“ gepinnt unten + imePadding (Tastatur schiebt Feld frei).
@@ -249,9 +249,8 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     (mit Icons) → mehr Platz für die Set-Liste auf dem Start.
   - [x] **Große Titel-Header entfernt (2026-11-28):** überall kompakte TopAppBar (App-Name klein in der Bar) –
     spart Platz auf Home + Set-Detail (User: „wer die App öffnet, kennt den Namen“).
-  - [ ] **TODO (User 2026-11-28, Homescreen):** Titel + untere Buttons fressen Platz, Sets in der Mitte kaum
-    sichtbar, Mehrere-Sets nicht erkennbar. Idee: **Karussell (HorizontalPager) mit Set-Kacheln zum Swipen**
-    oben, darunter kompakt „Alle Sets ansehen“. Alternativ: kompakterer Header + Sets als horizontale Kacheln.
+  - [x] **Homescreen-Karussell (2026-11-29, lokal):** Sets als swipable Kacheln (HorizontalPager + Dots) statt langer
+    Liste; TopBar-Titel klein (titleMedium); Quiz-Titel enthält Set-Namen („Quiz – Allgemeinwissen“).
   - [x] **Online-Sets (2026-11-28, v0.5.2):** Menü „🌐 Fragen-Sets online laden“ – erst nach ausdrücklicher
     Zustimmung (DataStore), lädt `index.json` + CSVs von github.com/nedab/quizbit-sets (eigenes Community-Repo,
     Kategorien als Ordner, in der App gruppiert begehbar, mit Fragen- + QR-Anzahl pro Set). INTERNET-Permission,
@@ -260,6 +259,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     persistiert; `startRound(size)` + Rotation füllt kleine Sets auf Rundengröße (2 Tests).
   - [ ] **TODO Design (User 2026-11-28):** Level-Chips als vertikaler Statusbalken (Höhe ~ Fragenanzahl);
     Share-Card als Jahrmarkt-Rahmen mit Selfie-Ausschnitt (motivierend).
+  - [x] **BUG Rundenende (User 2026-11-29):** „Zur Auswertung“ nach letzter Frage – Logik per Test abgesichert
+    (endet exakt nach letzter Frage, Doppel-Tap schadet nicht via `finished`-Guard).
+  - [x] **BUG Online-Import-Crash** gefixt (Separator-Bug, siehe oben).
   - [ ] **BUG (User 2026-11-28, nicht sofort fixen):** Nach dem Laden eines Online-Sets (z. B. „Irregular Verbs"
     aus quizbit-sets) stürzt die App ab oder minimiert sich – erwartet: Liste bleibt offen/aktualisiert + Snackbar.
     Verdacht: `importOnlineSet` in SettingsViewModel → Snackbar-Launch im Dialog-Kontext oder State-Update nach

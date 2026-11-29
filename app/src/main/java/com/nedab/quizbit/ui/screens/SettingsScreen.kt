@@ -330,6 +330,7 @@ fun SettingsScreen(
             onDismissRequest = { showCsvHelp = false },
             title = { Text(stringResource(R.string.csv_help_title)) },
             text = {
+                com.nedab.quizbit.ui.components.DialogBody {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.csv_help_body), style = MaterialTheme.typography.bodyMedium)
                     Text(
@@ -340,6 +341,7 @@ fun SettingsScreen(
                             .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
                             .padding(8.dp),
                     )
+                }
                 }
             },
             confirmButton = {

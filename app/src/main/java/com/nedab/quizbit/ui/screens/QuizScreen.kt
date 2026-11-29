@@ -101,7 +101,7 @@ fun QuizScreen(
                     selfCheck -> stringResource(R.string.quiz_title_selfcheck)
                     onlyDue -> stringResource(R.string.quiz_title_due)
                     else -> stringResource(R.string.quiz_title)
-                },
+                } + (if (setName.isNotBlank()) " – $setName" else ""), // Set-Name im Titel (User 2026-11-29)
                 onBack = { onQuit() },
             )
         },

@@ -8,10 +8,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -307,12 +309,30 @@ fun SetsScreen(
                             style = MaterialTheme.typography.bodyLarge,
                         )
                     } else {
-                        LazyColumn(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        // Karussell: Sets als swipable Kacheln (HorizontalPager) – Home bleibt kompakt (User 2026-11-29)
+                        val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { s.sets.size })
+                        androidx.compose.foundation.pager.HorizontalPager(
+                            state = pagerState,
+                            modifier = Modifier.weight(1f).fillMaxWidth(),
+                        ) { page ->
+                            SetCard(set = s.sets[page], onClick = { onSetClick(s.sets[page]) }, modifier = Modifier.fillMaxWidth())
+                        }
+                        // Seitenindikator (Dots)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Center,
                         ) {
-                            items(s.sets, key = { it.id }) { set ->
-                                SetCard(set = set, onClick = { onSetClick(set) })
+                            repeat(s.sets.size) { page ->
+                                Box(
+                                    modifier = Modifier
+                                        .padding(4.dp)
+                                        .size(if (pagerState.currentPage == page) 10.dp else 6.dp)
+                                        .background(
+                                            if (pagerState.currentPage == page) MaterialTheme.colorScheme.primary
+                                            else MaterialTheme.colorScheme.outlineVariant,
+                                            androidx.compose.foundation.shape.CircleShape,
+                                        )
+                                )
                             }
                         }
                     }
@@ -350,6 +370,7 @@ fun SetsScreen(
             onDismissRequest = { showSamplesDialog = false },
             title = { Text(stringResource(R.string.beispielfragen_2)) },
             text = {
+                com.nedab.quizbit.ui.components.DialogBody {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     samples.forEach { (label, path) ->
                         TextButton(onClick = {
@@ -363,6 +384,7 @@ fun SetsScreen(
                             }
                         }) { Text(label) }
                     }
+                }
                 }
             },
             confirmButton = {},
@@ -379,12 +401,14 @@ fun SetsScreen(
             onDismissRequest = { showPasteDialog = false },
             title = { Text(stringResource(R.string.text_einf_gen_2)) },
             text = {
+                com.nedab.quizbit.ui.components.DialogBody {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
                     label = { Text(stringResource(R.string.markdown_frage_x_oder_csv_2)) },
                     modifier = Modifier.fillMaxWidth().height(200.dp),
                 )
+                }
             },
             confirmButton = {
                 TextButton(
@@ -413,6 +437,7 @@ fun SetsScreen(
             onDismissRequest = { preview = null },
             title = { Text(stringResource(R.string.import_vorschau_2)) },
             text = {
+                com.nedab.quizbit.ui.components.DialogBody {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = name,
@@ -434,6 +459,7 @@ fun SetsScreen(
                     if (p.parsed.warnings.size > 5) {
                         Text(stringResource(R.string.preview_more_warnings, p.parsed.warnings.size - 5), style = MaterialTheme.typography.bodySmall)
                     }
+                }
                 }
             },
             confirmButton = {
@@ -519,9 +545,9 @@ private fun dateiLesen(context: Context, uri: Uri): String? =
 
 /** Eine Set-Karte in the Liste (touch target mind. 48 dp). */
 @Composable
-private fun SetCard(set: SetItem, onClick: () -> Unit) {
+private fun SetCard(set: SetItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clickable(onClick = onClick, role = Role.Button),
