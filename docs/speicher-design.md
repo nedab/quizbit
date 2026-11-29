@@ -280,6 +280,9 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     12 Kategorien – AFu N/E je 20 Fragen, Sets sollen ≥10, ideal 20–30 Fragen haben. 2026-11-29: 43 Sets, Unterkategorien
     (sprachen/englisch, sprachen/franzoesisch, hobbys mit 6 Sets: Fußball/Gaming/Musik/Kochen/Autos/Reisen), CONTRIBUTING.md
     mit Anleitung „Sets teilen“ (ich pflege das Repo). App zeigt Unterkategorie als Label. Set-Namen ohne Sprachpräfix.
+    2026-11-29: 57 Sets – NEU: 7 Berufsschule (Landmaschinen, Erzieher:in, Kfz, Dachdecker, Zimmermann, Koch, GaLaBau;
+    je 20 Fragen), Babysitten (Mini-Job ab 13), Schiri-Regelkunde, Bienen/Umwelt, einheimische Tiere/Pflanzen,
+    Programmier-Grundlagen, Linux, DSGVO.
     Level-Chips jetzt vertikale Balken (Höhe ∝ Fragenanzahl). Share-Card mit optionalem Selfie im Rahmen.
   - [x] **Bug-Report (2026-11-29, lokal):** Über-Dialog → GitHub-Issues-Link + kopierbare Vorlage (nie mailto).
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;

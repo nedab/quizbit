@@ -89,6 +89,7 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="cat_allgemein">General knowledge</string>
     <string name="cat_alltag">Everyday life</string>
     <string name="cat_amateurfunk">Ham radio</string>
+    <string name="cat_berufsschule">Vocational school (apprenticeship)</string>
     <string name="cat_biologie">Biology</string>
     <string name="cat_chemie">Chemistry</string>
     <string name="cat_daz">German as a foreign language (DaZ)</string>
@@ -97,9 +98,11 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
     <string name="cat_geografie">Geography</string>
     <string name="cat_geschichte">History</string>
     <string name="cat_hobbys">Hobbies</string>
+    <string name="cat_informatik">Computing</string>
     <string name="cat_mathe">Math</string>
     <string name="cat_natur">Science</string>
     <string name="cat_physik">Physics</string>
+    <string name="cat_recht">Law &amp; privacy</string>
     <string name="cat_sets">%1$d sets</string>
     <string name="cat_sonstiges">Other</string>
     <string name="cat_sources">All categories</string>

@@ -89,6 +89,7 @@
     <string name="cat_allgemein">Загальні знання</string>
     <string name="cat_alltag">Повсякденність</string>
     <string name="cat_amateurfunk">Радіоаматорство</string>
+    <string name="cat_berufsschule">Профтехосвіта</string>
     <string name="cat_biologie">Біологія</string>
     <string name="cat_chemie">Хімія</string>
     <string name="cat_daz">Німецька як іноземна (DaZ)</string>
@@ -97,9 +98,11 @@
     <string name="cat_geografie">Географія</string>
     <string name="cat_geschichte">Історія</string>
     <string name="cat_hobbys">Хобі</string>
+    <string name="cat_informatik">ІТ</string>
     <string name="cat_mathe">Математика</string>
     <string name="cat_natur">Природничі науки</string>
     <string name="cat_physik">Фізика</string>
+    <string name="cat_recht">Право й приватність</string>
     <string name="cat_sets">%1$d наборів</string>
     <string name="cat_sonstiges">Інше</string>
     <string name="cat_sources">Усі категорії</string>
