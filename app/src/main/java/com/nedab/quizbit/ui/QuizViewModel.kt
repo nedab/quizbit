@@ -166,7 +166,7 @@ class QuizViewModel @Inject constructor(
             try {
                 // options shuffeln, damit die richtige Antwort nicht immer an derselben Stelle steht
                 val size = settingsRepository.roundSize.first()
-                queue = repository.startRound(setId, onlyDue, size, wrongOnly = currentWrongOnly).map { it.shuffled() }
+                queue = repository.startRound(setId, onlyDue, size, wrongOnly = currentWrongOnly).shuffled().map { it.shuffled() } // Fragen-UND Options-Reihenfolge frisch pro Runde (User 2026-11-30)
                 questionShownAtMs = clock()
                 // levelDistribution behalten wir from dem laufenden collector (Chips sollen not flackern)
                 _uiState.value = QuizUiState(

@@ -1,5 +1,7 @@
 package com.nedab.quizbit.data
 
+import androidx.room.Transaction
+
 import com.nedab.quizbit.model.Question
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -349,5 +351,28 @@ class QuizRepository @Inject constructor(
             dao.getSet(swc.id)?.let { it to dao.getQuestionsOfSet(swc.id) }
         }
         return Backup.exportAllZip(context, pairs)
+    }
+
+    /**
+     * Default-Gast „Du“ (Gerätebesitzer:in): beim ersten Start automatisch angelegt + aktiv,
+     * wenn noch keine Profile existieren (User 2026-11-30).
+     */
+    suspend fun ensureDefaultProfile() {
+        if (dao.observeProfiles().first().isEmpty()) {
+            val p = addProfile("Du")
+            settingsRepository.setActiveProfile(p.id)
+        }
+    }
+
+    /** Gast umbenennen (User 2026-11-30). */
+    suspend fun renameProfile(profileId: String, newName: String) {
+        dao.getProfile(profileId)?.let { dao.insertProfile(it.copy(name = newName.trim().take(40).ifBlank { it.name })) }
+    }
+
+    /** Löscht ALLE App-Daten (Sets, Fortschritt, Gäste, Sammlungen) – Factory-Reset (User 2026-11-30). */
+    @Transaction
+    suspend fun wipeAllData() {
+        dao.deleteAllRoundScores(); dao.deleteAllLevelStates(); dao.deleteAllQuestions()
+        dao.deleteAllSets(); dao.deleteAllCollections(); dao.deleteAllProfiles()
     }
 }

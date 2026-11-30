@@ -118,6 +118,13 @@ class SettingsViewModel @Inject constructor(
 
     fun consumeUpdateState() { _uiState.update { it.copy(updateState = null) } }
 
+    /** Löscht ALLE Daten (DB + Einstellungen + Cache) – Factory-Reset (User 2026-11-30). */
+    suspend fun wipeAllData(context: android.content.Context) {
+        quizRepository.wipeAllData()
+        settingsRepository.clearAll()
+        context.cacheDir.deleteRecursively()
+    }
+
     /** Exportiert ALLE Sets als ZIP in den Cache (Backup/Weitergabe). */
     suspend fun exportAllBackup(context: android.content.Context): java.io.File =
         quizRepository.exportAllBackup(context)

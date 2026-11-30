@@ -1,11 +1,13 @@
 package com.nedab.quizbit.ui.components
 
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -15,7 +17,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -56,6 +63,10 @@ fun BreadcrumbBar(
     modifier: Modifier = Modifier,
 ) {
     if (backStack.size <= 1) return // start screen: no breadcrumbs needed
+    // aktiver Gast immer sichtbar (User 2026-11-30): Name rechts in der Leiste
+    val guestVm: com.nedab.quizbit.ui.ProfilesViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+    val guestState by guestVm.uiState.collectAsStateWithLifecycle()
+    val guestName: String? = guestState.profiles.firstOrNull { it.id == guestState.activeProfileId }?.name
     val scrollState = rememberScrollState()
     // auto-scroll to the end so the CURRENT crumb is always visible (long set names would push it off-screen)
     LaunchedEffect(backStack.lastOrNull()) {
@@ -119,6 +130,13 @@ fun BreadcrumbBar(
                         )
                     }
                 }
+            }
+            if (guestName != null) {
+                Spacer(Modifier.width(8.dp))
+                androidx.compose.material3.SuggestionChip(
+                    onClick = {}, enabled = false,
+                    label = { Text(stringResource(R.string.guest_active, guestName!!)) },
+                )
             }
         }
     }

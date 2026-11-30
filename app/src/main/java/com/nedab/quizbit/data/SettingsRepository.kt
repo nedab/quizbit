@@ -142,6 +142,11 @@ class SettingsRepository @Inject constructor(
     /** Active guest profile id (null = none selected yet). */
     val activeProfileId: Flow<String?> = dataStore.data.map { prefs -> prefs[KEY_ACTIVE_PROFILE] }
 
+    /** Löscht ALLE Einstellungen (DataStore) – Factory-Reset. */
+    suspend fun clearAll() {
+        dataStore.edit { it.clear() }
+    }
+
     /** Sets the active guest profile. */
     suspend fun setActiveProfile(id: String?) {
         dataStore.edit { prefs ->

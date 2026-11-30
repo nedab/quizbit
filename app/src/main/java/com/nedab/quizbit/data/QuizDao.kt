@@ -244,6 +244,20 @@ interface QuizDao {
     )
     fun observeProfileStats(profileId: String): Flow<SetStats>
 
+    /** Löscht ALLE Tabelleninhalte (Factory-Reset, User 2026-11-30). */
+    @Query("DELETE FROM round_scores")
+    suspend fun deleteAllRoundScores()
+    @Query("DELETE FROM level_states")
+    suspend fun deleteAllLevelStates()
+    @Query("DELETE FROM questions")
+    suspend fun deleteAllQuestions()
+    @Query("DELETE FROM sets")
+    suspend fun deleteAllSets()
+    @Query("DELETE FROM collections")
+    suspend fun deleteAllCollections()
+    @Query("DELETE FROM profiles")
+    suspend fun deleteAllProfiles()
+
     /** Number of due questions across ALL sets (level L0–L1) – for the home-screen widget. */
     @Query("SELECT COUNT(*) FROM level_states WHERE level IN (0, 1)")
     suspend fun countDueQuestions(): Int
@@ -265,6 +279,9 @@ interface QuizDao {
 
     @Query("DELETE FROM profiles WHERE id = :profileId") // scores cascade
     suspend fun deleteProfile(profileId: String)
+
+    @Query("SELECT * FROM profiles WHERE id = :profileId")
+    suspend fun getProfile(profileId: String): ProfileEntity?
 
     @Query("SELECT * FROM profiles ORDER BY createdAt")
     fun observeProfiles(): Flow<List<ProfileEntity>>

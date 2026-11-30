@@ -82,8 +82,12 @@ fun SettingsScreen(
     val currentVersionName = remember { packageVersion(context).first }
     var showAbout by remember { mutableStateOf(false) }
     var showLinkQr by remember { mutableStateOf(false) }
+    var showWipe by remember { mutableStateOf(false) }
+    var wipeConfirm by remember { mutableStateOf(false) }
+    val wipeDoneMsg = stringResource(R.string.wipe_done)
     var showCsvHelp by remember { mutableStateOf(false) }
     var showOnlineConsent by remember { mutableStateOf(false) }
+    var consentThen by remember { mutableStateOf<(() -> Unit)?>(null) }
     var showOnlineSets by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -107,7 +111,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.more_questions),
                 onClick = {
                     if (state.onlineSetsConsent) onMoreQuestions()
-                    else showOnlineConsent = true
+                    else { consentThen = { onMoreQuestions() }; showOnlineConsent = true } // BUGFIX 2026-11-30: nach Zustimmung zur Sets-Ansicht, nicht Update
                 },
                 icon = painterResource(R.drawable.ic_language),
             )
@@ -348,8 +352,8 @@ fun SettingsScreen(
             AppOutlinedButton(
                 text = stringResource(R.string.check_updates),
                 onClick = {
-                    if (state.onlineSetsConsent) viewModel.checkForUpdates(currentVersionName)
-                    else showOnlineConsent = true // gleiche Zustimmung wie für Online-Sets
+                    // Update-Check OHNE Einwilligung (User 2026-11-30: nur bei Knopfdruck online)
+                    viewModel.checkForUpdates(currentVersionName)
                 },
                 icon = painterResource(R.drawable.ic_language),
             )
@@ -373,6 +377,14 @@ fun SettingsScreen(
                     }
                 }
             }
+
+            // Factory-Reset: ALLE Daten löschen (User 2026-11-30: Deinstall soll nichts übrig lassen)
+            AppOutlinedButton(
+                text = stringResource(R.string.wipe_all),
+                onClick = { showWipe = true },
+                icon = painterResource(R.drawable.ic_delete),
+                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = LocalExtendedColors.current.error),
+            )
 
             // version + build-Nr. direkt visible (User-Wunsch 2026-11-27: menu soll version/build zeigen)
             val (versionName, buildNr) = remember { packageVersion(context) }
@@ -457,7 +469,7 @@ fun SettingsScreen(
                 TextButton(onClick = {
                     viewModel.setOnlineSetsConsent(true)
                     showOnlineConsent = false
-                    onMoreQuestions()
+                    consentThen?.invoke(); consentThen = null
                 }) { Text(stringResource(R.string.online_consent_ok)) }
             },
             dismissButton = {
@@ -482,6 +494,38 @@ fun SettingsScreen(
             },
         )
     }
+
+
+
+    // zweistufige Sicherheitsabfrage: Factory-Reset
+    if (showWipe && !wipeConfirm) {
+        AlertDialog(
+            onDismissRequest = { showWipe = false },
+            title = { Text(stringResource(R.string.wipe_title), color = LocalExtendedColors.current.error) },
+            text = { Text(stringResource(R.string.wipe_confirm)) },
+            confirmButton = {
+                TextButton(onClick = { wipeConfirm = true }) { Text(stringResource(R.string.delete), color = LocalExtendedColors.current.error) }
+            },
+            dismissButton = { TextButton(onClick = { showWipe = false }) { Text(stringResource(R.string.abbrechen)) } },
+        )
+    }
+    if (showWipe && wipeConfirm) {
+        AlertDialog(
+            onDismissRequest = { showWipe = false; wipeConfirm = false },
+            title = { Text(stringResource(R.string.wipe_title), color = LocalExtendedColors.current.error) },
+            text = { Text(stringResource(R.string.wipe_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch {
+                        viewModel.wipeAllData(context)
+                        snackbar.showSnackbar(wipeDoneMsg)
+                    }
+                    showWipe = false; wipeConfirm = false
+                }) { Text(stringResource(R.string.wipe_all), color = LocalExtendedColors.current.error) }
+            },
+            dismissButton = { TextButton(onClick = { showWipe = false; wipeConfirm = false }) { Text(stringResource(R.string.abbrechen)) } },
+        )
+    }
 }
 
 /** Anzeigetext eines DarkMode-Werts (UI-text stays here im Screen, not im Datenmodell). */
@@ -491,6 +535,7 @@ private fun DarkMode.label(): String = when (this) {
     DarkMode.LIGHT -> stringResource(R.string.light)
     DarkMode.DARK -> stringResource(R.string.dark)
 }
+
 
 /** Liest VersionName + build-Nr. (versionCode) from dem PackageManager. */
 private fun packageVersion(context: Context): Pair<String, Long> {

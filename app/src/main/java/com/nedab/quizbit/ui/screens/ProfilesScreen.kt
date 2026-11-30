@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nedab.quizbit.R
+import kotlinx.coroutines.launch
 import com.nedab.quizbit.ui.ProfilesViewModel
 import com.nedab.quizbit.ui.components.AppOutlinedButton
 import com.nedab.quizbit.ui.components.QuizTopAppBar
@@ -51,8 +53,11 @@ fun ProfilesScreen(
     viewModel: ProfilesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
     var showAdd by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<String?>(null) }
+    var renameTarget by remember { mutableStateOf<com.nedab.quizbit.data.ProfileEntity?>(null) }
 
     Scaffold(
         topBar = { QuizTopAppBar(title = stringResource(R.string.guests_title), onBack = onBack) },
@@ -85,6 +90,12 @@ fun ProfilesScreen(
                             )
                             Text(p.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                             IconButton(
+                                onClick = { renameTarget = p },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
+                                Icon(painterResource(R.drawable.ic_pencil), contentDescription = stringResource(R.string.rename_guest))
+                            }
+                            IconButton(
                                 onClick = { deleteTarget = p.id },
                                 modifier = Modifier.heightIn(min = 48.dp),
                             ) {
@@ -105,7 +116,28 @@ fun ProfilesScreen(
             )
 
             // arcade leaderboard
-            Text(stringResource(R.string.leaderboard), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.leaderboard), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                // Rangliste als Retro-Arcade-Bild teilen (User 2026-11-30)
+                val lbShareTitle = stringResource(R.string.leaderboard_share)
+                IconButton(
+                    onClick = {
+                        scope.launch {
+                            val file = com.nedab.quizbit.ui.LeaderboardImage.render(context, state.leaderboard)
+                            val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                            val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                                type = "image/png"
+                                putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                                addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                            context.startActivity(android.content.Intent.createChooser(intent, lbShareTitle))
+                        }
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(painterResource(R.drawable.ic_share_variant), contentDescription = stringResource(R.string.leaderboard_share))
+                }
+            }
             Text(stringResource(R.string.scoring_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (state.leaderboard.isEmpty()) {
                 Text(stringResource(R.string.profile_empty))
@@ -166,6 +198,28 @@ fun ProfilesScreen(
             dismissButton = {
                 TextButton(onClick = { showAdd = false }) { Text(stringResource(R.string.abbrechen)) }
             },
+        )
+    }
+
+    // rename dialog
+    if (renameTarget != null) {
+        var name by remember { mutableStateOf(renameTarget!!.name) }
+        AlertDialog(
+            onDismissRequest = { renameTarget = null },
+            title = { Text(stringResource(R.string.rename_guest)) },
+            text = {
+                OutlinedTextField(
+                    value = name, onValueChange = { name = it },
+                    label = { Text(stringResource(R.string.guest_name_new)) },
+                    singleLine = true, modifier = Modifier.fillMaxWidth(),
+                )
+            },
+            confirmButton = {
+                TextButton(enabled = name.isNotBlank(), onClick = {
+                    viewModel.renameProfile(renameTarget!!.id, name); renameTarget = null
+                }) { Text(stringResource(R.string.ok)) }
+            },
+            dismissButton = { TextButton(onClick = { renameTarget = null }) { Text(stringResource(R.string.abbrechen)) } },
         )
     }
 

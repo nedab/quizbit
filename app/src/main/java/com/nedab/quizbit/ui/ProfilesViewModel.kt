@@ -65,6 +65,11 @@ class ProfilesViewModel @Inject constructor(
         viewModelScope.launch(ioDispatcher) { settingsRepository.setActiveProfile(id) }
     }
 
+    /** Renames a guest profile. */
+    fun renameProfile(id: String, name: String) {
+        viewModelScope.launch(ioDispatcher) { quizRepository.renameProfile(id, name) }
+    }
+
     /** Deletes a guest (scores cascade). */
     fun deleteProfile(id: String, onDone: () -> Unit = {}) {
         viewModelScope.launch(ioDispatcher) {

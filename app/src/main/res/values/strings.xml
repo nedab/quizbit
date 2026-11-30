@@ -23,6 +23,7 @@
     <string name="abbrechen_8">Abbrechen</string>
     <string name="abbrechen_9">Abbrechen</string>
     <string name="about_early">⚠️ Frühe Version (0.x) – Nutzung auf eigene Gefahr. Feedback willkommen (GitHub-Issues)!</string>
+    <string name="about_extra">Karteikasten-System (L0–L4): eigene Fragen-Sets selbst erstellen (auch mit KI) oder aus dem Community-Repo laden.</string>
     <string name="about_license">Über &amp; Lizenz</string>
     <string name="about_text">Version %1$s · Build %2$s
 
@@ -136,9 +137,9 @@ Lizenz: GNU GPL-3.0 – Quellcode, LICENSE und CREDITS.md liegen im Repository.<
 
 Spalten: Set; Thema; Frage; Opt1|Opt2|Opt3 (mit | getrennt); Richtige Antwort (Text oder Nummer 1–3).
 
-Kopfzeile wird erkannt. Mathe mit $…$ (z. B. $\\\\frac{1}{2}$) wird in der App gerendert. „*“ ist das Mal-Zeichen. Chemie-Formeln: $H_2O$ wird als H₂O gerendert, Reaktionen z. B. $H_2 + Cl_2 \\\\rightarrow 2 HCl$.
+Kopfzeile wird erkannt. Mathe mit $…$ (z. B. $\\\\\\\\frac{1}{2}$) wird in der App gerendert. „*“ ist das Mal-Zeichen. Chemie-Formeln: $H_2O$ wird als H₂O gerendert, Reaktionen z. B. $H_2 + Cl_2 \\\\\\\\rightarrow 2 HCl$.
 
-In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
+In der App: „CSV-/Markdown-Datei laden“ → Datei wählen. Dateiname nach Schema `thema__q&lt;qr&gt;__v&lt;version&gt;__&lt;niveau&gt;.csv` (z. B. `dsgvo__q2__v2__b1.csv`) – alle Dateien werden gelesen, Version/Niveau im Namen ist nur ein nützliches Measurement.</string>
     <string name="csv_help_title">So sieht eine CSV-Datei aus</string>
     <string name="dark">Dunkel</string>
     <string name="delete">Löschen</string>
@@ -180,9 +181,11 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="fragetext">Fragetext</string>
     <string name="fragetext_2">Fragetext</string>
     <string name="grant_permission">Berechtigung erteilen</string>
+    <string name="guest_active">👤 %1$s</string>
     <string name="guest_delete_confirm">Gast „%1$s“ wirklich löschen? Alle Punkte des Gasts werden mitgelöscht.</string>
     <string name="guest_deleted">🗑️ Gast gelöscht</string>
     <string name="guest_name_hint">Name (z. B. „Anna“)</string>
+    <string name="guest_name_new">Neuer Name</string>
     <string name="guests_hint">Lokal auf diesem Gerät – Eltern und Kinder lernen um die Wette.</string>
     <string name="guests_title">Gäste &amp; Rangliste</string>
     <string name="import_preview_title">Import-Vorschau</string>
@@ -203,6 +206,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="lade_2">Lade …</string>
     <string name="lang_all">Alle Sprachen</string>
     <string name="leaderboard">Rangliste (Arcade)</string>
+    <string name="leaderboard_share">🏆 Rangliste als Bild teilen</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Level-Verteilung:</string>
     <string name="level_new_suffix"> (neu)</string>
@@ -323,6 +327,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="reminder_hour_dec">Eine Stunde früher</string>
     <string name="reminder_hour_inc">Eine Stunde später</string>
     <string name="remove_source">Quelle entfernen</string>
+    <string name="rename_guest">✏️ Name ändern</string>
     <string name="replace">Ersetzen</string>
     <string name="resume_continue">▶ Fortsetzen</string>
     <string name="resume_new">Neu starten</string>
@@ -353,6 +358,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="save">Speichern</string>
     <string name="saved_fmt">✅ „%1$s“ gespeichert – %2$s Fragen</string>
     <string name="scan_qr">QR-Code scannen (von anderem Gerät)</string>
+    <string name="score_share_image">Als Bild teilen</string>
     <string name="scoring_hint">Punkte = %%%%%% richtige (0–100, egal wie groß das Set) + Zeitbonus (bis 20, je schneller).</string>
     <string name="scroll_more_cd">Frage ist länger – nach unten scrollen</string>
     <string name="search_none">Keine Sets gefunden.</string>
@@ -420,6 +426,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="stats_for_guest">Gast: %1$s</string>
     <string name="stats_global">Alle (gesamt)</string>
     <string name="stats_last_14_days">Antworten – letzte 14 Tage</string>
+    <string name="stats_legend">Legende</string>
     <string name="stats_line">Antworten: %1$s · Richtig: %2$s (%3$s %%)</string>
     <string name="stats_progress_cd">Richtigkeitsquote %1$s Prozent</string>
     <string name="stats_title">Statistik</string>
@@ -437,6 +444,7 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="today_learn_btn">▶ Heute lernen: %1$s (%2$s Fragen)</string>
     <string name="update_available">🆕 Neue Version %1$s verfügbar! (du hast %2$s) – Download: GitHub-Releases</string>
     <string name="update_checking">Prüfe …</string>
+    <string name="update_consent_note">Nur bei Knopfdruck online.</string>
     <string name="update_error">Update-Prüfung fehlgeschlagen (offline?).</string>
     <string name="update_latest">✅ Du hast die neueste Version (%1$s).</string>
     <string name="update_open">📥 Release öffnen</string>
@@ -451,6 +459,10 @@ In der App: „CSV-/Markdown-Datei laden“ → Datei wählen.</string>
     <string name="widget_empty">Alles sitzt – keine fälligen Fragen! 🎉</string>
     <string name="widget_learn">▶ Jetzt lernen</string>
     <string name="widget_streak">🔥 %1$d Tage in Folge</string>
+    <string name="wipe_all">🧹 Alle Daten löschen (Auslieferungszustand)</string>
+    <string name="wipe_confirm">WIRKLICH ALLE Daten löschen? Alle Sets, Fortschritte, Gäste, Einstellungen – nicht rückgängig zu machen.</string>
+    <string name="wipe_done">✅ Alles gelöscht – App im Auslieferungszustand.</string>
+    <string name="wipe_title">Daten löschen</string>
     <string name="wrong_repeat">❌ Fehler wiederholen (%1$d)</string>
     <string name="zip_imported">✅ %1$d Sets importiert (%2$d Duplikate übersprungen)</string>
     <string name="zip_invalid">Keine gültige Backup-ZIP.</string>

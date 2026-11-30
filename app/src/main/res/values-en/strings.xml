@@ -23,6 +23,7 @@
     <string name="abbrechen_8">Abbrechen</string>
     <string name="abbrechen_9">Abbrechen</string>
     <string name="about_early">⚠️ Early version (0.x) – use at your own risk. Feedback welcome (GitHub issues)!</string>
+    <string name="about_extra">Card-box system (L0–L4): create your own question sets (also with AI) or load them from the community repo.</string>
     <string name="about_license">About &amp; license</string>
     <string name="about_text">Version %1$s · Build %2$s
 
@@ -136,9 +137,9 @@ License: GNU GPL-3.0 – see repository (LICENSE, CREDITS.md).</string>
 
 Columns: Set; Topic; Question; Opt1|Opt2|Opt3 (separated by |); Correct answer (text or number 1–3).
 
-Header row is detected. Math with $…$ (e.g. $\\\\frac{1}{2}$) renders in the app. &quot;*&quot; is the multiplication sign. Chemical formulas: $H_2O$ renders as H₂O, reactions e.g. $H_2 + Cl_2 \\\\rightarrow 2 HCl$.
+Header row is detected. Math with $…$ (e.g. $\\\\\\\\frac{1}{2}$) renders in the app. &quot;*&quot; is the multiplication sign. Chemical formulas: $H_2O$ renders as H₂O, reactions e.g. $H_2 + Cl_2 \\\\\\\\rightarrow 2 HCl$.
 
-In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
+In the app: &quot;Load CSV/Markdown file&quot; → pick the file. File name per schema `topic__q&lt;qr&gt;__v&lt;version&gt;__&lt;level&gt;.csv` (e.g. `dsgvo__q2__v2__b1.csv`) – all files are read; version/level in the name is just a useful marker.</string>
     <string name="csv_help_title">What a CSV file looks like</string>
     <string name="dark">Dark</string>
     <string name="delete">Delete</string>
@@ -180,9 +181,11 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="fragetext">Fragetext</string>
     <string name="fragetext_2">Fragetext</string>
     <string name="grant_permission">Grant permission</string>
+    <string name="guest_active">👤 %1$s</string>
     <string name="guest_delete_confirm">Delete guest “%1$s”? All their points are deleted too.</string>
     <string name="guest_deleted">🗑️ Guest deleted</string>
     <string name="guest_name_hint">Name (e.g. „Anna“)</string>
+    <string name="guest_name_new">New name</string>
     <string name="guests_hint">Local on this device – parents and kids compete.</string>
     <string name="guests_title">Guests &amp; leaderboard</string>
     <string name="import_preview_title">Import preview</string>
@@ -203,6 +206,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="lade_2">Lade …</string>
     <string name="lang_all">All languages</string>
     <string name="leaderboard">Leaderboard (arcade)</string>
+    <string name="leaderboard_share">🏆 Share leaderboard as image</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Level distribution:</string>
     <string name="level_new_suffix"> (new)</string>
@@ -323,6 +327,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="reminder_hour_dec">One hour earlier</string>
     <string name="reminder_hour_inc">One hour later</string>
     <string name="remove_source">Remove source</string>
+    <string name="rename_guest">✏️ Rename</string>
     <string name="replace">Replace</string>
     <string name="resume_continue">▶ Continue</string>
     <string name="resume_new">Start over</string>
@@ -353,6 +358,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="save">Save</string>
     <string name="saved_fmt">✅ &quot;%1$s&quot; saved – %2$s questions</string>
     <string name="scan_qr">Scan QR code (from another device)</string>
+    <string name="score_share_image">Share as image</string>
     <string name="scoring_hint">Points = %%%%%% correct (0–100, no matter the set size) + speed bonus (up to 20, the faster the better).</string>
     <string name="scroll_more_cd">Question continues – scroll down</string>
     <string name="search_none">No sets found.</string>
@@ -420,6 +426,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="stats_for_guest">Guest: %1$s</string>
     <string name="stats_global">All (total)</string>
     <string name="stats_last_14_days">Answers – last 14 days</string>
+    <string name="stats_legend">Legend</string>
     <string name="stats_line">Answers: %1$s · Correct: %2$s (%3$s %%)</string>
     <string name="stats_progress_cd">Accuracy %1$s percent</string>
     <string name="stats_title">Statistics</string>
@@ -437,6 +444,7 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="today_learn_btn">▶ Learn today: %1$s (%2$s questions)</string>
     <string name="update_available">🆕 New version %1$s available! (you have %2$s) – download: GitHub releases</string>
     <string name="update_checking">Checking …</string>
+    <string name="update_consent_note">Online only when you tap.</string>
     <string name="update_error">Update check failed (offline?).</string>
     <string name="update_latest">✅ You have the latest version (%1$s).</string>
     <string name="update_open">📥 Open release</string>
@@ -451,6 +459,10 @@ In the app: &quot;Load CSV/Markdown file&quot; → pick the file.</string>
     <string name="widget_empty">All mastered – nothing due! 🎉</string>
     <string name="widget_learn">▶ Study now</string>
     <string name="widget_streak">🔥 %1$d day streak</string>
+    <string name="wipe_all">🧹 Delete ALL data (factory reset)</string>
+    <string name="wipe_confirm">REALLY delete ALL data? Sets, progress, guests, settings – cannot be undone.</string>
+    <string name="wipe_done">✅ All deleted – app is factory-fresh.</string>
+    <string name="wipe_title">Delete data</string>
     <string name="wrong_repeat">❌ Review mistakes (%1$d)</string>
     <string name="zip_imported">✅ %1$d sets imported (%2$d duplicates skipped)</string>
     <string name="zip_invalid">Not a valid backup ZIP.</string>

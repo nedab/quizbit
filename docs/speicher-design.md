@@ -319,6 +319,12 @@ Die Phasen sind **keine starren Blöcke**, sondern wachsende Abschnitte. Regeln 
     (nie automatisch), vergleicht versionName mit neuestem GitHub-Release-Tag, zeigt Ergebnis + Release-Link. Online-Zustimmung nötig.
   - [x] **Weiterempfehlen mit Icon (2026-11-29, lokal):** teilt das App-Icon als PNG + Text mit Link darunter (nicht nur Link).
     Breadcrumb rutscht nicht mehr unter die Statusleiste (statusBarsPadding, User-Bug 2026-11-29).
+  - [x] **Optimierungen 2026-11-30 (lokal):** Statistik-Legende klar (Farben+Name unter dem Chart); Score-Share als ad-hoc Bild (Trophy,
+    Punkte, %, Zeitstempel); Factory-Reset „Alle Daten löschen“ (2-stufig); Fragenreihenfolge pro Runde voll gemischt; aktiver Gast in
+    Breadcrumb sichtbar (👤 Name) + Default-Gast „Du“ + Umbenennen; Rangliste als Retro-Bild teilbar; Update-Check ohne Consent
+    (Bugfix: Consent führte zur Sets-Ansicht); CSV-Hilfe mit Namensschema; Sprach-Reihenfolge de/en/fr/uk zuerst; Beschreibungen
+    (GitHub + Handbuch de/en/uk + Über-Dialog) nennen Karteikasten + eigene Fragen auch mit KI. Sets-Repo: 77 Sets inkl. 8 Musik-Quiz
+    (70er–2000er, DE+EN, je 50+ Fragen) + 2 Französisch-Sets – alles schema-konform + Fairness-CI.
   - 🔁 **Session-Start-Regel (User 2026-11-28):** zuerst `gh issue list` + `gh pr list` checken & melden;
     **Issue-Fixes vor Optimierung/Features**.
   - Dependabot-PRs mergen, sobald CI grün

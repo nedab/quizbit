@@ -23,6 +23,7 @@
     <string name="abbrechen_8">Abbrechen</string>
     <string name="abbrechen_9">Abbrechen</string>
     <string name="about_early">⚠️ Рання версія (0.x) — використовуйте на власний розсуд. Зауваження — через issues на GitHub!</string>
+    <string name="about_extra">Система карток (L0–L4): створюйте власні набори запитань (також за допомогою ШІ) або завантажуйте зі сховища спільноти.</string>
     <string name="about_license">Про застосунок і ліцензію</string>
     <string name="about_text">Версія %1$s · збірка %2$s
 
@@ -136,9 +137,9 @@
 
 Стовпці: Set; Тема; Питання; Opt1|Opt2|Opt3 (через |); Правильна відповідь (текст або номер 1–3).
 
-Перший рядок розпізнається як заголовок. Математика з $…$ (напр. $\\\\frac{1}{2}$) відображається у застосунку. «*» — знак множення. Хімічні формули: $H_2O$ відображається як H₂O, реакції напр. $H_2 + Cl_2 \\\\rightarrow 2 HCl$.
+Перший рядок розпізнається як заголовок. Математика з $…$ (напр. $\\\\\\\\frac{1}{2}$) відображається у застосунку. «*» — знак множення. Хімічні формули: $H_2O$ відображається як H₂O, реакції напр. $H_2 + Cl_2 \\\\\\\\rightarrow 2 HCl$.
 
-У застосунку: «Завантажити CSV/Markdown-файл» → виберіть файл.</string>
+У застосунку: «Завантажити CSV/Markdown-файл» → виберіть файл. Ім’я файлу за схемою `тема__q&lt;qr&gt;__v&lt;версія&gt;__&lt;рівень&gt;.csv` — усі файли читаються, версія/рівень у назві — лише маркер.</string>
     <string name="csv_help_title">Як виглядає CSV-файл</string>
     <string name="dark">Темна</string>
     <string name="delete">Видалити</string>
@@ -180,9 +181,11 @@
     <string name="fragetext">Fragetext</string>
     <string name="fragetext_2">Fragetext</string>
     <string name="grant_permission">Надати дозвіл</string>
+    <string name="guest_active">👤 %1$s</string>
     <string name="guest_delete_confirm">Видалити гостя «%1$s»? Усі його бали теж видаляться.</string>
     <string name="guest_deleted">🗑️ Гостя видалено</string>
     <string name="guest_name_hint">Ім’я (напр. «Ганна»)</string>
+    <string name="guest_name_new">Нове ім’я</string>
     <string name="guests_hint">Локально на цьому пристрої — батьки й діти змагаються.</string>
     <string name="guests_title">Гості й рейтинг</string>
     <string name="import_preview_title">Перегляд імпорту</string>
@@ -203,6 +206,7 @@
     <string name="lade_2">Lade …</string>
     <string name="lang_all">Усі мови</string>
     <string name="leaderboard">Таблиця rekордів (arcade)</string>
+    <string name="leaderboard_share">🏆 Рейтинг як зображення</string>
     <string name="level_chip">L%1$s: %2$s</string>
     <string name="level_distribution">Розподіл рівнів:</string>
     <string name="level_new_suffix"> (нові)</string>
@@ -323,6 +327,7 @@
     <string name="reminder_hour_dec">На годину раніше</string>
     <string name="reminder_hour_inc">На годину пізніше</string>
     <string name="remove_source">Видалити джерело</string>
+    <string name="rename_guest">✏️ Перейменувати</string>
     <string name="replace">Замінити</string>
     <string name="resume_continue">▶ Продовжити</string>
     <string name="resume_new">Спочатку</string>
@@ -353,6 +358,7 @@
     <string name="save">Зберегти</string>
     <string name="saved_fmt">✅ «%1$s» збережено – %2$s запитань</string>
     <string name="scan_qr">Сканувати QR-код (з іншого пристрою)</string>
+    <string name="score_share_image">Поділитися як зображення</string>
     <string name="scoring_hint">Бали = %%%%%% правильних (0–100, незалежно від розміру набору) + бонус за швидкість (до 20).</string>
     <string name="scroll_more_cd">Запитання довше — гортайте вниз</string>
     <string name="search_none">Наборів не знайдено.</string>
@@ -420,6 +426,7 @@
     <string name="stats_for_guest">Гість: %1$s</string>
     <string name="stats_global">Усі (загалом)</string>
     <string name="stats_last_14_days">Відповіді — останні 14 днів</string>
+    <string name="stats_legend">Легенда</string>
     <string name="stats_line">Відповідей: %1$s · Правильно: %2$s (%3$s %%)</string>
     <string name="stats_progress_cd">Точність %1$s відсотків</string>
     <string name="stats_title">Статистика</string>
@@ -437,6 +444,7 @@
     <string name="today_learn_btn">▶ Вчити сьогодні: %1$s (%2$s запитань)</string>
     <string name="update_available">🆕 Доступна нова версія %1$s! (у вас %2$s) — завантаження: GitHub releases</string>
     <string name="update_checking">Перевірка …</string>
+    <string name="update_consent_note">Онлайн лише при натисканні.</string>
     <string name="update_error">Помилка перевірки (офлайн?).</string>
     <string name="update_latest">✅ У вас остання версія (%1$s).</string>
     <string name="update_open">📥 Відкрити реліз</string>
@@ -451,6 +459,10 @@
     <string name="widget_empty">Все освоєно — немає запитань! 🎉</string>
     <string name="widget_learn">▶ Вчити зараз</string>
     <string name="widget_streak">🔥 серія %1$d дн.</string>
+    <string name="wipe_all">🧹 Видалити ВСІ дані (скидання)</string>
+    <string name="wipe_confirm">ДІЙСНО видалити всі дані? Набори, прогрес, гості, налаштування — незворотно.</string>
+    <string name="wipe_done">✅ Все видалено — додаток як новий.</string>
+    <string name="wipe_title">Видалити дані</string>
     <string name="wrong_repeat">❌ Повторити помилки (%1$d)</string>
     <string name="zip_imported">✅ Імпортовано %1$d наборів (%2$d дублікатів пропущено)</string>
     <string name="zip_invalid">Невалідний ZIP-бекап.</string>

@@ -88,8 +88,12 @@ class MoreQuestionsViewModel @Inject constructor(
     fun setsOf(category: String?): List<RemoteSet> =
         _uiState.value.sets.filter { (category == null || it.category == category) && (selectedLang.value == null || it.lang == selectedLang.value) }
 
-    /** Languages present in the current source. */
-    fun langs(): List<String> = _uiState.value.sets.map { it.lang }.distinct().sorted()
+    /** Languages present – de/en/fr/uk first (User 2026-11-30), rest alphabetical. */
+    fun langs(): List<String> {
+        val present = _uiState.value.sets.map { it.lang }.distinct()
+        val priority = listOf("de", "en", "fr", "uk")
+        return present.sortedWith(compareBy({ if (it in priority) priority.indexOf(it) else 99 }, { it }))
+    }
 
     fun selectLang(lang: String?) { selectedLang.value = lang }
     private val selectedLang = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)

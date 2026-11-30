@@ -32,6 +32,7 @@ class QuizApplication : Application() {
                     runCatching { repository.importText(content, fileName) } // duplicates are reported as Conflict and ignored
                 }
                 settingsRepository.markSamplesLoaded()
+                repository.ensureDefaultProfile() // Default-Gast „Du“ (User 2026-11-30)
             }
         }
     }

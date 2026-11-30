@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nedab.quizbit.ui.ScoreCard
 import com.nedab.quizbit.ui.SummaryViewModel
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
@@ -107,11 +108,18 @@ fun SummaryScreen(
             AppButton(
                 text = shareTitle,
                 onClick = {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, shareText)
+                    scope.launch {
+                        // Score als Bild (ad-hoc gerendert) + Text als Caption (User 2026-11-30)
+                        val file = ScoreCard.render(context, correct, total, setName, stamp)
+                        val uri = androidx.core.content.FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "image/png"
+                            putExtra(Intent.EXTRA_STREAM, uri)
+                            putExtra(Intent.EXTRA_TEXT, shareText) // Caption mit Punkten + Zeitstempel
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        context.startActivity(Intent.createChooser(intent, shareTitle))
                     }
-                    context.startActivity(Intent.createChooser(intent, shareTitle))
                 },
                 icon = painterResource(R.drawable.ic_trophy), // kleines Pokal-Icon als Wiedererkennung
             )

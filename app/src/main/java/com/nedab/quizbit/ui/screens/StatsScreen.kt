@@ -2,12 +2,16 @@ package com.nedab.quizbit.ui.screens
 
 import android.graphics.Paint
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -16,6 +20,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.nativeCanvas
@@ -62,6 +67,21 @@ fun StatsScreen(
                 yMax = state.yMax,
                 modifier = Modifier.fillMaxWidth().height(220.dp),
             )
+            // klare Legende unter dem Diagramm: Farbe + Name pro Linie (User 2026-11-30)
+            Text(stringResource(R.string.stats_legend), style = MaterialTheme.typography.titleSmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                val legendPalette = listOf(
+                    MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary,
+                    MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.error,
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                )
+                state.series.forEach { sr ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(Modifier.size(12.dp).background(legendPalette[sr.colorIndex % legendPalette.size], androidx.compose.foundation.shape.CircleShape))
+                        Text(sr.label, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
 
             // totals
             val pct = if (state.totalAnswered > 0) (state.totalCorrect * 100 / state.totalAnswered) else 0

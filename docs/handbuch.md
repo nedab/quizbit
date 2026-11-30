@@ -2,6 +2,10 @@
 
 *Für Nutzer:innen – in einfacher Sprache.*
 
+## Karteikasten & eigene Fragen (auch mit KI)
+
+QuizBit nutzt ein Karteikasten-System (Level L0–L4): Neue Fragen starten in L0, richtige Antworten steigen ein Level auf (bis L4), falsche fallen zurück auf L0. Du erstellst eigene Fragen-Sets als CSV/Markdown (Vorlage im Menü) – **auch mit KI**: lass dir Fragen zu einem Thema generieren, füge sie in die Vorlage ein, lade sie in die App. Oder lade fertige Sets aus dem Community-Repo (Menü → „Mehr Fragen …“).
+
 ## Fragen-Sets online (GitHub)
 
 Sets liegen im Community-Repo [nedab/quizbit-sets](https://github.com/nedab/quizbit-sets). Dateinamen folgen dem Schema `thema__q<qr>__v<version>__<niveau>.csv` – z. B. `dsgvo__q2__v2__b1.csv` = DSGVO, 2 QR-Codes, Version 2, Niveau B1. In der App siehst du pro Set: Name, Sprache, Fragenzahl, QR-Anzahl, Version und Niveau (Detailansicht per Info-Icon). Eigene Sets kannst du per PR beisteuern (siehe CONTRIBUTING.md im Sets-Repo).
