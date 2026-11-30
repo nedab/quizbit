@@ -10,6 +10,12 @@ device, export/share sets. No account, no ads, no cloud, minimal permissions.
 Built by an AI agent (OpenCode), directed, reviewed and released by a human — see
 [Transparency](#-transparency-human--ai) and `docs/JOURNAL.md`.
 
+## 👥 Gemacht für Lerngruppen (das Herzstück von QuizBit)
+
+**Die Lerngruppe erstellt sich selbst Fragen-Sets** (CSV/Markdown – auch mit KI) und quizt sich gegenseitig: offline, ohne Konto, ohne Werbung. Sets teilen per QR-Code, Datei oder ZIP-Backup übers Handy – oder 77+ Community-Sets laden von [nedab/quizbit-sets](https://github.com/nedab/quizbit-sets). Lehrkräfte: **One-Pager für die Gruppe** (als PDF oder auf Papier): [docs/lerngruppen-handbuch.md](https://github.com/nedab/quizbit/blob/main/docs/lerngruppen-handbuch.md).
+
+---
+
 ## Community-Fragen-Sets
 
 Fertige Fragen-Sets (CSV, je 10 Fragen, inkl. QR-Code-Anzahl pro Set) liegen in **[nedab/quizbit-sets](https://github.com/nedab/quizbit-sets)** – mach mit per PR!
