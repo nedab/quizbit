@@ -12,7 +12,7 @@ Built by an AI agent (OpenCode), directed, reviewed and released by a human — 
 
 ## 👥 Made for learning groups (the heart of QuizBit)
 
-**The group creates its own question sets** (CSV/Markdown – also with AI) and quizzes each other: offline, no account, no ads. Share sets via QR code, file, or ZIP backup between phones – or load 77+ community sets from [nedab/quizbit-sets](https://github.com/nedab/quizbit-sets). Teachers: hand out the **one-page group handout** (PDF/print): [docs/lerngruppen-handbuch.md](https://github.com/nedab/quizbit/blob/main/docs/lerngruppen-handbuch.md).
+**The group creates its own question sets** (CSV/Markdown – also with AI) and quizzes each other: offline, no account, no ads. Share sets via QR code, file, or ZIP backup between phones – or load 77+ community sets from [nedab/quizbit-sets](https://github.com/nedab/quizbit-sets). Teachers: hand out the **one-page group handout** (PDF/print): [docs/lerngruppen-handbuch.en.md](https://github.com/nedab/quizbit/blob/main/docs/lerngruppen-handbuch.en.md) · [EN](https://github.com/nedab/quizbit/blob/main/docs/lerngruppen-handbuch.en.md) · [UK](https://github.com/nedab/quizbit/blob/main/docs/lerngruppen-handbuch.uk.md).
 
 ---
 
